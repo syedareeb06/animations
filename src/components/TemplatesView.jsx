@@ -30,6 +30,11 @@ import SpotlightPricing from '../templates/SpotlightPricing.jsx';
 import InteractiveTimeline from '../templates/InteractiveTimeline.jsx';
 import GlassModalDemo from '../templates/GlassModalDemo.jsx';
 import AudioVisualizerBars from '../templates/AudioVisualizerBars.jsx';
+import ProductCardGrid from '../templates/ProductCardGrid.jsx';
+import CartDrawer from '../templates/CartDrawer.jsx';
+import ImageLightbox from '../templates/ImageLightbox.jsx';
+import VideoBannerHero from '../templates/VideoBannerHero.jsx';
+import ReviewBreakdown from '../templates/ReviewBreakdown.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -72,6 +77,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'InteractiveTimeline', group: 'Modern UI', desc: '4-phase interactive timeline with progress line and animated detail card.', Component: InteractiveTimeline, compact: true },
   { name: 'GlassModalDemo', group: 'Modern UI', desc: 'Frosted-glass modal dialog preview over glowing backdrop orbs.', Component: GlassModalDemo, compact: true },
   { name: 'AudioVisualizerBars', group: 'Modern UI', desc: 'Animated ambient equalizer bars with play/pause and palette switcher.', Component: AudioVisualizerBars, compact: true },
+  { name: 'ProductCardGrid', group: 'E-Commerce', desc: 'Product grid with category filter, wishlist toggle, and live bag counter.', Component: ProductCardGrid },
+  { name: 'CartDrawer', group: 'E-Commerce', desc: 'Shopping bag panel with free-shipping bar, −/+ qty controls, and live subtotal.', Component: CartDrawer, compact: true },
+  { name: 'ImageLightbox', group: 'E-Commerce', desc: 'Thumbnail gallery with full-panel lightbox preview and prev/next navigation.', Component: ImageLightbox },
+  { name: 'VideoBannerHero', group: 'E-Commerce', desc: 'Ambient animated gradient media hero with glass CTA and play/pause toggle.', Component: VideoBannerHero },
+  { name: 'ReviewBreakdown', group: 'E-Commerce', desc: 'Customer rating summary with interactive star-filter distribution bars.', Component: ReviewBreakdown, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -84,7 +94,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'E-Commerce', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy, onDownload }) {
   const [group, setGroup] = useState('All');
