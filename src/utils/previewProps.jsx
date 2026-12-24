@@ -406,6 +406,21 @@ export function getPreviewProps(name, full = false) {
     case 'NeonLogo':
     case 'ElectricLogo':
       return { src: SVG_LOGO_URI, text: 'RB', color: '#38bdf8', glowColor: '#38bdf8' };
+    case 'NeonText':
+      return {
+        text: 'Neon',
+        colors: '#b14dff',
+        scale: full ? 0.78 : 0.7,
+        thickness: 0.055,
+        brightness: 1.15,
+        glow: 1.1,
+        plasma: 0.35,
+        flicker: 0.25,
+        intro: false,
+        on: true,
+        interactive: true,
+        clickable: true
+      };
     case 'MetallicPaint':
       return { imageSrc: SVG_LOGO_URI };
     case 'StickerPeel':

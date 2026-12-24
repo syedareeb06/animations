@@ -13,7 +13,7 @@ export const WEBGL_COMPONENTS = new Set([
   'LightRays', 'LightTunnel', 'Lightfall', 'Lightning', 'LineSpiral',
   'LineWaves', 'LiquidChrome', 'LiquidDrag', 'LiquidEther', 'MagicRings',
   'MagnetLines', 'MetaBalls', 'MetallicPaint', 'MicroSlats', 'ModelViewer',
-  'MoltenMetal', 'MorphSlider', 'NeonGlyphs', 'NeonLogo', 'Orb', 'PaperCrumple',
+  'MoltenMetal', 'MorphSlider', 'NeonGlyphs', 'NeonLogo', 'NeonText', 'Orb', 'PaperCrumple',
   'ParticleRays', 'Particles', 'PatternWaves', 'PixelBlast', 'PixelSnow',
   'PixelTrail', 'Plasma', 'PlasmaWave', 'Prism', 'PrismaticBurst', 'PromptBar',
   'Radar', 'RefineFrame', 'ReflectiveCard', 'Ribbons', 'RippleDistortion',

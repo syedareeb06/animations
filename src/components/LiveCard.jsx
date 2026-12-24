@@ -63,7 +63,8 @@ const FULL_BLEED_SET = new Set([
   'AccordionGallery',
   'ChromaGrid',
   'ModelViewer',
-  'Antigravity'
+  'Antigravity',
+  'NeonText'
 ]);
 
 export default function LiveCard({ item, isBackground, paused = false, selected, onToggleSelect, onExpand, onCopy }) {

@@ -2,7 +2,7 @@
 
 **Live Website:** [https://syedareeb06.github.io/animations/](https://syedareeb06.github.io/animations/)
 
-Interactive live browser, customizer, and selector hub for all **241 free React Bits components** and **200 synthesized UI sound effects** (442 items total).
+Interactive live browser, customizer, and selector hub for all **242 free React Bits components** and **200 synthesized UI sound effects** (443 items total including `SoundEngine`).
 
 ## Live Links
 - **Website (GitHub Pages):** https://syedareeb06.github.io/animations/
@@ -11,8 +11,9 @@ Interactive live browser, customizer, and selector hub for all **241 free React 
 
 ## Features
 - **Always-Live Inline Previews:** Every card animates live as you scroll, with real example text, local sample images, logos, and interactive controls.
-- **Official Categories:** Organized into `Text Animations` (33), `Animations` (39), `Micro Interactions` (51), `UI Components` (49), `Backgrounds & Shaders` (69), and `UI Sounds` (200).
-- **Global Search:** Search across all 241 components and 200 sounds simultaneously regardless of the active section.
+- **Official Categories:** Organized into `Text Animations` (34), `Animations` (39), `Micro Interactions` (51), `UI Components` (49), `Backgrounds & Shaders` (69), `UI Sounds` (200), and `Get Started & Tools`.
+- **Get Started & CLI Install:** Includes `Get Started & Tools` (shadcn/jsrepo CLI setup, `components.json` registry config, MCP Server & AI Skill setup, official `reactbits.dev/tools` links) plus per-component install commands inside every **`Customize ⤢`** modal.
+- **Global Search:** Search across all 242 components and 200 sounds simultaneously regardless of the active section.
 - **Live Customize Panel:** Click **`Customize ⤢`** on any card to tweak sliders, colors, toggles, and text live, reset defaults, or copy the exact `<Component ... />` JSX snippet.
 - **Selection Basket:** Select the exact animations and sounds you want (`localStorage` persisted) and copy a ready-to-paste prompt + `npm install` command.
 - **Smart Performance & Recovery:** Lazy chunk loading, `IntersectionObserver` viewport mounting, pagination per section, `ErrorBoundary` isolation, and automatic stale-chunk reload recovery.

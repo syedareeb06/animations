@@ -1729,6 +1729,16 @@
       ]
     },
     {
+      "name": "NeonText",
+      "title": "NeonText",
+      "description": "Any text as a realistic neon sign, with glowing glass tubes, flicker and an optional acrylic backing.",
+      "dependencies": [],
+      "files": [
+        "NeonText.css",
+        "NeonText.jsx"
+      ]
+    },
+    {
       "name": "Noise",
       "registryName": "Noise-JS-CSS",
       "description": "Film grain overlay for photos and pages, from fine 35mm grain to dust, paper and TV static.",

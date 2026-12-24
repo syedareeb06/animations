@@ -7,6 +7,20 @@ import { isChunkLoadError, tryRecoverChunkError } from '../utils/chunkRecovery.j
 
 const modules = import.meta.glob('./reactbits/*.jsx');
 
+const CATEGORY_TO_PATH = {
+  'Text Animations': 'text-animations',
+  'Animations': 'animations',
+  'Micro Interactions': 'micro',
+  'UI Components': 'components',
+  'Backgrounds': 'backgrounds'
+};
+
+const toSlug = name =>
+  name
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
+
 export default function PreviewModal({ item, selected, onToggleSelect, onClose, onCopy }) {
   const [Comp, setComp] = useState(null);
   const [loadErr, setLoadErr] = useState('');
@@ -158,16 +172,50 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
           />
         </div>
 
-        <footer className="modal-footer">
-          <div>
-            <strong>Dependencies:</strong>{' '}
-            {item.dependencies && item.dependencies.length > 0
-              ? item.dependencies.map(d => <code key={d}>{d}</code>)
-              : <span className="muted">None</span>}
+        <footer className="modal-footer modal-footer-install">
+          <div className="modal-install-row">
+            <div className="modal-cli-group">
+              <span className="modal-cli-label">shadcn</span>
+              <code>npx shadcn@latest add @react-bits/{item.name}-JS-CSS</code>
+              <button
+                type="button"
+                className="btn-ghost btn-sm"
+                onClick={() => onCopy(`npx shadcn@latest add @react-bits/${item.name}-JS-CSS`, `Copied shadcn command for ${item.name}!`)}
+              >
+                Copy
+              </button>
+            </div>
+            <div className="modal-cli-group">
+              <span className="modal-cli-label">jsrepo</span>
+              <code>npx jsrepo@latest add https://reactbits.dev/r/{item.name}-JS-CSS</code>
+              <button
+                type="button"
+                className="btn-ghost btn-sm"
+                onClick={() => onCopy(`npx jsrepo@latest add https://reactbits.dev/r/${item.name}-JS-CSS`, `Copied jsrepo command for ${item.name}!`)}
+              >
+                Copy
+              </button>
+            </div>
           </div>
-          <div>
-            <strong>Files:</strong>{' '}
-            {(item.files || []).map(f => <code key={f}>{f}</code>)}
+          <div className="modal-meta-row">
+            <div>
+              <strong>Dependencies:</strong>{' '}
+              {item.dependencies && item.dependencies.length > 0
+                ? item.dependencies.map(d => <code key={d}>{d}</code>)
+                : <span className="muted">None</span>}
+            </div>
+            <div>
+              <strong>Files:</strong>{' '}
+              {(item.files || []).map(f => <code key={f}>{f}</code>)}
+            </div>
+            <a
+              className="btn-ghost btn-sm"
+              href={`https://reactbits.dev/${CATEGORY_TO_PATH[item.category] || 'components'}/${toSlug(item.name)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Official Docs ↗
+            </a>
           </div>
         </footer>
       </div>
