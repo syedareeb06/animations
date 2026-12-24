@@ -1,0 +1,4920 @@
+{
+  "source": "https://reactbits.dev/r/registry.json",
+  "downloadedAt": "2026-12-24T08:57:10.725Z",
+  "totals": {
+    "components": 241,
+    "extra": 201,
+    "total": 442
+  },
+  "components": [
+    {
+      "name": "AccordionGallery",
+      "registryName": "AccordionGallery-JS-CSS",
+      "description": "Panels expand on hover or focus, revealing parallax imagery and captions.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "AccordionGallery.css",
+        "AccordionGallery.jsx"
+      ]
+    },
+    {
+      "name": "AcidSquares",
+      "registryName": "AcidSquares-JS-CSS",
+      "description": "A rolling field of glossy squares that ripples under two drifting colored lights.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "AcidSquares.css",
+        "AcidSquares.jsx"
+      ]
+    },
+    {
+      "name": "ActivityRibbon",
+      "registryName": "ActivityRibbon-JS-CSS",
+      "description": "Scrub a line chart to read the value at each timestamp and compare it with the previous sample.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ActivityRibbon.css",
+        "ActivityRibbon.jsx"
+      ]
+    },
+    {
+      "name": "AeroShards",
+      "registryName": "AeroShards-JS-CSS",
+      "description": "Silk ribbons of thick glass shards streaming on layered depths among survey markers, catching light along their edges.",
+      "type": "registry:component",
+      "dependencies": [
+        "vgpu@^0.3.1"
+      ],
+      "files": [
+        "AeroShards.css",
+        "AeroShards.jsx"
+      ]
+    },
+    {
+      "name": "AgentGate",
+      "registryName": "AgentGate-JS-CSS",
+      "description": "Review an agent’s request, choose its scope and allow or deny the action.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "AgentGate.css",
+        "AgentGate.jsx"
+      ]
+    },
+    {
+      "name": "AgentRelay",
+      "registryName": "AgentRelay-JS-CSS",
+      "description": "A routing diagram for handing work to a specialist. Select an agent to send a pulse along its path.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "AgentRelay.css",
+        "AgentRelay.jsx"
+      ]
+    },
+    {
+      "name": "AnimatedContent",
+      "registryName": "AnimatedContent-JS-CSS",
+      "description": "Wrapper that reveals its content on scroll with slides, blur, 3D tilts, soft wipes and staggered children.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "AnimatedContent.jsx"
+      ]
+    },
+    {
+      "name": "AnimatedList",
+      "registryName": "AnimatedList-JS-CSS",
+      "description": "A scrolling list whose rows spring into view, with a gliding selection and arrow keys.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "AnimatedList.css",
+        "AnimatedList.jsx"
+      ]
+    },
+    {
+      "name": "Antigravity",
+      "registryName": "Antigravity-JS-CSS",
+      "description": "Colorful dashes follow your cursor. Click to send a ripple. Inspired by Google Antigravity.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Antigravity.css",
+        "Antigravity.jsx"
+      ]
+    },
+    {
+      "name": "ASCIIText",
+      "registryName": "ASCIIText-JS-CSS",
+      "description": "Waving ASCII text that tilts toward the pointer, scrambles on hover and ripples on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ASCIIText.jsx"
+      ]
+    },
+    {
+      "name": "Aurora",
+      "registryName": "Aurora-JS-CSS",
+      "description": "A soft, calm aurora that flows across the top of the page and drifts toward the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Aurora.css",
+        "Aurora.jsx"
+      ]
+    },
+    {
+      "name": "Balatro",
+      "registryName": "Balatro-JS-CSS",
+      "description": "The swirling Balatro paint shader, with crisp pixels, a cursor that stirs the paint and click whirlpools.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Balatro.css",
+        "Balatro.jsx"
+      ]
+    },
+    {
+      "name": "Ballpit",
+      "registryName": "Ballpit-JS-CSS",
+      "description": "A soft-lit pit of physics balls you can shove with the cursor, grab, throw and blast apart.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Ballpit.jsx"
+      ]
+    },
+    {
+      "name": "Beams",
+      "registryName": "Beams-JS-CSS",
+      "description": "Glossy ribbons that ripple in the dark and catch the light, which follows your cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Beams.css",
+        "Beams.jsx"
+      ]
+    },
+    {
+      "name": "BellToggle",
+      "registryName": "BellToggle-JS-CSS",
+      "description": "Pill toggle where a press rings the bell, crossfades the label and unfurls the pill.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "BellToggle.css",
+        "BellToggle.jsx"
+      ]
+    },
+    {
+      "name": "BlobCursor",
+      "registryName": "BlobCursor-JS-CSS",
+      "description": "Liquid metal blob cursor that stretches, sloshes and bursts into droplets, in chrome, jelly, pearl or ink.",
+      "type": "registry:component",
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "files": [
+        "BlobCursor.css",
+        "BlobCursor.jsx"
+      ]
+    },
+    {
+      "name": "BlurText",
+      "registryName": "BlurText-JS-CSS",
+      "description": "Text starts blurred then crisply resolves for a soft-focus reveal effect.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "BlurText.jsx"
+      ]
+    },
+    {
+      "name": "BorderGlow",
+      "registryName": "BorderGlow-JS-CSS",
+      "description": "Glowing mesh-gradient border that follows cursor direction and intensifies near edges.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "BorderGlow.css",
+        "BorderGlow.jsx"
+      ]
+    },
+    {
+      "name": "BounceCards",
+      "registryName": "BounceCards-JS-CSS",
+      "description": "A fan of photo cards that bounce in, then spread apart and straighten the one you hover.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "BounceCards.css",
+        "BounceCards.jsx"
+      ]
+    },
+    {
+      "name": "BranchedMenu",
+      "registryName": "BranchedMenu-JS-CSS",
+      "description": "Collapsible menu that branches each section from a trunk and traces a line to your pick.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "BranchedMenu.css",
+        "BranchedMenu.jsx"
+      ]
+    },
+    {
+      "name": "BubbleMenu",
+      "registryName": "BubbleMenu-JS-CSS",
+      "description": "Floating circular expanding menu with staggered item reveal.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "BubbleMenu.css",
+        "BubbleMenu.jsx"
+      ]
+    },
+    {
+      "name": "CallChip",
+      "registryName": "CallChip-JS-CSS",
+      "description": "Tool-call chip whose fill wipes across as a live timer ticks, ending green or shaking red.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "CallChip.css",
+        "CallChip.jsx"
+      ]
+    },
+    {
+      "name": "CardNav",
+      "registryName": "CardNav-JS-CSS",
+      "description": "A navigation bar that springs open into a row of cards, each with its own links.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "CardNav.css",
+        "CardNav.jsx"
+      ]
+    },
+    {
+      "name": "CardSwap",
+      "registryName": "CardSwap-JS-CSS",
+      "description": "A 3D stack of cards that sends the front card to the back on a timer, or when you fling it.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "CardSwap.css",
+        "CardSwap.jsx"
+      ]
+    },
+    {
+      "name": "Carousel",
+      "registryName": "Carousel-JS-CSS",
+      "description": "Swipeable cards for feature tours, stories and galleries, with five transitions and an autoplay timer.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "Carousel.css",
+        "Carousel.jsx"
+      ]
+    },
+    {
+      "name": "ChapterRail",
+      "registryName": "ChapterRail-JS-CSS",
+      "description": "A chapter timeline with thumbnail previews that follow the playhead as you scrub.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "ChapterRail.css",
+        "ChapterRail.jsx"
+      ]
+    },
+    {
+      "name": "ChromaGrid",
+      "registryName": "ChromaGrid-JS-CSS",
+      "description": "A grid of grayscale photo cards where a spotlight follows the cursor and brings back color.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ChromaGrid.css",
+        "ChromaGrid.jsx"
+      ]
+    },
+    {
+      "name": "CircularCarousel",
+      "registryName": "CircularCarousel-JS-CSS",
+      "description": "A 3D ring of images with bendable cards, momentum drag, snapping and click to focus.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "CircularCarousel.css",
+        "CircularCarousel.jsx"
+      ]
+    },
+    {
+      "name": "CircularGallery",
+      "registryName": "CircularGallery-JS-CSS",
+      "description": "A curved image gallery you can drag, scroll or tab through, with cards that open to the full image.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "CircularGallery.css",
+        "CircularGallery.jsx"
+      ]
+    },
+    {
+      "name": "CircularText",
+      "registryName": "CircularText-JS-CSS",
+      "description": "Layouts characters around a circle with optional rotation animation.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "CircularText.css",
+        "CircularText.jsx"
+      ]
+    },
+    {
+      "name": "ClickSpark",
+      "registryName": "ClickSpark-JS-CSS",
+      "description": "Bursts of sparks at every click, as dashes, comets, dots or stars, that can spill around buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ClickSpark.jsx"
+      ]
+    },
+    {
+      "name": "CodeSlots",
+      "registryName": "CodeSlots-JS-CSS",
+      "description": "One-time code input whose digits spring into their slots, with paste and SMS autofill.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "CodeSlots.css",
+        "CodeSlots.jsx"
+      ]
+    },
+    {
+      "name": "ColorBends",
+      "registryName": "ColorBends-JS-CSS",
+      "description": "Vibrant color bends with smooth flowing animation.",
+      "type": "registry:component",
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "files": [
+        "ColorBends.css",
+        "ColorBends.jsx"
+      ]
+    },
+    {
+      "name": "CometDial",
+      "registryName": "CometDial-JS-CSS",
+      "description": "Tick-ring dial you flick by angle, with a comet that streaks behind the lit head.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "CometDial.css",
+        "CometDial.jsx"
+      ]
+    },
+    {
+      "name": "ContextMeter",
+      "registryName": "ContextMeter-JS-CSS",
+      "description": "Explore how a conversation uses its token budget with an interactive context breakdown.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "ContextMeter.css",
+        "ContextMeter.jsx"
+      ]
+    },
+    {
+      "name": "Counter",
+      "registryName": "Counter-JS-CSS",
+      "description": "An odometer-style number whose digits roll to every new value, with currency, separators and locales.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Counter.css",
+        "Counter.jsx"
+      ]
+    },
+    {
+      "name": "CountUp",
+      "registryName": "CountUp-JS-CSS",
+      "description": "Animated number counter supporting formatting and decimals.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "CountUp.jsx"
+      ]
+    },
+    {
+      "name": "Crosshair",
+      "registryName": "Crosshair-JS-CSS",
+      "description": "Crosshair cursor with live coordinates that locks onto links and buttons and measures them.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Crosshair.jsx"
+      ]
+    },
+    {
+      "name": "CRTWarp",
+      "registryName": "CRTWarp-JS-CSS",
+      "description": "A blocky plasma glowing on a curved CRT, with real scanlines, a phosphor mask, afterglow and a power-on intro.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "CRTWarp.css",
+        "CRTWarp.jsx"
+      ]
+    },
+    {
+      "name": "CrystalizedBall",
+      "registryName": "CrystalizedBall-JS-CSS",
+      "description": "A glass ball with a crackling electric rim and glowing dust that swirls with the cursor.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "CrystalizedBall.css",
+        "CrystalizedBall.jsx"
+      ]
+    },
+    {
+      "name": "Cubes",
+      "registryName": "Cubes-JS-CSS",
+      "description": "A grid of outlined 3D cubes that turn to face the cursor, spin when swept and ripple on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Cubes.css",
+        "Cubes.jsx"
+      ]
+    },
+    {
+      "name": "CursorGrid",
+      "registryName": "CursorGrid-JS-CSS",
+      "description": "A crisp grid whose cells light up and fade behind the cursor, with grid styles, tiles and click pulses.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "CursorGrid.css",
+        "CursorGrid.jsx"
+      ]
+    },
+    {
+      "name": "CurvedInput",
+      "registryName": "CurvedInput-JS-CSS",
+      "description": "Arc-bent input bar with text, caret and submit button all following the curve.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "CurvedInput.css",
+        "CurvedInput.jsx"
+      ]
+    },
+    {
+      "name": "CurvedLoop",
+      "registryName": "CurvedLoop-JS-CSS",
+      "description": "Flowing looping text path along a customizable curve with drag interaction.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "CurvedLoop.css",
+        "CurvedLoop.jsx"
+      ]
+    },
+    {
+      "name": "DarkVeil",
+      "registryName": "DarkVeil-JS-CSS",
+      "description": "A silky veil of light that drifts in the dark and bends around the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "DarkVeil.css",
+        "DarkVeil.jsx"
+      ]
+    },
+    {
+      "name": "DecayCard",
+      "registryName": "DecayCard-JS-CSS",
+      "description": "An image card that tears and melts as the pointer moves, then pulls itself back together.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "DecayCard.css",
+        "DecayCard.jsx"
+      ]
+    },
+    {
+      "name": "DecryptedText",
+      "registryName": "DecryptedText-JS-CSS",
+      "description": "Hacker-style decryption cycling random glyphs until resolving to real text.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "DecryptedText.jsx"
+      ]
+    },
+    {
+      "name": "DepthCarousel",
+      "registryName": "DepthCarousel-JS-CSS",
+      "description": "Cards recede into depth on a 3D rail, with drag, keyboard and auto-advance.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "DepthCarousel.css",
+        "DepthCarousel.jsx"
+      ]
+    },
+    {
+      "name": "DepthText",
+      "registryName": "DepthText-JS-CSS",
+      "description": "Layered extruded type with parallax that shifts against the pointer.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "DepthText.css",
+        "DepthText.jsx"
+      ]
+    },
+    {
+      "name": "Dither",
+      "registryName": "Dither-JS-CSS",
+      "description": "Retro dithered waves with Bayer, halftone, line and noise patterns, palettes and cursor trails.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Dither.css",
+        "Dither.jsx"
+      ]
+    },
+    {
+      "name": "DitherVeil",
+      "registryName": "DitherVeil-JS-CSS",
+      "description": "A 1-bit dithered photo the cursor burns through to full colour, knitting back cell by cell.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "DitherVeil.css",
+        "DitherVeil.jsx"
+      ]
+    },
+    {
+      "name": "Dock",
+      "registryName": "Dock-JS-CSS",
+      "description": "macOS style dock with smooth magnification, launch bounce, badges and context menus.",
+      "type": "registry:component",
+      "dependencies": [
+        "react-dom@^19.0.0"
+      ],
+      "files": [
+        "Dock.css",
+        "Dock.jsx"
+      ]
+    },
+    {
+      "name": "DodgeField",
+      "registryName": "DodgeField-JS-CSS",
+      "description": "Wrapper that makes any child dodge the pointer until it relents and glides home.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "DodgeField.css",
+        "DodgeField.jsx"
+      ]
+    },
+    {
+      "name": "DomeGallery",
+      "registryName": "DomeGallery-JS-CSS",
+      "description": "Immersive 3D dome gallery projecting images on a hemispheric surface.",
+      "type": "registry:component",
+      "dependencies": [
+        "@use-gesture/react@^10.2.27"
+      ],
+      "files": [
+        "DomeGallery.css",
+        "DomeGallery.jsx"
+      ]
+    },
+    {
+      "name": "DotField",
+      "registryName": "DotField-JS-CSS",
+      "description": "A gradient dot field seen through a lens that follows the cursor, magnifying, pinching or swirling the dots.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "DotField.css",
+        "DotField.jsx"
+      ]
+    },
+    {
+      "name": "DotGrid",
+      "registryName": "DotGrid-JS-CSS",
+      "description": "A springy dot grid that the cursor flicks and drags through like jelly, with click shockwaves.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "DotGrid.css",
+        "DotGrid.jsx"
+      ]
+    },
+    {
+      "name": "DriftWall",
+      "registryName": "DriftWall-JS-CSS",
+      "description": "An endless perspective wall of tiles drifting past, lifting on hover.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "DriftWall.css",
+        "DriftWall.jsx"
+      ]
+    },
+    {
+      "name": "EchoText",
+      "registryName": "EchoText-JS-CSS",
+      "description": "Ghosted copies trail behind the text and settle into a single word.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "EchoText.css",
+        "EchoText.jsx"
+      ]
+    },
+    {
+      "name": "ElasticMesh",
+      "registryName": "ElasticMesh-JS-CSS",
+      "description": "Turns text or any logo into a puffy inflated shape you can press, poke and stretch like jelly.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ElasticMesh.css",
+        "ElasticMesh.jsx"
+      ]
+    },
+    {
+      "name": "ElasticSlider",
+      "registryName": "ElasticSlider-JS-CSS",
+      "description": "A slider that grows under your cursor and stretches like rubber when pulled past either end, then springs back.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "ElasticSlider.css",
+        "ElasticSlider.jsx"
+      ]
+    },
+    {
+      "name": "ElectricBorder",
+      "registryName": "ElectricBorder-JS-CSS",
+      "description": "Wraps any element in crackling strands of current that surge near the cursor and leap off in sparks.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ElectricBorder.css",
+        "ElectricBorder.jsx"
+      ]
+    },
+    {
+      "name": "ElectricLogo",
+      "registryName": "ElectricLogo-JS-CSS",
+      "description": "Turns any logo into a living lightning outline, with arcs that leap off its edges.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "ElectricLogo.css",
+        "ElectricLogo.jsx"
+      ]
+    },
+    {
+      "name": "EvilEye",
+      "registryName": "EvilEye-JS-CSS",
+      "description": "Procedural evil eye shader with animated iris, slit pupil, and fiery outer glow.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "EvilEye.css",
+        "EvilEye.jsx"
+      ]
+    },
+    {
+      "name": "FadeContent",
+      "registryName": "FadeContent-JS-CSS",
+      "description": "Wrapper that fades content in on scroll, plain or out of focus, from washed-out gray, or through grain, mist and pixel blocks.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "FadeContent.jsx"
+      ]
+    },
+    {
+      "name": "FallingText",
+      "registryName": "FallingText-JS-CSS",
+      "description": "Text that breaks apart and tumbles into a pile you can drag, throw and swipe, then flies back into place.",
+      "type": "registry:component",
+      "dependencies": [
+        "matter-js@^0.20.0"
+      ],
+      "files": [
+        "FallingText.css",
+        "FallingText.jsx"
+      ]
+    },
+    {
+      "name": "FaultyTerminal",
+      "registryName": "FaultyTerminal-JS-CSS",
+      "description": "A flickering CRT terminal of glowing glyphs, with phosphor trails under the cursor and glitches on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FaultyTerminal.css",
+        "FaultyTerminal.jsx"
+      ]
+    },
+    {
+      "name": "Ferrofluid",
+      "registryName": "Ferrofluid-JS-CSS",
+      "description": "A glossy sea of magnetic fluid where swells of spikes roll in and the cursor raises a crown.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Ferrofluid.css",
+        "Ferrofluid.jsx"
+      ]
+    },
+    {
+      "name": "FlexCarousel",
+      "registryName": "FlexCarousel-JS-CSS",
+      "description": "An infinite image row that flows through invisible liquid glass at its edges.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "FlexCarousel.css",
+        "FlexCarousel.jsx"
+      ]
+    },
+    {
+      "name": "FlipCard",
+      "registryName": "FlipCard-JS-CSS",
+      "description": "Two-faced card that flips in 3D on a click, drag or flick and settles on a spring.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "FlipCard.css",
+        "FlipCard.jsx"
+      ]
+    },
+    {
+      "name": "FloatingLines",
+      "registryName": "FloatingLines-JS-CSS",
+      "description": "Ribbons of fine glowing lines that drift in waves, part around the cursor and curl when clicked.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FloatingLines.css",
+        "FloatingLines.jsx"
+      ]
+    },
+    {
+      "name": "FlowingMenu",
+      "registryName": "FlowingMenu-JS-CSS",
+      "description": "A full-height menu with a liquid band that glides between rows and reveals a scrolling marquee of each item.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "FlowingMenu.css",
+        "FlowingMenu.jsx"
+      ]
+    },
+    {
+      "name": "FluidGlass",
+      "registryName": "FluidGlass-JS-CSS",
+      "description": "A 3D glass object that refracts your headline, image or video, follows the cursor and melts between shapes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FluidGlass.css",
+        "FluidGlass.jsx"
+      ]
+    },
+    {
+      "name": "FluxLines",
+      "registryName": "FluxLines-JS-CSS",
+      "description": "Glowing flux lines tracing a churning magnetic fluid. The cursor magnet reveals and curls them.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FluxLines.css",
+        "FluxLines.jsx"
+      ]
+    },
+    {
+      "name": "FlyingButton",
+      "registryName": "FlyingButton-JS-CSS",
+      "description": "Button that fires its thrusters on hover, lifts off on a WebGL smoke plume and lands back in its own cloud.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FlyingButton.css",
+        "FlyingButton.jsx"
+      ]
+    },
+    {
+      "name": "FlyingPosters",
+      "registryName": "FlyingPosters-JS-CSS",
+      "description": "3D posters that twist and flip as you scroll or drag through an endless column.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FlyingPosters.css",
+        "FlyingPosters.jsx"
+      ]
+    },
+    {
+      "name": "FocusLens",
+      "registryName": "FocusLens-JS-CSS",
+      "description": "Inspect fine detail with a movable magnifier that bends the image near its rim.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FocusLens.css",
+        "FocusLens.jsx"
+      ]
+    },
+    {
+      "name": "Folder",
+      "registryName": "Folder-JS-CSS",
+      "description": "Folder that drops its flap open or swings open like a book, with pages you can pick.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Folder.css",
+        "Folder.jsx"
+      ]
+    },
+    {
+      "name": "FolderFloat",
+      "registryName": "FolderFloat-JS-CSS",
+      "description": "Folder whose notes spring out into a floating cloud when it opens on hover or press.",
+      "type": "registry:component",
+      "dependencies": [
+        "matter-js@^0.20.0"
+      ],
+      "files": [
+        "FolderFloat.css",
+        "FolderFloat.jsx"
+      ]
+    },
+    {
+      "name": "FoldSend",
+      "registryName": "FoldSend-JS-CSS",
+      "description": "A send button that folds a paper plane, takes off on success and offers a retry if delivery fails.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "FoldSend.css",
+        "FoldSend.jsx"
+      ]
+    },
+    {
+      "name": "FoldText",
+      "registryName": "FoldText-JS-CSS",
+      "description": "Lines unfold into place like creased paper opening flat.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "FoldText.css",
+        "FoldText.jsx"
+      ]
+    },
+    {
+      "name": "FuseButton",
+      "registryName": "FuseButton-JS-CSS",
+      "description": "Action button whose done state carries an undo on a burning fuse.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "FuseButton.css",
+        "FuseButton.jsx"
+      ]
+    },
+    {
+      "name": "FuzzyText",
+      "registryName": "FuzzyText-JS-CSS",
+      "description": "Vibrating fuzzy text with controllable hover intensity.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "FuzzyText.jsx"
+      ]
+    },
+    {
+      "name": "Galaxy",
+      "registryName": "Galaxy-JS-CSS",
+      "description": "Endless flight through a twinkling starfield with warp jumps, cursor repulsion and star palettes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Galaxy.css",
+        "Galaxy.jsx"
+      ]
+    },
+    {
+      "name": "GhostComplete",
+      "registryName": "GhostComplete-JS-CSS",
+      "description": "A reply composer with inline suggestions. Accept the next word or finish the draft with Tab.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "GhostComplete.css",
+        "GhostComplete.jsx"
+      ]
+    },
+    {
+      "name": "GhostCursor",
+      "registryName": "GhostCursor-JS-CSS",
+      "description": "A ghost of glowing smoke that floats after the cursor and curls away as it rises.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GhostCursor.css",
+        "GhostCursor.jsx"
+      ]
+    },
+    {
+      "name": "GhostFibers",
+      "registryName": "GhostFibers-JS-CSS",
+      "description": "Layered ribbons of fine glowing fibers that twist, fold and drift through soft depth of field.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GhostFibers.css",
+        "GhostFibers.jsx"
+      ]
+    },
+    {
+      "name": "GlareHover",
+      "registryName": "GlareHover-JS-CSS",
+      "description": "A glossy light streak that sweeps across any element in the direction the cursor moves.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GlareHover.css",
+        "GlareHover.jsx"
+      ]
+    },
+    {
+      "name": "GlassIcons",
+      "registryName": "GlassIcons-JS-CSS",
+      "description": "Liquid glass icons that bend the color behind them, for app grids, docks and social links.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GlassIcons.css",
+        "GlassIcons.jsx"
+      ]
+    },
+    {
+      "name": "GlassSurface",
+      "registryName": "GlassSurface-JS-CSS",
+      "description": "Apple-style liquid glass that bends, blurs and lights up whatever is behind it, in any browser and any shape.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GlassSurface.css",
+        "GlassSurface.jsx"
+      ]
+    },
+    {
+      "name": "GlideSelect",
+      "registryName": "GlideSelect-JS-CSS",
+      "description": "Select chip whose menu pops from its corner and whose highlight glides between rows.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "GlideSelect.css",
+        "GlideSelect.jsx"
+      ]
+    },
+    {
+      "name": "GlitchText",
+      "registryName": "GlitchText-JS-CSS",
+      "description": "RGB split and distortion glitch effect with jitter effects.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GlitchText.css",
+        "GlitchText.jsx"
+      ]
+    },
+    {
+      "name": "GlowCursor",
+      "registryName": "GlowCursor-JS-CSS",
+      "description": "Light that pours from the cursor, drifts softly through the air and cools as it fades.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GlowCursor.css",
+        "GlowCursor.jsx"
+      ]
+    },
+    {
+      "name": "GooeyNav",
+      "registryName": "GooeyNav-JS-CSS",
+      "description": "A navigation bar whose active pill breaks into goo that flows over to the item you pick.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GooeyNav.css",
+        "GooeyNav.jsx"
+      ]
+    },
+    {
+      "name": "GradientASCII",
+      "registryName": "GradientASCII-JS-CSS",
+      "description": "Soft gradient glows drawn in ASCII characters that scramble under the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GradientASCII.css",
+        "GradientASCII.jsx"
+      ]
+    },
+    {
+      "name": "GradientBlinds",
+      "registryName": "GradientBlinds-JS-CSS",
+      "description": "Satin gradient blinds lit by a spotlight that follows the cursor, swaying and turning toward the light.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GradientBlinds.css",
+        "GradientBlinds.jsx"
+      ]
+    },
+    {
+      "name": "GradientText",
+      "registryName": "GradientText-JS-CSS",
+      "description": "Living gradients inside your text: a sliding sweep, a drifting mesh or a swinging conic fan.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GradientText.css",
+        "GradientText.jsx"
+      ]
+    },
+    {
+      "name": "GradientWaves",
+      "registryName": "GradientWaves-JS-CSS",
+      "description": "Lit satin waves rolling in from a hazy horizon, with a light that follows the cursor and swells on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GradientWaves.css",
+        "GradientWaves.jsx"
+      ]
+    },
+    {
+      "name": "GradualBlur",
+      "registryName": "GradualBlur-JS-CSS",
+      "description": "Progressive edge blur for headers, footers, captions and carousels, with an optional fade to color that hides at the ends of a scroll.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GradualBlur.css",
+        "GradualBlur.jsx"
+      ]
+    },
+    {
+      "name": "Grainient",
+      "registryName": "Grainient-JS-CSS",
+      "description": "Flowing grainy gradients you can stir with the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Grainient.css",
+        "Grainient.jsx"
+      ]
+    },
+    {
+      "name": "GridDistortion",
+      "registryName": "GridDistortion-JS-CSS",
+      "description": "Image background that breaks into a grid of blocks under the cursor and settles back into place.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GridDistortion.css",
+        "GridDistortion.jsx"
+      ]
+    },
+    {
+      "name": "GridMotion",
+      "registryName": "GridMotion-JS-CSS",
+      "description": "A tilted wall of drifting tiles that slides with the pointer and lights up where it rests.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GridMotion.css",
+        "GridMotion.jsx"
+      ]
+    },
+    {
+      "name": "GridScan",
+      "registryName": "GridScan-JS-CSS",
+      "description": "A 3D grid room swept by a scanning light that follows your view.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "GridScan.css",
+        "GridScan.jsx"
+      ]
+    },
+    {
+      "name": "HalftoneReveal",
+      "registryName": "HalftoneReveal-JS-CSS",
+      "description": "A halftone print of an image whose dots swell into the real photo under the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "HalftoneReveal.css",
+        "HalftoneReveal.jsx"
+      ]
+    },
+    {
+      "name": "Heatwave",
+      "registryName": "Heatwave-JS-CSS",
+      "description": "Arcs of heat that rise from a single point, warm up around the cursor and send a heat wave out on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Heatwave.css",
+        "Heatwave.jsx"
+      ]
+    },
+    {
+      "name": "HoldButton",
+      "registryName": "HoldButton-JS-CSS",
+      "description": "Hold-to-confirm button whose liquid fill rises while pressed and snaps back if you let go.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "HoldButton.css",
+        "HoldButton.jsx"
+      ]
+    },
+    {
+      "name": "HoloCard",
+      "registryName": "HoloCard-JS-CSS",
+      "description": "Collectible trading card with a real holographic foil and glitter that sparkles as it tilts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "HoloCard.css",
+        "HoloCard.jsx"
+      ]
+    },
+    {
+      "name": "HoloMosaic",
+      "registryName": "HoloMosaic-JS-CSS",
+      "description": "Holographic tiles that split light into sweeping color as it moves, with glitter, a flip-in intro and click waves.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "HoloMosaic.css",
+        "HoloMosaic.jsx"
+      ]
+    },
+    {
+      "name": "Hyperspeed",
+      "registryName": "Hyperspeed-JS-CSS",
+      "description": "Night highway of glowing light trails on a winding road that warps into hyperspace while you hold.",
+      "type": "registry:component",
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "files": [
+        "Hyperspeed.css",
+        "Hyperspeed.jsx"
+      ]
+    },
+    {
+      "name": "ImageTrail",
+      "registryName": "ImageTrail-JS-CSS",
+      "description": "Cursor-based image trail with several built-in variants.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "ImageTrail.css",
+        "ImageTrail.jsx"
+      ]
+    },
+    {
+      "name": "InfiniteMenu",
+      "registryName": "InfiniteMenu-JS-CSS",
+      "description": "A draggable sphere of image tiles that snaps the nearest one forward and shows its title.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "InfiniteMenu.css",
+        "InfiniteMenu.jsx"
+      ]
+    },
+    {
+      "name": "InfiniteSpiral",
+      "registryName": "InfiniteSpiral-JS-CSS",
+      "description": "An endlessly looping 3D helix of images with adjustable motion, depth and spacing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "InfiniteSpiral.css",
+        "InfiniteSpiral.jsx"
+      ]
+    },
+    {
+      "name": "Iridescence",
+      "registryName": "Iridescence-JS-CSS",
+      "description": "Liquid iridescent surface with shifting folds that you can stir with the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Iridescence.css",
+        "Iridescence.jsx"
+      ]
+    },
+    {
+      "name": "JellyRadio",
+      "registryName": "JellyRadio-JS-CSS",
+      "description": "Radio group of chips where the chosen one swells and barges its neighbours outward.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "JellyRadio.css",
+        "JellyRadio.jsx"
+      ]
+    },
+    {
+      "name": "KeyReveal",
+      "registryName": "KeyReveal-JS-CSS",
+      "description": "A masked value with a character-by-character reveal and a copy action.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "KeyReveal.css",
+        "KeyReveal.jsx"
+      ]
+    },
+    {
+      "name": "Lanyard",
+      "registryName": "Lanyard-JS-CSS",
+      "description": "Swinging 3D badge on a stretchy woven band that you can drag, throw or click to flip.",
+      "type": "registry:component",
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "files": [
+        "Lanyard.css",
+        "Lanyard.jsx"
+      ]
+    },
+    {
+      "name": "LaserFlow",
+      "registryName": "LaserFlow-JS-CSS",
+      "description": "A beam of light that splashes onto your content and pours over its corners.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LaserFlow.css",
+        "LaserFlow.jsx"
+      ]
+    },
+    {
+      "name": "LatticeLoader",
+      "registryName": "LatticeLoader-JS-CSS",
+      "description": "Agent status row with a lattice of cells that brighten in a wave beside a live stopwatch.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LatticeLoader.css",
+        "LatticeLoader.jsx"
+      ]
+    },
+    {
+      "name": "LetterGlitch",
+      "registryName": "LetterGlitch-JS-CSS",
+      "description": "A calm field of letters that flicker, scramble and glitch in color, stirred by the cursor and torn by clicks.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LetterGlitch.css",
+        "LetterGlitch.jsx"
+      ]
+    },
+    {
+      "name": "Lightfall",
+      "registryName": "Lightfall-JS-CSS",
+      "description": "Streaks of light falling down a curved tunnel, bending around the cursor and stretching into warp trails on hold.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Lightfall.css",
+        "Lightfall.jsx"
+      ]
+    },
+    {
+      "name": "Lightning",
+      "registryName": "Lightning-JS-CSS",
+      "description": "Crackling, branching lightning that bends toward the cursor and strikes wherever you click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Lightning.css",
+        "Lightning.jsx"
+      ]
+    },
+    {
+      "name": "LightPillar",
+      "registryName": "LightPillar-JS-CSS",
+      "description": "A swirling pillar of light that ignites on load, leans toward the cursor and surges on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LightPillar.css",
+        "LightPillar.jsx"
+      ]
+    },
+    {
+      "name": "LightRays",
+      "registryName": "LightRays-JS-CSS",
+      "description": "Volumetric light rays from any edge, with source glow and haze. The cursor steers the beam and casts a shadow.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LightRays.css",
+        "LightRays.jsx"
+      ]
+    },
+    {
+      "name": "LightTunnel",
+      "registryName": "LightTunnel-JS-CSS",
+      "description": "A swirling fibre-optic tunnel where comets of light race into depth, steered by the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LightTunnel.css",
+        "LightTunnel.jsx"
+      ]
+    },
+    {
+      "name": "LineSidebar",
+      "registryName": "LineSidebar-JS-CSS",
+      "description": "Static list navigation with a cursor-proximity effect that shifts and highlights nearby items.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LineSidebar.css",
+        "LineSidebar.jsx"
+      ]
+    },
+    {
+      "name": "LineSpiral",
+      "registryName": "LineSpiral-JS-CSS",
+      "description": "Glowing lines that spiral down an endless 3D tunnel, brighten around the cursor and send a wave of light on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LineSpiral.css",
+        "LineSpiral.jsx"
+      ]
+    },
+    {
+      "name": "LineWaves",
+      "registryName": "LineWaves-JS-CSS",
+      "description": "Fine lines that flow in silky waves while a band of light drifts through them.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LineWaves.css",
+        "LineWaves.jsx"
+      ]
+    },
+    {
+      "name": "LiquidChrome",
+      "registryName": "LiquidChrome-JS-CSS",
+      "description": "Soft ribbons of liquid chrome that swirl through a dark pool, ripple under the cursor and catch the light as it moves.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LiquidChrome.css",
+        "LiquidChrome.jsx"
+      ]
+    },
+    {
+      "name": "LiquidDrag",
+      "registryName": "LiquidDrag-JS-CSS",
+      "description": "Drag through a carousel of images and titles that bend like glass under your pointer.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LiquidDrag.css",
+        "LiquidDrag.jsx"
+      ]
+    },
+    {
+      "name": "LiquidEther",
+      "registryName": "LiquidEther-JS-CSS",
+      "description": "A glowing liquid that swirls under the cursor, colored by how fast it flows.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LiquidEther.css",
+        "LiquidEther.jsx"
+      ]
+    },
+    {
+      "name": "LogoLoop",
+      "registryName": "LogoLoop-JS-CSS",
+      "description": "Continuously looping marquee of brand or tech logos with seamless repeat and hover pause.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "LogoLoop.css",
+        "LogoLoop.jsx"
+      ]
+    },
+    {
+      "name": "MagicBento",
+      "registryName": "MagicBento-JS-CSS",
+      "description": "A bento grid of feature cards with live artwork, edge light that follows the cursor and a click wave.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "MagicBento.css",
+        "MagicBento.jsx"
+      ]
+    },
+    {
+      "name": "MagicRings",
+      "registryName": "MagicRings-JS-CSS",
+      "description": "Glowing rings that pulse outward in a wave, swell toward the cursor and flare on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "MagicRings.css",
+        "MagicRings.jsx"
+      ]
+    },
+    {
+      "name": "Magnet",
+      "registryName": "Magnet-JS-CSS",
+      "description": "Elements magnetically ease toward the cursor then settle back with spring physics.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Magnet.jsx"
+      ]
+    },
+    {
+      "name": "MagnetLines",
+      "registryName": "MagnetLines-JS-CSS",
+      "description": "A field of magnetic lines that swing toward the cursor, ripple outward and spin with every click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "MagnetLines.css",
+        "MagnetLines.jsx"
+      ]
+    },
+    {
+      "name": "MaskedHeading",
+      "registryName": "MaskedHeading-JS-CSS",
+      "description": "A headline with a drifting colour mesh or image showing through, revealed word by word.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "MaskedHeading.css",
+        "MaskedHeading.jsx"
+      ]
+    },
+    {
+      "name": "Masonry",
+      "registryName": "Masonry-JS-CSS",
+      "description": "A masonry gallery that springs into place, reflows as it resizes and opens images in a lightbox.",
+      "type": "registry:component",
+      "dependencies": [
+        "react-dom@^19.0.0",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "Masonry.css",
+        "Masonry.jsx"
+      ]
+    },
+    {
+      "name": "MentionDeck",
+      "registryName": "MentionDeck-JS-CSS",
+      "description": "An inline mention picker for adding people, files and agents to a prompt.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "MentionDeck.css",
+        "MentionDeck.jsx"
+      ]
+    },
+    {
+      "name": "MetaBalls",
+      "registryName": "MetaBalls-JS-CSS",
+      "description": "Liquid metaballs that merge, stretch and pinch apart, with a cursor blob that pushes through them.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "MetaBalls.css",
+        "MetaBalls.jsx"
+      ]
+    },
+    {
+      "name": "MetallicPaint",
+      "registryName": "MetallicPaint-JS-CSS",
+      "description": "Liquid chrome that flows over your logo or text, adapted from Paper's Liquid Metal shader.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "MetallicPaint.css",
+        "MetallicPaint.jsx"
+      ]
+    },
+    {
+      "name": "MicroSlats",
+      "registryName": "MicroSlats-JS-CSS",
+      "description": "A wall of tiny slats that becomes a rolling sea in perspective, with glinting crests.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "MicroSlats.css",
+        "MicroSlats.jsx"
+      ]
+    },
+    {
+      "name": "ModelViewer",
+      "registryName": "ModelViewer-JS-CSS",
+      "description": "A product-style 3D model viewer that frames itself and floats over a soft shadow.",
+      "type": "registry:component",
+      "dependencies": [
+        "@react-three/fiber@^9.3.0",
+        "@react-three/drei@^10.7.4",
+        "three@^0.180.0"
+      ],
+      "files": [
+        "ModelViewer.jsx"
+      ]
+    },
+    {
+      "name": "MoltenMetal",
+      "registryName": "MoltenMetal-JS-CSS",
+      "description": "Swirling caustic filaments with white-hot cores that heat up under the cursor and flare on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "MoltenMetal.css",
+        "MoltenMetal.jsx"
+      ]
+    },
+    {
+      "name": "MorphSlider",
+      "registryName": "MorphSlider-JS-CSS",
+      "description": "WebGL slider that melts between images with a displacement transition.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11",
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "MorphSlider.css",
+        "MorphSlider.jsx"
+      ]
+    },
+    {
+      "name": "NeonGlyphs",
+      "registryName": "NeonGlyphs-JS-CSS",
+      "description": "A deep field of glowing neon glyphs floating through a 3D plane, with bloom and a color-split edge fade.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "NeonGlyphs.css",
+        "NeonGlyphs.jsx"
+      ]
+    },
+    {
+      "name": "NeonLogo",
+      "registryName": "NeonLogo-JS-CSS",
+      "description": "Turns any logo or word into a neon heat map that melts open under the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "NeonLogo.css",
+        "NeonLogo.jsx"
+      ]
+    },
+    {
+      "name": "Noise",
+      "registryName": "Noise-JS-CSS",
+      "description": "Film grain overlay for photos and pages, from fine 35mm grain to dust, paper and TV static.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Noise.css",
+        "Noise.jsx"
+      ]
+    },
+    {
+      "name": "OptionWheel",
+      "registryName": "OptionWheel-JS-CSS",
+      "description": "Curved option picker that spins with scroll, drag or arrow keys, tilting items away.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "OptionWheel.css",
+        "OptionWheel.jsx"
+      ]
+    },
+    {
+      "name": "Orb",
+      "registryName": "Orb-JS-CSS",
+      "description": "A glowing ring of swirling color that breathes, trails an orbiting light and reaches toward the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Orb.css",
+        "Orb.jsx"
+      ]
+    },
+    {
+      "name": "OrbitImages",
+      "registryName": "OrbitImages-JS-CSS",
+      "description": "SVG Path customizable orbiting images effect",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "OrbitImages.css",
+        "OrbitImages.jsx"
+      ]
+    },
+    {
+      "name": "PaperCrumple",
+      "registryName": "PaperCrumple-JS-CSS",
+      "description": "An image that crumples into a textured 3D sheet while you hold and drag it.",
+      "type": "registry:component",
+      "dependencies": [
+        "three@^0.180.0"
+      ],
+      "files": [
+        "PaperCrumple.css",
+        "PaperCrumple.jsx"
+      ]
+    },
+    {
+      "name": "ParticleRays",
+      "registryName": "ParticleRays-JS-CSS",
+      "description": "Light rays inspired by Raycast. Hover to make particles sparkle or click to send a ripple.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ParticleRays.css",
+        "ParticleRays.jsx"
+      ]
+    },
+    {
+      "name": "Particles",
+      "registryName": "Particles-JS-CSS",
+      "description": "A drifting 3D field of particles with glow, twinkle, constellation lines and cursor interaction.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Particles.css",
+        "Particles.jsx"
+      ]
+    },
+    {
+      "name": "ParticleText",
+      "registryName": "ParticleText-JS-CSS",
+      "description": "Text assembles from drifting particles that scatter and reform on demand.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ParticleText.css",
+        "ParticleText.jsx"
+      ]
+    },
+    {
+      "name": "PatternWaves",
+      "registryName": "PatternWaves-JS-CSS",
+      "description": "A lit halftone surface of dots, lines or glyphs that moves like draped silk.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "PatternWaves.css",
+        "PatternWaves.jsx"
+      ]
+    },
+    {
+      "name": "PeekRating",
+      "registryName": "PeekRating-JS-CSS",
+      "description": "Star rating that lifts a wave of stars up to the pointer, then commits with a pop on click.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "PeekRating.css",
+        "PeekRating.jsx"
+      ]
+    },
+    {
+      "name": "PillNav",
+      "registryName": "PillNav-JS-CSS",
+      "description": "A pill navigation bar where a fill rises through each link as its label rolls over, with a sliding active dot.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PillNav.css",
+        "PillNav.jsx"
+      ]
+    },
+    {
+      "name": "PinCluster",
+      "registryName": "PinCluster-JS-CSS",
+      "description": "Explore a group of map pins and select a location to see its details.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "PinCluster.css",
+        "PinCluster.jsx"
+      ]
+    },
+    {
+      "name": "PixelBlast",
+      "registryName": "PixelBlast-JS-CSS",
+      "description": "Dithered pixel clouds that drift, shimmer and light up under the cursor, with ripples, shapes and a perspective floor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PixelBlast.css",
+        "PixelBlast.jsx"
+      ]
+    },
+    {
+      "name": "PixelCard",
+      "registryName": "PixelCard-JS-CSS",
+      "description": "A card that fills with twinkling pixels on hover, rippling out from the center or the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PixelCard.css",
+        "PixelCard.jsx"
+      ]
+    },
+    {
+      "name": "PixelSnow",
+      "registryName": "PixelSnow-JS-CSS",
+      "description": "Pixel-art snowflakes drifting down in layers of depth, brushed aside by the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PixelSnow.css",
+        "PixelSnow.jsx"
+      ]
+    },
+    {
+      "name": "PixelSwap",
+      "registryName": "PixelSwap-JS-CSS",
+      "description": "New content builds in pixel by pixel in a springy wave that starts wherever the cursor enters.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PixelSwap.css",
+        "PixelSwap.jsx"
+      ]
+    },
+    {
+      "name": "PixelTrail",
+      "registryName": "PixelTrail-JS-CSS",
+      "description": "Glossy pixels melt into a fluid goo trail behind the cursor, with color shifts and drips.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PixelTrail.css",
+        "PixelTrail.jsx"
+      ]
+    },
+    {
+      "name": "PixelTransition",
+      "registryName": "PixelTransition-JS-CSS",
+      "description": "Retro pixel dissolve that covers a card in solid pixels, swaps the content underneath and clears again.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PixelTransition.css",
+        "PixelTransition.jsx"
+      ]
+    },
+    {
+      "name": "Plasma",
+      "registryName": "Plasma-JS-CSS",
+      "description": "Folds of satin light twisting slowly through the dark, turning to follow the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Plasma.css",
+        "Plasma.jsx"
+      ]
+    },
+    {
+      "name": "PlasmaWave",
+      "registryName": "PlasmaWave-JS-CSS",
+      "description": "Two ribbons of plasma curling through each other, with soft glow and white-hot cores.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PlasmaWave.css",
+        "PlasmaWave.jsx"
+      ]
+    },
+    {
+      "name": "Prism",
+      "registryName": "Prism-JS-CSS",
+      "description": "Rotating prism of glowing spectral light with configurable shape, colors and motion.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Prism.css",
+        "Prism.jsx"
+      ]
+    },
+    {
+      "name": "PrismaticBurst",
+      "registryName": "PrismaticBurst-JS-CSS",
+      "description": "A burst of prismatic light rays that leans toward the cursor and sends a wave of light outward on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "PrismaticBurst.css",
+        "PrismaticBurst.jsx"
+      ]
+    },
+    {
+      "name": "ProfileCard",
+      "registryName": "ProfileCard-JS-CSS",
+      "description": "A framed profile card that tilts toward the cursor, with holographic foil shining through a tiled pattern.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "ProfileCard.css",
+        "ProfileCard.jsx"
+      ]
+    },
+    {
+      "name": "PromptBar",
+      "registryName": "PromptBar-JS-CSS",
+      "description": "Chat composer with @ sources, / commands, a model picker, dictation and attachments.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "PromptBar.css",
+        "PromptBar.jsx"
+      ]
+    },
+    {
+      "name": "PulseHeart",
+      "registryName": "PulseHeart-JS-CSS",
+      "description": "Like button that contracts to a dot, flips colour and pulses back as the count ticks over.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "PulseHeart.css",
+        "PulseHeart.jsx"
+      ]
+    },
+    {
+      "name": "Radar",
+      "registryName": "Radar-JS-CSS",
+      "description": "A radar scope whose sweep leaves a phosphor afterglow and picks up moving contacts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Radar.css",
+        "Radar.jsx"
+      ]
+    },
+    {
+      "name": "RefineFrame",
+      "registryName": "RefineFrame-JS-CSS",
+      "description": "Media frame that steps an image through generation stages without any layout shift.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "RefineFrame.css",
+        "RefineFrame.jsx"
+      ]
+    },
+    {
+      "name": "ReflectiveCard",
+      "registryName": "ReflectiveCard-JS-CSS",
+      "description": "A metal ID card that reflects your camera or a looping video and catches the light as it tilts.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "ReflectiveCard.css",
+        "ReflectiveCard.jsx"
+      ]
+    },
+    {
+      "name": "RewriteDiff",
+      "registryName": "RewriteDiff-JS-CSS",
+      "description": "Review an AI rewrite word by word, accept or reject the changes and undo a decision.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "RewriteDiff.css",
+        "RewriteDiff.jsx"
+      ]
+    },
+    {
+      "name": "Ribbons",
+      "registryName": "Ribbons-JS-CSS",
+      "description": "Springy ribbons that trail the cursor, in lens, comet or even shapes with an optional wave.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Ribbons.css",
+        "Ribbons.jsx"
+      ]
+    },
+    {
+      "name": "RippleDistortion",
+      "registryName": "RippleDistortion-JS-CSS",
+      "description": "Pointer-driven water displacement that warps content and leaves a decaying wake.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "RippleDistortion.css",
+        "RippleDistortion.jsx"
+      ]
+    },
+    {
+      "name": "RippleGrid",
+      "registryName": "RippleGrid-JS-CSS",
+      "description": "A crisp grid that ripples like water, bending and lighting up as waves pass through it.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "RippleGrid.css",
+        "RippleGrid.jsx"
+      ]
+    },
+    {
+      "name": "RotatingText",
+      "registryName": "RotatingText-JS-CSS",
+      "description": "Cycles through multiple phrases with 3D rotate / flip transitions.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "RotatingText.css",
+        "RotatingText.jsx"
+      ]
+    },
+    {
+      "name": "RubberSegment",
+      "registryName": "RubberSegment-JS-CSS",
+      "description": "Segmented control whose rubber thumb stretches across the gap and squashes into place.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "RubberSegment.css",
+        "RubberSegment.jsx"
+      ]
+    },
+    {
+      "name": "Scanner",
+      "registryName": "Scanner-JS-CSS",
+      "description": "Glowing interference lines swept by a scan beam, with a CRT finish, cursor lensing and click pings.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Scanner.css",
+        "Scanner.jsx"
+      ]
+    },
+    {
+      "name": "ScrambledText",
+      "registryName": "ScrambledText-JS-CSS",
+      "description": "Detects cursor position and applies a distortion effect to text.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "ScrambledText.css",
+        "ScrambledText.jsx"
+      ]
+    },
+    {
+      "name": "ScrollExpand",
+      "registryName": "ScrollExpand-JS-CSS",
+      "description": "A rounded media frame that grows to full bleed as it scrolls through the viewport.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ScrollExpand.css",
+        "ScrollExpand.jsx"
+      ]
+    },
+    {
+      "name": "ScrollFloat",
+      "registryName": "ScrollFloat-JS-CSS",
+      "description": "Text gently floats / parallax shifts on scroll.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "ScrollFloat.css",
+        "ScrollFloat.jsx"
+      ]
+    },
+    {
+      "name": "ScrollReveal",
+      "registryName": "ScrollReveal-JS-CSS",
+      "description": "Text gently unblurs and reveals on scroll.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "ScrollReveal.css",
+        "ScrollReveal.jsx"
+      ]
+    },
+    {
+      "name": "ScrollStack",
+      "registryName": "ScrollStack-JS-CSS",
+      "description": "Cards pin and stack as you scroll, settling back into a dimmed deck with smooth, jitter-free motion.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ScrollStack.css",
+        "ScrollStack.jsx"
+      ]
+    },
+    {
+      "name": "ScrollVelocity",
+      "registryName": "ScrollVelocity-JS-CSS",
+      "description": "Text marquee animatio - speed and distortion scale with user's scroll velocity.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "ScrollVelocity.css",
+        "ScrollVelocity.jsx"
+      ]
+    },
+    {
+      "name": "ScrubField",
+      "registryName": "ScrubField-JS-CSS",
+      "description": "Number chip you drag to scrub, with rubber-band limits and click to type.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "ScrubField.css",
+        "ScrubField.jsx"
+      ]
+    },
+    {
+      "name": "ShapeBlur",
+      "registryName": "ShapeBlur-JS-CSS",
+      "description": "A crisp logo or shape that drifts out of focus under the pointer like a camera lens.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ShapeBlur.css",
+        "ShapeBlur.jsx"
+      ]
+    },
+    {
+      "name": "ShapeGrid",
+      "registryName": "ShapeGrid-JS-CSS",
+      "description": "A drifting grid of shapes that lights up under the cursor, with perspective tilt and rainbow trails.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ShapeGrid.css",
+        "ShapeGrid.jsx"
+      ]
+    },
+    {
+      "name": "ShapeWaves",
+      "registryName": "ShapeWaves-JS-CSS",
+      "description": "A field of triangles, circles and squares that brighten and grow along rolling waves.",
+      "type": "registry:component",
+      "dependencies": [
+        "vgpu@^0.3.1"
+      ],
+      "files": [
+        "ShapeWaves.css",
+        "ShapeWaves.jsx"
+      ]
+    },
+    {
+      "name": "ShinyText",
+      "registryName": "ShinyText-JS-CSS",
+      "description": "A sheen of light that sweeps across text, from soft bands to chrome-like reflections.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ShinyText.css",
+        "ShinyText.jsx"
+      ]
+    },
+    {
+      "name": "Shredder",
+      "registryName": "Shredder-JS-CSS",
+      "description": "A list with a paper shredder at the bottom that cuts dragged rows into curling strips.",
+      "type": "registry:component",
+      "dependencies": [
+        "react-dom@^19.0.0"
+      ],
+      "files": [
+        "Shredder.css",
+        "Shredder.jsx"
+      ]
+    },
+    {
+      "name": "Shuffle",
+      "registryName": "Shuffle-JS-CSS",
+      "description": "Animated text reveal where characters shuffle before settling.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0",
+        "@gsap/react@^2.1.2"
+      ],
+      "files": [
+        "Shuffle.css",
+        "Shuffle.jsx"
+      ]
+    },
+    {
+      "name": "SideRays",
+      "registryName": "SideRays-JS-CSS",
+      "description": "Shafts of light that fan in from a corner or side, shimmer slowly and lean toward the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SideRays.css",
+        "SideRays.jsx"
+      ]
+    },
+    {
+      "name": "SignalOrb",
+      "registryName": "SignalOrb-JS-CSS",
+      "description": "A voice orb that glows while listening, rolls a wave through its center while thinking and ripples with speech. Use a live audio level or the built-in rhythm.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SignalOrb.css",
+        "SignalOrb.jsx"
+      ]
+    },
+    {
+      "name": "Silk",
+      "registryName": "Silk-JS-CSS",
+      "description": "Flowing satin folds with glossy highlights that turn toward the cursor and ripple on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Silk.css",
+        "Silk.jsx"
+      ]
+    },
+    {
+      "name": "SlicedWaves",
+      "registryName": "SlicedWaves-JS-CSS",
+      "description": "Waves of colored light sliced into glowing bars, seen in depth with a focus that follows the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SlicedWaves.css",
+        "SlicedWaves.jsx"
+      ]
+    },
+    {
+      "name": "SlideCommit",
+      "registryName": "SlideCommit-JS-CSS",
+      "description": "Slide-to-confirm handle that spins while your action runs and unfurls into a done pill.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "SlideCommit.css",
+        "SlideCommit.jsx"
+      ]
+    },
+    {
+      "name": "SlingButton",
+      "registryName": "SlingButton-JS-CSS",
+      "description": "Send button you pull back like a slingshot and release to fire.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "SlingButton.css",
+        "SlingButton.jsx"
+      ]
+    },
+    {
+      "name": "SloshGauge",
+      "registryName": "SloshGauge-JS-CSS",
+      "description": "A vertical level meter with a calibrated scale and a liquid surface that settles as you drag.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SloshGauge.css",
+        "SloshGauge.jsx"
+      ]
+    },
+    {
+      "name": "SoftAurora",
+      "registryName": "SoftAurora-JS-CSS",
+      "description": "Soft aurora borealis shader with 3D Perlin noise and cosine gradient palettes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SoftAurora.css",
+        "SoftAurora.jsx"
+      ]
+    },
+    {
+      "name": "SourceStack",
+      "registryName": "SourceStack-JS-CSS",
+      "description": "A compact stack of citations that opens into source previews and links.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "SourceStack.css",
+        "SourceStack.jsx"
+      ]
+    },
+    {
+      "name": "SpecularButton",
+      "registryName": "SpecularButton-JS-CSS",
+      "description": "Glass button whose edge catches the light, with a highlight that glides toward the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SpecularButton.css",
+        "SpecularButton.jsx"
+      ]
+    },
+    {
+      "name": "SplashCursor",
+      "registryName": "SplashCursor-JS-CSS",
+      "description": "A fluid simulation that trails the cursor in swirling ink and bursts into a splash on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SplashCursor.css",
+        "SplashCursor.jsx"
+      ]
+    },
+    {
+      "name": "SplitFlapText",
+      "registryName": "SplitFlapText-JS-CSS",
+      "description": "Mechanical split-flap departure board that clacks through to each new phrase.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SplitFlapText.css",
+        "SplitFlapText.jsx"
+      ]
+    },
+    {
+      "name": "SplitText",
+      "registryName": "SplitText-JS-CSS",
+      "description": "Splits text into characters / words for staggered entrance animation.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0",
+        "@gsap/react@^2.1.2"
+      ],
+      "files": [
+        "SplitText.jsx"
+      ]
+    },
+    {
+      "name": "SpotlightCard",
+      "registryName": "SpotlightCard-JS-CSS",
+      "description": "Card lit by a soft spotlight that follows the pointer, catches its edge and reaches nearby cards.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SpotlightCard.css",
+        "SpotlightCard.jsx"
+      ]
+    },
+    {
+      "name": "SpringCheck",
+      "registryName": "SpringCheck-JS-CSS",
+      "description": "Checkbox row where one spring fills the box, draws the tick and strikes through the label.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "SpringCheck.css",
+        "SpringCheck.jsx"
+      ]
+    },
+    {
+      "name": "SquishSwitch",
+      "registryName": "SquishSwitch-JS-CSS",
+      "description": "Switch whose thumb stretches with speed and squashes against the end when you flick it.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "SquishSwitch.css",
+        "SquishSwitch.jsx"
+      ]
+    },
+    {
+      "name": "Stack",
+      "registryName": "Stack-JS-CSS",
+      "description": "Pile of cards you can drag, flick or click through, with thrown cards tucking underneath.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "Stack.css",
+        "Stack.jsx"
+      ]
+    },
+    {
+      "name": "StaggeredMenu",
+      "registryName": "StaggeredMenu-JS-CSS",
+      "description": "Menu with staggered item animations and smooth transitions on open/close.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "StaggeredMenu.css",
+        "StaggeredMenu.jsx"
+      ]
+    },
+    {
+      "name": "StarBorder",
+      "registryName": "StarBorder-JS-CSS",
+      "description": "A twinkling star that travels the exact outline of any button, pill or card, trailing light and stardust.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "StarBorder.css",
+        "StarBorder.jsx"
+      ]
+    },
+    {
+      "name": "StatusMark",
+      "registryName": "StatusMark-JS-CSS",
+      "description": "Agent task status glyph that morphs from an idle ring to a progress arc, then a check.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "StatusMark.css",
+        "StatusMark.jsx"
+      ]
+    },
+    {
+      "name": "Stepper",
+      "registryName": "Stepper-JS-CSS",
+      "description": "A multi-step flow with a gliding step indicator, spring transitions and horizontal or vertical layouts.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "Stepper.css",
+        "Stepper.jsx"
+      ]
+    },
+    {
+      "name": "StickerPeel",
+      "registryName": "StickerPeel-JS-CSS",
+      "description": "A die-cut sticker you can peel at any edge, drag, throw and swing, in gloss, matte or holographic finishes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "StickerPeel.css",
+        "StickerPeel.jsx"
+      ]
+    },
+    {
+      "name": "Strands",
+      "registryName": "Strands-JS-CSS",
+      "description": "Spectral strands that twist inside a frosted glass orb and swell into a smooth bulge where they come together, like the new Siri.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Strands.css",
+        "Strands.jsx"
+      ]
+    },
+    {
+      "name": "StrokeText",
+      "registryName": "StrokeText-JS-CSS",
+      "description": "Outlined letterforms draw themselves on, then flood with fill.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "StrokeText.css",
+        "StrokeText.jsx"
+      ]
+    },
+    {
+      "name": "SwarmCursor",
+      "registryName": "SwarmCursor-JS-CSS",
+      "description": "A liquid swarm of particles that flows after the cursor, curls into eddies and pours around hovered buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "SwarmCursor.css",
+        "SwarmCursor.jsx"
+      ]
+    },
+    {
+      "name": "SwipeRow",
+      "registryName": "SwipeRow-JS-CSS",
+      "description": "List row that swipes open to reveal actions and deletes on a full swipe.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "SwipeRow.css",
+        "SwipeRow.jsx"
+      ]
+    },
+    {
+      "name": "SwipeToast",
+      "registryName": "SwipeToast-JS-CSS",
+      "description": "Toast that swipes down to dismiss and burns a thin fuse for its remaining time.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "SwipeToast.css",
+        "SwipeToast.jsx"
+      ]
+    },
+    {
+      "name": "TargetCursor",
+      "registryName": "TargetCursor-JS-CSS",
+      "description": "A reticle cursor whose corner brackets snap around targets, matching their shape.",
+      "type": "registry:component",
+      "dependencies": [
+        "react-dom@^19.0.0"
+      ],
+      "files": [
+        "TargetCursor.css",
+        "TargetCursor.jsx"
+      ]
+    },
+    {
+      "name": "TearTicket",
+      "registryName": "TearTicket-JS-CSS",
+      "description": "Ticket whose perforated stub tears off by hand, fibre by fibre, and drops away.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "TearTicket.css",
+        "TearTicket.jsx"
+      ]
+    },
+    {
+      "name": "TechText",
+      "registryName": "TechText-JS-CSS",
+      "description": "A wordmark whose letters turn into dashed vector paths under the cursor.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "TechText.css",
+        "TechText.jsx"
+      ]
+    },
+    {
+      "name": "TextCursor",
+      "registryName": "TextCursor-JS-CSS",
+      "description": "Text or emoji that trails your cursor as stamped copies, a following chain or a ribbon of letters.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "TextCursor.css",
+        "TextCursor.jsx"
+      ]
+    },
+    {
+      "name": "TextLoop",
+      "registryName": "TextLoop-JS-CSS",
+      "description": "A seamless text marquee that flows along curved SVG paths.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "TextLoop.css",
+        "TextLoop.jsx"
+      ]
+    },
+    {
+      "name": "TextPressure",
+      "registryName": "TextPressure-JS-CSS",
+      "description": "Characters scale / warp interactively based on pointer pressure zone.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "TextPressure.jsx"
+      ]
+    },
+    {
+      "name": "TextType",
+      "registryName": "TextType-JS-CSS",
+      "description": "Typewriter effect with blinking cursor and adjustable typing cadence.",
+      "type": "registry:component",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        "TextType.css",
+        "TextType.jsx"
+      ]
+    },
+    {
+      "name": "ThoughtLine",
+      "registryName": "ThoughtLine-JS-CSS",
+      "description": "Reasoning trace header with a live clock that folds its steps into one line when done.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "ThoughtLine.css",
+        "ThoughtLine.jsx"
+      ]
+    },
+    {
+      "name": "Threads",
+      "registryName": "Threads-JS-CSS",
+      "description": "Flowing threads that fray apart and part around the cursor, from fine silk to contour lines.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Threads.css",
+        "Threads.jsx"
+      ]
+    },
+    {
+      "name": "TiltedCard",
+      "registryName": "TiltedCard-JS-CSS",
+      "description": "A 3D card that tilts toward the cursor, with glare, a soft shadow, floating layers and a flip side.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "TiltedCard.css",
+        "TiltedCard.jsx"
+      ]
+    },
+    {
+      "name": "TimeWheel",
+      "registryName": "TimeWheel-JS-CSS",
+      "description": "An inertial time picker with independently scrolling wheels and snap-to-row selection.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "TimeWheel.css",
+        "TimeWheel.jsx"
+      ]
+    },
+    {
+      "name": "Topography",
+      "registryName": "Topography-JS-CSS",
+      "description": "A 3D landscape drawn in glowing contour lines that rises under the cursor, with light pulses on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Topography.css",
+        "Topography.jsx"
+      ]
+    },
+    {
+      "name": "TrimRange",
+      "registryName": "TrimRange-JS-CSS",
+      "description": "Trim a waveform, slide the selection, then cue and play the cut.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "TrimRange.css",
+        "TrimRange.jsx"
+      ]
+    },
+    {
+      "name": "TrueFocus",
+      "registryName": "TrueFocus-JS-CSS",
+      "description": "Applies dynamic blur / clarity based over a series of words in order.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "TrueFocus.css",
+        "TrueFocus.jsx"
+      ]
+    },
+    {
+      "name": "VariableProximity",
+      "registryName": "VariableProximity-JS-CSS",
+      "description": "Letter styling changes continuously with pointer distance mapping.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "VariableProximity.css",
+        "VariableProximity.jsx"
+      ]
+    },
+    {
+      "name": "VoicePill",
+      "registryName": "VoicePill-JS-CSS",
+      "description": "Mic button that swells into a capsule of live equalizer bars and a timer while recording.",
+      "type": "registry:component",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        "VoicePill.css",
+        "VoicePill.jsx"
+      ]
+    },
+    {
+      "name": "WakeSlider",
+      "registryName": "WakeSlider-JS-CSS",
+      "description": "Thumbless range slider of thin bars where drag speed raises a wake behind the handle.",
+      "type": "registry:component",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "WakeSlider.css",
+        "WakeSlider.jsx"
+      ]
+    },
+    {
+      "name": "WarmTooltip",
+      "registryName": "WarmTooltip-JS-CSS",
+      "description": "Tooltip group where the first label waits, then its siblings open instantly while warm.",
+      "type": "registry:component",
+      "dependencies": [
+        "react-dom@^19.0.0",
+        "motion@^12.23.12"
+      ],
+      "files": [
+        "WarmTooltip.css",
+        "WarmTooltip.jsx"
+      ]
+    },
+    {
+      "name": "WarpText",
+      "registryName": "WarpText-JS-CSS",
+      "description": "WebGL warp that bends and refracts the text around the pointer.",
+      "type": "registry:component",
+      "dependencies": [
+        "ogl@^1.0.11"
+      ],
+      "files": [
+        "WarpText.css",
+        "WarpText.jsx"
+      ]
+    },
+    {
+      "name": "Waves",
+      "registryName": "Waves-JS-CSS",
+      "description": "Dense flowing lines that sway like silk, bend around the cursor and spring back into place.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "Waves.css",
+        "Waves.jsx"
+      ]
+    },
+    {
+      "name": "WebThreads",
+      "registryName": "WebThreads-JS-CSS",
+      "description": "Glowing threads woven through luminous pinch points that light up under the cursor and carry light on click.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "WebThreads.css",
+        "WebThreads.jsx"
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "name": "SoundAdvance",
+      "registryName": "SoundAdvance-JS",
+      "description": "A light step up for next and forward.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "advance.js"
+      ]
+    },
+    {
+      "name": "SoundAnvil",
+      "registryName": "SoundAnvil-JS",
+      "description": "A resonant metallic hit with a ringing tail.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "anvil.js"
+      ]
+    },
+    {
+      "name": "SoundAppear",
+      "registryName": "SoundAppear-JS",
+      "description": "A soft pop for text popping in.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "appear.js"
+      ]
+    },
+    {
+      "name": "SoundArrive",
+      "registryName": "SoundArrive-JS",
+      "description": "A soft vibraphone two-tone for someone joining.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "arrive.js"
+      ]
+    },
+    {
+      "name": "SoundAscent",
+      "registryName": "SoundAscent-JS",
+      "description": "A soft four second rise of air and warm tone.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ascent.js"
+      ]
+    },
+    {
+      "name": "SoundAurora",
+      "registryName": "SoundAurora-JS",
+      "description": "A bright, glittering rise of high tones.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "aurora.js"
+      ]
+    },
+    {
+      "name": "SoundBackdraft",
+      "registryName": "SoundBackdraft-JS",
+      "description": "A reversed whoosh that sucks into the cut.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "backdraft.js"
+      ]
+    },
+    {
+      "name": "SoundBalloon",
+      "registryName": "SoundBalloon-JS",
+      "description": "A soft balloon pop without the harshness.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "balloon.js"
+      ]
+    },
+    {
+      "name": "SoundBanner",
+      "registryName": "SoundBanner-JS",
+      "description": "A clean sweep and click for lower thirds.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "banner.js"
+      ]
+    },
+    {
+      "name": "SoundBead",
+      "registryName": "SoundBead-JS",
+      "description": "A small, glassy ping for picking an item.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "bead.js"
+      ]
+    },
+    {
+      "name": "SoundBitflip",
+      "registryName": "SoundBitflip-JS",
+      "description": "A short digital stutter.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "bitflip.js"
+      ]
+    },
+    {
+      "name": "SoundBloom",
+      "registryName": "SoundBloom-JS",
+      "description": "Two warm notes that rise into a success.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "bloom.js"
+      ]
+    },
+    {
+      "name": "SoundBlop",
+      "registryName": "SoundBlop-JS",
+      "description": "A round mouth pop for playful motion graphics.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "blop.js"
+      ]
+    },
+    {
+      "name": "SoundBoop",
+      "registryName": "SoundBoop-JS",
+      "description": "A playful, rubbery pop for friendly buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "boop.js"
+      ]
+    },
+    {
+      "name": "SoundBraam",
+      "registryName": "SoundBraam-JS",
+      "description": "A huge low brass-like blast for trailers.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "braam.js"
+      ]
+    },
+    {
+      "name": "SoundBreeze",
+      "registryName": "SoundBreeze-JS",
+      "description": "A soft rise for opening a sheet or modal.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "breeze.js"
+      ]
+    },
+    {
+      "name": "SoundBubble",
+      "registryName": "SoundBubble-JS",
+      "description": "Two round notes for a message in an open chat.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "bubble.js"
+      ]
+    },
+    {
+      "name": "SoundBurble",
+      "registryName": "SoundBurble-JS",
+      "description": "A string of bubbles rising.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "burble.js"
+      ]
+    },
+    {
+      "name": "SoundCallout",
+      "registryName": "SoundCallout-JS",
+      "description": "A clear rising pair when you are mentioned.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "callout.js"
+      ]
+    },
+    {
+      "name": "SoundCalm",
+      "registryName": "SoundCalm-JS",
+      "description": "A warm, quiet pad for calm scenes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "calm.js"
+      ]
+    },
+    {
+      "name": "SoundCaption",
+      "registryName": "SoundCaption-JS",
+      "description": "Real key clicks for type-on titles.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "caption.js"
+      ]
+    },
+    {
+      "name": "SoundCheck",
+      "registryName": "SoundCheck-JS",
+      "description": "A light wooden tock for checkboxes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "check.js"
+      ]
+    },
+    {
+      "name": "SoundChiclet",
+      "registryName": "SoundChiclet-JS",
+      "description": "Light, low-profile key taps like a modern laptop.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "chiclet.js"
+      ]
+    },
+    {
+      "name": "SoundChime",
+      "registryName": "SoundChime-JS",
+      "description": "Three soft bells for a new notification.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "chime.js"
+      ]
+    },
+    {
+      "name": "SoundCircuit",
+      "registryName": "SoundCircuit-JS",
+      "description": "A clean electronic logo sting.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "circuit.js"
+      ]
+    },
+    {
+      "name": "SoundClasp",
+      "registryName": "SoundClasp-JS",
+      "description": "A soft two step click that turns a switch on.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "clasp.js"
+      ]
+    },
+    {
+      "name": "SoundClockwork",
+      "registryName": "SoundClockwork-JS",
+      "description": "A steady clock tick that builds unease.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "clockwork.js"
+      ]
+    },
+    {
+      "name": "SoundCoin",
+      "registryName": "SoundCoin-JS",
+      "description": "A bright two-note coin for rewards.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "coin.js"
+      ]
+    },
+    {
+      "name": "SoundConfetti",
+      "registryName": "SoundConfetti-JS",
+      "description": "A soft pop and a shower of sparkles for celebrations.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "confetti.js"
+      ]
+    },
+    {
+      "name": "SoundCork",
+      "registryName": "SoundCork-JS",
+      "description": "A round cork pop with a little fizz.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "cork.js"
+      ]
+    },
+    {
+      "name": "SoundCorrupt",
+      "registryName": "SoundCorrupt-JS",
+      "description": "A crunchy digital error hit.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "corrupt.js"
+      ]
+    },
+    {
+      "name": "SoundCountdown",
+      "registryName": "SoundCountdown-JS",
+      "description": "Three beeps and a go.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "countdown.js"
+      ]
+    },
+    {
+      "name": "SoundCounter",
+      "registryName": "SoundCounter-JS",
+      "description": "Fast rising ticks for counting numbers.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "counter.js"
+      ]
+    },
+    {
+      "name": "SoundCrest",
+      "registryName": "SoundCrest-JS",
+      "description": "A brighter four note lift for bigger wins.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "crest.js"
+      ]
+    },
+    {
+      "name": "SoundCrystal",
+      "registryName": "SoundCrystal-JS",
+      "description": "A clear glassy impact with a shimmering tail.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "crystal.js"
+      ]
+    },
+    {
+      "name": "SoundCue",
+      "registryName": "SoundCue-JS",
+      "description": "A gentle three-note rise for upcoming events.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "cue.js"
+      ]
+    },
+    {
+      "name": "SoundCushion",
+      "registryName": "SoundCushion-JS",
+      "description": "A muffled, padded thump for gentle cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "cushion.js"
+      ]
+    },
+    {
+      "name": "SoundData",
+      "registryName": "SoundData-JS",
+      "description": "A quick chirp of digital data.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "data.js"
+      ]
+    },
+    {
+      "name": "SoundDawn",
+      "registryName": "SoundDawn-JS",
+      "description": "A rising glow for power on and connect.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dawn.js"
+      ]
+    },
+    {
+      "name": "SoundDaylight",
+      "registryName": "SoundDaylight-JS",
+      "description": "A bright little rise for switching to light mode.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "daylight.js"
+      ]
+    },
+    {
+      "name": "SoundDeep",
+      "registryName": "SoundDeep-JS",
+      "description": "A muffled underwater drone with a few bubbles.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "deep.js"
+      ]
+    },
+    {
+      "name": "SoundDescent",
+      "registryName": "SoundDescent-JS",
+      "description": "A falling noise sweep that settles the energy.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "descent.js"
+      ]
+    },
+    {
+      "name": "SoundDew",
+      "registryName": "SoundDew-JS",
+      "description": "A round, liquid pop that lifts as it lands.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dew.js"
+      ]
+    },
+    {
+      "name": "SoundDing",
+      "registryName": "SoundDing-JS",
+      "description": "A clean bell ding for highlights.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ding.js"
+      ]
+    },
+    {
+      "name": "SoundDip",
+      "registryName": "SoundDip-JS",
+      "description": "A quick half second drop for beat cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dip.js"
+      ]
+    },
+    {
+      "name": "SoundDispatch",
+      "registryName": "SoundDispatch-JS",
+      "description": "A quick airy lift for sending a message.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dispatch.js"
+      ]
+    },
+    {
+      "name": "SoundDissolve",
+      "registryName": "SoundDissolve-JS",
+      "description": "A soft granular shimmer for fading between scenes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dissolve.js"
+      ]
+    },
+    {
+      "name": "SoundDistant",
+      "registryName": "SoundDistant-JS",
+      "description": "A far-off boom with a long echo.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "distant.js"
+      ]
+    },
+    {
+      "name": "SoundDive",
+      "registryName": "SoundDive-JS",
+      "description": "A quick dip for drilling into a folder.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dive.js"
+      ]
+    },
+    {
+      "name": "SoundDot",
+      "registryName": "SoundDot-JS",
+      "description": "A pure, minimal tone for radio buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dot.js"
+      ]
+    },
+    {
+      "name": "SoundDownlink",
+      "registryName": "SoundDownlink-JS",
+      "description": "A falling breath that lands softly when a download finishes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "downlink.js"
+      ]
+    },
+    {
+      "name": "SoundDrawer",
+      "registryName": "SoundDrawer-JS",
+      "description": "A sliding glide that lands with a soft stop.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "drawer.js"
+      ]
+    },
+    {
+      "name": "SoundDread",
+      "registryName": "SoundDread-JS",
+      "description": "A slow, swelling dark breath.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dread.js"
+      ]
+    },
+    {
+      "name": "SoundDrift",
+      "registryName": "SoundDrift-JS",
+      "description": "A slow, airy pass with a gentle tail.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "drift.js"
+      ]
+    },
+    {
+      "name": "SoundDrizzle",
+      "registryName": "SoundDrizzle-JS",
+      "description": "Soft rain on glass.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "drizzle.js"
+      ]
+    },
+    {
+      "name": "SoundDusk",
+      "registryName": "SoundDusk-JS",
+      "description": "A falling fade for power off and disconnect.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "dusk.js"
+      ]
+    },
+    {
+      "name": "SoundEllipsis",
+      "registryName": "SoundEllipsis-JS",
+      "description": "Three faint dots for someone typing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ellipsis.js"
+      ]
+    },
+    {
+      "name": "SoundEmber",
+      "registryName": "SoundEmber-JS",
+      "description": "A dim, flickering tone for low battery.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ember.js"
+      ]
+    },
+    {
+      "name": "SoundEmblem",
+      "registryName": "SoundEmblem-JS",
+      "description": "A minimal piano-like sting for logos.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "emblem.js"
+      ]
+    },
+    {
+      "name": "SoundEngine",
+      "registryName": "SoundEngine-JS",
+      "description": "The tiny Web Audio engine that renders and plays React Bits sounds, with a useSound hook.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "react-bits-sound.js"
+      ]
+    },
+    {
+      "name": "SoundEnigma",
+      "registryName": "SoundEnigma-JS",
+      "description": "A curious, unresolved sting.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "enigma.js"
+      ]
+    },
+    {
+      "name": "SoundEnter",
+      "registryName": "SoundEnter-JS",
+      "description": "A real key press that lands with a soft confirm.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "enter.js"
+      ]
+    },
+    {
+      "name": "SoundErase",
+      "registryName": "SoundErase-JS",
+      "description": "A softer key with a little sweep, for delete and backspace.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "erase.js"
+      ]
+    },
+    {
+      "name": "SoundExhale",
+      "registryName": "SoundExhale-JS",
+      "description": "A gentle breath out after the cut.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "exhale.js"
+      ]
+    },
+    {
+      "name": "SoundFall",
+      "registryName": "SoundFall-JS",
+      "description": "A falling tone and air for exits.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "fall.js"
+      ]
+    },
+    {
+      "name": "SoundFelt",
+      "registryName": "SoundFelt-JS",
+      "description": "A muted, padded press for quiet buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "felt.js"
+      ]
+    },
+    {
+      "name": "SoundFill",
+      "registryName": "SoundFill-JS",
+      "description": "A smooth rising tick for accepting a suggestion.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "fill.js"
+      ]
+    },
+    {
+      "name": "SoundFinale",
+      "registryName": "SoundFinale-JS",
+      "description": "A warm, resolving chord to end a video.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "finale.js"
+      ]
+    },
+    {
+      "name": "SoundFizz",
+      "registryName": "SoundFizz-JS",
+      "description": "A cluster of tiny bubbles.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "fizz.js"
+      ]
+    },
+    {
+      "name": "SoundFlick",
+      "registryName": "SoundFlick-JS",
+      "description": "A very short flick for swipe to dismiss.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "flick.js"
+      ]
+    },
+    {
+      "name": "SoundFocus",
+      "registryName": "SoundFocus-JS",
+      "description": "A camera focus whir and confirm beeps for emphasis.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "focus.js"
+      ]
+    },
+    {
+      "name": "SoundFold",
+      "registryName": "SoundFold-JS",
+      "description": "The matching flutter that tucks away, for collapsing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "fold.js"
+      ]
+    },
+    {
+      "name": "SoundGale",
+      "registryName": "SoundGale-JS",
+      "description": "A heavy, wide whoosh with low weight.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "gale.js"
+      ]
+    },
+    {
+      "name": "SoundGlide",
+      "registryName": "SoundGlide-JS",
+      "description": "A smooth, rounded slide for tab changes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "glide.js"
+      ]
+    },
+    {
+      "name": "SoundGlimmer",
+      "registryName": "SoundGlimmer-JS",
+      "description": "A quick sparkle for small wins.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "glimmer.js"
+      ]
+    },
+    {
+      "name": "SoundGlint",
+      "registryName": "SoundGlint-JS",
+      "description": "A bright glint for shiny highlights.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "glint.js"
+      ]
+    },
+    {
+      "name": "SoundGlow",
+      "registryName": "SoundGlow-JS",
+      "description": "A warm chord that blooms upward into the cut.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "glow.js"
+      ]
+    },
+    {
+      "name": "SoundGravity",
+      "registryName": "SoundGravity-JS",
+      "description": "A heavy pitch dive with a deep landing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "gravity.js"
+      ]
+    },
+    {
+      "name": "SoundGust",
+      "registryName": "SoundGust-JS",
+      "description": "A full, soft whoosh that passes left to right.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "gust.js"
+      ]
+    },
+    {
+      "name": "SoundHalo",
+      "registryName": "SoundHalo-JS",
+      "description": "A warm confirm for choosing a card.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "halo.js"
+      ]
+    },
+    {
+      "name": "SoundHaze",
+      "registryName": "SoundHaze-JS",
+      "description": "A soft low boom that fades into air.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "haze.js"
+      ]
+    },
+    {
+      "name": "SoundHeart",
+      "registryName": "SoundHeart-JS",
+      "description": "A warm double pulse for likes and favorites.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "heart.js"
+      ]
+    },
+    {
+      "name": "SoundHeartbeat",
+      "registryName": "SoundHeartbeat-JS",
+      "description": "A slow, deep heartbeat for suspense.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "heartbeat.js"
+      ]
+    },
+    {
+      "name": "SoundHerald",
+      "registryName": "SoundHerald-JS",
+      "description": "A short, bright brass-like fanfare.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "herald.js"
+      ]
+    },
+    {
+      "name": "SoundHighland",
+      "registryName": "SoundHighland-JS",
+      "description": "A soft wind with gentle gusts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "highland.js"
+      ]
+    },
+    {
+      "name": "SoundHint",
+      "registryName": "SoundHint-JS",
+      "description": "A neutral, airy tone for tips and info.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "hint.js"
+      ]
+    },
+    {
+      "name": "SoundHold",
+      "registryName": "SoundHold-JS",
+      "description": "A soft spin down for pausing playback.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "hold.js"
+      ]
+    },
+    {
+      "name": "SoundHover",
+      "registryName": "SoundHover-JS",
+      "description": "A faint glow when a drop target is ready.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "hover.js"
+      ]
+    },
+    {
+      "name": "SoundHuddle",
+      "registryName": "SoundHuddle-JS",
+      "description": "A warm rising chord for joining a call.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "huddle.js"
+      ]
+    },
+    {
+      "name": "SoundInhale",
+      "registryName": "SoundInhale-JS",
+      "description": "A soft reversed swell that pulls into the cut.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "inhale.js"
+      ]
+    },
+    {
+      "name": "SoundKeycap",
+      "registryName": "SoundKeycap-JS",
+      "description": "Real laptop key presses, a different take on every keystroke.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "keycap.js"
+      ]
+    },
+    {
+      "name": "SoundLantern",
+      "registryName": "SoundLantern-JS",
+      "description": "A mellow wooden pair for calm reminders.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "lantern.js"
+      ]
+    },
+    {
+      "name": "SoundLeaf",
+      "registryName": "SoundLeaf-JS",
+      "description": "A soft paper turn for pages and steps.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "leaf.js"
+      ]
+    },
+    {
+      "name": "SoundLevel",
+      "registryName": "SoundLevel-JS",
+      "description": "A tiny tuned detent for volume and value steps.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "level.js"
+      ]
+    },
+    {
+      "name": "SoundLift",
+      "registryName": "SoundLift-JS",
+      "description": "A quick, airy swell for fast cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "lift.js"
+      ]
+    },
+    {
+      "name": "SoundMarble",
+      "registryName": "SoundMarble-JS",
+      "description": "A smooth glassy click for carousels and pickers.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "marble.js"
+      ]
+    },
+    {
+      "name": "SoundMark",
+      "registryName": "SoundMark-JS",
+      "description": "A soft plucked tick for each completed step.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "mark.js"
+      ]
+    },
+    {
+      "name": "SoundNebula",
+      "registryName": "SoundNebula-JS",
+      "description": "A soft, airy space pad.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "nebula.js"
+      ]
+    },
+    {
+      "name": "SoundNib",
+      "registryName": "SoundNib-JS",
+      "description": "A tiny, gentle tick for small controls.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "nib.js"
+      ]
+    },
+    {
+      "name": "SoundNightfall",
+      "registryName": "SoundNightfall-JS",
+      "description": "A soft settle for switching to dark mode.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "nightfall.js"
+      ]
+    },
+    {
+      "name": "SoundNocturne",
+      "registryName": "SoundNocturne-JS",
+      "description": "A dark, slow drone with faint night insects.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "nocturne.js"
+      ]
+    },
+    {
+      "name": "SoundNotch",
+      "registryName": "SoundNotch-JS",
+      "description": "A soft detent for steppers, sliders and tabs.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "notch.js"
+      ]
+    },
+    {
+      "name": "SoundNudge",
+      "registryName": "SoundNudge-JS",
+      "description": "A soft double tap that asks for attention.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "nudge.js"
+      ]
+    },
+    {
+      "name": "SoundOrbit",
+      "registryName": "SoundOrbit-JS",
+      "description": "A circling shimmer for syncing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "orbit.js"
+      ]
+    },
+    {
+      "name": "SoundPass",
+      "registryName": "SoundPass-JS",
+      "description": "A light, quick fly by.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "pass.js"
+      ]
+    },
+    {
+      "name": "SoundPebble",
+      "registryName": "SoundPebble-JS",
+      "description": "A soft, rounded tap for primary buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "pebble.js"
+      ]
+    },
+    {
+      "name": "SoundPetal",
+      "registryName": "SoundPetal-JS",
+      "description": "Two light notes for picking a swatch or card.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "petal.js"
+      ]
+    },
+    {
+      "name": "SoundPickup",
+      "registryName": "SoundPickup-JS",
+      "description": "A soft lift as an item is picked up.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "pickup.js"
+      ]
+    },
+    {
+      "name": "SoundPing",
+      "registryName": "SoundPing-JS",
+      "description": "One clear bell with a quiet tail.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ping.js"
+      ]
+    },
+    {
+      "name": "SoundPixel",
+      "registryName": "SoundPixel-JS",
+      "description": "Tiny 8-bit blips for pixel graphics.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "pixel.js"
+      ]
+    },
+    {
+      "name": "SoundPlace",
+      "registryName": "SoundPlace-JS",
+      "description": "A gentle landing as an item is placed.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "place.js"
+      ]
+    },
+    {
+      "name": "SoundPluck",
+      "registryName": "SoundPluck-JS",
+      "description": "A soft string pluck for picking from a list.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "pluck.js"
+      ]
+    },
+    {
+      "name": "SoundPlug",
+      "registryName": "SoundPlug-JS",
+      "description": "A rounded click and rise for connecting a device.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "plug.js"
+      ]
+    },
+    {
+      "name": "SoundPlunge",
+      "registryName": "SoundPlunge-JS",
+      "description": "A deep sub drop that lands heavy.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "plunge.js"
+      ]
+    },
+    {
+      "name": "SoundPlush",
+      "registryName": "SoundPlush-JS",
+      "description": "A cushioned press that springs back, for cards and large buttons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "plush.js"
+      ]
+    },
+    {
+      "name": "SoundPopover",
+      "registryName": "SoundPopover-JS",
+      "description": "A tiny lift for opening menus and popovers.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "popover.js"
+      ]
+    },
+    {
+      "name": "SoundPortal",
+      "registryName": "SoundPortal-JS",
+      "description": "A swirling warp for magical transitions.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "portal.js"
+      ]
+    },
+    {
+      "name": "SoundPuff",
+      "registryName": "SoundPuff-JS",
+      "description": "A breathy, toneless tap for minimal interfaces.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "puff.js"
+      ]
+    },
+    {
+      "name": "SoundPulse",
+      "registryName": "SoundPulse-JS",
+      "description": "A calm, breathing pulse while something loads.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "pulse.js"
+      ]
+    },
+    {
+      "name": "SoundPunchline",
+      "registryName": "SoundPunchline-JS",
+      "description": "A playful drum sting for comedic beats.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "punchline.js"
+      ]
+    },
+    {
+      "name": "SoundQuake",
+      "registryName": "SoundQuake-JS",
+      "description": "A low rumble that drops out from under you.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "quake.js"
+      ]
+    },
+    {
+      "name": "SoundRebound",
+      "registryName": "SoundRebound-JS",
+      "description": "A springy return when a drag is cancelled.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "rebound.js"
+      ]
+    },
+    {
+      "name": "SoundReceipt",
+      "registryName": "SoundReceipt-JS",
+      "description": "Two tiny ticks for delivered and read.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "receipt.js"
+      ]
+    },
+    {
+      "name": "SoundRelease",
+      "registryName": "SoundRelease-JS",
+      "description": "A soft click that opens into air, for unlock.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "release.js"
+      ]
+    },
+    {
+      "name": "SoundRetreat",
+      "registryName": "SoundRetreat-JS",
+      "description": "A light step down for back and previous.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "retreat.js"
+      ]
+    },
+    {
+      "name": "SoundReveal",
+      "registryName": "SoundReveal-JS",
+      "description": "A soft swell into a warm chord for logo reveals.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "reveal.js"
+      ]
+    },
+    {
+      "name": "SoundRewind",
+      "registryName": "SoundRewind-JS",
+      "description": "A quick tape rewind for flashbacks.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "rewind.js"
+      ]
+    },
+    {
+      "name": "SoundRipple",
+      "registryName": "SoundRipple-JS",
+      "description": "Two round blips for an incoming message.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "ripple.js"
+      ]
+    },
+    {
+      "name": "SoundRocker",
+      "registryName": "SoundRocker-JS",
+      "description": "A sturdy two-part click for big switches.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "rocker.js"
+      ]
+    },
+    {
+      "name": "SoundRoll",
+      "registryName": "SoundRoll-JS",
+      "description": "A quick spin up for starting playback.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "roll.js"
+      ]
+    },
+    {
+      "name": "SoundScramble",
+      "registryName": "SoundScramble-JS",
+      "description": "A fast scramble of tones for tech reveals.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "scramble.js"
+      ]
+    },
+    {
+      "name": "SoundSeal",
+      "registryName": "SoundSeal-JS",
+      "description": "A soft, settled click for save and lock.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "seal.js"
+      ]
+    },
+    {
+      "name": "SoundSecond",
+      "registryName": "SoundSecond-JS",
+      "description": "A dry clock tick for countdowns and timers.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "second.js"
+      ]
+    },
+    {
+      "name": "SoundSettle",
+      "registryName": "SoundSettle-JS",
+      "description": "A single warm note that quietly says done.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "settle.js"
+      ]
+    },
+    {
+      "name": "SoundShake",
+      "registryName": "SoundShake-JS",
+      "description": "A quick muted shake for invalid input.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "shake.js"
+      ]
+    },
+    {
+      "name": "SoundShimmer",
+      "registryName": "SoundShimmer-JS",
+      "description": "A quiet glassy sweep between scenes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "shimmer.js"
+      ]
+    },
+    {
+      "name": "SoundShrug",
+      "registryName": "SoundShrug-JS",
+      "description": "A gentle falling pair that says not quite.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "shrug.js"
+      ]
+    },
+    {
+      "name": "SoundShuffle",
+      "registryName": "SoundShuffle-JS",
+      "description": "A light double slide for reordering items.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "shuffle.js"
+      ]
+    },
+    {
+      "name": "SoundShutter",
+      "registryName": "SoundShutter-JS",
+      "description": "A soft mechanical shutter for photos and screenshots.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "shutter.js"
+      ]
+    },
+    {
+      "name": "SoundSignal",
+      "registryName": "SoundSignal-JS",
+      "description": "A clear repeating pulse for time-sensitive alerts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "signal.js"
+      ]
+    },
+    {
+      "name": "SoundSilk",
+      "registryName": "SoundSilk-JS",
+      "description": "A smooth, silky swish like fabric.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "silk.js"
+      ]
+    },
+    {
+      "name": "SoundSink",
+      "registryName": "SoundSink-JS",
+      "description": "A smooth bass slide down into silence.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "sink.js"
+      ]
+    },
+    {
+      "name": "SoundSiren",
+      "registryName": "SoundSiren-JS",
+      "description": "A distant, soft siren swell.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "siren.js"
+      ]
+    },
+    {
+      "name": "SoundSkip",
+      "registryName": "SoundSkip-JS",
+      "description": "A quick double flick for skipping tracks.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "skip.js"
+      ]
+    },
+    {
+      "name": "SoundSlam",
+      "registryName": "SoundSlam-JS",
+      "description": "A tight, punchy hit for hard cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "slam.js"
+      ]
+    },
+    {
+      "name": "SoundSlide",
+      "registryName": "SoundSlide-JS",
+      "description": "A short tonal slide that lands, for titles moving in.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "slide.js"
+      ]
+    },
+    {
+      "name": "SoundSlowdown",
+      "registryName": "SoundSlowdown-JS",
+      "description": "A tape stop that winds the scene down.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "slowdown.js"
+      ]
+    },
+    {
+      "name": "SoundSnap",
+      "registryName": "SoundSnap-JS",
+      "description": "A quick pull and crisp snap onto a grid or slot.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "snap.js"
+      ]
+    },
+    {
+      "name": "SoundSnow",
+      "registryName": "SoundSnow-JS",
+      "description": "A brief burst of soft static.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "snow.js"
+      ]
+    },
+    {
+      "name": "SoundSpark",
+      "registryName": "SoundSpark-JS",
+      "description": "A tiny electric spark for callouts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "spark.js"
+      ]
+    },
+    {
+      "name": "SoundSpin",
+      "registryName": "SoundSpin-JS",
+      "description": "A whirling whoosh that circles around.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "spin.js"
+      ]
+    },
+    {
+      "name": "SoundSpiral",
+      "registryName": "SoundSpiral-JS",
+      "description": "An endless-feeling rise that keeps climbing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "spiral.js"
+      ]
+    },
+    {
+      "name": "SoundSpring",
+      "registryName": "SoundSpring-JS",
+      "description": "A playful springy wobble for fun toggles.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "spring.js"
+      ]
+    },
+    {
+      "name": "SoundSprout",
+      "registryName": "SoundSprout-JS",
+      "description": "A springy little pop for elements appearing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "sprout.js"
+      ]
+    },
+    {
+      "name": "SoundSqueak",
+      "registryName": "SoundSqueak-JS",
+      "description": "A soft rubber squeak for cute moments.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "squeak.js"
+      ]
+    },
+    {
+      "name": "SoundStack",
+      "registryName": "SoundStack-JS",
+      "description": "A soft cascade as items stack together.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "stack.js"
+      ]
+    },
+    {
+      "name": "SoundStalk",
+      "registryName": "SoundStalk-JS",
+      "description": "A pulsing low bass for suspense.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "stalk.js"
+      ]
+    },
+    {
+      "name": "SoundStamp",
+      "registryName": "SoundStamp-JS",
+      "description": "A firm stamp for bold kinetic text.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "stamp.js"
+      ]
+    },
+    {
+      "name": "SoundStardust",
+      "registryName": "SoundStardust-JS",
+      "description": "A few soft twinkles that settle.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "stardust.js"
+      ]
+    },
+    {
+      "name": "SoundStrain",
+      "registryName": "SoundStrain-JS",
+      "description": "A tense, rising string-like swell.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "strain.js"
+      ]
+    },
+    {
+      "name": "SoundStreak",
+      "registryName": "SoundStreak-JS",
+      "description": "A quick wooden run for keeping a streak.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "streak.js"
+      ]
+    },
+    {
+      "name": "SoundStroke",
+      "registryName": "SoundStroke-JS",
+      "description": "A quick marker stroke for underlines and circles.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "stroke.js"
+      ]
+    },
+    {
+      "name": "SoundStudio",
+      "registryName": "SoundStudio-JS",
+      "description": "A quiet room tone to fill silence.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "studio.js"
+      ]
+    },
+    {
+      "name": "SoundSummit",
+      "registryName": "SoundSummit-JS",
+      "description": "A quick climbing run that blooms when everything is complete.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "summit.js"
+      ]
+    },
+    {
+      "name": "SoundSuspense",
+      "registryName": "SoundSuspense-JS",
+      "description": "High, trembling tones that hang in the air.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "suspense.js"
+      ]
+    },
+    {
+      "name": "SoundSweep",
+      "registryName": "SoundSweep-JS",
+      "description": "A falling breath for closing and dismissing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "sweep.js"
+      ]
+    },
+    {
+      "name": "SoundSwell",
+      "registryName": "SoundSwell-JS",
+      "description": "A reversed cymbal swell that pulls into the hit.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "swell.js"
+      ]
+    },
+    {
+      "name": "SoundSwish",
+      "registryName": "SoundSwish-JS",
+      "description": "A short, airy swipe for sliding panels.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "swish.js"
+      ]
+    },
+    {
+      "name": "SoundSwoop",
+      "registryName": "SoundSwoop-JS",
+      "description": "A fast, deep swoop with a tonal edge.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "swoop.js"
+      ]
+    },
+    {
+      "name": "SoundTab",
+      "registryName": "SoundTab-JS",
+      "description": "A crisp little flick for switching tabs.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tab.js"
+      ]
+    },
+    {
+      "name": "SoundTally",
+      "registryName": "SoundTally-JS",
+      "description": "A clear double beep when recording starts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tally.js"
+      ]
+    },
+    {
+      "name": "SoundThock",
+      "registryName": "SoundThock-JS",
+      "description": "Deeper real key presses with a rounded, muted body.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "thock.js"
+      ]
+    },
+    {
+      "name": "SoundThrottle",
+      "registryName": "SoundThrottle-JS",
+      "description": "A rising pulse that speeds up into the cut.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "throttle.js"
+      ]
+    },
+    {
+      "name": "SoundThunder",
+      "registryName": "SoundThunder-JS",
+      "description": "A deep cinematic boom with a long rumble.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "thunder.js"
+      ]
+    },
+    {
+      "name": "SoundTickertape",
+      "registryName": "SoundTickertape-JS",
+      "description": "Rapid soft ticks for letter by letter text.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tickertape.js"
+      ]
+    },
+    {
+      "name": "SoundTide",
+      "registryName": "SoundTide-JS",
+      "description": "A slow eight second build of air and low drone.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tide.js"
+      ]
+    },
+    {
+      "name": "SoundTimber",
+      "registryName": "SoundTimber-JS",
+      "description": "A dry wooden thud for warm cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "timber.js"
+      ]
+    },
+    {
+      "name": "SoundTine",
+      "registryName": "SoundTine-JS",
+      "description": "A plucked kalimba pair for friendly notifications.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tine.js"
+      ]
+    },
+    {
+      "name": "SoundTink",
+      "registryName": "SoundTink-JS",
+      "description": "A tiny metallic tap for links and icons.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tink.js"
+      ]
+    },
+    {
+      "name": "SoundTracking",
+      "registryName": "SoundTracking-JS",
+      "description": "A wobbly tape glitch like old VHS.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "tracking.js"
+      ]
+    },
+    {
+      "name": "SoundTreasure",
+      "registryName": "SoundTreasure-JS",
+      "description": "A warm thump that opens into a shimmering chord.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "treasure.js"
+      ]
+    },
+    {
+      "name": "SoundTwin",
+      "registryName": "SoundTwin-JS",
+      "description": "Two quick passes, one after the other.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "twin.js"
+      ]
+    },
+    {
+      "name": "SoundUnclasp",
+      "registryName": "SoundUnclasp-JS",
+      "description": "The matching release that turns it off.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "unclasp.js"
+      ]
+    },
+    {
+      "name": "SoundUndo",
+      "registryName": "SoundUndo-JS",
+      "description": "A soft rewind for undo and revert.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "undo.js"
+      ]
+    },
+    {
+      "name": "SoundUnease",
+      "registryName": "SoundUnease-JS",
+      "description": "A low, uneasy drone.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "unease.js"
+      ]
+    },
+    {
+      "name": "SoundUnfold",
+      "registryName": "SoundUnfold-JS",
+      "description": "A soft flutter that opens up, for expanding sections.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "unfold.js"
+      ]
+    },
+    {
+      "name": "SoundUnplug",
+      "registryName": "SoundUnplug-JS",
+      "description": "The matching fall and click for disconnecting.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "unplug.js"
+      ]
+    },
+    {
+      "name": "SoundUpgrade",
+      "registryName": "SoundUpgrade-JS",
+      "description": "A rising power-up for leveling up.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "upgrade.js"
+      ]
+    },
+    {
+      "name": "SoundUplift",
+      "registryName": "SoundUplift-JS",
+      "description": "A bright, uplifting chord swell.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "uplift.js"
+      ]
+    },
+    {
+      "name": "SoundUplink",
+      "registryName": "SoundUplink-JS",
+      "description": "A rising breath and bright ping when an upload finishes.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "uplink.js"
+      ]
+    },
+    {
+      "name": "SoundUpswing",
+      "registryName": "SoundUpswing-JS",
+      "description": "A half second rise for quick cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "upswing.js"
+      ]
+    },
+    {
+      "name": "SoundVanish",
+      "registryName": "SoundVanish-JS",
+      "description": "A soft airy fade for text disappearing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "vanish.js"
+      ]
+    },
+    {
+      "name": "SoundVelvet",
+      "registryName": "SoundVelvet-JS",
+      "description": "A soft, round hit with a warm low tail.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "velvet.js"
+      ]
+    },
+    {
+      "name": "SoundVerdict",
+      "registryName": "SoundVerdict-JS",
+      "description": "A dark, dramatic hit and chord.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "verdict.js"
+      ]
+    },
+    {
+      "name": "SoundWand",
+      "registryName": "SoundWand-JS",
+      "description": "A quick magical flourish.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "wand.js"
+      ]
+    },
+    {
+      "name": "SoundWhip",
+      "registryName": "SoundWhip-JS",
+      "description": "A sharp, quick whip for snappy cuts.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "whip.js"
+      ]
+    },
+    {
+      "name": "SoundWink",
+      "registryName": "SoundWink-JS",
+      "description": "A bright little pop for adding a reaction.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "wink.js"
+      ]
+    },
+    {
+      "name": "SoundWipe",
+      "registryName": "SoundWipe-JS",
+      "description": "A clean tonal sweep for wipes and slides.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "wipe.js"
+      ]
+    },
+    {
+      "name": "SoundWrap",
+      "registryName": "SoundWrap-JS",
+      "description": "A falling pair of beeps when recording stops.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "wrap.js"
+      ]
+    },
+    {
+      "name": "SoundZap",
+      "registryName": "SoundZap-JS",
+      "description": "A quick electric zap.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "zap.js"
+      ]
+    },
+    {
+      "name": "SoundZoom",
+      "registryName": "SoundZoom-JS",
+      "description": "A punchy zoom-in with a tonal rise and a landing.",
+      "type": "registry:component",
+      "dependencies": [],
+      "files": [
+        "zoom.js"
+      ]
+    }
+  ]
+}
