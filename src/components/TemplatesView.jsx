@@ -60,6 +60,11 @@ import PasswordStrengthMeter from '../templates/PasswordStrengthMeter.jsx';
 import ColorPalettePicker from '../templates/ColorPalettePicker.jsx';
 import RangeSliderDual from '../templates/RangeSliderDual.jsx';
 import CopyCodeCard from '../templates/CopyCodeCard.jsx';
+import SplitCompareSlider from '../templates/SplitCompareSlider.jsx';
+import AccordionStepper from '../templates/AccordionStepper.jsx';
+import TestimonialCarousel from '../templates/TestimonialCarousel.jsx';
+import PricingCalculator from '../templates/PricingCalculator.jsx';
+import CountdownTimer from '../templates/CountdownTimer.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -132,6 +137,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ColorPalettePicker', group: 'Modern UI', desc: 'Interactive accent swatch picker with hex copy and live preview.', Component: ColorPalettePicker, compact: true },
   { name: 'RangeSliderDual', group: 'App & Forms', desc: 'Dual-thumb range slider with live min/max display.', Component: RangeSliderDual, compact: true },
   { name: 'CopyCodeCard', group: 'Modern UI', desc: 'Package manager command card (npm/pnpm/bun) with copy button.', Component: CopyCodeCard, compact: true },
+  { name: 'SplitCompareSlider', group: 'Marketing', desc: 'Interactive before/after drag comparison slider.', Component: SplitCompareSlider, compact: true },
+  { name: 'AccordionStepper', group: 'App & Forms', desc: 'Collapsible multi-step workflow stepper with checkmarks.', Component: AccordionStepper, compact: true },
+  { name: 'TestimonialCarousel', group: 'Marketing', desc: 'Auto-advancing customer quote carousel with dot controls.', Component: TestimonialCarousel, compact: true },
+  { name: 'PricingCalculator', group: 'Marketing', desc: 'Usage-based pricing estimator with seats and storage sliders.', Component: PricingCalculator, compact: true },
+  { name: 'CountdownTimer', group: 'Marketing', desc: 'Live animated launch countdown timer with reset button.', Component: CountdownTimer, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },

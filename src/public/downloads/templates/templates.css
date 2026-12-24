@@ -3963,3 +3963,235 @@
   font-size: 0.86rem;
   color: #34d399;
 }
+
+
+/* Batch 13: Layout & Showcase */
+.tpl-cmp-slider-stage {
+  position: relative;
+  height: 185px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--tpl-border);
+  user-select: none;
+}
+
+.tpl-cmp-after,
+.tpl-cmp-before {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+}
+
+.tpl-cmp-after {
+  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #17143b 100%);
+  color: #fff;
+}
+
+.tpl-cmp-before {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #111827;
+  color: #94a3b8;
+  border-right: 2px solid #f8fafc;
+}
+
+.tpl-cmp-after strong,
+.tpl-cmp-before strong { font-size: 1.18rem; }
+.tpl-cmp-after small,
+.tpl-cmp-before small { font-size: 0.78rem; opacity: 0.85; }
+
+.tpl-cmp-tag {
+  position: absolute;
+  top: 10px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.65);
+  color: #e2e8f0;
+}
+
+.tpl-cmp-tag.left { left: 10px; }
+.tpl-cmp-tag.right { right: 10px; }
+
+.tpl-cmp-handle {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f8fafc;
+  color: #070b14;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.tpl-cmp-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 3;
+}
+
+.tpl-astep {
+  border-radius: 12px;
+  border: 1px solid var(--tpl-border);
+  background: var(--tpl-surface);
+  overflow: hidden;
+}
+
+.tpl-astep.open { border-color: var(--tpl-accent); }
+.tpl-astep.done { border-color: rgba(52, 211, 153, 0.4); }
+
+.tpl-astep-head {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--tpl-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tpl-astep-head strong { flex: 1; font-size: 0.92rem; }
+
+.tpl-astep-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--tpl-accent);
+  font-size: 0.76rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.tpl-astep.done .tpl-astep-num {
+  background: rgba(52, 211, 153, 0.2);
+  color: #34d399;
+}
+
+.tpl-astep-body {
+  padding: 0 14px 14px 48px;
+  font-size: 0.85rem;
+  color: var(--tpl-muted);
+}
+
+.tpl-astep-body p { margin: 0; }
+
+.tpl-testi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--tpl-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.tpl-testi-quote {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  min-height: 52px;
+}
+
+.tpl-testi-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tpl-testi-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tpl-testi-author strong { display: block; font-size: 0.9rem; }
+.tpl-testi-author small { color: var(--tpl-muted); font-size: 0.76rem; }
+
+.tpl-testi-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.tpl-testi-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.tpl-testi-dots button.active {
+  width: 22px;
+  background: var(--tpl-accent);
+}
+
+.tpl-calc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.tpl-calc-row div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tpl-muted);
+}
+
+.tpl-calc-row strong { color: var(--tpl-text); }
+.tpl-calc-row input[type='range'] { width: 100%; accent-color: #38bdf8; }
+
+.tpl-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.tpl-cd-box {
+  background: var(--tpl-surface);
+  border: 1px solid var(--tpl-border);
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+}
+
+.tpl-cd-box strong {
+  display: block;
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--tpl-accent);
+  line-height: 1.1;
+}
+
+.tpl-cd-box span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--tpl-muted);
+  letter-spacing: 0.04em;
+}
