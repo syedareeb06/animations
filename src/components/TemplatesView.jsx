@@ -45,6 +45,11 @@ import RetroGridBg from '../templates/RetroGridBg.jsx';
 import AuroraTextEffect from '../templates/AuroraTextEffect.jsx';
 import AnimatedBeamFlow from '../templates/AnimatedBeamFlow.jsx';
 import GlobeDotCanvas from '../templates/GlobeDotCanvas.jsx';
+import FlipCard3D from '../templates/FlipCard3D.jsx';
+import AnimatedCounterStrip from '../templates/AnimatedCounterStrip.jsx';
+import ShimmerSkeletonCard from '../templates/ShimmerSkeletonCard.jsx';
+import MeteorsCard from '../templates/MeteorsCard.jsx';
+import DockMagnifyBar from '../templates/DockMagnifyBar.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -102,6 +107,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'AuroraTextEffect', group: 'Live FX', desc: 'Multi-stop flowing spectral aurora gradient headline.', Component: AuroraTextEffect, compact: true },
   { name: 'AnimatedBeamFlow', group: 'Live FX', desc: 'Curved SVG animated beam flow connecting UI/API/Core/Web/App nodes.', Component: AnimatedBeamFlow },
   { name: 'GlobeDotCanvas', group: 'Live FX', desc: 'Rotating 3D dotted globe canvas with live arcing signal pulses between cities.', Component: GlobeDotCanvas, compact: true },
+  { name: 'FlipCard3D', group: 'Live FX', desc: 'Pure CSS 3D Y-axis flip card on click.', Component: FlipCard3D, compact: true },
+  { name: 'AnimatedCounterStrip', group: 'Data & Charts', desc: 'Animated milestone counters with smooth easing and replay button.', Component: AnimatedCounterStrip, compact: true },
+  { name: 'ShimmerSkeletonCard', group: 'Modern UI', desc: 'Toggleable diagonal shimmer skeleton transitioning into live profile card.', Component: ShimmerSkeletonCard, compact: true },
+  { name: 'MeteorsCard', group: 'Live FX', desc: 'Dark cosmic card with glowing diagonal meteor shower streaks.', Component: MeteorsCard, compact: true },
+  { name: 'DockMagnifyBar', group: 'Navigation', desc: 'Floating hover-lift action dock with live like/save toggles and counts.', Component: DockMagnifyBar, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
