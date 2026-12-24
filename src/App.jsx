@@ -227,7 +227,7 @@ export default function App() {
     const counts = {
       Sounds: ALL_SOUNDS.length,
       Templates: TEMPLATE_ITEMS.length,
-      'Open-Source': openSourceItems.length || 2437,
+      'Open-Source': openSourceItems.length || 5660,
       'Get Started': 5
     };
     SECTIONS.forEach(s => {
@@ -355,7 +355,7 @@ export default function App() {
               <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Components</div>
               <div className="stat-pill"><strong>{TEMPLATE_ITEMS.length}</strong> Templates</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
-              <div className="stat-pill"><strong>{openSourceItems.length || 2437}</strong> Open-Source</div>
+              <div className="stat-pill"><strong>{openSourceItems.length || 5660}</strong> Open-Source</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
             </div>
           </div>
@@ -381,7 +381,7 @@ export default function App() {
               ref={searchInputRef}
               type="search"
               className="search-box"
-              placeholder={`Search ALL ${ALL_COMPONENTS.length} components, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${openSourceItems.length || 2437} open-source… (press /)`}
+              placeholder={`Search ALL ${ALL_COMPONENTS.length} components, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${openSourceItems.length || 5660} open-source… (press /)`}
               value={query}
               onChange={e => setQuery(e.target.value)}
             />

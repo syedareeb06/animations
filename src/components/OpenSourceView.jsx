@@ -47,7 +47,7 @@ export default function OpenSourceView({ data, loading, error, selected, onToggl
     return (
       <div className="preview-fallback" style={{ margin: '48px auto' }}>
         <h4>Loading Open-Source Catalog…</h4>
-        <p>Fetching 2,437 free items across 12 registries.</p>
+        <p>Fetching 5,660 free items across 18 registries.</p>
       </div>
     );
   }
