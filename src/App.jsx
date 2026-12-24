@@ -4,6 +4,7 @@ import officialCategories from './data/officialCategories.json';
 import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
 import GetStartedView from './components/GetStartedView.jsx';
+import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
 
 const soundModules = import.meta.glob('./sounds/*.js');
@@ -36,6 +37,7 @@ const SECTIONS = [
   { key: 'UI Components', label: 'UI Components', desc: 'Carousels, galleries, cards, navigation bars, and inputs.' },
   { key: 'Backgrounds', label: 'Backgrounds & Shaders', desc: 'Live animated WebGL and canvas backdrops (paged to keep 60fps).' },
   { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' },
+  { key: 'Templates', label: 'Templates & Charts', desc: 'Original zero-dependency React + CSS data charts, KPI cards, and full section templates.' },
   { key: 'Get Started', label: 'Get Started & Tools', desc: 'CLI installation (shadcn / jsrepo), MCP server, AI skill, and official free React Bits browser tools.' }
 ];
 
@@ -112,9 +114,9 @@ export default function App() {
   };
 
   const sectionCounts = useMemo(() => {
-    const counts = { Sounds: ALL_SOUNDS.length, 'Get Started': 5 };
+    const counts = { Sounds: ALL_SOUNDS.length, Templates: TEMPLATE_ITEMS.length, 'Get Started': 5 };
     SECTIONS.forEach(s => {
-      if (s.key !== 'Sounds' && s.key !== 'Get Started') {
+      if (s.key !== 'Sounds' && s.key !== 'Templates' && s.key !== 'Get Started') {
         counts[s.key] = ALL_COMPONENTS.filter(c => c.category === s.key).length;
       }
     });
@@ -132,7 +134,7 @@ export default function App() {
         item.category.toLowerCase().includes(q)
       );
     }
-    if (section === 'Sounds' || section === 'Get Started') return [];
+    if (section === 'Sounds' || section === 'Templates' || section === 'Get Started') return [];
     return ALL_COMPONENTS.filter(item => item.category === section);
   }, [section, query]);
 
@@ -254,7 +256,7 @@ export default function App() {
                 : activeMeta?.desc}
             </p>
           </div>
-          {!isSearching && section !== 'Get Started' && totalPages > 1 && (
+          {!isSearching && section !== 'Get Started' && section !== 'Templates' && totalPages > 1 && (
             <div className="pager">
               <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => setBgPage(p => Math.max(1, p - 1))}>
                 ← Prev
@@ -342,6 +344,12 @@ export default function App() {
               )}
             </>
           )
+        ) : section === 'Templates' ? (
+          <TemplatesView
+            selected={selected}
+            onToggleSelect={toggleSelect}
+            onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
+          />
         ) : section === 'Get Started' ? (
           <GetStartedView
             totalComponents={ALL_COMPONENTS.length}

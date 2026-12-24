@@ -1,0 +1,105 @@
+import { useMemo, useState } from 'react';
+import ErrorBoundary from './ErrorBoundary.jsx';
+import AnimatedBarChart from '../templates/AnimatedBarChart.jsx';
+import AreaSparkline from '../templates/AreaSparkline.jsx';
+import ProgressRings from '../templates/ProgressRings.jsx';
+import KpiMetricGrid from '../templates/KpiMetricGrid.jsx';
+import LiveActivityFeed from '../templates/LiveActivityFeed.jsx';
+import HeroSplit from '../templates/HeroSplit.jsx';
+import BentoFeatures from '../templates/BentoFeatures.jsx';
+import PricingTable from '../templates/PricingTable.jsx';
+import DashboardStats from '../templates/DashboardStats.jsx';
+import TestimonialsGrid from '../templates/TestimonialsGrid.jsx';
+import FaqAccordion from '../templates/FaqAccordion.jsx';
+import ContactSection from '../templates/ContactSection.jsx';
+import PortfolioShowcase from '../templates/PortfolioShowcase.jsx';
+import AuthCard from '../templates/AuthCard.jsx';
+import FooterMega from '../templates/FooterMega.jsx';
+
+export const TEMPLATE_ITEMS = [
+  { name: 'AnimatedBarChart', group: 'Data & Charts', desc: 'Interactive animated bar chart with dataset switcher, goal line, and hover tooltips.', Component: AnimatedBarChart, compact: true },
+  { name: 'AreaSparkline', group: 'Data & Charts', desc: 'Smooth SVG area/line sparkline with crosshair scrubbing and 7D / 30D / 90D toggle.', Component: AreaSparkline, compact: true },
+  { name: 'ProgressRings', group: 'Data & Charts', desc: 'Animated multi-ring SVG radial progress gauges with interactive legend focus.', Component: ProgressRings, compact: true },
+  { name: 'KpiMetricGrid', group: 'Data & Charts', desc: 'Count-up KPI stat grid with inline mini sparklines and spotlight hover.', Component: KpiMetricGrid, compact: true },
+  { name: 'LiveActivityFeed', group: 'Data & Charts', desc: 'Filterable live activity stream with status badges and expandable details.', Component: LiveActivityFeed, compact: true },
+  { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
+  { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
+  { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
+  { name: 'DashboardStats', group: 'Sections', desc: '4 KPI cards paired with a responsive hover bar chart.', Component: DashboardStats },
+  { name: 'TestimonialsGrid', group: 'Sections', desc: '3-column customer testimonial review grid.', Component: TestimonialsGrid },
+  { name: 'FaqAccordion', group: 'Sections', desc: 'Accessible collapsible FAQ accordion.', Component: FaqAccordion },
+  { name: 'ContactSection', group: 'Sections', desc: 'Split contact form with inline confirmation feedback.', Component: ContactSection },
+  { name: 'PortfolioShowcase', group: 'Sections', desc: 'Filterable project showcase grid.', Component: PortfolioShowcase },
+  { name: 'AuthCard', group: 'Sections', desc: 'Tabbed Sign In / Sign Up card.', Component: AuthCard, compact: true },
+  { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
+];
+
+const GROUPS = ['All', 'Data & Charts', 'Sections'];
+
+export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
+  const [group, setGroup] = useState('All');
+
+  const items = useMemo(
+    () => (group === 'All' ? TEMPLATE_ITEMS : TEMPLATE_ITEMS.filter(t => t.group === group)),
+    [group]
+  );
+
+  return (
+    <div className="tpl-gallery-wrap">
+      <div className="tpl-gallery-filter">
+        {GROUPS.map(g => (
+          <button
+            key={g}
+            type="button"
+            className={`cat-pill ${group === g ? 'active' : ''}`}
+            onClick={() => setGroup(g)}
+          >
+            {g}
+          </button>
+        ))}
+        <span className="muted" style={{ marginLeft: 'auto', fontSize: '0.84rem' }}>
+          100% original React + CSS (zero dependencies) · Saved in <code>animation/templates/</code>
+        </span>
+      </div>
+
+      <div className="tpl-gallery-grid">
+        {items.map(({ name, group: itemGroup, desc, Component, compact }) => {
+          const isSel = selected.includes(name);
+          return (
+            <article key={name} className={`item-card tpl-gallery-card ${compact ? '' : 'tpl-span-2'} ${isSel ? 'is-selected' : ''}`}>
+              <div className="card-head">
+                <div>
+                  <h3>{name}</h3>
+                  <p className="card-desc">{desc}</p>
+                </div>
+                <span className="cat-badge">{itemGroup}</span>
+              </div>
+
+              <div className={`tpl-preview-frame ${compact ? 'is-compact' : 'is-wide'}`}>
+                <ErrorBoundary>
+                  <Component />
+                </ErrorBoundary>
+              </div>
+
+              <div className="card-actions">
+                <button type="button" className="btn-ghost" onClick={() => onCopy(name, `Copied "${name}"`)}>
+                  Copy Name
+                </button>
+                <button type="button" className="btn-ghost" onClick={() => onCopy(`import ${name} from './templates/${name}.jsx';`, `Copied import for ${name}!`)}>
+                  Copy Import
+                </button>
+                <button
+                  type="button"
+                  className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'}
+                  onClick={() => onToggleSelect(name)}
+                >
+                  {isSel ? '✓ Selected' : '+ Select'}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
