@@ -20,6 +20,11 @@ import KanbanBoard from '../templates/KanbanBoard.jsx';
 import ChipMultiSelect from '../templates/ChipMultiSelect.jsx';
 import FileDropzone from '../templates/FileDropzone.jsx';
 import NotificationCenter from '../templates/NotificationCenter.jsx';
+import SpotlightCards from '../templates/SpotlightCards.jsx';
+import MagneticButton from '../templates/MagneticButton.jsx';
+import TiltCard3D from '../templates/TiltCard3D.jsx';
+import ScrollProgressRail from '../templates/ScrollProgressRail.jsx';
+import CursorTrailCanvas from '../templates/CursorTrailCanvas.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -52,6 +57,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ChipMultiSelect', group: 'App & Forms', desc: 'Searchable multi-select chip input with custom Enter-to-add tags.', Component: ChipMultiSelect, compact: true },
   { name: 'FileDropzone', group: 'App & Forms', desc: 'Drag-and-drop file uploader with picker fallback, sizes, and remove controls.', Component: FileDropzone, compact: true },
   { name: 'NotificationCenter', group: 'App & Forms', desc: 'Notification panel with unread badge, filter tabs, mark-all-read, and dismiss.', Component: NotificationCenter, compact: true },
+  { name: 'SpotlightCards', group: 'Mouse & Motion', desc: '3-card grid with cursor-tracking glowing radial borders.', Component: SpotlightCards },
+  { name: 'MagneticButton', group: 'Mouse & Motion', desc: 'Magnetic hover button with smooth cursor-following pull.', Component: MagneticButton, compact: true },
+  { name: 'TiltCard3D', group: 'Mouse & Motion', desc: 'Perspective 3D tilt card with dynamic specular glare.', Component: TiltCard3D, compact: true },
+  { name: 'ScrollProgressRail', group: 'Mouse & Motion', desc: 'Scroll progress bar paired with an interactive scrollable demo.', Component: ScrollProgressRail, compact: true },
+  { name: 'CursorTrailCanvas', group: 'Mouse & Motion', desc: 'Lightweight HTML5 canvas glowing particle cursor trail.', Component: CursorTrailCanvas, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -64,7 +74,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
   const [group, setGroup] = useState('All');

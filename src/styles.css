@@ -1301,3 +1301,35 @@ code {
     grid-column: span 1;
   }
 }
+
+/* Open-Source Catalog Tab */
+.os-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.os-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.os-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.os-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: rgba(7, 11, 20, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: auto;
+}

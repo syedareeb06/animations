@@ -2072,3 +2072,195 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Batch 5: Mouse, Cursor & Motion Effects */
+.tpl-spot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tpl-spot-glow-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 1px;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.75), rgba(148, 163, 184, 0.16) 55%);
+  overflow: hidden;
+}
+
+.tpl-spot-glow-inner {
+  height: 100%;
+  border-radius: 13px;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.14), var(--tpl-card) 60%);
+  padding: 18px;
+  color: var(--tpl-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.tpl-spot-glow-inner h4 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+}
+
+.tpl-spot-glow-inner p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--tpl-muted);
+}
+
+.tpl-magnet-stage {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14), transparent 65%), var(--tpl-card);
+  border: 1px solid var(--tpl-border);
+  padding: 20px;
+  text-align: center;
+}
+
+.tpl-magnet-zone {
+  padding: 26px 40px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.tpl-magnet-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #05111c;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  box-shadow: 0 14px 32px rgba(56, 189, 248, 0.35);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+
+.tpl-magnet-btn:hover {
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.5);
+}
+
+.tpl-tilt-stage {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  padding: 12px;
+}
+
+.tpl-tilt-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 340px;
+  border-radius: 18px;
+  padding: 24px;
+  background: linear-gradient(145deg, #111c33, #17143b);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
+  color: var(--tpl-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  transition: transform 0.12s ease-out;
+}
+
+.tpl-tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tpl-tilt-card h3 {
+  margin: 0 0 6px;
+}
+
+.tpl-tilt-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--tpl-muted);
+}
+
+.tpl-rail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--tpl-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.tpl-rail-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.tpl-rail-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  transition: width 0.1s linear;
+}
+
+.tpl-rail-scroll {
+  max-height: 165px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.tpl-rail-block {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tpl-surface);
+  border: 1px solid var(--tpl-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tpl-rail-block span {
+  font-size: 0.8rem;
+  color: var(--tpl-muted);
+}
+
+.tpl-trail-stage {
+  position: relative;
+  height: 185px;
+  border-radius: 14px;
+  border: 1px solid var(--tpl-border);
+  background: radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.14), #070b14 70%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  cursor: crosshair;
+}
+
+.tpl-trail-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tpl-trail-label {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 0.84rem;
+  color: var(--tpl-muted);
+  text-align: center;
+  padding: 0 14px;
+}
+
+@media (max-width: 720px) {
+  .tpl-spot-grid {
+    grid-template-columns: 1fr;
+  }
+}

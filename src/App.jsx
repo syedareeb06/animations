@@ -5,6 +5,7 @@ import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
 import GetStartedView from './components/GetStartedView.jsx';
 import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
+import OpenSourceView, { OPENSOURCE_ITEMS } from './components/OpenSourceView.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
 
 const soundModules = import.meta.glob('./sounds/*.js');
@@ -37,7 +38,8 @@ const SECTIONS = [
   { key: 'UI Components', label: 'UI Components', desc: 'Carousels, galleries, cards, navigation bars, and inputs.' },
   { key: 'Backgrounds', label: 'Backgrounds & Shaders', desc: 'Live animated WebGL and canvas backdrops (paged to keep 60fps).' },
   { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' },
-  { key: 'Templates', label: 'Templates & Charts', desc: 'Original zero-dependency React + CSS data charts, KPI cards, and full section templates.' },
+  { key: 'Templates', label: 'Templates & Charts', desc: 'Original zero-dependency React + CSS data charts, KPI cards, mouse effects, and full section templates.' },
+  { key: 'Open-Source', label: 'Open-Source Catalog', desc: 'Free open-source registries saved locally (Magic UI, Motion Primitives, Aceternity UI Free).' },
   { key: 'Get Started', label: 'Get Started & Tools', desc: 'CLI installation (shadcn / jsrepo), MCP server, AI skill, and official free React Bits browser tools.' }
 ];
 
@@ -114,9 +116,9 @@ export default function App() {
   };
 
   const sectionCounts = useMemo(() => {
-    const counts = { Sounds: ALL_SOUNDS.length, Templates: TEMPLATE_ITEMS.length, 'Get Started': 5 };
+    const counts = { Sounds: ALL_SOUNDS.length, Templates: TEMPLATE_ITEMS.length, 'Open-Source': OPENSOURCE_ITEMS.length, 'Get Started': 5 };
     SECTIONS.forEach(s => {
-      if (s.key !== 'Sounds' && s.key !== 'Templates' && s.key !== 'Get Started') {
+      if (s.key !== 'Sounds' && s.key !== 'Templates' && s.key !== 'Open-Source' && s.key !== 'Get Started') {
         counts[s.key] = ALL_COMPONENTS.filter(c => c.category === s.key).length;
       }
     });
@@ -134,9 +136,30 @@ export default function App() {
         item.category.toLowerCase().includes(q)
       );
     }
-    if (section === 'Sounds' || section === 'Templates' || section === 'Get Started') return [];
+    if (section === 'Sounds' || section === 'Templates' || section === 'Open-Source' || section === 'Get Started') return [];
     return ALL_COMPONENTS.filter(item => item.category === section);
   }, [section, query]);
+
+  const filteredTemplates = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return TEMPLATE_ITEMS.filter(item =>
+      item.name.toLowerCase().includes(q) ||
+      (item.desc || '').toLowerCase().includes(q) ||
+      item.group.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  const filteredOpenSource = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return OPENSOURCE_ITEMS.filter(item =>
+      item.name.toLowerCase().includes(q) ||
+      (item.title || '').toLowerCase().includes(q) ||
+      (item.description || '').toLowerCase().includes(q) ||
+      item.sourceName.toLowerCase().includes(q)
+    );
+  }, [query]);
 
   const filteredSounds = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -153,7 +176,7 @@ export default function App() {
   const isBgSection = !isSearching && section === 'Backgrounds';
   const pageSize = isSearching ? 6 : (PAGE_SIZES[section] || 6);
   const activeTotal = isSearching
-    ? filteredComponents.length + filteredSounds.length
+    ? filteredComponents.length + filteredSounds.length + filteredTemplates.length + filteredOpenSource.length
     : section === 'Sounds'
     ? filteredSounds.length
     : filteredComponents.length;
@@ -173,7 +196,7 @@ export default function App() {
 
   const selectedDeps = useMemo(() => {
     const set = new Set();
-    const lookup = [...ALL_COMPONENTS, ...ALL_SOUNDS];
+    const lookup = [...ALL_COMPONENTS, ...ALL_SOUNDS, ...OPENSOURCE_ITEMS.map(i => ({ ...i, name: `${i.sourceId}:${i.name}` }))];
     selected.forEach(name => {
       const found = lookup.find(x => x.name === name);
       (found?.dependencies || []).forEach(d => {
@@ -230,7 +253,7 @@ export default function App() {
             <input
               type="search"
               className="search-box"
-              placeholder={`Search ALL ${ALL_COMPONENTS.length} animations & ${ALL_SOUNDS.length} sounds…`}
+              placeholder={`Search ALL ${ALL_COMPONENTS.length} React Bits, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${OPENSOURCE_ITEMS.length} open-source…`}
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
@@ -252,11 +275,11 @@ export default function App() {
             <h2>{isSearching ? `Search Results for "${query.trim()}"` : activeMeta?.label}</h2>
             <p>
               {isSearching
-                ? `Found ${filteredComponents.length} component${filteredComponents.length === 1 ? '' : 's'} and ${filteredSounds.length} sound${filteredSounds.length === 1 ? '' : 's'} across all sections.`
+                ? `Found ${filteredComponents.length} React Bits, ${filteredTemplates.length} template${filteredTemplates.length === 1 ? '' : 's'}, ${filteredOpenSource.length} open-source, and ${filteredSounds.length} sound${filteredSounds.length === 1 ? '' : 's'}.`
                 : activeMeta?.desc}
             </p>
           </div>
-          {!isSearching && section !== 'Get Started' && section !== 'Templates' && totalPages > 1 && (
+          {!isSearching && section !== 'Get Started' && section !== 'Templates' && section !== 'Open-Source' && totalPages > 1 && (
             <div className="pager">
               <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => setBgPage(p => Math.max(1, p - 1))}>
                 ← Prev
@@ -313,6 +336,77 @@ export default function App() {
                 </div>
               )}
 
+              {filteredTemplates.length > 0 && (
+                <div style={{ marginBottom: 36 }}>
+                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
+                    Original Templates &amp; Effects ({filteredTemplates.length})
+                  </h3>
+                  <div className="os-grid">
+                    {filteredTemplates.map(item => {
+                      const isSel = selected.includes(item.name);
+                      return (
+                        <article key={item.name} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
+                          <div className="card-head">
+                            <div>
+                              <h3>{item.name}</h3>
+                              <p className="card-desc">{item.desc}</p>
+                            </div>
+                            <span className="cat-badge">{item.group}</span>
+                          </div>
+                          <div className="card-actions">
+                            <button type="button" className="btn-ghost" onClick={() => copyText(`import ${item.name} from './templates/${item.name}.jsx';`, `Copied import for ${item.name}!`)}>
+                              Copy Import
+                            </button>
+                            <button type="button" className="btn-ghost" onClick={() => { setSection('Templates'); setQuery(''); }}>
+                              Open Live
+                            </button>
+                            <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(item.name)}>
+                              {isSel ? '✓ Selected' : '+ Select'}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {filteredOpenSource.length > 0 && (
+                <div style={{ marginBottom: 36 }}>
+                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
+                    Open-Source Catalog ({filteredOpenSource.length})
+                  </h3>
+                  <div className="os-grid">
+                    {filteredOpenSource.slice(0, 24).map(item => {
+                      const selKey = `${item.sourceId}:${item.name}`;
+                      const isSel = selected.includes(selKey);
+                      return (
+                        <article key={selKey} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
+                          <div className="card-head">
+                            <div>
+                              <h3>{item.title || item.name}</h3>
+                              <p className="card-desc">{item.description || item.name}</p>
+                            </div>
+                            <span className="cat-badge">{item.sourceName}</span>
+                          </div>
+                          <div className="card-actions">
+                            <button type="button" className="btn-ghost" onClick={() => copyText(item.name, `Copied "${item.name}"`)}>
+                              Copy Name
+                            </button>
+                            <button type="button" className="btn-ghost" onClick={() => copyText(`${item.localPath}${item.files?.[0] || item.name}`, 'Copied local path!')}>
+                              Copy Path
+                            </button>
+                            <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(selKey)}>
+                              {isSel ? '✓ Selected' : '+ Select'}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {filteredSounds.length > 0 && (
                 <div>
                   <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
@@ -346,6 +440,12 @@ export default function App() {
           )
         ) : section === 'Templates' ? (
           <TemplatesView
+            selected={selected}
+            onToggleSelect={toggleSelect}
+            onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
+          />
+        ) : section === 'Open-Source' ? (
+          <OpenSourceView
             selected={selected}
             onToggleSelect={toggleSelect}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}

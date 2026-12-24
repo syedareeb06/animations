@@ -1,0 +1,2747 @@
+{
+  "updatedAt": "2026-12-24T12:50:58.848Z",
+  "totalItems": 235,
+  "sources": [
+    {
+      "id": "magicui",
+      "name": "Magic UI",
+      "count": 80,
+      "failed": 0,
+      "items": [
+        {
+          "name": "magic-card",
+          "title": "Magic Card",
+          "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "magic-card.tsx"
+          ]
+        },
+        {
+          "name": "progressive-blur",
+          "title": "Progressive Blur",
+          "description": "The Progressive Blur component adds a smooth blur gradient effect to scrollable content, indicating more content below or above.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "progressive-blur.tsx"
+          ]
+        },
+        {
+          "name": "aurora-text",
+          "title": "Aurora Text",
+          "description": "A beautiful aurora text effect",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "aurora-text.tsx"
+          ]
+        },
+        {
+          "name": "android",
+          "title": "Android",
+          "description": "A responsive Android frame for screenshots, videos and live React content.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "android.tsx"
+          ]
+        },
+        {
+          "name": "lens",
+          "title": "Lens",
+          "description": "A interactive component that enables zooming into images, videos and other elements.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "lens.tsx"
+          ]
+        },
+        {
+          "name": "line-shadow-text",
+          "title": "Line Shadow Text",
+          "description": "A text component with a moving line shadow.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "line-shadow-text.tsx"
+          ]
+        },
+        {
+          "name": "pointer",
+          "title": "Pointer",
+          "description": "A component that displays a pointer when hovering over an element",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "pointer.tsx"
+          ]
+        },
+        {
+          "name": "smooth-cursor",
+          "title": "smooth-cursor",
+          "description": "A customizable, physics-based smooth cursor animation component with spring animations and rotation effects",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "smooth-cursor.tsx"
+          ]
+        },
+        {
+          "name": "scroll-progress",
+          "title": "Scroll Progress",
+          "description": "Animated Scroll Progress for your pages",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "scroll-progress.tsx"
+          ]
+        },
+        {
+          "name": "warp-background",
+          "title": "Warp Background",
+          "description": "A card with a time warping background effect.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "warp-background.tsx"
+          ]
+        },
+        {
+          "name": "morphing-text",
+          "title": "Morphing Text",
+          "description": "A dynamic text morphing component for Magic UI.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "morphing-text.tsx"
+          ]
+        },
+        {
+          "name": "neon-gradient-card",
+          "title": "Neon Gradient Card",
+          "description": "A beautiful neon card effect",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "neon-gradient-card.tsx"
+          ]
+        },
+        {
+          "name": "meteors",
+          "title": "Meteors",
+          "description": "A meteor shower effect.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "meteors.tsx"
+          ]
+        },
+        {
+          "name": "grid-pattern",
+          "title": "Grid Pattern",
+          "description": "A background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "grid-pattern.tsx"
+          ]
+        },
+        {
+          "name": "hexagon-pattern",
+          "title": "Hexagon Pattern",
+          "description": "A background hexagon pattern made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "hexagon-pattern.tsx"
+          ]
+        },
+        {
+          "name": "striped-pattern",
+          "title": "Striped Pattern",
+          "description": "A background striped pattern made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "striped-pattern.tsx"
+          ]
+        },
+        {
+          "name": "interactive-grid-pattern",
+          "title": "Interactive Grid Pattern",
+          "description": "A interactive background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "interactive-grid-pattern.tsx"
+          ]
+        },
+        {
+          "name": "dot-pattern",
+          "title": "Dot Pattern",
+          "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "dot-pattern.tsx"
+          ]
+        },
+        {
+          "name": "flickering-grid",
+          "title": "Flickering Grid",
+          "description": "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "flickering-grid.tsx"
+          ]
+        },
+        {
+          "name": "code-comparison",
+          "title": "Code Comparison",
+          "description": "A component which compares two code snippets.",
+          "type": "registry:ui",
+          "dependencies": [
+            "shiki",
+            "@shikijs/transformers",
+            "lucide-react"
+          ],
+          "files": [
+            "code-comparison.tsx"
+          ]
+        },
+        {
+          "name": "hero-video-dialog",
+          "title": "Hero Video Dialog",
+          "description": "A hero video dialog component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "lucide-react"
+          ],
+          "files": [
+            "hero-video-dialog.tsx"
+          ]
+        },
+        {
+          "name": "globe",
+          "title": "Globe",
+          "description": "An autorotating, interactive, and highly performant globe made using WebGL.",
+          "type": "registry:ui",
+          "dependencies": [
+            "cobe@^0.6.4",
+            "motion"
+          ],
+          "files": [
+            "globe.tsx"
+          ]
+        },
+        {
+          "name": "glare-hover",
+          "title": "Glare Hover",
+          "description": "A diagonal glare on hover using a ::before gradient and CSS variables (angle, size, duration, color).",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "glare-hover.tsx"
+          ]
+        },
+        {
+          "name": "shimmer-button",
+          "title": "Shimmer Button",
+          "description": "A button with a shimmering light which travels around the perimeter.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "shimmer-button.tsx"
+          ]
+        },
+        {
+          "name": "tweet-card",
+          "title": "Tweet Card",
+          "description": "A card that displays a tweet with the author's name, handle, and profile picture.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react-tweet"
+          ],
+          "files": [
+            "tweet-card.tsx"
+          ]
+        },
+        {
+          "name": "glyph-matrix",
+          "title": "Glyph Matrix",
+          "description": "An animated grid of subtly shifting glyphs with fade effect and theme support.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "glyph-matrix.tsx"
+          ]
+        },
+        {
+          "name": "bento-grid",
+          "title": "Bento Grid",
+          "description": "Bento grid is a layout used to showcase the features of a product in a simple and elegant way.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-icons"
+          ],
+          "files": [
+            "bento-grid.tsx"
+          ]
+        },
+        {
+          "name": "particles",
+          "title": "Particles",
+          "description": "Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "particles.tsx"
+          ]
+        },
+        {
+          "name": "client-tweet-card",
+          "title": "Client Tweet Card",
+          "description": "A client-side version of the tweet card that displays a tweet with the author's name, handle, and profile picture.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react-tweet"
+          ],
+          "files": [
+            "client-tweet-card.tsx"
+          ]
+        },
+        {
+          "name": "number-ticker",
+          "title": "Number Ticker",
+          "description": "Animate numbers to count up or down to a target number",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "number-ticker.tsx"
+          ]
+        },
+        {
+          "name": "marquee",
+          "title": "Marquee",
+          "description": "An infinite scrolling component that can be used to display text, images, or videos.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "marquee.tsx"
+          ]
+        },
+        {
+          "name": "ripple",
+          "title": "Ripple",
+          "description": "An animated ripple effect typically used behind elements to emphasize them.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "ripple.tsx"
+          ]
+        },
+        {
+          "name": "retro-grid",
+          "title": "Retro Grid",
+          "description": "An animated scrolling retro grid effect",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "retro-grid.tsx"
+          ]
+        },
+        {
+          "name": "noise-texture",
+          "title": "Noise Texture",
+          "description": "An SVG fractal noise layer using feTurbulence, desaturation, and contrast controls for subtle texture overlays.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "noise-texture.tsx"
+          ]
+        },
+        {
+          "name": "animated-list",
+          "title": "Animated List",
+          "description": "A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-list.tsx"
+          ]
+        },
+        {
+          "name": "animated-grid-pattern",
+          "title": "Animated Grid Pattern",
+          "description": "A animated background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-grid-pattern.tsx"
+          ]
+        },
+        {
+          "name": "border-beam",
+          "title": "Border Beam",
+          "description": "An animated beam of light which travels along the border of its container.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "border-beam.tsx"
+          ]
+        },
+        {
+          "name": "text-reveal",
+          "title": "Text Reveal",
+          "description": "Fade in text as you scroll down the page.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-reveal.tsx"
+          ]
+        },
+        {
+          "name": "animated-beam",
+          "title": "Animated Beam",
+          "description": "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-beam.tsx"
+          ]
+        },
+        {
+          "name": "dia-text-reveal",
+          "title": "Dia Text Reveal",
+          "description": "A horizontal color band sweeps across text, revealing a gradient shine before settling on the base color.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "dia-text-reveal.tsx"
+          ]
+        },
+        {
+          "name": "hyper-text",
+          "title": "Hyper Text",
+          "description": "A text animation that scrambles letters before revealing the final text.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "hyper-text.tsx"
+          ]
+        },
+        {
+          "name": "animated-gradient-text",
+          "title": "Animated Gradient Text",
+          "description": "An animated gradient background which transitions between colors for text.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "animated-gradient-text.tsx"
+          ]
+        },
+        {
+          "name": "orbiting-circles",
+          "title": "Orbiting Circles",
+          "description": "A collection of circles which move in orbit along a circular path",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "orbiting-circles.tsx"
+          ]
+        },
+        {
+          "name": "dock",
+          "title": "Dock",
+          "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "class-variance-authority"
+          ],
+          "files": [
+            "dock.tsx"
+          ]
+        },
+        {
+          "name": "animated-shiny-text",
+          "title": "Animated Shiny Text",
+          "description": "A light glare effect which pans across text making it appear as if it is shimmering.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "animated-shiny-text.tsx"
+          ]
+        },
+        {
+          "name": "word-rotate",
+          "title": "Word Rotate",
+          "description": "A vertical rotation of words",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "word-rotate.tsx"
+          ]
+        },
+        {
+          "name": "avatar-circles",
+          "title": "Avatar Circles",
+          "description": "Overlapping circles of avatars.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "avatar-circles.tsx"
+          ]
+        },
+        {
+          "name": "typing-animation",
+          "title": "Typing Animation",
+          "description": "Characters appearing in typed animation",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "typing-animation.tsx"
+          ]
+        },
+        {
+          "name": "sparkles-text",
+          "title": "Sparkles Text",
+          "description": "A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "sparkles-text.tsx"
+          ]
+        },
+        {
+          "name": "spinning-text",
+          "title": "Spinning Text",
+          "description": "The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "spinning-text.tsx"
+          ]
+        },
+        {
+          "name": "comic-text",
+          "title": "Comic Text",
+          "description": "Comic text animation",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "comic-text.tsx"
+          ]
+        },
+        {
+          "name": "icon-cloud",
+          "title": "Icon Cloud",
+          "description": "An interactive 3D tag cloud component",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "icon-cloud.tsx"
+          ]
+        },
+        {
+          "name": "text-animate",
+          "title": "Text Animate",
+          "description": "A text animation component that animates text using a variety of different animations.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-animate.tsx"
+          ]
+        },
+        {
+          "name": "scroll-based-velocity",
+          "title": "Scroll Based Velocity",
+          "description": "Scrolling text whose speed changes based on scroll speed",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "scroll-based-velocity.tsx"
+          ]
+        },
+        {
+          "name": "shiny-button",
+          "title": "Shiny Button",
+          "description": "A shiny button component with dynamic styles in the dark mode or light mode.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "shiny-button.tsx"
+          ]
+        },
+        {
+          "name": "shine-border",
+          "title": "Shine Border",
+          "description": "Shine border is an animated background border effect.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "shine-border.tsx"
+          ]
+        },
+        {
+          "name": "animated-circular-progress-bar",
+          "title": "Animated Circular Progress Bar",
+          "description": "Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "animated-circular-progress-bar.tsx"
+          ]
+        },
+        {
+          "name": "confetti",
+          "title": "Confetti",
+          "description": "Confetti animations are best used to delight your users when something special happens",
+          "type": "registry:ui",
+          "dependencies": [
+            "canvas-confetti",
+            "@types/canvas-confetti"
+          ],
+          "files": [
+            "confetti.tsx"
+          ]
+        },
+        {
+          "name": "cool-mode",
+          "title": "Cool Mode",
+          "description": "Cool mode effect for buttons, links, and other DOMs",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "cool-mode.tsx"
+          ]
+        },
+        {
+          "name": "ripple-button",
+          "title": "Ripple Button",
+          "description": "An animated button with ripple useful for user engagement.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "ripple-button.tsx"
+          ]
+        },
+        {
+          "name": "ripple-button-shader",
+          "title": "Ripple Button Shader",
+          "description": "A ripple button that paints its surface and waves with your own GLSL shader.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "ripple-button-shader.tsx"
+          ]
+        },
+        {
+          "name": "file-tree",
+          "title": "File Tree",
+          "description": "A component used to showcase the folder and file structure of a directory.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-accordion",
+            "lucide-react"
+          ],
+          "files": [
+            "file-tree.tsx"
+          ]
+        },
+        {
+          "name": "blur-fade",
+          "title": "Blur Fade",
+          "description": "Blur fade in and out animation. Used to smoothly fade in and out content.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "blur-fade.tsx"
+          ]
+        },
+        {
+          "name": "safari",
+          "title": "Safari",
+          "description": "A safari browser mockup to showcase your website.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "safari.tsx"
+          ]
+        },
+        {
+          "name": "iphone",
+          "title": "iPhone",
+          "description": "A responsive iPhone frame for screenshots, videos and live React content.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "iphone.tsx"
+          ]
+        },
+        {
+          "name": "pulsating-button",
+          "title": "Pulsating Button",
+          "description": "An animated pulsating button useful for capturing attention of users.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "pulsating-button.tsx"
+          ]
+        },
+        {
+          "name": "rainbow-button",
+          "title": "Rainbow Button",
+          "description": "An animated button with a rainbow effect.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-slot",
+            "class-variance-authority"
+          ],
+          "files": [
+            "rainbow-button.tsx"
+          ]
+        },
+        {
+          "name": "interactive-hover-button",
+          "title": "interactive-hover-button",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "interactive-hover-button.tsx"
+          ]
+        },
+        {
+          "name": "terminal",
+          "title": "Terminal",
+          "description": "A terminal component",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "terminal.tsx"
+          ]
+        },
+        {
+          "name": "video-text",
+          "title": "Video Text",
+          "description": "A component that displays text with a video playing in the background.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "video-text.tsx"
+          ]
+        },
+        {
+          "name": "highlighter",
+          "title": "Highlighter",
+          "description": "A text highlighter that mimics the effect of a human-drawn marker stroke.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "rough-notation"
+          ],
+          "files": [
+            "highlighter.tsx"
+          ]
+        },
+        {
+          "name": "light-rays",
+          "title": "Light Rays",
+          "description": "A component with animated light rays which shine down from above.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "light-rays.tsx"
+          ]
+        },
+        {
+          "name": "dotted-map",
+          "title": "Dotted Map",
+          "description": "A component with a dotted map.",
+          "type": "registry:ui",
+          "dependencies": [
+            "svg-dotted-map"
+          ],
+          "files": [
+            "dotted-map.tsx"
+          ]
+        },
+        {
+          "name": "animated-theme-toggler",
+          "title": "Theme Toggler",
+          "description": "Theme toggle with View Transitions and animated clip-path masks (circle, polygons, star), optional viewport-centered origin.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "animated-theme-toggler.tsx"
+          ]
+        },
+        {
+          "name": "pixel-image",
+          "title": "Pixel Image",
+          "description": "A component that displays an image with a pixelated effect, creating a retro aesthetic.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "pixel-image.tsx"
+          ]
+        },
+        {
+          "name": "backlight",
+          "title": "Backlight",
+          "description": "A backlight glow effect for videos, images, and SVGs.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "backlight.tsx"
+          ]
+        },
+        {
+          "name": "kinetic-text",
+          "title": "Kinetic Text",
+          "description": "A text component that animates font weight of characters on hover.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "kinetic-text.tsx"
+          ]
+        },
+        {
+          "name": "floating-3d-particles",
+          "title": "Floating 3D Particles",
+          "description": "A canvas-based pseudo-3D particle field with perspective projection, continuous rotation and buoyant drift.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "floating-3d-particles.tsx"
+          ]
+        },
+        {
+          "name": "text-3d-flip",
+          "title": "Text 3D Flip",
+          "description": "A text effect that flips each letter in 3D with a staggered animation on hover.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-3d-flip.tsx"
+          ]
+        },
+        {
+          "name": "dither",
+          "title": "Dither",
+          "description": "An animated WebGL2 layer of Bayer-dithered square dots that fills its parent. Pick one of 17 patterns, dither an image or a video, or write your own GLSL field. Set `colors` to one color or a list of stops, and `interactive` to brighten the dots under the pointer.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "dither.tsx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aceternity",
+      "name": "Aceternity UI",
+      "count": 122,
+      "failed": 204,
+      "items": [
+        {
+          "name": "raindrop-shader",
+          "title": "raindrop-shader",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "raindrop-shader.tsx"
+          ]
+        },
+        {
+          "name": "svg-mask-effect",
+          "title": "svg-mask-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "svg-mask-effect.tsx"
+          ]
+        },
+        {
+          "name": "moving-line",
+          "title": "moving-line",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "moving-line.tsx"
+          ]
+        },
+        {
+          "name": "following-pointer",
+          "title": "following-pointer",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "following-pointer.tsx"
+          ]
+        },
+        {
+          "name": "background-beams",
+          "title": "background-beams",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "background-beams.tsx"
+          ]
+        },
+        {
+          "name": "grid",
+          "title": "grid",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "grid.tsx"
+          ]
+        },
+        {
+          "name": "text-reveal-card",
+          "title": "text-reveal-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-reveal-card.tsx"
+          ]
+        },
+        {
+          "name": "sparkles",
+          "title": "sparkles",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tsparticles/react",
+            "@tsparticles/engine",
+            "@tsparticles/slim",
+            "motion"
+          ],
+          "files": [
+            "sparkles.tsx"
+          ]
+        },
+        {
+          "name": "glowing-stars",
+          "title": "glowing-stars",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "glowing-stars.tsx"
+          ]
+        },
+        {
+          "name": "spotlight",
+          "title": "spotlight",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "spotlight.tsx"
+          ]
+        },
+        {
+          "name": "animated-tooltip",
+          "title": "animated-tooltip",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-tooltip.tsx"
+          ]
+        },
+        {
+          "name": "infinite-moving-cards",
+          "title": "infinite-moving-cards",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "infinite-moving-cards.tsx"
+          ]
+        },
+        {
+          "name": "3d-pin",
+          "title": "3d-pin",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "3d-pin.tsx"
+          ]
+        },
+        {
+          "name": "parallax-hero-images",
+          "title": "parallax-hero-images",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "parallax-hero-images.tsx"
+          ]
+        },
+        {
+          "name": "parallax-scroll",
+          "title": "parallax-scroll",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "parallax-scroll.tsx"
+          ]
+        },
+        {
+          "name": "evervault-card",
+          "title": "evervault-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "evervault-card.tsx"
+          ]
+        },
+        {
+          "name": "tracing-beam",
+          "title": "tracing-beam",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "tracing-beam.tsx"
+          ]
+        },
+        {
+          "name": "container-scroll-animation",
+          "title": "container-scroll-animation",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "container-scroll-animation.tsx"
+          ]
+        },
+        {
+          "name": "meteors",
+          "title": "meteors",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "meteors.tsx"
+          ]
+        },
+        {
+          "name": "text-generate-effect",
+          "title": "text-generate-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-generate-effect.tsx"
+          ]
+        },
+        {
+          "name": "card-stack",
+          "title": "card-stack",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "card-stack.tsx"
+          ]
+        },
+        {
+          "name": "moving-border",
+          "title": "moving-border",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "moving-border.tsx"
+          ]
+        },
+        {
+          "name": "floating-navbar",
+          "title": "floating-navbar",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "floating-navbar.tsx"
+          ]
+        },
+        {
+          "name": "sticky-scroll-reveal",
+          "title": "sticky-scroll-reveal",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "sticky-scroll-reveal.tsx"
+          ]
+        },
+        {
+          "name": "tailwindcss-buttons",
+          "title": "tailwindcss-buttons",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react"
+          ],
+          "files": [
+            "tailwindcss-buttons.tsx"
+          ]
+        },
+        {
+          "name": "navbar-menu",
+          "title": "navbar-menu",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "navbar-menu.tsx"
+          ]
+        },
+        {
+          "name": "lamp",
+          "title": "lamp",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "lamp.tsx"
+          ]
+        },
+        {
+          "name": "google-gemini-effect",
+          "title": "google-gemini-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "google-gemini-effect.tsx"
+          ]
+        },
+        {
+          "name": "bento-grid",
+          "title": "bento-grid",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react"
+          ],
+          "files": [
+            "bento-grid.tsx"
+          ]
+        },
+        {
+          "name": "card-hover-effect",
+          "title": "card-hover-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "card-hover-effect.tsx"
+          ]
+        },
+        {
+          "name": "gooey-input",
+          "title": "gooey-input",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "gooey-input.tsx"
+          ]
+        },
+        {
+          "name": "3d-card",
+          "title": "3d-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "3d-card.tsx"
+          ]
+        },
+        {
+          "name": "typewriter-effect",
+          "title": "typewriter-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "typewriter-effect.tsx"
+          ]
+        },
+        {
+          "name": "background-boxes",
+          "title": "background-boxes",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "mini-svg-data-uri",
+            "motion"
+          ],
+          "files": [
+            "background-boxes.tsx"
+          ]
+        },
+        {
+          "name": "images-slider",
+          "title": "images-slider",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "images-slider.tsx"
+          ]
+        },
+        {
+          "name": "parallax-scroll-2",
+          "title": "parallax-scroll-2",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "parallax-scroll-2.tsx"
+          ]
+        },
+        {
+          "name": "tabs",
+          "title": "tabs",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-tabs"
+          ],
+          "files": [
+            "tabs.tsx"
+          ]
+        },
+        {
+          "name": "direction-aware-hover",
+          "title": "direction-aware-hover",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "direction-aware-hover.tsx"
+          ]
+        },
+        {
+          "name": "hero-parallax",
+          "title": "hero-parallax",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "hero-parallax.tsx"
+          ]
+        },
+        {
+          "name": "background-gradient",
+          "title": "background-gradient",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "background-gradient.tsx"
+          ]
+        },
+        {
+          "name": "wavy-background",
+          "title": "wavy-background",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "simplex-noise"
+          ],
+          "files": [
+            "wavy-background.tsx"
+          ]
+        },
+        {
+          "name": "layout-grid",
+          "title": "layout-grid",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "layout-grid.tsx"
+          ]
+        },
+        {
+          "name": "background-gradient-animation",
+          "title": "background-gradient-animation",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "background-gradient-animation.tsx"
+          ]
+        },
+        {
+          "name": "macbook-scroll",
+          "title": "macbook-scroll",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "macbook-scroll.tsx"
+          ]
+        },
+        {
+          "name": "label",
+          "title": "label",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-label"
+          ],
+          "files": [
+            "label.tsx"
+          ]
+        },
+        {
+          "name": "input",
+          "title": "input",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "input.tsx"
+          ]
+        },
+        {
+          "name": "multi-step-loader",
+          "title": "multi-step-loader",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "multi-step-loader.tsx"
+          ]
+        },
+        {
+          "name": "aurora-background",
+          "title": "aurora-background",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "aurora-background.tsx"
+          ]
+        },
+        {
+          "name": "canvas-reveal-effect",
+          "title": "canvas-reveal-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "three",
+            "@react-three/fiber"
+          ],
+          "files": [
+            "canvas-reveal-effect.tsx"
+          ]
+        },
+        {
+          "name": "vortex",
+          "title": "vortex",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "simplex-noise",
+            "motion"
+          ],
+          "files": [
+            "vortex.tsx"
+          ]
+        },
+        {
+          "name": "wobble-card",
+          "title": "wobble-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "wobble-card.tsx"
+          ]
+        },
+        {
+          "name": "hero-highlight",
+          "title": "hero-highlight",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "mini-svg-data-uri",
+            "motion"
+          ],
+          "files": [
+            "hero-highlight.tsx"
+          ]
+        },
+        {
+          "name": "placeholders-and-vanish-input",
+          "title": "placeholders-and-vanish-input",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "placeholders-and-vanish-input.tsx"
+          ]
+        },
+        {
+          "name": "hover-border-gradient",
+          "title": "hover-border-gradient",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "hover-border-gradient.tsx"
+          ]
+        },
+        {
+          "name": "glare-card",
+          "title": "glare-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "glare-card.tsx"
+          ]
+        },
+        {
+          "name": "link-preview",
+          "title": "link-preview",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-hover-card",
+            "qss",
+            "motion"
+          ],
+          "files": [
+            "link-preview.tsx"
+          ]
+        },
+        {
+          "name": "globe",
+          "title": "globe",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "three",
+            "three-globe",
+            "@react-three/fiber@alpha",
+            "@react-three/drei"
+          ],
+          "files": [
+            "globe.tsx"
+          ]
+        },
+        {
+          "name": "animated-modal",
+          "title": "animated-modal",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-modal.tsx"
+          ]
+        },
+        {
+          "name": "shooting-stars",
+          "title": "shooting-stars",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "shooting-stars.tsx"
+          ]
+        },
+        {
+          "name": "flip-words",
+          "title": "flip-words",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "flip-words.tsx"
+          ]
+        },
+        {
+          "name": "stars-background",
+          "title": "stars-background",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "stars-background.tsx"
+          ]
+        },
+        {
+          "name": "cover",
+          "title": "cover",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "cover.tsx",
+            "sparkles.tsx"
+          ]
+        },
+        {
+          "name": "apple-cards-carousel",
+          "title": "apple-cards-carousel",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "apple-cards-carousel.tsx",
+            "use-outside-click.tsx"
+          ]
+        },
+        {
+          "name": "compare",
+          "title": "compare",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "compare.tsx"
+          ]
+        },
+        {
+          "name": "card-spotlight",
+          "title": "card-spotlight",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "card-spotlight.tsx",
+            "canvas-reveal-effect.tsx"
+          ]
+        },
+        {
+          "name": "file-upload",
+          "title": "file-upload",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "react-dropzone",
+            "motion"
+          ],
+          "files": [
+            "file-upload.tsx"
+          ]
+        },
+        {
+          "name": "floating-dock",
+          "title": "floating-dock",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "floating-dock.tsx"
+          ]
+        },
+        {
+          "name": "sidebar",
+          "title": "sidebar",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "sidebar.tsx"
+          ]
+        },
+        {
+          "name": "focus-cards",
+          "title": "focus-cards",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "focus-cards.tsx"
+          ]
+        },
+        {
+          "name": "background-beams-with-collision",
+          "title": "background-beams-with-collision",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "background-beams-with-collision.tsx"
+          ]
+        },
+        {
+          "name": "timeline",
+          "title": "timeline",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "timeline.tsx"
+          ]
+        },
+        {
+          "name": "text-hover-effect",
+          "title": "text-hover-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-hover-effect.tsx"
+          ]
+        },
+        {
+          "name": "animated-testimonials",
+          "title": "animated-testimonials",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion"
+          ],
+          "files": [
+            "animated-testimonials.tsx"
+          ]
+        },
+        {
+          "name": "lens",
+          "title": "lens",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "lens.tsx"
+          ]
+        },
+        {
+          "name": "background-lines",
+          "title": "background-lines",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "background-lines.tsx"
+          ]
+        },
+        {
+          "name": "carousel",
+          "title": "carousel",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react"
+          ],
+          "files": [
+            "carousel.tsx"
+          ]
+        },
+        {
+          "name": "world-map",
+          "title": "world-map",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "dotted-map",
+            "motion"
+          ],
+          "files": [
+            "world-map.tsx"
+          ]
+        },
+        {
+          "name": "code-block",
+          "title": "code-block",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "react-syntax-highlighter"
+          ],
+          "files": [
+            "code-block.tsx"
+          ]
+        },
+        {
+          "name": "squiggly-text",
+          "title": "squiggly-text",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "squiggly-text.tsx"
+          ]
+        },
+        {
+          "name": "colourful-text",
+          "title": "colourful-text",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "colourful-text.tsx"
+          ]
+        },
+        {
+          "name": "notch",
+          "title": "notch",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "notch.tsx"
+          ]
+        },
+        {
+          "name": "3d-marquee",
+          "title": "3d-marquee",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "3d-marquee.tsx"
+          ]
+        },
+        {
+          "name": "spotlight-new",
+          "title": "spotlight-new",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "spotlight-new.tsx"
+          ]
+        },
+        {
+          "name": "glowing-effect",
+          "title": "glowing-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "glowing-effect.tsx"
+          ]
+        },
+        {
+          "name": "magnetic-button",
+          "title": "magnetic-button",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "magnetic-button.tsx"
+          ]
+        },
+        {
+          "name": "resizable-navbar",
+          "title": "resizable-navbar",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "resizable-navbar.tsx"
+          ]
+        },
+        {
+          "name": "container-text-flip",
+          "title": "container-text-flip",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "container-text-flip.tsx"
+          ]
+        },
+        {
+          "name": "draggable-card",
+          "title": "draggable-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "draggable-card.tsx"
+          ]
+        },
+        {
+          "name": "sticky-banner",
+          "title": "sticky-banner",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "sticky-banner.tsx"
+          ]
+        },
+        {
+          "name": "stateful-button",
+          "title": "stateful-button",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "stateful-button.tsx"
+          ]
+        },
+        {
+          "name": "pointer-highlight",
+          "title": "pointer-highlight",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "pointer-highlight.tsx"
+          ]
+        },
+        {
+          "name": "loader",
+          "title": "loader",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "loader.tsx"
+          ]
+        },
+        {
+          "name": "background-ripple-effect",
+          "title": "background-ripple-effect",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "background-ripple-effect.tsx"
+          ]
+        },
+        {
+          "name": "comet-card",
+          "title": "comet-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "comet-card.tsx"
+          ]
+        },
+        {
+          "name": "image-generation-loader",
+          "title": "image-generation-loader",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "image-generation-loader.tsx"
+          ]
+        },
+        {
+          "name": "layout-text-flip",
+          "title": "layout-text-flip",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "layout-text-flip.tsx"
+          ]
+        },
+        {
+          "name": "dotted-glow-background",
+          "title": "dotted-glow-background",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "dotted-glow-background.tsx"
+          ]
+        },
+        {
+          "name": "tooltip-card",
+          "title": "tooltip-card",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "tooltip-card.tsx"
+          ]
+        },
+        {
+          "name": "pixelated-canvas",
+          "title": "pixelated-canvas",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "pixelated-canvas.tsx"
+          ]
+        },
+        {
+          "name": "encrypted-text",
+          "title": "encrypted-text",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "encrypted-text.tsx"
+          ]
+        },
+        {
+          "name": "cloud-shader",
+          "title": "cloud-shader",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "cloud-shader.tsx"
+          ]
+        },
+        {
+          "name": "dither-shader",
+          "title": "dither-shader",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "dither-shader.tsx"
+          ]
+        },
+        {
+          "name": "noise-background",
+          "title": "noise-background",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "noise-background.tsx"
+          ]
+        },
+        {
+          "name": "webcam-pixel-grid",
+          "title": "webcam-pixel-grid",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "webcam-pixel-grid.tsx"
+          ]
+        },
+        {
+          "name": "images-badge",
+          "title": "images-badge",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "images-badge.tsx"
+          ]
+        },
+        {
+          "name": "keyboard",
+          "title": "keyboard",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tabler/icons-react",
+            "motion/react"
+          ],
+          "files": [
+            "keyboard.tsx"
+          ]
+        },
+        {
+          "name": "chromatic-image",
+          "title": "chromatic-image",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "chromatic-image.tsx"
+          ]
+        },
+        {
+          "name": "3d-globe",
+          "title": "3d-globe",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "three",
+            "@react-three/fiber",
+            "@react-three/drei"
+          ],
+          "files": [
+            "3d-globe.tsx"
+          ]
+        },
+        {
+          "name": "scales",
+          "title": "scales",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "scales.tsx"
+          ]
+        },
+        {
+          "name": "ascii-art",
+          "title": "ascii-art",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "ascii-art.tsx"
+          ]
+        },
+        {
+          "name": "terminal",
+          "title": "terminal",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "terminal.tsx"
+          ]
+        },
+        {
+          "name": "cards-demo-1",
+          "title": "cards-demo-1",
+          "description": "Background Overlay Card",
+          "type": "registry:block",
+          "dependencies": [
+            "react-icons"
+          ],
+          "files": [
+            "cards-demo-1.tsx"
+          ]
+        },
+        {
+          "name": "text-flipping-board",
+          "title": "text-flipping-board",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-flipping-board.tsx"
+          ]
+        },
+        {
+          "name": "liquid-glass",
+          "title": "liquid-glass",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "liquid-glass.tsx"
+          ]
+        },
+        {
+          "name": "background-cubes-grid",
+          "title": "background-cubes-grid",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [
+            "three",
+            "motion"
+          ],
+          "files": [
+            "background-cubes-grid.tsx"
+          ]
+        },
+        {
+          "name": "cards-demo-2",
+          "title": "cards-demo-2",
+          "description": "Content Card",
+          "type": "registry:block",
+          "dependencies": [],
+          "files": [
+            "cards-demo-2.tsx"
+          ]
+        },
+        {
+          "name": "cards-demo-3",
+          "title": "cards-demo-3",
+          "description": "Feature Block Animated Card",
+          "type": "registry:block",
+          "dependencies": [
+            "motion",
+            "react-icons"
+          ],
+          "files": [
+            "cards-demo-3.tsx"
+          ]
+        },
+        {
+          "name": "features-section-demo-1",
+          "title": "features-section-demo-1",
+          "description": "Simple with card gradient",
+          "type": "registry:block",
+          "dependencies": [],
+          "files": [
+            "features-section-demo-1.tsx"
+          ]
+        },
+        {
+          "name": "features-section-demo-3",
+          "title": "features-section-demo-3",
+          "description": "Bento Grid",
+          "type": "registry:block",
+          "dependencies": [
+            "@tabler/icons-react",
+            "cobe"
+          ],
+          "files": [
+            "features-section-demo-3.tsx"
+          ]
+        },
+        {
+          "name": "features-section-demo-2",
+          "title": "features-section-demo-2",
+          "description": "Simple with hover effects",
+          "type": "registry:block",
+          "dependencies": [
+            "@tabler/icons-react"
+          ],
+          "files": [
+            "features-section-demo-2.tsx"
+          ]
+        },
+        {
+          "name": "canvas-text",
+          "title": "canvas-text",
+          "description": "",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "canvas-text.tsx"
+          ]
+        },
+        {
+          "name": "background-lines",
+          "title": "background-lines",
+          "description": "Background Lines",
+          "type": "registry:block",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "background-lines.tsx"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motion-primitives",
+      "name": "Motion Primitives",
+      "count": 33,
+      "failed": 0,
+      "items": [
+        {
+          "name": "accordion",
+          "title": "Accordion",
+          "description": "A collapsible content component with smooth animations for showing and hiding content.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "accordion.tsx"
+          ]
+        },
+        {
+          "name": "infinite-slider",
+          "title": "Infinite Slider",
+          "description": "A slider component that loops infinitely through its content.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react-use-measure"
+          ],
+          "files": [
+            "infinite-slider.tsx"
+          ]
+        },
+        {
+          "name": "in-view",
+          "title": "In View",
+          "description": "A component that triggers animations when elements enter the viewport.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "in-view.tsx"
+          ]
+        },
+        {
+          "name": "disclosure",
+          "title": "Disclosure",
+          "description": "A component that shows and hides content with animated transitions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "disclosure.tsx"
+          ]
+        },
+        {
+          "name": "carousel",
+          "title": "Carousel",
+          "description": "A component for cycling through elements with smooth transitions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "carousel.tsx"
+          ]
+        },
+        {
+          "name": "animated-number",
+          "title": "Animated Number",
+          "description": "A component that animates number changes with smooth transitions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-number.tsx"
+          ]
+        },
+        {
+          "name": "border-trail",
+          "title": "Border Trail",
+          "description": "An effect that creates animated border trails around elements on interaction.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "border-trail.tsx"
+          ]
+        },
+        {
+          "name": "dialog",
+          "title": "Dialog",
+          "description": "A modal dialog component with smooth entrance and exit animations.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "dialog.tsx",
+            "usePreventScroll.tsx"
+          ]
+        },
+        {
+          "name": "animated-background",
+          "title": "Animated Background",
+          "description": "A component that provides animated background effects for UI elements.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-background.tsx"
+          ]
+        },
+        {
+          "name": "cursor",
+          "title": "Cursor",
+          "description": "A custom cursor component with animated effects and interactions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "cursor.tsx"
+          ]
+        },
+        {
+          "name": "animated-group",
+          "title": "Animated Group",
+          "description": "A container component that applies coordinated animations to a group of child elements.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "animated-group.tsx"
+          ]
+        },
+        {
+          "name": "text-loop",
+          "title": "Text Loop",
+          "description": "A component that cycles through different text phrases with animations.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-loop.tsx"
+          ]
+        },
+        {
+          "name": "transition-panel",
+          "title": "Transition Panel",
+          "description": "A panel component with smooth transitions between different states.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "transition-panel.tsx"
+          ]
+        },
+        {
+          "name": "text-effect",
+          "title": "Text Effect",
+          "description": "A component that applies animated effects to text content.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-effect.tsx"
+          ]
+        },
+        {
+          "name": "text-morph",
+          "title": "Text Morph",
+          "description": "A component that morphs between different text strings with smooth transitions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-morph.tsx"
+          ]
+        },
+        {
+          "name": "text-scramble",
+          "title": "Text Scramble",
+          "description": "A component that creates a scrambling text effect during transitions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-scramble.tsx"
+          ]
+        },
+        {
+          "name": "text-shimmer-wave",
+          "title": "Text Shimmer Wave",
+          "description": "A component that creates a wave-like shimmer effect on text.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-shimmer-wave.tsx"
+          ]
+        },
+        {
+          "name": "text-shimmer",
+          "title": "Text Shimmer",
+          "description": "A component that applies a shimmering effect to text.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-shimmer.tsx"
+          ]
+        },
+        {
+          "name": "text-roll",
+          "title": "Text Roll",
+          "description": "A component that animates text with a rolling effect.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "text-roll.tsx"
+          ]
+        },
+        {
+          "name": "magnetic",
+          "title": "Magnetic",
+          "description": "A component that creates a magnetic attraction effect on hover.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "magnetic.tsx"
+          ]
+        },
+        {
+          "name": "morphing-dialog",
+          "title": "Morphing Dialog",
+          "description": "A dialog that morphs from its trigger element with smooth transitions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "morphing-dialog.tsx",
+            "useClickOutside.tsx"
+          ]
+        },
+        {
+          "name": "morphing-popover",
+          "title": "Morphing Popover",
+          "description": "A popover component that morphs from its trigger with fluid animations.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "morphing-popover.tsx",
+            "useClickOutside.tsx"
+          ]
+        },
+        {
+          "name": "dock",
+          "title": "Dock",
+          "description": "A macOS-style dock component with scaling and movement effects.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "dock.tsx"
+          ]
+        },
+        {
+          "name": "glow-effect",
+          "title": "Glow Effect",
+          "description": "A component that creates a glowing effect on elements based on cursor movement.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "glow-effect.tsx"
+          ]
+        },
+        {
+          "name": "image-comparison",
+          "title": "Image Comparison",
+          "description": "A component for comparing two images with an interactive slider.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "image-comparison.tsx"
+          ]
+        },
+        {
+          "name": "toolbar-expandable",
+          "title": "Toolbar Expandable",
+          "description": "An expandable toolbar that reveals additional options with animations.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react-use-measure"
+          ],
+          "files": [
+            "toolbar-expandable.tsx",
+            "useClickOutside.tsx"
+          ]
+        },
+        {
+          "name": "toolbar-dynamic",
+          "title": "Toolbar Dynamic",
+          "description": "A toolbar component with dynamic appearance based on user interaction.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "toolbar-dynamic.tsx",
+            "useClickOutside.tsx"
+          ]
+        },
+        {
+          "name": "progressive-blur",
+          "title": "Progressive Blur",
+          "description": "A component that applies progressive blur effects to elements.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "progressive-blur.tsx"
+          ]
+        },
+        {
+          "name": "scroll-progress",
+          "title": "Scroll Progress",
+          "description": "A component that visualizes scroll progress with animated indicators.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "scroll-progress.tsx"
+          ]
+        },
+        {
+          "name": "sliding-number",
+          "title": "Sliding Number",
+          "description": "A component that transitions between numbers with a sliding animation.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react-use-measure"
+          ],
+          "files": [
+            "sliding-number.tsx"
+          ]
+        },
+        {
+          "name": "spinning-text",
+          "title": "Spinning Text",
+          "description": "A component that animates text with a spinning rotation effect.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "spinning-text.tsx"
+          ]
+        },
+        {
+          "name": "spotlight",
+          "title": "Spotlight",
+          "description": "A component that creates a spotlight effect following cursor movement.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "spotlight.tsx"
+          ]
+        },
+        {
+          "name": "tilt",
+          "title": "Tilt",
+          "description": "A component that applies 3D tilt effects to elements based on cursor position.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "tilt.tsx"
+          ]
+        }
+      ]
+    }
+  ]
+}
