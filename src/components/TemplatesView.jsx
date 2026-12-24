@@ -40,6 +40,11 @@ import ModelSwitcherPill from '../templates/ModelSwitcherPill.jsx';
 import ThinkingIndicator from '../templates/ThinkingIndicator.jsx';
 import CitationChips from '../templates/CitationChips.jsx';
 import PromptComposer from '../templates/PromptComposer.jsx';
+import BorderBeamCard from '../templates/BorderBeamCard.jsx';
+import RetroGridBg from '../templates/RetroGridBg.jsx';
+import AuroraTextEffect from '../templates/AuroraTextEffect.jsx';
+import AnimatedBeamFlow from '../templates/AnimatedBeamFlow.jsx';
+import GlobeDotCanvas from '../templates/GlobeDotCanvas.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -92,6 +97,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ThinkingIndicator', group: 'AI & Agents', desc: 'Animated multi-stage agent reasoning timeline with replay.', Component: ThinkingIndicator, compact: true },
   { name: 'CitationChips', group: 'AI & Agents', desc: 'Prose with interactive inline citation badges and source preview card.', Component: CitationChips, compact: true },
   { name: 'PromptComposer', group: 'AI & Agents', desc: 'Multi-line prompt composer with attachment chips and mode switcher.', Component: PromptComposer, compact: true },
+  { name: 'BorderBeamCard', group: 'Live FX', desc: 'Pure CSS rotating conic-gradient border beam card.', Component: BorderBeamCard, compact: true },
+  { name: 'RetroGridBg', group: 'Live FX', desc: 'Animated 3D perspective scrolling retro grid background with speed toggle.', Component: RetroGridBg, compact: true },
+  { name: 'AuroraTextEffect', group: 'Live FX', desc: 'Multi-stop flowing spectral aurora gradient headline.', Component: AuroraTextEffect, compact: true },
+  { name: 'AnimatedBeamFlow', group: 'Live FX', desc: 'Curved SVG animated beam flow connecting UI/API/Core/Web/App nodes.', Component: AnimatedBeamFlow },
+  { name: 'GlobeDotCanvas', group: 'Live FX', desc: 'Rotating 3D dotted globe canvas with live arcing signal pulses between cities.', Component: GlobeDotCanvas, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -104,7 +114,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'E-Commerce', 'AI & Agents', 'Sections'];
+const GROUPS = ['All', 'Live FX', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'E-Commerce', 'AI & Agents', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy, onDownload, onViewCode }) {
   const [group, setGroup] = useState('All');

@@ -3227,3 +3227,208 @@
   align-items: center;
   gap: 10px;
 }
+
+
+/* Batch 9: Live FX Components (Original) */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.tpl-beam-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 2px;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 220deg, #38bdf8 295deg, #818cf8 340deg, transparent 360deg);
+  animation: tplBeamSpin 4s linear infinite;
+}
+
+@keyframes tplBeamSpin {
+  to { --beam-angle: 360deg; }
+}
+
+.tpl-beam-inner {
+  border-radius: 16px;
+  padding: 24px;
+  background: #0b1220;
+  color: var(--tpl-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.tpl-beam-inner h3 {
+  margin: 0 0 8px;
+}
+
+.tpl-beam-inner p {
+  margin: 0;
+  color: var(--tpl-muted);
+  font-size: 0.88rem;
+}
+
+.tpl-retro-stage {
+  position: relative;
+  height: 200px;
+  border-radius: 16px;
+  border: 1px solid var(--tpl-border);
+  background: #070b14;
+  overflow: hidden;
+  perspective: 320px;
+  display: grid;
+  place-items: center;
+}
+
+.tpl-retro-grid {
+  position: absolute;
+  inset: -40% -50% -10%;
+  transform: rotateX(62deg);
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.28) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: tplRetroMove 5s linear infinite;
+}
+
+.tpl-retro-stage.is-fast .tpl-retro-grid {
+  animation-duration: 1.8s;
+}
+
+@keyframes tplRetroMove {
+  from { background-position: 0 0; }
+  to { background-position: 0 44px; }
+}
+
+.tpl-retro-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #070b14 0%, rgba(7, 11, 20, 0.2) 55%, #070b14 100%);
+  pointer-events: none;
+}
+
+.tpl-retro-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 16px;
+  color: var(--tpl-text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.tpl-retro-content h3 { margin: 0 0 6px; }
+.tpl-retro-content p { margin: 0 0 12px; color: var(--tpl-muted); font-size: 0.86rem; }
+
+.tpl-aurora-stage {
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.14), #070b14 70%);
+  border: 1px solid var(--tpl-border);
+}
+
+.tpl-aurora-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399, #f472b6, #38bdf8);
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: osShimmer 5s linear infinite;
+}
+
+.tpl-beamflow-stage {
+  position: relative;
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.tpl-beamflow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tpl-bf-base {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.2);
+  stroke-width: 2;
+}
+
+.tpl-bf-pulse {
+  fill: none;
+  stroke: url(#tplBeamGrad);
+  stroke-width: 3;
+  stroke-dasharray: 48 160;
+  stroke-linecap: round;
+  animation: tplBeamFlow 2.6s linear infinite;
+}
+
+.tpl-bf-pulse.d2 { animation-delay: 0.6s; }
+.tpl-bf-pulse.d3 { animation-delay: 1.2s; }
+.tpl-bf-pulse.d4 { animation-delay: 1.8s; }
+
+@keyframes tplBeamFlow {
+  from { stroke-dashoffset: 208; }
+  to { stroke-dashoffset: 0; }
+}
+
+.tpl-bf-nodes {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.tpl-bf-col {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.tpl-bf-node {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--tpl-surface);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--tpl-text);
+}
+
+.tpl-bf-node.hub {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  border-color: var(--tpl-accent);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.24));
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.3);
+}
+
+.tpl-globe-stage {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.14), #070b14 70%);
+  border: 1px solid var(--tpl-border);
+  overflow: hidden;
+}
+
+.tpl-globe-canvas {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+}
