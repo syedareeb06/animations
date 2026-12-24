@@ -50,6 +50,11 @@ import AnimatedCounterStrip from '../templates/AnimatedCounterStrip.jsx';
 import ShimmerSkeletonCard from '../templates/ShimmerSkeletonCard.jsx';
 import MeteorsCard from '../templates/MeteorsCard.jsx';
 import DockMagnifyBar from '../templates/DockMagnifyBar.jsx';
+import TypewriterLoop from '../templates/TypewriterLoop.jsx';
+import ScrambleHoverText from '../templates/ScrambleHoverText.jsx';
+import PulseStatusPills from '../templates/PulseStatusPills.jsx';
+import WordRotateHero from '../templates/WordRotateHero.jsx';
+import ShimmerCtaButton from '../templates/ShimmerCtaButton.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -112,6 +117,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ShimmerSkeletonCard', group: 'Modern UI', desc: 'Toggleable diagonal shimmer skeleton transitioning into live profile card.', Component: ShimmerSkeletonCard, compact: true },
   { name: 'MeteorsCard', group: 'Live FX', desc: 'Dark cosmic card with glowing diagonal meteor shower streaks.', Component: MeteorsCard, compact: true },
   { name: 'DockMagnifyBar', group: 'Navigation', desc: 'Floating hover-lift action dock with live like/save toggles and counts.', Component: DockMagnifyBar, compact: true },
+  { name: 'TypewriterLoop', group: 'Live FX', desc: 'Smooth cycling typewriter headline with blinking caret.', Component: TypewriterLoop, compact: true },
+  { name: 'ScrambleHoverText', group: 'Live FX', desc: 'Interactive scramble decode text reveal on hover or click.', Component: ScrambleHoverText, compact: true },
+  { name: 'PulseStatusPills', group: 'Modern UI', desc: 'Live animated status indicator pills with ripple pulse.', Component: PulseStatusPills, compact: true },
+  { name: 'WordRotateHero', group: 'Live FX', desc: 'Vertical slot-machine word rotator inside a headline.', Component: WordRotateHero, compact: true },
+  { name: 'ShimmerCtaButton', group: 'Mouse & Motion', desc: 'Glossy sweep-shimmer CTA button with color variant toggle.', Component: ShimmerCtaButton, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
