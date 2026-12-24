@@ -65,6 +65,11 @@ import AccordionStepper from '../templates/AccordionStepper.jsx';
 import TestimonialCarousel from '../templates/TestimonialCarousel.jsx';
 import PricingCalculator from '../templates/PricingCalculator.jsx';
 import CountdownTimer from '../templates/CountdownTimer.jsx';
+import AudioPlayerMini from '../templates/AudioPlayerMini.jsx';
+import SocialFeedCard from '../templates/SocialFeedCard.jsx';
+import AvatarStackOverlap from '../templates/AvatarStackOverlap.jsx';
+import CookieConsentBanner from '../templates/CookieConsentBanner.jsx';
+import FeatureBadgeWall from '../templates/FeatureBadgeWall.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -142,6 +147,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'TestimonialCarousel', group: 'Marketing', desc: 'Auto-advancing customer quote carousel with dot controls.', Component: TestimonialCarousel, compact: true },
   { name: 'PricingCalculator', group: 'Marketing', desc: 'Usage-based pricing estimator with seats and storage sliders.', Component: PricingCalculator, compact: true },
   { name: 'CountdownTimer', group: 'Marketing', desc: 'Live animated launch countdown timer with reset button.', Component: CountdownTimer, compact: true },
+  { name: 'AudioPlayerMini', group: 'Modern UI', desc: 'Mini audio player with spinning disc, seek bar, track switcher, and play/pause.', Component: AudioPlayerMini, compact: true },
+  { name: 'SocialFeedCard', group: 'Modern UI', desc: 'Interactive social post with like, save, share toast, and inline reply box.', Component: SocialFeedCard, compact: true },
+  { name: 'AvatarStackOverlap', group: 'Marketing', desc: 'Overlapping avatar stack with hover lift tooltips and +12 pill.', Component: AvatarStackOverlap, compact: true },
+  { name: 'CookieConsentBanner', group: 'App & Forms', desc: 'Frosted-glass cookie consent bar with accept/decline/reset states.', Component: CookieConsentBanner },
+  { name: 'FeatureBadgeWall', group: 'Marketing', desc: 'Interactive capability pill wall with hover glow and active selection.', Component: FeatureBadgeWall, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
