@@ -133,6 +133,12 @@ export default function App() {
     });
   }, [section, query]);
 
+  const filteredSounds = useMemo(() => {
+    if (section !== 'Sounds') return [];
+    const q = query.trim().toLowerCase();
+    return ALL_SOUNDS.filter(item => !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q));
+  }, [section, query]);
+
   const isBgSection = section === 'Backgrounds';
   const pageSize = PAGE_SIZES[section] || 12;
   const activeTotal = section === 'Sounds' ? filteredSounds.length : filteredComponents.length;
@@ -146,12 +152,6 @@ export default function App() {
     const start = (bgPage - 1) * pageSize;
     return filteredSounds.slice(start, start + pageSize);
   }, [filteredSounds, bgPage, pageSize]);
-
-  const filteredSounds = useMemo(() => {
-    if (section !== 'Sounds') return [];
-    const q = query.trim().toLowerCase();
-    return ALL_SOUNDS.filter(item => !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q));
-  }, [section, query]);
 
   const activeMeta = SECTIONS.find(s => s.key === section);
 
