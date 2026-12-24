@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from 'react';
+import ErrorBoundary from './ErrorBoundary.jsx';
+import { getPreviewProps } from '../utils/previewProps.jsx';
+
+const modules = import.meta.glob('./reactbits/*.jsx');
+
+// Components that take over the entire page cursor / viewport or require a 3D .glb file
+const GLOBAL_OVERLAY_ONLY = new Set([
+  'TargetCursor',
+  'BlobCursor',
+  'Crosshair',
+  'SplashCursor',
+  'GhostCursor',
+  'GlowCursor',
+  'SwarmCursor',
+  'ModelViewer',
+  'Lanyard',
+  'BubbleMenu',
+  'StaggeredMenu'
+]);
+
+export default function LiveCard({ item, isBackground, selected, onToggleSelect, onExpand, onCopy }) {
+  const hostRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [Comp, setComp] = useState(null);
+  const [err, setErr] = useState('');
+  const isOverlayOnly = GLOBAL_OVERLAY_ONLY.has(item.name);
+
+  useEffect(() => {
+    if (isOverlayOnly) return;
+    const el = hostRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+        } else if (isBackground) {
+          // Keep WebGL context count safely below browser limit
+          setInView(false);
+        }
+      },
+      { rootMargin: isBackground ? '80px' : '220px', threshold: 0.01 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isBackground, isOverlayOnly]);
+
+  useEffect(() => {
+    if (!inView || isOverlayOnly || Comp || err) return;
+    let active = true;
+    const loader = modules[`./reactbits/${item.name}.jsx`];
+    if (!loader) {
+      setErr('File not found');
+      return;
+    }
+    loader()
+      .then(mod => {
+        if (!active) return;
+        const resolved = mod.default || Object.values(mod)[0];
+        if (!resolved) setErr('No default export');
+        else setComp(() => resolved);
+      })
+      .catch(e => {
+        if (active) setErr(e?.message || 'Load failed');
+      });
+    return () => {
+      active = false;
+    };
+  }, [inView, isOverlayOnly, item.name, Comp, err]);
+
+  const props = getPreviewProps(item.name);
+
+  return (
+    <article className={`item-card live-item-card ${selected ? 'is-selected' : ''}`}>
+      <div
+        ref={hostRef}
+        className={`live-stage ${isBackground ? 'live-stage-bg' : ''}`}
+      >
+        {isOverlayOnly ? (
+          <div className="live-overlay-note">
+            <span className="overlay-pill">Interactive Overlay / 3D</span>
+            <p>Full-viewport effect — click <strong>Expand</strong> to test it live safely.</p>
+            <button type="button" className="btn-primary" onClick={() => onExpand(item)}>
+              Test Live Fullscreen
+            </button>
+          </div>
+        ) : err ? (
+          <div className="preview-fallback">
+            <p>{err}</p>
+          </div>
+        ) : !inView || !Comp ? (
+          <div className="live-placeholder">
+            <span>{item.name}</span>
+          </div>
+        ) : (
+          <ErrorBoundary key={item.name}>
+            <div className={`live-mount ${isBackground ? 'live-mount-bg' : ''}`}>
+              <Comp {...props} />
+            </div>
+          </ErrorBoundary>
+        )}
+
+        <button
+          type="button"
+          className="expand-btn"
+          title={`Expand ${item.name}`}
+          aria-label={`Expand ${item.name}`}
+          onClick={() => onExpand(item)}
+        >
+          ⤢
+        </button>
+      </div>
+
+      <div className="live-card-body">
+        <div className="card-head">
+          <h3>{item.name}</h3>
+          <span className="cat-badge">{item.category.split(' ')[0]}</span>
+        </div>
+        <p className="card-desc">{item.description || 'Interactive React Bits component.'}</p>
+        <div className="dep-row">
+          {(item.dependencies || []).length === 0 ? (
+            <span className="dep-chip zero">0 deps</span>
+          ) : (
+            item.dependencies.map(d => (
+              <span key={d} className="dep-chip">
+                {d.split('@').slice(0, d.startsWith('@') ? 2 : 1).join('@')}
+              </span>
+            ))
+          )}
+        </div>
+        <div className="card-actions">
+          <button
+            type="button"
+            className={`${selected ? 'btn-selected' : 'btn-primary'} flex-1`}
+            onClick={() => onToggleSelect(item.name)}
+          >
+            {selected ? '✓ Selected' : '+ Select'}
+          </button>
+          <button type="button" className="btn-ghost" onClick={() => onCopy(item.name)}>
+            Copy
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}

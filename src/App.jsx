@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import catalog from './data/catalog.json';
+import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
 
@@ -31,7 +32,16 @@ const ALL_SOUNDS = catalog.extra
     fileName: (s.files || [])[0] || ''
   }));
 
-const CATEGORIES = ['All', 'Text Animations', 'Backgrounds', 'Animations', 'Micro Interactions', 'UI Components', 'Sounds'];
+const SECTIONS = [
+  { key: 'Text Animations', label: 'Text Animations', desc: 'Kinetic typography, reveal effects, shimmers, and counters.' },
+  { key: 'Animations', label: 'Animations', desc: 'Interactive motion effects, trails, transitions, and 3D accents.' },
+  { key: 'Micro Interactions', label: 'Micro Interactions', desc: 'Tactile dials, gauges, toggles, buttons, and feedback chips.' },
+  { key: 'UI Components', label: 'UI Components', desc: 'Carousels, galleries, cards, navigation bars, and inputs.' },
+  { key: 'Backgrounds', label: 'Backgrounds & Shaders', desc: 'Live animated WebGL and canvas backdrops (paged to keep 60fps).' },
+  { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' }
+];
+
+const BG_PAGE_SIZE = 9;
 
 function loadSaved(key, fallback) {
   try {
@@ -43,8 +53,9 @@ function loadSaved(key, fallback) {
 }
 
 export default function App() {
-  const [category, setCategory] = useState('All');
+  const [section, setSection] = useState('Text Animations');
   const [query, setQuery] = useState('');
+  const [bgPage, setBgPage] = useState(1);
   const [selected, setSelected] = useState(() => loadSaved('rb_selected', []));
   const [previewItem, setPreviewItem] = useState(null);
   const [basketOpen, setBasketOpen] = useState(false);
@@ -54,6 +65,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('rb_selected', JSON.stringify(selected));
   }, [selected]);
+
+  useEffect(() => {
+    setBgPage(1);
+  }, [section, query]);
 
   const notify = msg => {
     setToast(msg);
@@ -73,46 +88,59 @@ export default function App() {
       await navigator.clipboard.writeText(text);
       notify(label);
     } catch {
-      notify('Could not copy automatically — select text manually.');
+      notify('Could not copy automatically — copy manually from the box.');
     }
   };
 
   const handlePlaySound = async item => {
-    const key = `./sounds/${item.fileName}`;
-    const loader = soundModules[key];
-    if (!loader) {
-      notify(`Sound file missing for ${item.name}`);
-      return;
-    }
+    const loader = soundModules[`./sounds/${item.fileName}`];
+    if (!loader) return notify(`Sound file missing for ${item.name}`);
     setPlaying(item.name);
     try {
       const mod = await loader();
-      const recipe = mod.default || mod;
-      await playSound(recipe);
+      await playSound(mod.default || mod);
     } catch (err) {
-      notify(`Could not play ${item.name}: ${err?.message || 'audio blocked'}`);
+      notify(`Could not play ${item.name}`);
     } finally {
       window.setTimeout(() => setPlaying(prev => (prev === item.name ? '' : prev)), 350);
     }
   };
 
+  const sectionCounts = useMemo(() => {
+    const counts = { Sounds: ALL_SOUNDS.length };
+    SECTIONS.forEach(s => {
+      if (s.key !== 'Sounds') {
+        counts[s.key] = ALL_COMPONENTS.filter(c => c.category === s.key).length;
+      }
+    });
+    return counts;
+  }, []);
+
   const filteredComponents = useMemo(() => {
-    if (category === 'Sounds') return [];
+    if (section === 'Sounds') return [];
     const q = query.trim().toLowerCase();
     return ALL_COMPONENTS.filter(item => {
-      const matchCat = category === 'All' || item.category === category;
+      const matchCat = item.category === section;
       const matchQ = !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q);
       return matchCat && matchQ;
     });
-  }, [category, query]);
+  }, [section, query]);
+
+  const isBgSection = section === 'Backgrounds';
+  const totalBgPages = Math.max(1, Math.ceil(filteredComponents.length / BG_PAGE_SIZE));
+  const visibleComponents = useMemo(() => {
+    if (!isBgSection) return filteredComponents;
+    const start = (bgPage - 1) * BG_PAGE_SIZE;
+    return filteredComponents.slice(start, start + BG_PAGE_SIZE);
+  }, [filteredComponents, isBgSection, bgPage]);
 
   const filteredSounds = useMemo(() => {
-    if (category !== 'Sounds') return [];
+    if (section !== 'Sounds') return [];
     const q = query.trim().toLowerCase();
-    return ALL_SOUNDS.filter(item => {
-      return !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q);
-    });
-  }, [category, query]);
+    return ALL_SOUNDS.filter(item => !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q));
+  }, [section, query]);
+
+  const activeMeta = SECTIONS.find(s => s.key === section);
 
   const selectedDeps = useMemo(() => {
     const set = new Set();
@@ -141,23 +169,39 @@ export default function App() {
         <div className="container">
           <div className="hero-top">
             <div>
-              <h1>React Bits Selector Hub</h1>
+              <h1>React Bits Live Gallery &amp; Selector</h1>
               <p>
-                Browse, preview live, listen to UI sounds, and select the exact animations you want for any future website — then copy your selection list in one click.
+                Every section runs live automatically as you scroll — with real example text, images, and UI elements. Select the exact animations &amp; sounds you want and copy your list in one click.
               </p>
             </div>
             <div className="hero-stats">
-              <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Components</div>
+              <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Live Components</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
             </div>
           </div>
 
+          <nav className="section-tabs" aria-label="Animation categories">
+            {SECTIONS.map(sec => (
+              <button
+                key={sec.key}
+                type="button"
+                className={`cat-pill ${section === sec.key ? 'active' : ''}`}
+                onClick={() => {
+                  setSection(sec.key);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                {sec.label} <span className="pill-count">{sectionCounts[sec.key]}</span>
+              </button>
+            ))}
+          </nav>
+
           <div className="controls">
             <input
               type="search"
               className="search-box"
-              placeholder={category === 'Sounds' ? 'Search 200 UI sounds...' : 'Search 241 animations & components by name or description...'}
+              placeholder={`Search in ${activeMeta?.label}…`}
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
@@ -165,98 +209,79 @@ export default function App() {
               View Selection ({selected.length})
             </button>
           </div>
-
-          <div className="pill-row">
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                type="button"
-                className={`cat-pill ${category === cat ? 'active' : ''}`}
-                onClick={() => setCategory(cat)}
-              >
-                {cat === 'Sounds' ? `Sounds (${ALL_SOUNDS.length})` : cat}
-              </button>
-            ))}
-          </div>
         </div>
       </header>
 
       <main className="container grid-section">
-        {category !== 'Sounds' ? (
+        <div className="section-banner">
+          <div>
+            <h2>{activeMeta?.label}</h2>
+            <p>{activeMeta?.desc}</p>
+          </div>
+          {isBgSection && totalBgPages > 1 && (
+            <div className="pager">
+              <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => setBgPage(p => Math.max(1, p - 1))}>
+                ← Prev
+              </button>
+              <span>Page {bgPage} / {totalBgPages}</span>
+              <button type="button" className="btn-ghost" disabled={bgPage === totalBgPages} onClick={() => setBgPage(p => Math.min(totalBgPages, p + 1))}>
+                Next →
+              </button>
+            </div>
+          )}
+        </div>
+
+        {section !== 'Sounds' ? (
           <>
-            <div className="result-meta">
-              <span>Showing <strong>{filteredComponents.length}</strong> components</span>
-              <span className="muted">Previews load one at a time for smooth 60fps &amp; zero WebGL crashes.</span>
+            <div className={`live-grid ${isBgSection ? 'live-grid-bg' : ''}`}>
+              {visibleComponents.map(item => (
+                <LiveCard
+                  key={item.name}
+                  item={item}
+                  isBackground={isBgSection}
+                  selected={selected.includes(item.name)}
+                  onToggleSelect={toggleSelect}
+                  onExpand={setPreviewItem}
+                  onCopy={name => copyText(name, `Copied "${name}"`)}
+                />
+              ))}
             </div>
-            <div className="card-grid">
-              {filteredComponents.map(item => {
-                const isSel = selected.includes(item.name);
-                return (
-                  <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
-                    <div className="card-head">
-                      <h3>{item.name}</h3>
-                      <span className="cat-badge">{item.category.split(' ')[0]}</span>
-                    </div>
-                    <p className="card-desc">{item.description || 'Interactive React Bits component.'}</p>
-                    <div className="dep-row">
-                      {(item.dependencies || []).length === 0 ? (
-                        <span className="dep-chip zero">0 deps</span>
-                      ) : (
-                        item.dependencies.map(d => (
-                          <span key={d} className="dep-chip">{d.split('@').slice(0, d.startsWith('@') ? 2 : 1).join('@')}</span>
-                        ))
-                      )}
-                    </div>
-                    <div className="card-actions">
-                      <button type="button" className="btn-primary flex-1" onClick={() => setPreviewItem(item)}>
-                        Preview Live
-                      </button>
-                      <button
-                        type="button"
-                        className={isSel ? 'btn-selected' : 'btn-ghost'}
-                        onClick={() => toggleSelect(item.name)}
-                      >
-                        {isSel ? '✓ Selected' : '+ Select'}
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+
+            {isBgSection && totalBgPages > 1 && (
+              <div className="pager pager-bottom">
+                <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  ← Prev Page
+                </button>
+                <span>Page {bgPage} of {totalBgPages} ({filteredComponents.length} live shaders)</span>
+                <button type="button" className="btn-ghost" disabled={bgPage === totalBgPages} onClick={() => { setBgPage(p => Math.min(totalBgPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  Next Page →
+                </button>
+              </div>
+            )}
           </>
         ) : (
-          <>
-            <div className="result-meta">
-              <span>Showing <strong>{filteredSounds.length}</strong> UI sound effects</span>
-              <span className="muted">Click Play to audition any synthesized sound live.</span>
-            </div>
-            <div className="sound-grid">
-              {filteredSounds.map(item => {
-                const isSel = selected.includes(item.name);
-                return (
-                  <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
-                    <div className="card-head">
-                      <h3>{item.name.replace(/^Sound/, '')}</h3>
-                      <span className="cat-badge">Sound</span>
-                    </div>
-                    <p className="card-desc">{item.description || item.fileName}</p>
-                    <div className="card-actions">
-                      <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
-                        {playing === item.name ? 'Playing…' : '▶ Play'}
-                      </button>
-                      <button
-                        type="button"
-                        className={isSel ? 'btn-selected' : 'btn-ghost'}
-                        onClick={() => toggleSelect(item.name)}
-                      >
-                        {isSel ? '✓' : '+'}
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </>
+          <div className="sound-grid">
+            {filteredSounds.map(item => {
+              const isSel = selected.includes(item.name);
+              return (
+                <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
+                  <div className="card-head">
+                    <h3>{item.name.replace(/^Sound/, '')}</h3>
+                    <span className="cat-badge">Sound</span>
+                  </div>
+                  <p className="card-desc">{item.description || item.fileName}</p>
+                  <div className="card-actions">
+                    <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
+                      {playing === item.name ? 'Playing…' : '▶ Play'}
+                    </button>
+                    <button type="button" className={isSel ? 'btn-selected' : 'btn-ghost'} onClick={() => toggleSelect(item.name)}>
+                      {isSel ? '✓' : '+'}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         )}
       </main>
 
@@ -285,13 +310,13 @@ export default function App() {
             <header className="modal-header">
               <div>
                 <h2>Your Selected Items ({selected.length})</h2>
-                <p>Copy and paste this directly into chat whenever you want these added to a website.</p>
+                <p>Paste this into chat whenever you want these added to a website.</p>
               </div>
               <button type="button" className="btn-close" aria-label="Close" onClick={() => setBasketOpen(false)}>×</button>
             </header>
             <div style={{ padding: 22 }}>
               {selected.length === 0 ? (
-                <p className="muted">No items selected yet. Click &ldquo;+ Select&rdquo; on any component or sound.</p>
+                <p className="muted">No items selected yet.</p>
               ) : (
                 <>
                   <textarea className="basket-textarea" readOnly value={promptText} />
@@ -300,22 +325,11 @@ export default function App() {
                       Copy Prompt List
                     </button>
                     {selectedDeps.length > 0 && (
-                      <button
-                        type="button"
-                        className="btn-ghost"
-                        onClick={() => copyText(`npm install ${selectedDeps.join(' ')}`, 'npm install command copied!')}
-                      >
+                      <button type="button" className="btn-ghost" onClick={() => copyText(`npm install ${selectedDeps.join(' ')}`, 'npm install copied!')}>
                         Copy npm install
                       </button>
                     )}
-                    <button
-                      type="button"
-                      className="btn-danger"
-                      onClick={() => {
-                        setSelected([]);
-                        notify('Selection cleared');
-                      }}
-                    >
+                    <button type="button" className="btn-danger" onClick={() => { setSelected([]); notify('Selection cleared'); }}>
                       Clear All
                     </button>
                   </div>
