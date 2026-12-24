@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 const PAGE_SIZE = 30;
 
-export default function OpenSourceView({ data, loading, error, selected, onToggleSelect, onCopy, onDownload }) {
+export default function OpenSourceView({ data, loading, error, selected, onToggleSelect, onCopy, onDownload, onViewCode }) {
   const [sourceFilter, setSourceFilter] = useState('all');
   const [page, setPage] = useState(1);
 
@@ -127,6 +127,27 @@ export default function OpenSourceView({ data, loading, error, selected, onToggl
                     onClick={() => onCopy(`${item.localPath}${item.files?.[0] || item.name}`, 'Copied local path!')}
                   >
                     Copy Path
+                  </button>
+                )}
+                {onViewCode && (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() =>
+                      onViewCode({
+                        kind: 'opensource',
+                        name: item.name,
+                        title: item.title,
+                        sourceId: item.sourceId,
+                        sourceName: item.sourceName,
+                        files: item.files,
+                        dependencies: item.dependencies,
+                        cliUrl: item.cliUrl,
+                        remoteOnly: Boolean(item.remoteOnly)
+                      })
+                    }
+                  >
+                    View Code
                   </button>
                 )}
                 <button

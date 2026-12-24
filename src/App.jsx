@@ -3,6 +3,7 @@ import catalog from './data/catalog.json';
 import officialCategories from './data/officialCategories.json';
 import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
+import CodeViewerModal from './components/CodeViewerModal.jsx';
 import GetStartedView from './components/GetStartedView.jsx';
 import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
 import OpenSourceView from './components/OpenSourceView.jsx';
@@ -68,6 +69,7 @@ export default function App() {
   const [bgPage, setBgPage] = useState(1);
   const [selected, setSelected] = useState(() => loadSaved('rb_selected', []));
   const [previewItem, setPreviewItem] = useState(null);
+  const [codeModalItem, setCodeModalItem] = useState(null);
   const [basketOpen, setBasketOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [playing, setPlaying] = useState('');
@@ -116,7 +118,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = e => {
-      if (e.key === '/' && !previewItem && !basketOpen) {
+      if (e.key === '/' && !previewItem && !codeModalItem && !basketOpen) {
         const tag = (e.target?.tagName || '').toLowerCase();
         if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
           e.preventDefault();
@@ -126,7 +128,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [previewItem, basketOpen]);
+  }, [previewItem, codeModalItem, basketOpen]);
 
   const notify = msg => {
     setToast(msg);
@@ -494,6 +496,9 @@ export default function App() {
                             <button type="button" className="btn-ghost" onClick={() => { setSection('Templates'); setQuery(''); }}>
                               Open Live
                             </button>
+                            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'template', name: item.name, dependencies: [] })}>
+                              View Code
+                            </button>
                             <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(item.name)}>
                               {isSel ? '✓ Selected' : '+ Select'}
                             </button>
@@ -532,6 +537,9 @@ export default function App() {
                             </button>
                             <button type="button" className="btn-ghost" onClick={() => copyText(`${item.localPath}${item.files?.[0] || item.name}`, 'Copied local path!')}>
                               Copy Path
+                            </button>
+                            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'opensource', name: item.name, title: item.title, sourceId: item.sourceId, sourceName: item.sourceName, files: item.files, dependencies: item.dependencies, cliUrl: item.cliUrl, remoteOnly: Boolean(item.remoteOnly) })}>
+                              View Code
                             </button>
                             <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(selKey)}>
                               {isSel ? '✓ Selected' : '+ Select'}
@@ -598,6 +606,7 @@ export default function App() {
             onToggleSelect={toggleSelect}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
             onDownload={handleDownloadOne}
+            onViewCode={setCodeModalItem}
           />
         ) : section === 'Open-Source' ? (
           <OpenSourceView
@@ -608,6 +617,7 @@ export default function App() {
             onToggleSelect={toggleSelect}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
             onDownload={handleDownloadOne}
+            onViewCode={setCodeModalItem}
           />
         ) : section === 'Get Started' ? (
           <GetStartedView
@@ -716,6 +726,21 @@ export default function App() {
           onClose={() => setPreviewItem(null)}
           onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
           onDownload={handleDownloadOne}
+        />
+      )}
+
+      {codeModalItem && (
+        <CodeViewerModal
+          record={codeModalItem}
+          selected={selected.includes(
+            codeModalItem.kind === 'opensource'
+              ? `${codeModalItem.sourceId}:${codeModalItem.name}`
+              : codeModalItem.name
+          )}
+          onToggleSelect={toggleSelect}
+          onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
+          onDownload={handleDownloadOne}
+          onClose={() => setCodeModalItem(null)}
         />
       )}
 

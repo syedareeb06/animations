@@ -96,7 +96,7 @@ export const TEMPLATE_ITEMS = [
 
 const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'E-Commerce', 'Sections'];
 
-export default function TemplatesView({ selected, onToggleSelect, onCopy, onDownload }) {
+export default function TemplatesView({ selected, onToggleSelect, onCopy, onDownload, onViewCode }) {
   const [group, setGroup] = useState('All');
 
   const items = useMemo(
@@ -148,6 +148,15 @@ export default function TemplatesView({ selected, onToggleSelect, onCopy, onDown
                 <button type="button" className="btn-ghost" onClick={() => onCopy(`import ${name} from './templates/${name}.jsx';`, `Copied import for ${name}!`)}>
                   Copy Import
                 </button>
+                {onViewCode && (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => onViewCode({ kind: 'template', name, dependencies: [] })}
+                  >
+                    View Code
+                  </button>
+                )}
                 <button
                   type="button"
                   className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'}
