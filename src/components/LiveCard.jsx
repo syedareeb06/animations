@@ -16,7 +16,6 @@ const GLOBAL_OVERLAY_ONLY = new Set([
   'SwarmCursor',
   'ModelViewer',
   'Lanyard',
-  'BubbleMenu',
   'StaggeredMenu'
 ]);
 
@@ -41,7 +40,20 @@ const FULL_BLEED_SET = new Set([
   'CursorGrid',
   'LiquidDrag',
   'GradualBlur',
-  'MagicBento'
+  'MagicBento',
+  'FlexCarousel',
+  'CircularCarousel',
+  'CircularGallery',
+  'DomeGallery',
+  'InfiniteMenu',
+  'InfiniteSpiral',
+  'BubbleMenu',
+  'ScrollStack',
+  'MorphSlider',
+  'DriftWall',
+  'DepthCarousel',
+  'AccordionGallery',
+  'ChromaGrid'
 ]);
 
 export default function LiveCard({ item, isBackground, selected, onToggleSelect, onExpand, onCopy }) {

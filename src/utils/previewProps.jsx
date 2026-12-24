@@ -4,6 +4,7 @@ import sample3 from '../assets/sample-3.jpeg';
 import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
+import { ScrollStackItem } from '../components/reactbits/ScrollStack.jsx';
 
 export const SAMPLE_IMAGES = [sample1, sample2, sample3, sample4, sample5, sample6];
 
@@ -225,7 +226,7 @@ export function getPreviewProps(name, full = false) {
     case 'CircularCarousel':
       return { items: GALLERY_ITEMS, cardWidth: full ? 190 : 120, aspectRatio: 1, autoplay: 'drift', fadeColor: '#050912', captions: full };
     case 'FlexCarousel':
-      return { items: GALLERY_ITEMS, cardHeight: 0.65, gap: 10, captions: full };
+      return { items: GALLERY_ITEMS, cardHeight: full ? 0.62 : 0.72, gap: 12, intro: 'none', captions: full };
     case 'AccordionGallery':
       return { items: GALLERY_ITEMS.slice(0, 5), height: full ? 340 : 210, gap: 6, radius: 10 };
     case 'DepthCarousel':
@@ -239,7 +240,47 @@ export function getPreviewProps(name, full = false) {
     case 'InfiniteMenu':
       return { items: GALLERY_ITEMS.map(g => ({ image: g.image, link: '#', title: g.title, description: g.subtitle })) };
     case 'InfiniteSpiral':
-      return { items: GALLERY_ITEMS.map(g => ({ image: g.image, title: g.title })), cardWidth: full ? 110 : 74, cardHeight: full ? 110 : 74, radius: full ? 160 : 110 };
+      return {
+        items: GALLERY_ITEMS.map((g, i) => ({
+          id: i + 1,
+          src: g.image,
+          image: g.image,
+          alt: g.title,
+          label: g.title
+        })),
+        cardWidth: full ? 115 : 78,
+        cardHeight: full ? 115 : 78,
+        radius: full ? 155 : 105,
+        verticalSpacing: full ? 56 : 42
+      };
+    case 'ScrollStack':
+      return {
+        useWindowScroll: false,
+        itemDistance: 40,
+        itemStackDistance: 18,
+        stackPosition: '15%',
+        children: GALLERY_ITEMS.slice(0, 3).map((g, i) => (
+          <ScrollStackItem
+            key={g.title}
+            style={{
+              background: i === 0 ? '#0c2d48' : i === 1 ? '#143d59' : '#1b3a4b',
+              border: '1px solid rgba(56,189,248,0.35)',
+              borderRadius: 16,
+              padding: 16,
+              color: '#f8fafc',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 14
+            }}
+          >
+            <img src={g.image} alt={g.title} style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover', flexShrink: 0 }} />
+            <div>
+              <strong style={{ display: 'block', fontSize: '1rem' }}>{g.title}</strong>
+              <span style={{ fontSize: '0.84rem', color: '#cbd5e1' }}>{g.description}</span>
+            </div>
+          </ScrollStackItem>
+        ))
+      };
     case 'MorphSlider':
       return { items: GALLERY_ITEMS.slice(0, 4).map(g => ({ image: g.image, title: g.title, subtitle: g.subtitle })) };
     case 'FlyingPosters':
@@ -335,9 +376,26 @@ export function getPreviewProps(name, full = false) {
     case 'PillNav':
       return { logo: sample3, items: NAV_ITEMS };
     case 'GooeyNav':
-    case 'BubbleMenu':
     case 'StaggeredMenu':
       return { items: NAV_ITEMS };
+    case 'BubbleMenu':
+      return {
+        logo: <strong style={{ color: '#050912', fontSize: 14 }}>RB</strong>,
+        useFixedPosition: false,
+        items: [
+          { label: 'home', href: '#home', ariaLabel: 'Home', rotation: -6, hoverStyles: { bgColor: '#0ea5e9', textColor: '#ffffff' } },
+          { label: 'work', href: '#work', ariaLabel: 'Work', rotation: 6, hoverStyles: { bgColor: '#8b5cf6', textColor: '#ffffff' } },
+          { label: 'gallery', href: '#gallery', ariaLabel: 'Gallery', rotation: -5, hoverStyles: { bgColor: '#10b981', textColor: '#ffffff' } },
+          { label: 'contact', href: '#contact', ariaLabel: 'Contact', rotation: 5, hoverStyles: { bgColor: '#f59e0b', textColor: '#ffffff' } }
+        ]
+      };
+    case 'WarmTooltip':
+      return {
+        content: 'Smooth spring-physics tooltip!',
+        shortcut: '⌘K',
+        side: 'top',
+        children: <button type="button" className="btn-primary">Hover for Tooltip</button>
+      };
     case 'FlowingMenu':
       return { items: MENU_ITEMS };
     case 'CardNav':
@@ -407,7 +465,7 @@ export function getPreviewProps(name, full = false) {
     case 'SlideCommit':
       return { label: 'Slide to confirm', doneLabel: 'Done!', width: full ? 280 : 240, height: 44, trackColor: '#0f172a', handleColor: '#38bdf8' };
     case 'SwipeToast':
-      return { title: 'Saved!', description: 'Added to your list', open: true, width: 260, background: '#0f172a', color: '#f1f5f9' };
+      return { title: 'Saved!', description: 'Swipe right or down to dismiss', open: true, duration: 0, width: 260, background: '#0f172a', color: '#f1f5f9' };
     case 'ThoughtLine':
       return { label: 'Processing...', doneLabel: 'Ready', steps: ['Analyze', 'Compose', 'Render'], fontSize: 13 };
     case 'SignalOrb':
