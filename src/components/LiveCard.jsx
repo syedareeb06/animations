@@ -38,7 +38,10 @@ const FULL_BLEED_SET = new Set([
   'PixelTrail',
   'ScrollExpand',
   'FocusLens',
-  'CursorGrid'
+  'CursorGrid',
+  'LiquidDrag',
+  'GradualBlur',
+  'MagicBento'
 ]);
 
 export default function LiveCard({ item, isBackground, selected, onToggleSelect, onExpand, onCopy }) {
@@ -131,7 +134,17 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
           </div>
         ) : (
           <ErrorBoundary key={item.name}>
-            <div className={`live-mount ${isFullBleed ? 'live-mount-bg' : ''}`}>
+            <div className={`live-mount ${isFullBleed ? 'live-mount-bg' : ''} ${item.name === 'MagicBento' ? 'live-mount-bento' : ''}`}>
+              {item.name === 'GradualBlur' && (
+                <div className="blur-demo-scroller" aria-hidden="true">
+                  <div className="blur-demo-bar" />
+                  <p>Scrollable content behind frosted progressive blur overlay.</p>
+                  <p>Smooth layered backdrop-filter creates natural depth at the edge.</p>
+                  <div className="blur-demo-bar alt" />
+                  <p>Ideal for sticky headers, footers, modals, and drawers.</p>
+                  <div className="blur-demo-bar" />
+                </div>
+              )}
               <Comp {...props} />
             </div>
           </ErrorBoundary>

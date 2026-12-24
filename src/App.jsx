@@ -1,23 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import catalog from './data/catalog.json';
+import officialCategories from './data/officialCategories.json';
 import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
 
 const soundModules = import.meta.glob('./sounds/*.js');
 
-const TEXT_KEYS = ['text', 'heading', 'shuffle', 'type', 'focus', 'fuzzy', 'glitch', 'decrypted', 'proximity', 'gradient', 'shiny', 'countup', 'counter', 'loop'];
-const BG_KEYS = ['aurora', 'balatro', 'ballpit', 'beams', 'colorbends', 'crt', 'darkveil', 'dither', 'dot', 'evileye', 'faulty', 'ferro', 'flux', 'galaxy', 'ghostfibers', 'gradientwaves', 'grainient', 'grid', 'heatwave', 'hyperspeed', 'iridescence', 'light', 'line', 'liquid', 'magicrings', 'molten', 'orb', 'particle', 'pattern', 'pixelblast', 'pixelsnow', 'plasma', 'prism', 'radar', 'ripplegrid', 'scanner', 'shaper', 'siderays', 'silk', 'sliced', 'softaurora', 'threads', 'topography', 'waves', 'aero', 'acid', 'holomosaic', 'microslats', 'neonglyphs', 'dotfield', 'floatinglines', 'shapewaves'];
-const MICRO_KEYS = ['ribbon', 'relay', 'branched', 'chip', 'slots', 'dial', 'float', 'fuse', 'glide', 'hold', 'lattice', 'mention', 'rating', 'pin', 'prompt', 'heart', 'rubber', 'scrub', 'signal', 'slide', 'sling', 'slosh', 'swipe', 'tear', 'thought', 'voice', 'wake', 'diff', 'meter', 'stack', 'gate', 'complete', 'lens', 'trim', 'rail', 'wheel', 'keyreveal', 'foldsend', 'squish', 'spring', 'tooltip', 'dodge', 'radio', 'statusmark', 'bell', 'refine', 'flip', 'crumple', 'shredder', 'flyingbutton'];
+const EXTRA_CATEGORY_OVERRIDES = {
+  EvilEye: 'Backgrounds',
+  FlyingButton: 'Micro Interactions'
+};
 
 function categorize(item) {
-  const n = item.name.toLowerCase();
-  const d = (item.description || '').toLowerCase();
-  if (BG_KEYS.some(k => n.includes(k)) || d.includes('background') || d.includes('shader')) return 'Backgrounds';
-  if (TEXT_KEYS.some(k => n.includes(k))) return 'Text Animations';
-  if (MICRO_KEYS.some(k => n.includes(k))) return 'Micro Interactions';
-  if (d.includes('carousel') || d.includes('gallery') || d.includes('card') || d.includes('menu') || d.includes('nav') || d.includes('sidebar') || d.includes('input') || d.includes('button') || d.includes('slider') || d.includes('dock') || d.includes('stepper')) return 'UI Components';
-  return 'Animations';
+  return officialCategories[item.name] || EXTRA_CATEGORY_OVERRIDES[item.name] || 'Animations';
 }
 
 const ALL_COMPONENTS = catalog.components.map(c => ({

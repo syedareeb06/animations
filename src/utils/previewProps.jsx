@@ -349,8 +349,16 @@ export function getPreviewProps(name, full = false) {
     case 'Dock':
       return { items: DOCK_ITEMS, panelHeight: 54, baseItemSize: 40, magnification: 56 };
     case 'AnimatedList':
-    case 'LiquidDrag':
       return { items: SAMPLE_LIST, displayScrollbar: false };
+    case 'LiquidDrag':
+      return {
+        items: [
+          { title: 'Betta', image: sample3, background: '#0c3550', color: '#e0f2fe', imageScale: 1.08 },
+          { title: 'Discus', image: sample4, background: '#1b3b36', color: '#dcfce7', imageScale: 1.08 },
+          { title: 'Clownfish', image: sample5, background: '#3b2416', color: '#ffedd5', imageScale: 1.08 },
+          { title: 'Angelfish', image: sample6, background: '#1f2937', color: '#f1f5f9', imageScale: 1.08 }
+        ]
+      };
     case 'JellyRadio':
       return { items: ['Fresh', 'Tropical', 'Marine'], defaultValue: 'Fresh' };
     case 'ContextMeter':
@@ -445,7 +453,7 @@ export function getPreviewProps(name, full = false) {
     case 'FadeContent':
       return { blur: true, duration: 700, children: wrapBox('Fade Content', 'Soft fade + blur reveal') };
     case 'GradualBlur':
-      return { position: 'bottom', strength: 2, height: '4rem' };
+      return { position: 'bottom', strength: 2.5, height: full ? '7rem' : '4.5rem', target: 'parent' };
     case 'Ribbons':
       return { colors: ['#38bdf8', '#818cf8'] };
     case 'GlassIcons':
@@ -468,7 +476,18 @@ export function getPreviewProps(name, full = false) {
         ]
       };
     case 'MagicBento':
-      return { enableStars: true, enableSpotlight: true, glowColor: '56, 189, 248' };
+      return {
+        columns: full ? 3 : 2,
+        rowHeight: full ? 150 : 94,
+        gap: full ? 10 : 7,
+        radius: full ? 16 : 12,
+        intro: false,
+        textAutoHide: false,
+        enableStars: true,
+        enableSpotlight: true,
+        enableBorderGlow: true,
+        glowColor: '56, 189, 248'
+      };
     case 'GradientWaves':
       return { horizonColor: '#0c4a6e', waveColor: '#38bdf8', crestColor: '#a5f3fc', backgroundColor: '#050912' };
     case 'MoltenMetal':

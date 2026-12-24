@@ -129,7 +129,19 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
               ) : !Comp ? (
                 <div className="preview-loading">Loading {item.name}…</div>
               ) : (
-                <div className="preview-host">
+                <div className={`preview-host ${item.name === 'GradualBlur' ? 'preview-host-blur' : ''}`}>
+                  {item.name === 'GradualBlur' && (
+                    <div className="blur-demo-scroller modal-blur-scroller" aria-hidden="true">
+                      <div className="blur-demo-bar" />
+                      <p>Scrollable content behind the progressive frosted blur edge.</p>
+                      <p>Try adjusting Strength, Layers, Curve, and Height below.</p>
+                      <div className="blur-demo-bar alt" />
+                      <p>Smooth layered CSS backdrop filters soften edges gracefully without hard cutoffs.</p>
+                      <div className="blur-demo-bar" />
+                      <p>Scroll down inside this box to watch text dissolve smoothly into the blur.</p>
+                      <div className="blur-demo-bar alt" />
+                    </div>
+                  )}
                   <Comp key={renderKey} {...mergedProps} />
                 </div>
               )}
