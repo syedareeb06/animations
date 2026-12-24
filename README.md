@@ -7,7 +7,6 @@ Interactive live browser, customizer, and selector hub for all **242 free React 
 ## Live Links
 - **Website (GitHub Pages):** https://syedareeb06.github.io/animations/
 - **Repository:** https://github.com/syedareeb06/animations
-- **Source Registry:** https://reactbits.dev/
 
 ## Features
 - **Always-Live Inline Previews:** Every card animates live as you scroll, with real example text, local sample images, logos, and interactive controls.
