@@ -15,6 +15,11 @@ import ChangelogTimeline from '../templates/ChangelogTimeline.jsx';
 import LogoMarquee from '../templates/LogoMarquee.jsx';
 import FeatureSpotlight from '../templates/FeatureSpotlight.jsx';
 import CtaBanner from '../templates/CtaBanner.jsx';
+import OnboardingWizard from '../templates/OnboardingWizard.jsx';
+import KanbanBoard from '../templates/KanbanBoard.jsx';
+import ChipMultiSelect from '../templates/ChipMultiSelect.jsx';
+import FileDropzone from '../templates/FileDropzone.jsx';
+import NotificationCenter from '../templates/NotificationCenter.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -42,6 +47,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'LogoMarquee', group: 'Marketing', desc: 'Infinite partner logo marquee with pause-on-hover and speed toggle.', Component: LogoMarquee, compact: true },
   { name: 'FeatureSpotlight', group: 'Marketing', desc: 'Tabbed feature spotlight paired with a live animated metric card.', Component: FeatureSpotlight },
   { name: 'CtaBanner', group: 'Marketing', desc: 'Glowing gradient CTA banner with inline email capture and confirmation.', Component: CtaBanner },
+  { name: 'OnboardingWizard', group: 'App & Forms', desc: '3-step onboarding flow with progress bar, role/goal pickers, and summary.', Component: OnboardingWizard, compact: true },
+  { name: 'KanbanBoard', group: 'App & Forms', desc: 'Interactive 3-column task board with add-task form, priority pills, and move controls.', Component: KanbanBoard },
+  { name: 'ChipMultiSelect', group: 'App & Forms', desc: 'Searchable multi-select chip input with custom Enter-to-add tags.', Component: ChipMultiSelect, compact: true },
+  { name: 'FileDropzone', group: 'App & Forms', desc: 'Drag-and-drop file uploader with picker fallback, sizes, and remove controls.', Component: FileDropzone, compact: true },
+  { name: 'NotificationCenter', group: 'App & Forms', desc: 'Notification panel with unread badge, filter tabs, mark-all-read, and dismiss.', Component: NotificationCenter, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -54,7 +64,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
   const [group, setGroup] = useState('All');
