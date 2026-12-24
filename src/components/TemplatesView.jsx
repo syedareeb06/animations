@@ -55,6 +55,11 @@ import ScrambleHoverText from '../templates/ScrambleHoverText.jsx';
 import PulseStatusPills from '../templates/PulseStatusPills.jsx';
 import WordRotateHero from '../templates/WordRotateHero.jsx';
 import ShimmerCtaButton from '../templates/ShimmerCtaButton.jsx';
+import OtpCodeInput from '../templates/OtpCodeInput.jsx';
+import PasswordStrengthMeter from '../templates/PasswordStrengthMeter.jsx';
+import ColorPalettePicker from '../templates/ColorPalettePicker.jsx';
+import RangeSliderDual from '../templates/RangeSliderDual.jsx';
+import CopyCodeCard from '../templates/CopyCodeCard.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -122,6 +127,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'PulseStatusPills', group: 'Modern UI', desc: 'Live animated status indicator pills with ripple pulse.', Component: PulseStatusPills, compact: true },
   { name: 'WordRotateHero', group: 'Live FX', desc: 'Vertical slot-machine word rotator inside a headline.', Component: WordRotateHero, compact: true },
   { name: 'ShimmerCtaButton', group: 'Mouse & Motion', desc: 'Glossy sweep-shimmer CTA button with color variant toggle.', Component: ShimmerCtaButton, compact: true },
+  { name: 'OtpCodeInput', group: 'App & Forms', desc: '6-digit OTP verification input with auto-advance and paste support.', Component: OtpCodeInput, compact: true },
+  { name: 'PasswordStrengthMeter', group: 'App & Forms', desc: 'Password input with visibility toggle, strength meter, and checklist.', Component: PasswordStrengthMeter, compact: true },
+  { name: 'ColorPalettePicker', group: 'Modern UI', desc: 'Interactive accent swatch picker with hex copy and live preview.', Component: ColorPalettePicker, compact: true },
+  { name: 'RangeSliderDual', group: 'App & Forms', desc: 'Dual-thumb range slider with live min/max display.', Component: RangeSliderDual, compact: true },
+  { name: 'CopyCodeCard', group: 'Modern UI', desc: 'Package manager command card (npm/pnpm/bun) with copy button.', Component: CopyCodeCard, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
