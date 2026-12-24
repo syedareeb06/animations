@@ -70,6 +70,11 @@ import SocialFeedCard from '../templates/SocialFeedCard.jsx';
 import AvatarStackOverlap from '../templates/AvatarStackOverlap.jsx';
 import CookieConsentBanner from '../templates/CookieConsentBanner.jsx';
 import FeatureBadgeWall from '../templates/FeatureBadgeWall.jsx';
+import CommandToastStack from '../templates/CommandToastStack.jsx';
+import DataTableSortable from '../templates/DataTableSortable.jsx';
+import CalendarMiniPicker from '../templates/CalendarMiniPicker.jsx';
+import DiffViewerCard from '../templates/DiffViewerCard.jsx';
+import ProgressStepBar from '../templates/ProgressStepBar.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -152,6 +157,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'AvatarStackOverlap', group: 'Marketing', desc: 'Overlapping avatar stack with hover lift tooltips and +12 pill.', Component: AvatarStackOverlap, compact: true },
   { name: 'CookieConsentBanner', group: 'App & Forms', desc: 'Frosted-glass cookie consent bar with accept/decline/reset states.', Component: CookieConsentBanner },
   { name: 'FeatureBadgeWall', group: 'Marketing', desc: 'Interactive capability pill wall with hover glow and active selection.', Component: FeatureBadgeWall, compact: true },
+  { name: 'CommandToastStack', group: 'App & Forms', desc: 'Interactive stacked toast notifications with spawn and dismiss controls.', Component: CommandToastStack, compact: true },
+  { name: 'DataTableSortable', group: 'Data & Charts', desc: 'Sortable, searchable data table with row checkboxes and status tags.', Component: DataTableSortable },
+  { name: 'CalendarMiniPicker', group: 'App & Forms', desc: 'Interactive month calendar date picker with prev/next controls.', Component: CalendarMiniPicker, compact: true },
+  { name: 'DiffViewerCard', group: 'Modern UI', desc: 'Code diff viewer with add/remove highlights and copy-patched button.', Component: DiffViewerCard, compact: true },
+  { name: 'ProgressStepBar', group: 'Data & Charts', desc: 'Animated shipping/order progress tracker with step advance/reset.', Component: ProgressStepBar, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
