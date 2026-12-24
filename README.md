@@ -1,2 +1,31 @@
-# animations
-https://syedareeb06.github.io/animations/
+# React Bits Live Gallery & Selector
+
+**Live Website:** [https://syedareeb06.github.io/animations/](https://syedareeb06.github.io/animations/)
+
+Interactive live browser, customizer, and selector hub for all **241 free React Bits components** and **200 synthesized UI sound effects** (442 items total).
+
+## Live Links
+- **Website (GitHub Pages):** https://syedareeb06.github.io/animations/
+- **Repository:** https://github.com/syedareeb06/animations
+- **Source Registry:** https://reactbits.dev/
+
+## Features
+- **Always-Live Inline Previews:** Every card animates live as you scroll, with real example text, local sample images, logos, and interactive controls.
+- **Official Categories:** Organized into `Text Animations` (33), `Animations` (39), `Micro Interactions` (51), `UI Components` (49), `Backgrounds & Shaders` (69), and `UI Sounds` (200).
+- **Global Search:** Search across all 241 components and 200 sounds simultaneously regardless of the active section.
+- **Live Customize Panel:** Click **`Customize ⤢`** on any card to tweak sliders, colors, toggles, and text live, reset defaults, or copy the exact `<Component ... />` JSX snippet.
+- **Selection Basket:** Select the exact animations and sounds you want (`localStorage` persisted) and copy a ready-to-paste prompt + `npm install` command.
+- **Smart Performance & Recovery:** Lazy chunk loading, `IntersectionObserver` viewport mounting, pagination per section, `ErrorBoundary` isolation, and automatic stale-chunk reload recovery.
+
+## Local Development
+```bash
+npm install --legacy-peer-deps
+npm run dev
+```
+
+## Production Build
+```bash
+npm run build
+```
+
+*(Note: Components sourced from React Bits free registry are licensed under MIT + Commons Clause.)*
