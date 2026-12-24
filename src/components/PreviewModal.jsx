@@ -3,6 +3,7 @@ import ErrorBoundary from './ErrorBoundary.jsx';
 import CustomizePanel from './CustomizePanel.jsx';
 import componentProps from '../data/componentProps.json';
 import { getPreviewProps } from '../utils/previewProps.jsx';
+import { isChunkLoadError, tryRecoverChunkError } from '../utils/chunkRecovery.js';
 
 const modules = import.meta.glob('./reactbits/*.jsx');
 
@@ -46,7 +47,14 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
         else setComp(() => resolved);
       })
       .catch(err => {
-        if (active) setLoadErr(err?.message || 'Failed to load component.');
+        if (!active) return;
+        if (isChunkLoadError(err)) {
+          if (!tryRecoverChunkError()) {
+            setLoadErr('A newer version of the site was deployed. Please reload the page.');
+          }
+          return;
+        }
+        setLoadErr(err?.message || 'Failed to load component.');
       });
     return () => {
       active = false;
@@ -112,6 +120,11 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
                 <div className="preview-fallback">
                   <h4>Preview unavailable</h4>
                   <p>{loadErr}</p>
+                  {loadErr.includes('reload') && (
+                    <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
+                      Reload Page
+                    </button>
+                  )}
                 </div>
               ) : !Comp ? (
                 <div className="preview-loading">Loading {item.name}…</div>

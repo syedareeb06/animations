@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import { getPreviewProps } from '../utils/previewProps.jsx';
+import { isChunkLoadError, tryRecoverChunkError } from '../utils/chunkRecovery.js';
 
 const modules = import.meta.glob('./reactbits/*.jsx');
 
@@ -85,7 +86,14 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
         else setComp(() => resolved);
       })
       .catch(e => {
-        if (active) setErr(e?.message || 'Load failed');
+        if (!active) return;
+        if (isChunkLoadError(e)) {
+          if (!tryRecoverChunkError()) {
+            setErr('New version deployed. Reload the page to load this preview.');
+          }
+          return;
+        }
+        setErr(e?.message || 'Load failed');
       });
     return () => {
       active = false;
@@ -111,6 +119,11 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
         ) : err ? (
           <div className="preview-fallback">
             <p>{err}</p>
+            {err.includes('Reload') && (
+              <button type="button" className="btn-primary" onClick={() => window.location.reload()}>
+                Reload Page
+              </button>
+            )}
           </div>
         ) : !inView || !Comp ? (
           <div className="live-placeholder">
