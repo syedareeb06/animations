@@ -5,6 +5,11 @@ import AreaSparkline from '../templates/AreaSparkline.jsx';
 import ProgressRings from '../templates/ProgressRings.jsx';
 import KpiMetricGrid from '../templates/KpiMetricGrid.jsx';
 import LiveActivityFeed from '../templates/LiveActivityFeed.jsx';
+import CommandPalette from '../templates/CommandPalette.jsx';
+import GlassDock from '../templates/GlassDock.jsx';
+import MegaDropdown from '../templates/MegaDropdown.jsx';
+import CollapsibleSidebar from '../templates/CollapsibleSidebar.jsx';
+import BreadcrumbBar from '../templates/BreadcrumbBar.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -22,6 +27,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ProgressRings', group: 'Data & Charts', desc: 'Animated multi-ring SVG radial progress gauges with interactive legend focus.', Component: ProgressRings, compact: true },
   { name: 'KpiMetricGrid', group: 'Data & Charts', desc: 'Count-up KPI stat grid with inline mini sparklines and spotlight hover.', Component: KpiMetricGrid, compact: true },
   { name: 'LiveActivityFeed', group: 'Data & Charts', desc: 'Filterable live activity stream with status badges and expandable details.', Component: LiveActivityFeed, compact: true },
+  { name: 'CommandPalette', group: 'Navigation', desc: 'Interactive spotlight command palette with search, arrow/Enter navigation, and shortcut badges.', Component: CommandPalette, compact: true },
+  { name: 'GlassDock', group: 'Navigation', desc: 'Floating glassmorphic icon dock with smooth distance-based magnification.', Component: GlassDock, compact: true },
+  { name: 'MegaDropdown', group: 'Navigation', desc: 'Horizontal nav bar with multi-column mega-dropdown and featured highlight card.', Component: MegaDropdown },
+  { name: 'CollapsibleSidebar', group: 'Navigation', desc: 'Smoothly collapsible app sidebar with unread badges and compact icon-rail mode.', Component: CollapsibleSidebar, compact: true },
+  { name: 'BreadcrumbBar', group: 'Navigation', desc: 'Interactive breadcrumb trail with segment dropdown switchers and copy-path button.', Component: BreadcrumbBar, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -34,7 +44,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
   const [group, setGroup] = useState('All');

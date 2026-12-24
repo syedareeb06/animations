@@ -11,7 +11,7 @@ Interactive live browser, customizer, and selector hub for all **242 free React 
 
 ## Features
 - **Always-Live Inline Previews:** Every card animates live as you scroll, with real example text, local sample images, logos, and interactive controls.
-- **Official Categories:** Organized into `Text Animations` (34), `Animations` (39), `Micro Interactions` (51), `UI Components` (49), `Backgrounds & Shaders` (69), `UI Sounds` (200), `Templates & Charts` (15 original React + CSS components), and `Get Started & Tools`.
+- **Official Categories:** Organized into `Text Animations` (34), `Animations` (39), `Micro Interactions` (51), `UI Components` (49), `Backgrounds & Shaders` (69), `UI Sounds` (200), `Templates & Charts` (20 original React + CSS components), and `Get Started & Tools`.
 - **Get Started & CLI Install:** Includes `Get Started & Tools` (shadcn/jsrepo CLI setup, `components.json` registry config, MCP Server & AI Skill setup, official `reactbits.dev/tools` links) plus per-component install commands inside every **`Customize ⤢`** modal.
 - **Global Search:** Search across all 242 components and 200 sounds simultaneously regardless of the active section.
 - **Live Customize Panel:** Click **`Customize ⤢`** on any card to tweak sliders, colors, toggles, and text live, reset defaults, or copy the exact `<Component ... />` JSX snippet.
