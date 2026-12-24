@@ -21,7 +21,7 @@ const toSlug = name =>
     .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
     .toLowerCase();
 
-export default function PreviewModal({ item, selected, onToggleSelect, onClose, onCopy }) {
+export default function PreviewModal({ item, selected, onToggleSelect, onClose, onCopy, onDownload }) {
   const [Comp, setComp] = useState(null);
   const [loadErr, setLoadErr] = useState('');
   const [overrides, setOverrides] = useState({});
@@ -111,6 +111,11 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
             <p>{item.description || 'React Bits live component preview'}</p>
           </div>
           <div className="modal-actions">
+            {onDownload && (
+              <button type="button" className="btn-ghost" onClick={() => onDownload(item)}>
+                ⬇ Download
+              </button>
+            )}
             <button type="button" className="btn-ghost" onClick={() => onCopy(item.name, `Copied "${item.name}"`)}>
               Copy Name
             </button>

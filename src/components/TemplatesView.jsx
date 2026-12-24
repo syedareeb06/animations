@@ -86,7 +86,7 @@ export const TEMPLATE_ITEMS = [
 
 const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'Sections'];
 
-export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
+export default function TemplatesView({ selected, onToggleSelect, onCopy, onDownload }) {
   const [group, setGroup] = useState('All');
 
   const items = useMemo(
@@ -146,6 +146,15 @@ export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
                   {isSel ? '✓ Selected' : '+ Select'}
                 </button>
               </div>
+              {onDownload && (
+                <button
+                  type="button"
+                  className="btn-download-row"
+                  onClick={() => onDownload({ kind: 'template', name, dependencies: [] })}
+                >
+                  ⬇ Download Files (.zip)
+                </button>
+              )}
             </article>
           );
         })}

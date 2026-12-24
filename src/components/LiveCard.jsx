@@ -67,7 +67,7 @@ const FULL_BLEED_SET = new Set([
   'NeonText'
 ]);
 
-export default function LiveCard({ item, isBackground, paused = false, selected, onToggleSelect, onExpand, onCopy }) {
+export default function LiveCard({ item, isBackground, paused = false, selected, onToggleSelect, onExpand, onCopy, onDownload }) {
   const hostRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [Comp, setComp] = useState(null);
@@ -215,6 +215,11 @@ export default function LiveCard({ item, isBackground, paused = false, selected,
             Copy
           </button>
         </div>
+        {onDownload && (
+          <button type="button" className="btn-download-row" onClick={() => onDownload(item)}>
+            ⬇ Download Files (.zip)
+          </button>
+        )}
       </div>
     </article>
   );

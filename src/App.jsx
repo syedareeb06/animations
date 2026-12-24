@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import catalog from './data/catalog.json';
 import officialCategories from './data/officialCategories.json';
 import LiveCard from './components/LiveCard.jsx';
@@ -7,6 +7,7 @@ import GetStartedView from './components/GetStartedView.jsx';
 import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
 import OpenSourceView, { OPENSOURCE_ITEMS } from './components/OpenSourceView.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
+import { downloadBundle, downloadSingleItem } from './utils/downloadUtils.js';
 
 const soundModules = import.meta.glob('./sounds/*.js');
 
@@ -70,6 +71,9 @@ export default function App() {
   const [basketOpen, setBasketOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [playing, setPlaying] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const [showAllOsSearch, setShowAllOsSearch] = useState(false);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     localStorage.setItem('rb_selected', JSON.stringify(selected));
@@ -77,11 +81,83 @@ export default function App() {
 
   useEffect(() => {
     setBgPage(1);
+    setShowAllOsSearch(false);
   }, [section, query]);
+
+  useEffect(() => {
+    const onKey = e => {
+      if (e.key === '/' && !previewItem && !basketOpen) {
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          searchInputRef.current?.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewItem, basketOpen]);
 
   const notify = msg => {
     setToast(msg);
     window.setTimeout(() => setToast(prev => (prev === msg ? '' : prev)), 2400);
+  };
+
+  const resolveDownloadRecord = key => {
+    if (key.includes(':')) {
+      const [srcId, name] = key.split(':');
+      const os = OPENSOURCE_ITEMS.find(i => i.sourceId === srcId && i.name === name);
+      if (os) {
+        return {
+          kind: 'opensource',
+          name: os.name,
+          title: os.title,
+          sourceId: os.sourceId,
+          sourceName: os.sourceName,
+          files: os.files,
+          dependencies: os.dependencies
+        };
+      }
+    }
+    const rb = ALL_COMPONENTS.find(c => c.name === key);
+    if (rb) return { kind: 'reactbits', name: rb.name, files: rb.files, dependencies: rb.dependencies };
+    const snd = ALL_SOUNDS.find(s => s.name === key);
+    if (snd) return { kind: 'sound', name: snd.name, files: snd.files, dependencies: snd.dependencies };
+    const tpl = TEMPLATE_ITEMS.find(t => t.name === key);
+    if (tpl) return { kind: 'template', name: tpl.name, dependencies: [] };
+    return null;
+  };
+
+  const handleDownloadOne = async record => {
+    if (!record) return;
+    const normalized = record.kind
+      ? record
+      : record.fileName
+      ? { kind: 'sound', name: record.name, files: record.files, dependencies: record.dependencies }
+      : { kind: 'reactbits', name: record.name, files: record.files, dependencies: record.dependencies };
+    notify(`Preparing ${normalized.name}.zip…`);
+    try {
+      await downloadSingleItem(normalized);
+      notify(`Downloaded ${normalized.name}.zip!`);
+    } catch (err) {
+      notify(`Download failed: ${err?.message || 'Error'}`);
+    }
+  };
+
+  const handleDownloadSelected = async () => {
+    const records = selected.map(resolveDownloadRecord).filter(Boolean);
+    if (records.length === 0) return notify('No downloadable items selected.');
+    setDownloading(true);
+    notify(`Bundling ${records.length} item${records.length === 1 ? '' : 's'}…`);
+    try {
+      const zipName = records.length === 1 ? `${records[0].name}.zip` : `animations-selection-${records.length}.zip`;
+      const res = await downloadBundle(records, zipName);
+      notify(`Downloaded ${res.fileCount} files in ${zipName}!`);
+    } catch (err) {
+      notify(`Download failed: ${err?.message || 'Error'}`);
+    } finally {
+      setDownloading(false);
+    }
   };
 
   const toggleSelect = name => {
@@ -209,7 +285,7 @@ export default function App() {
   const promptText = useMemo(() => {
     if (selected.length === 0) return '';
     return [
-      'Add these React Bits items from my local animation folder (C:\\Users\\Syed Areeb Affan\\animation):',
+      'Add these items from Animations and Live Gallery & Selector:',
       ...selected.map(n => `- ${n}`),
       selectedDeps.length ? `\nDependencies: npm install ${selectedDeps.join(' ')}` : '\nDependencies: none'
     ].join('\n');
@@ -221,14 +297,16 @@ export default function App() {
         <div className="container">
           <div className="hero-top">
             <div>
-              <h1>React Bits Live Gallery &amp; Selector</h1>
+              <h1>Animations and Live Gallery &amp; Selector</h1>
               <p>
-                Every section runs live automatically as you scroll — with real example text, images, and UI elements. Select the exact animations &amp; sounds you want and copy your list in one click.
+                Browse, customize, copy names, or download clean <code>.zip</code> bundles for any component, UI sound, original template, or free open-source block — single or multiple at once.
               </p>
             </div>
             <div className="hero-stats">
-              <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Live Components</div>
+              <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Components</div>
+              <div className="stat-pill"><strong>{TEMPLATE_ITEMS.length}</strong> Templates</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
+              <div className="stat-pill"><strong>{OPENSOURCE_ITEMS.length}</strong> Open-Source</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
             </div>
           </div>
@@ -251,9 +329,10 @@ export default function App() {
 
           <div className="controls">
             <input
+              ref={searchInputRef}
               type="search"
               className="search-box"
-              placeholder={`Search ALL ${ALL_COMPONENTS.length} React Bits, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${OPENSOURCE_ITEMS.length} open-source…`}
+              placeholder={`Search ALL ${ALL_COMPONENTS.length} components, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${OPENSOURCE_ITEMS.length} open-source… (press /)`}
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
@@ -319,6 +398,7 @@ export default function App() {
                         onToggleSelect={toggleSelect}
                         onExpand={setPreviewItem}
                         onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
+                        onDownload={handleDownloadOne}
                       />
                     ))}
                   </div>
@@ -364,6 +444,9 @@ export default function App() {
                               {isSel ? '✓ Selected' : '+ Select'}
                             </button>
                           </div>
+                          <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'template', name: item.name, dependencies: [] })}>
+                            ⬇ Download Files (.zip)
+                          </button>
                         </article>
                       );
                     })}
@@ -377,7 +460,7 @@ export default function App() {
                     Open-Source Catalog ({filteredOpenSource.length})
                   </h3>
                   <div className="os-grid">
-                    {filteredOpenSource.slice(0, 24).map(item => {
+                    {(showAllOsSearch ? filteredOpenSource : filteredOpenSource.slice(0, 24)).map(item => {
                       const selKey = `${item.sourceId}:${item.name}`;
                       const isSel = selected.includes(selKey);
                       return (
@@ -400,10 +483,24 @@ export default function App() {
                               {isSel ? '✓ Selected' : '+ Select'}
                             </button>
                           </div>
+                          <button
+                            type="button"
+                            className="btn-download-row"
+                            onClick={() => handleDownloadOne({ kind: 'opensource', name: item.name, title: item.title, sourceId: item.sourceId, sourceName: item.sourceName, files: item.files, dependencies: item.dependencies })}
+                          >
+                            ⬇ Download Files (.zip)
+                          </button>
                         </article>
                       );
                     })}
                   </div>
+                  {!showAllOsSearch && filteredOpenSource.length > 24 && (
+                    <div style={{ marginTop: 14, textAlign: 'center' }}>
+                      <button type="button" className="btn-ghost" onClick={() => setShowAllOsSearch(true)}>
+                        Show all {filteredOpenSource.length} matching open-source items
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -430,6 +527,9 @@ export default function App() {
                               {isSel ? '✓' : '+'}
                             </button>
                           </div>
+                          <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'sound', name: item.name, files: item.files, dependencies: item.dependencies })}>
+                            ⬇ Download (.zip)
+                          </button>
                         </article>
                       );
                     })}
@@ -443,12 +543,14 @@ export default function App() {
             selected={selected}
             onToggleSelect={toggleSelect}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
+            onDownload={handleDownloadOne}
           />
         ) : section === 'Open-Source' ? (
           <OpenSourceView
             selected={selected}
             onToggleSelect={toggleSelect}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
+            onDownload={handleDownloadOne}
           />
         ) : section === 'Get Started' ? (
           <GetStartedView
@@ -469,6 +571,7 @@ export default function App() {
                   onToggleSelect={toggleSelect}
                   onExpand={setPreviewItem}
                   onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
+                  onDownload={handleDownloadOne}
                 />
               ))}
             </div>
@@ -505,6 +608,9 @@ export default function App() {
                         {isSel ? '✓' : '+'}
                       </button>
                     </div>
+                    <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'sound', name: item.name, files: item.files, dependencies: item.dependencies })}>
+                      ⬇ Download (.zip)
+                    </button>
                   </article>
                 );
               })}
@@ -527,8 +633,11 @@ export default function App() {
       {selected.length > 0 && (
         <div className="basket-bar">
           <span><strong>{selected.length}</strong> item{selected.length === 1 ? '' : 's'} selected</span>
-          <button type="button" className="btn-primary" onClick={() => setBasketOpen(true)}>
-            Copy Selection List
+          <button type="button" className="btn-primary" disabled={downloading} onClick={handleDownloadSelected}>
+            {downloading ? 'Bundling…' : '⬇ Download ZIP'}
+          </button>
+          <button type="button" className="btn-ghost" onClick={() => setBasketOpen(true)}>
+            Copy List
           </button>
         </div>
       )}
@@ -540,6 +649,7 @@ export default function App() {
           onToggleSelect={toggleSelect}
           onClose={() => setPreviewItem(null)}
           onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
+          onDownload={handleDownloadOne}
         />
       )}
 
@@ -560,7 +670,10 @@ export default function App() {
                 <>
                   <textarea className="basket-textarea" readOnly value={promptText} />
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-                    <button type="button" className="btn-primary" onClick={() => copyText(promptText, 'Selection prompt copied!')}>
+                    <button type="button" className="btn-primary" disabled={downloading} onClick={handleDownloadSelected}>
+                      {downloading ? 'Bundling…' : `⬇ Download All (${selected.length}) as .zip`}
+                    </button>
+                    <button type="button" className="btn-ghost" onClick={() => copyText(promptText, 'Selection prompt copied!')}>
                       Copy Prompt List
                     </button>
                     {selectedDeps.length > 0 && (

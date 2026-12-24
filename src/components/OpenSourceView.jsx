@@ -15,7 +15,7 @@ const SOURCE_FILTERS = [
   ...opensourceData.sources.map(s => ({ id: s.id, label: `${s.name} (${s.count})` }))
 ];
 
-export default function OpenSourceView({ selected, onToggleSelect, onCopy }) {
+export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDownload }) {
   const [sourceFilter, setSourceFilter] = useState('all');
 
   const items = useMemo(
@@ -89,6 +89,25 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy }) {
                   {isSel ? '✓ Selected' : '+ Select'}
                 </button>
               </div>
+              {onDownload && (
+                <button
+                  type="button"
+                  className="btn-download-row"
+                  onClick={() =>
+                    onDownload({
+                      kind: 'opensource',
+                      name: item.name,
+                      title: item.title,
+                      sourceId: item.sourceId,
+                      sourceName: item.sourceName,
+                      files: item.files,
+                      dependencies: item.dependencies
+                    })
+                  }
+                >
+                  ⬇ Download Files (.zip)
+                </button>
+              )}
             </article>
           );
         })}
