@@ -2,6 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import { getPreviewProps } from '../utils/previewProps.jsx';
 import { isChunkLoadError, tryRecoverChunkError } from '../utils/chunkRecovery.js';
+import { WEBGL_COMPONENTS } from '../utils/webglList.js';
+
+const SCALED_CARDS = new Set([
+  'ReflectiveCard',
+  'DecayCard',
+  'Shredder',
+  'ProfileCard',
+  'PaperCrumple'
+]);
 
 const modules = import.meta.glob('./reactbits/*.jsx');
 
@@ -56,13 +65,15 @@ const FULL_BLEED_SET = new Set([
   'ChromaGrid'
 ]);
 
-export default function LiveCard({ item, isBackground, selected, onToggleSelect, onExpand, onCopy }) {
+export default function LiveCard({ item, isBackground, paused = false, selected, onToggleSelect, onExpand, onCopy }) {
   const hostRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [Comp, setComp] = useState(null);
   const [err, setErr] = useState('');
   const isOverlayOnly = GLOBAL_OVERLAY_ONLY.has(item.name);
+  const isWebGL = WEBGL_COMPONENTS.has(item.name);
   const isFullBleed = isBackground || FULL_BLEED_SET.has(item.name);
+  const isScaled = SCALED_CARDS.has(item.name);
 
   useEffect(() => {
     if (isOverlayOnly) return;
@@ -73,17 +84,17 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
-        } else if (isBackground) {
-          // Keep WebGL context count safely below browser limit
+        } else if (isBackground || isWebGL) {
+          // Immediately free GPU WebGL contexts when card leaves viewport
           setInView(false);
         }
       },
-      { rootMargin: isBackground ? '80px' : '220px', threshold: 0.01 }
+      { rootMargin: isWebGL ? '40px' : '220px', threshold: 0.01 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isBackground, isOverlayOnly]);
+  }, [isBackground, isWebGL, isOverlayOnly]);
 
   useEffect(() => {
     if (!inView || isOverlayOnly || Comp || err) return;
@@ -140,13 +151,13 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
               </button>
             )}
           </div>
-        ) : !inView || !Comp ? (
+        ) : !inView || !Comp || (paused && isWebGL) ? (
           <div className="live-placeholder">
-            <span>{item.name}</span>
+            <span>{paused && isWebGL ? 'Paused while customizing' : item.name}</span>
           </div>
         ) : (
           <ErrorBoundary key={item.name}>
-            <div className={`live-mount ${isFullBleed ? 'live-mount-bg' : ''} ${item.name === 'MagicBento' ? 'live-mount-bento' : ''}`}>
+            <div className={`live-mount ${isFullBleed ? 'live-mount-bg' : ''} ${item.name === 'MagicBento' ? 'live-mount-bento' : ''} ${isScaled ? 'live-mount-scaled' : ''}`}>
               {item.name === 'GradualBlur' && (
                 <div className="blur-demo-scroller" aria-hidden="true">
                   <div className="blur-demo-bar" />

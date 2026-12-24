@@ -1030,3 +1030,9 @@ code {
 .blur-demo-bar.alt {
   background: linear-gradient(135deg, #34d399, #0ea5e9);
 }
+
+/* Scale tall fixed-height cards cleanly inside the live grid preview box */
+.live-mount-scaled > * {
+  transform: scale(0.7);
+  transform-origin: center center;
+}

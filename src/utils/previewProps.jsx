@@ -319,9 +319,10 @@ export function getPreviewProps(name, full = false) {
           </div>
         ))
       };
+    case 'DecayCard':
+      return { image: sample1, width: full ? 280 : 210, height: full ? 310 : 240, children: <span style={{ color: '#fff', fontWeight: 700 }}>DECAY</span> };
     case 'RippleDistortion':
     case 'HalftoneReveal':
-    case 'DecayCard':
     case 'DitherVeil':
     case 'ScrollExpand':
     case 'FocusLens':
@@ -352,7 +353,19 @@ export function getPreviewProps(name, full = false) {
     case 'HoloCard':
       return { image: sample4, backImage: sample3, alt: 'Royal Discus Holo Card', width: full ? 260 : 170, radius: 14 };
     case 'ReflectiveCard':
-      return { name: 'Alex Rivera', role: 'Creative Dev', badge: 'Verified', status: 'Online', idLabel: 'ID', idValue: 'RB-2026', theme: 'dark' };
+      return {
+        name: 'Alex Rivera',
+        role: 'Creative Dev',
+        badge: 'Verified',
+        status: 'Online',
+        idLabel: 'ID',
+        idValue: 'RB-2026',
+        theme: 'dark',
+        intro: false,
+        width: full ? 260 : 210,
+        height: full ? 350 : 285,
+        radius: 18
+      };
     case 'ProfileCard':
       return { name: 'Alex Rivera', title: 'UI Engineer', handle: 'reactbits', status: 'Online', avatarUrl: sample3, showUserInfo: true };
     case 'FlipCard':

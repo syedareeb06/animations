@@ -38,11 +38,11 @@ const SECTIONS = [
 ];
 
 const PAGE_SIZES = {
-  'Backgrounds': 9,
+  'Backgrounds': 6,
+  'Animations': 6,
+  'UI Components': 6,
+  'Micro Interactions': 9,
   'Text Animations': 12,
-  'Animations': 12,
-  'Micro Interactions': 12,
-  'UI Components': 12,
   'Sounds': 40
 };
 
@@ -147,7 +147,7 @@ export default function App() {
   }, [section, query]);
 
   const isBgSection = !isSearching && section === 'Backgrounds';
-  const pageSize = isSearching ? 12 : (PAGE_SIZES[section] || 12);
+  const pageSize = isSearching ? 6 : (PAGE_SIZES[section] || 6);
   const activeTotal = isSearching
     ? filteredComponents.length + filteredSounds.length
     : section === 'Sounds'
@@ -287,6 +287,7 @@ export default function App() {
                         key={item.name}
                         item={item}
                         isBackground={item.category === 'Backgrounds'}
+                        paused={Boolean(previewItem)}
                         selected={selected.includes(item.name)}
                         onToggleSelect={toggleSelect}
                         onExpand={setPreviewItem}
@@ -347,6 +348,7 @@ export default function App() {
                   key={item.name}
                   item={item}
                   isBackground={isBgSection}
+                  paused={Boolean(previewItem)}
                   selected={selected.includes(item.name)}
                   onToggleSelect={toggleSelect}
                   onExpand={setPreviewItem}
