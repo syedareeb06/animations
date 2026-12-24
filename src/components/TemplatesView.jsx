@@ -25,6 +25,11 @@ import MagneticButton from '../templates/MagneticButton.jsx';
 import TiltCard3D from '../templates/TiltCard3D.jsx';
 import ScrollProgressRail from '../templates/ScrollProgressRail.jsx';
 import CursorTrailCanvas from '../templates/CursorTrailCanvas.jsx';
+import ParticleBarChart from '../templates/ParticleBarChart.jsx';
+import SpotlightPricing from '../templates/SpotlightPricing.jsx';
+import InteractiveTimeline from '../templates/InteractiveTimeline.jsx';
+import GlassModalDemo from '../templates/GlassModalDemo.jsx';
+import AudioVisualizerBars from '../templates/AudioVisualizerBars.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -62,6 +67,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'TiltCard3D', group: 'Mouse & Motion', desc: 'Perspective 3D tilt card with dynamic specular glare.', Component: TiltCard3D, compact: true },
   { name: 'ScrollProgressRail', group: 'Mouse & Motion', desc: 'Scroll progress bar paired with an interactive scrollable demo.', Component: ScrollProgressRail, compact: true },
   { name: 'CursorTrailCanvas', group: 'Mouse & Motion', desc: 'Lightweight HTML5 canvas glowing particle cursor trail.', Component: CursorTrailCanvas, compact: true },
+  { name: 'ParticleBarChart', group: 'Modern UI', desc: 'Original HTML5 canvas dot-matrix bar chart with hover inspection and dataset toggle.', Component: ParticleBarChart, compact: true },
+  { name: 'SpotlightPricing', group: 'Modern UI', desc: 'Spotlight-bordered pricing cards with annual/monthly toggle and savings badge.', Component: SpotlightPricing },
+  { name: 'InteractiveTimeline', group: 'Modern UI', desc: '4-phase interactive timeline with progress line and animated detail card.', Component: InteractiveTimeline, compact: true },
+  { name: 'GlassModalDemo', group: 'Modern UI', desc: 'Frosted-glass modal dialog preview over glowing backdrop orbs.', Component: GlassModalDemo, compact: true },
+  { name: 'AudioVisualizerBars', group: 'Modern UI', desc: 'Animated ambient equalizer bars with play/pause and palette switcher.', Component: AudioVisualizerBars, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -74,7 +84,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
   const [group, setGroup] = useState('All');
