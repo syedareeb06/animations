@@ -7,6 +7,17 @@ import sample6 from '../assets/sample-6.jpeg';
 
 export const SAMPLE_IMAGES = [sample1, sample2, sample3, sample4, sample5, sample6];
 
+// Crisp local SVG logo data URI for NeonLogo, ElectricLogo, MetallicPaint, etc.
+const SVG_LOGO_URI =
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+      <rect width="240" height="240" rx="48" fill="#050912"/>
+      <path d="M120 34L194 77v86l-74 43-74-43V77z" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linejoin="round"/>
+      <circle cx="120" cy="120" r="28" fill="#38bdf8"/>
+    </svg>`
+  );
+
 const GALLERY_ITEMS = [
   { image: sample1, src: sample1, img: sample1, alt: 'Planted Aquarium', title: 'Aqua Reef', subtitle: 'Ecosystem', label: 'Aqua Reef', link: '#reef', text: 'Aqua Reef', description: 'Lush freshwater scape' },
   { image: sample2, src: sample2, img: sample2, alt: 'Cobra Guppies', title: 'Cobra Guppy', subtitle: 'Tropical', label: 'Guppies', link: '#guppy', text: 'Cobra Guppy', description: 'Vibrant live-bearers' },
@@ -28,8 +39,7 @@ const NAV_ITEMS = [
   { label: 'Home', href: '#', ariaLabel: 'Home' },
   { label: 'Work', href: '#', ariaLabel: 'Work' },
   { label: 'Gallery', href: '#', ariaLabel: 'Gallery' },
-  { label: 'About', href: '#', ariaLabel: 'About' },
-  { label: 'Contact', href: '#', ariaLabel: 'Contact' }
+  { label: 'About', href: '#', ariaLabel: 'About' }
 ];
 
 const MENU_ITEMS = [
@@ -54,11 +64,6 @@ const DOCK_ITEMS = [
   { icon: <span>◈</span>, label: 'Explore', onClick: () => {} },
   { icon: <span>⚙</span>, label: 'Settings', onClick: () => {} }
 ];
-
-const STACK_CARDS = GALLERY_ITEMS.slice(0, 4).map((g, i) => ({
-  id: i + 1,
-  img: g.image
-}));
 
 const BRANCHED_ITEMS = [
   {
@@ -104,11 +109,54 @@ function wrapBox(label, sub = 'Move cursor or interact') {
   );
 }
 
-export function getPreviewProps(name) {
+export function getPreviewProps(name, full = false) {
   const n = name.toLowerCase();
 
-  // Exact specialized overrides first
   switch (name) {
+    // Fixed specifically reported broken ones!
+    case 'PaperCrumple':
+      return {
+        src: sample3,
+        alt: 'Betta fish poster',
+        width: full ? 280 : 155,
+        height: full ? 340 : 185,
+        sceneHeight: full ? 420 : 225,
+        crumpleAmount: 0.85,
+        releaseBehavior: 'restore'
+      };
+    case 'GridDistortion':
+      return {
+        imageSrc: sample1,
+        grid: 14,
+        radius: 0.18,
+        strength: 0.16,
+        relaxation: 0.94,
+        mode: 'hover',
+        idle: 0.35
+      };
+    case 'PatternWaves':
+      return {
+        preset: 'ocean',
+        color: '#38bdf8',
+        backgroundColor: '#050912',
+        speed: 0.6,
+        opacity: 1
+      };
+    case 'ShapeWaves':
+      return {
+        text: 'WAVE',
+        color: '#38bdf8',
+        hoverColor: '#a5f3fc',
+        backgroundColor: '#050912'
+      };
+    case 'AeroShards':
+      return {
+        shardColor: '#38bdf8',
+        accentColor: '#818cf8',
+        backgroundColor: '#050912'
+      };
+
+    // Text Animations
     case 'BlurText':
       return { text: 'Smooth Blur Motion', animateBy: 'words', delay: 80, className: 'demo-heading' };
     case 'SplitText':
@@ -173,35 +221,39 @@ export function getPreviewProps(name) {
     case 'EchoText':
       return { text: 'REACT BITS', children: 'REACT BITS', color: '#38bdf8' };
 
-    // Carousels, Galleries, Image components
+    // Media / Galleries / Carousels / Images
     case 'CircularCarousel':
-      return { items: GALLERY_ITEMS, cardWidth: 120, aspectRatio: 1, autoplay: 'drift', fadeColor: '#050912', captions: false };
+      return { items: GALLERY_ITEMS, cardWidth: full ? 190 : 120, aspectRatio: 1, autoplay: 'drift', fadeColor: '#050912', captions: full };
     case 'FlexCarousel':
-      return { items: GALLERY_ITEMS, cardHeight: 0.65, gap: 10, captions: false };
+      return { items: GALLERY_ITEMS, cardHeight: 0.65, gap: 10, captions: full };
     case 'AccordionGallery':
-      return { items: GALLERY_ITEMS.slice(0, 5), height: 210, gap: 6, radius: 10 };
+      return { items: GALLERY_ITEMS.slice(0, 5), height: full ? 340 : 210, gap: 6, radius: 10 };
     case 'DepthCarousel':
-      return { items: GALLERY_ITEMS.slice(0, 5), cardWidth: 120, cardHeight: 160, spread: 50, depth: 120, tint: '#050912' };
+      return { items: GALLERY_ITEMS.slice(0, 5), cardWidth: full ? 200 : 120, cardHeight: full ? 260 : 160, spread: 50, depth: 120, tint: '#050912' };
     case 'DriftWall':
-      return { items: GALLERY_ITEMS.concat(GALLERY_ITEMS), columns: 3, tileWidth: 110, tileHeight: 74, gap: 10 };
+      return { items: GALLERY_ITEMS.concat(GALLERY_ITEMS), columns: 3, tileWidth: full ? 150 : 110, tileHeight: full ? 100 : 74, gap: 10 };
     case 'DomeGallery':
-      return { images: GALLERY_IMAGES_ONLY() };
+      return { images: GALLERY_ITEMS.map(g => ({ src: g.image, alt: g.title })) };
     case 'CircularGallery':
       return { items: GALLERY_ITEMS.map(g => ({ image: g.image, text: g.title })), bend: 2, textColor: '#e2e8f0' };
     case 'InfiniteMenu':
       return { items: GALLERY_ITEMS.map(g => ({ image: g.image, link: '#', title: g.title, description: g.subtitle })) };
+    case 'InfiniteSpiral':
+      return { items: GALLERY_ITEMS.map(g => ({ image: g.image, title: g.title })), cardWidth: full ? 110 : 74, cardHeight: full ? 110 : 74, radius: full ? 160 : 110 };
+    case 'MorphSlider':
+      return { items: GALLERY_ITEMS.slice(0, 4).map(g => ({ image: g.image, title: g.title, subtitle: g.subtitle })) };
     case 'FlyingPosters':
-      return { items: SAMPLE_IMAGES, planeWidth: 160, planeHeight: 180 };
+      return { items: SAMPLE_IMAGES, planeWidth: full ? 220 : 150, planeHeight: full ? 240 : 170 };
     case 'BounceCards':
-      return { images: SAMPLE_IMAGES.slice(0, 5), containerWidth: 300, containerHeight: 190 };
+      return { images: SAMPLE_IMAGES.slice(0, 5), containerWidth: full ? 420 : 300, containerHeight: full ? 240 : 190 };
     case 'Stack':
-      return { cardsData: STACK_CARDS, cardDimensions: { width: 170, height: 180 } };
+      return { cardsData: GALLERY_ITEMS.slice(0, 4).map((g, i) => ({ id: i + 1, img: g.image })), cardDimensions: { width: full ? 240 : 165, height: full ? 240 : 175 } };
     case 'OrbitImages':
-      return { images: SAMPLE_IMAGES, baseWidth: 340, radiusX: 125, radiusY: 60, itemSize: 42, duration: 20 };
+      return { images: SAMPLE_IMAGES, baseWidth: full ? 520 : 340, radiusX: full ? 200 : 125, radiusY: full ? 100 : 60, itemSize: full ? 56 : 42, duration: 20 };
     case 'ImageTrail':
       return { items: SAMPLE_IMAGES, variant: 1 };
     case 'Carousel':
-      return { baseWidth: 260, autoplay: true, loop: true };
+      return { baseWidth: full ? 340 : 250, autoplay: true, loop: true };
     case 'ChromaGrid':
       return {
         items: GALLERY_ITEMS.slice(0, 3).map(g => ({
@@ -214,33 +266,36 @@ export function getPreviewProps(name) {
         }))
       };
     case 'Masonry':
-      return {
-        items: GALLERY_ITEMS.map((g, i) => ({
-          id: String(i + 1),
-          img: g.image,
-          url: '#',
-          height: 110 + (i % 3) * 35
-        }))
-      };
+      return { items: GALLERY_ITEMS.map((g, i) => ({ id: String(i + 1), img: g.image, url: '#', height: 110 + (i % 3) * 30 })) };
     case 'CardSwap':
-      return { width: 220, height: 150, children: GALLERY_ITEMS.slice(0, 3).map(g => (
-        <div key={g.title} className="demo-swap-card">
-          <img src={g.image} alt={g.title} />
-          <span>{g.title}</span>
-        </div>
-      )) };
+      return {
+        width: full ? 280 : 200,
+        height: full ? 190 : 140,
+        children: GALLERY_ITEMS.slice(0, 3).map(g => (
+          <div key={g.title} className="demo-swap-card">
+            <img src={g.image} alt={g.title} />
+            <span>{g.title}</span>
+          </div>
+        ))
+      };
     case 'RippleDistortion':
     case 'HalftoneReveal':
     case 'DecayCard':
     case 'DitherVeil':
-    case 'PixelSwap':
     case 'ScrollExpand':
-      return { src: sample1, image: sample1, imageSrc: sample1, children: 'AQUA' };
+    case 'FocusLens':
+      return { src: sample1, image: sample1, imageSrc: sample1, alt: 'Aquatic scene', title: 'LIVE FOCUS', children: 'AQUA' };
+    case 'ElasticMesh':
+      return { text: 'Squish', src: '', color: '#38bdf8' };
+    case 'ShapeBlur':
+      return { shape: 'rect', src: sample1, color: '#38bdf8', blur: 16, size: 0.78 };
+    case 'PixelSwap':
     case 'PixelTransition':
       return {
         firstContent: <img src={sample1} alt="Before" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />,
         secondContent: <img src={sample3} alt="After" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />,
         gridSize: 8,
+        pixelSize: 36,
         pixelColor: '#38bdf8'
       };
     case 'TiltedCard':
@@ -248,36 +303,45 @@ export function getPreviewProps(name) {
         imageSrc: sample3,
         altText: 'Betta Fish',
         captionText: 'Betta Fish',
-        containerHeight: '190px',
-        containerWidth: '220px',
-        imageHeight: '190px',
-        imageWidth: '220px'
+        containerHeight: full ? '280px' : '185px',
+        containerWidth: full ? '300px' : '215px',
+        imageHeight: full ? '280px' : '185px',
+        imageWidth: full ? '300px' : '215px'
       };
+    case 'HoloCard':
+      return { image: sample4, backImage: sample3, alt: 'Royal Discus Holo Card', width: full ? 260 : 170, radius: 14 };
     case 'ReflectiveCard':
       return { name: 'Alex Rivera', role: 'Creative Dev', badge: 'Verified', status: 'Online', idLabel: 'ID', idValue: 'RB-2026', theme: 'dark' };
     case 'ProfileCard':
       return { name: 'Alex Rivera', title: 'UI Engineer', handle: 'reactbits', status: 'Online', avatarUrl: sample3, showUserInfo: true };
-    case 'HoloCard':
-      return { image: sample4, title: 'Holo Card', subtitle: 'Tilt to shimmer' };
     case 'FlipCard':
       return {
         front: <div className="demo-wrap-box"><strong>Front Side</strong><span>Hover or click to flip</span></div>,
         back: <div className="demo-wrap-box accent"><strong>Back Side</strong><span>Smooth 3D reveal</span></div>
       };
+    case 'NeonLogo':
+    case 'ElectricLogo':
+      return { src: SVG_LOGO_URI, text: 'RB', color: '#38bdf8', glowColor: '#38bdf8' };
+    case 'MetallicPaint':
+      return { imageSrc: SVG_LOGO_URI };
+    case 'StickerPeel':
+      return { imageSrc: sample3, width: full ? 180 : 120, rotate: -10 };
+    case 'PixelTrail':
+      return { imageSrc: sample1, gridSize: 28, trailSize: 0.14, color: '#38bdf8' };
+
+    // Navigation / Lists / Micro
     case 'LogoLoop':
       return { logos: LOGO_ITEMS, speed: 60, gap: 28, logoHeight: 28 };
     case 'PillNav':
-      return { logo: sample3, items: NAV_ITEMS.slice(0, 4) };
+      return { logo: sample3, items: NAV_ITEMS };
     case 'GooeyNav':
-      return { items: NAV_ITEMS.slice(0, 4) };
     case 'BubbleMenu':
-      return { items: NAV_ITEMS.slice(0, 4) };
+    case 'StaggeredMenu':
+      return { items: NAV_ITEMS };
     case 'FlowingMenu':
       return { items: MENU_ITEMS };
     case 'CardNav':
       return { logo: sample3, items: [{ label: 'Design', bgColor: '#0f172a', textColor: '#fff', links: [{ label: 'Text' }, { label: 'Cards' }] }] };
-    case 'StaggeredMenu':
-      return { items: NAV_ITEMS.slice(0, 4) };
     case 'LineSidebar':
       return { items: ['Overview', 'Text FX', 'Backgrounds', 'Micro UI', 'Sounds'], accentColor: '#38bdf8', fontSize: 0.95, itemGap: 10 };
     case 'OptionWheel':
@@ -285,7 +349,14 @@ export function getPreviewProps(name) {
     case 'Dock':
       return { items: DOCK_ITEMS, panelHeight: 54, baseItemSize: 40, magnification: 56 };
     case 'AnimatedList':
+    case 'LiquidDrag':
       return { items: SAMPLE_LIST, displayScrollbar: false };
+    case 'JellyRadio':
+      return { items: ['Fresh', 'Tropical', 'Marine'], defaultValue: 'Fresh' };
+    case 'ContextMeter':
+      return { items: [{ label: 'HTML', value: 25, color: '#38bdf8' }, { label: 'CSS', value: 35, color: '#818cf8' }, { label: 'JS', value: 40, color: '#34d399' }] };
+    case 'Shredder':
+      return { items: ['Draft Invoice #102', 'Old Quote #089'] };
     case 'Folder':
       return { color: '#38bdf8', size: 0.85 };
     case 'FolderFloat':
@@ -295,26 +366,26 @@ export function getPreviewProps(name) {
     case 'GlideSelect':
       return { options: ['Freshwater', 'Tropical', 'Saltwater'], defaultValue: 'Freshwater', accentColor: '#38bdf8', surfaceColor: '#0f172a' };
     case 'ActivityRibbon':
-      return { data: SAMPLE_RIBBON, label: 'Visits', unit: 'views', color: '#38bdf8', width: 270, height: 85 };
+      return { data: SAMPLE_RIBBON, label: 'Visits', unit: 'views', color: '#38bdf8', width: full ? 380 : 270, height: full ? 110 : 85 };
     case 'AgentRelay':
-      return { agents: SAMPLE_AGENTS, width: 270 };
+      return { agents: SAMPLE_AGENTS, width: full ? 360 : 270 };
     case 'MentionDeck':
-      return { items: SAMPLE_MENTIONS, placeholder: 'Type @ to mention...', background: '#0f172a', color: '#f1f5f9', accent: '#38bdf8', width: 260 };
+      return { items: SAMPLE_MENTIONS, placeholder: 'Type @ to mention...', background: '#0f172a', color: '#f1f5f9', accent: '#38bdf8', width: full ? 340 : 260 };
     case 'TearTicket':
       return {
-        width: 280,
-        height: 130,
-        stubSize: 88,
+        width: full ? 400 : 280,
+        height: full ? 190 : 130,
+        stubSize: full ? 120 : 88,
         image: sample1,
-        children: <div style={{ color: '#fff', fontSize: 12 }}><strong>VIP PASS</strong><p style={{ margin: '4px 0 0' }}>Pull to tear</p></div>,
+        children: <div style={{ color: '#fff', fontSize: full ? 15 : 12 }}><strong>VIP PASS</strong><p style={{ margin: '4px 0 0' }}>Pull to tear</p></div>,
         stub: <div style={{ color: '#111', fontWeight: 700, fontSize: 12, textAlign: 'center' }}>TEAR</div>
       };
     case 'CodeSlots':
       return { length: 4, defaultValue: '42', slotColor: '#0f172a', inkColor: '#f1f5f9', accentColor: '#38bdf8' };
     case 'CometDial':
-      return { defaultValue: 68, unit: '%', label: 'Power', size: 155, accent: '#38bdf8' };
+      return { defaultValue: 68, unit: '%', label: 'Power', size: full ? 220 : 155, accent: '#38bdf8' };
     case 'SloshGauge':
-      return { defaultValue: 65, interactive: true, width: 84, height: 155, liquidColor: '#0ea5e9' };
+      return { defaultValue: 65, interactive: true, width: full ? 110 : 84, height: full ? 210 : 155, liquidColor: '#0ea5e9' };
     case 'WakeSlider':
       return { defaultValue: 55, bars: 20, height: 42, fillColor: '#38bdf8', trackColor: '#1e293b' };
     case 'RubberSegment':
@@ -324,15 +395,15 @@ export function getPreviewProps(name) {
     case 'PeekRating':
       return { defaultValue: 4, count: 5, size: 24, activeColor: '#fbbf24' };
     case 'PinCluster':
-      return { defaultOpen: false, radius: 58, pinSize: 32, surfaceColor: '#0f172a', inkColor: '#f1f5f9' };
+      return { defaultOpen: full, radius: full ? 72 : 58, pinSize: 32, surfaceColor: '#0f172a', inkColor: '#f1f5f9' };
     case 'SlideCommit':
-      return { label: 'Slide to confirm', doneLabel: 'Done!', width: 240, height: 44, trackColor: '#0f172a', handleColor: '#38bdf8' };
+      return { label: 'Slide to confirm', doneLabel: 'Done!', width: full ? 280 : 240, height: 44, trackColor: '#0f172a', handleColor: '#38bdf8' };
     case 'SwipeToast':
       return { title: 'Saved!', description: 'Added to your list', open: true, width: 260, background: '#0f172a', color: '#f1f5f9' };
     case 'ThoughtLine':
       return { label: 'Processing...', doneLabel: 'Ready', steps: ['Analyze', 'Compose', 'Render'], fontSize: 13 };
     case 'SignalOrb':
-      return { size: 120, state: 'thinking', color: '#0ea5e9', highlight: '#7dd3fc' };
+      return { size: full ? 180 : 120, state: 'thinking', color: '#0ea5e9', highlight: '#7dd3fc' };
     case 'CrystalizedBall':
       return { size: 0.78, color: '#38bdf8', theme: 'dark' };
     case 'CallChip':
@@ -348,7 +419,7 @@ export function getPreviewProps(name) {
     case 'FlyingButton':
       return { children: 'Launch!' };
     case 'CurvedInput':
-      return { placeholder: 'you@example.com', buttonText: 'Join', width: 265, height: 48 };
+      return { placeholder: 'you@example.com', buttonText: 'Join', width: full ? 380 : 265, height: 48 };
     case 'PromptBar':
       return { placeholder: 'Ask anything…' };
     case 'ElectricBorder':
@@ -375,12 +446,6 @@ export function getPreviewProps(name) {
       return { blur: true, duration: 700, children: wrapBox('Fade Content', 'Soft fade + blur reveal') };
     case 'GradualBlur':
       return { position: 'bottom', strength: 2, height: '4rem' };
-    case 'NeonLogo':
-    case 'ElectricLogo':
-      return { text: 'RB', color: '#38bdf8' };
-    case 'StickerPeel':
-      return { imageSrc: sample3, width: 120, rotate: -10 };
-    case 'Ribbon':
     case 'Ribbons':
       return { colors: ['#38bdf8', '#818cf8'] };
     case 'GlassIcons':
@@ -404,10 +469,6 @@ export function getPreviewProps(name) {
       };
     case 'MagicBento':
       return { enableStars: true, enableSpotlight: true, glowColor: '56, 189, 248' };
-    case 'MetallicPaint':
-      return { imageSrc: sample3 };
-    case 'PatternWaves':
-    case 'ShapeWaves':
     case 'GradientWaves':
       return { horizonColor: '#0c4a6e', waveColor: '#38bdf8', crestColor: '#a5f3fc', backgroundColor: '#050912' };
     case 'MoltenMetal':
@@ -448,21 +509,56 @@ export function getPreviewProps(name) {
       return { lightColor: '#7dd3fc' };
     case 'Orb':
       return { hue: 205, hoverIntensity: 0.4 };
+    case 'DarkVeil':
+      return { color: '#38bdf8', speed: 0.8 };
+    case 'CRTWarp':
+      return { color: '#38bdf8', backgroundColor: '#050912' };
+    case 'AcidSquares':
+      return { color: '#050912', accentColor: '#38bdf8', secondaryColor: '#818cf8' };
+    case 'SlicedWaves':
+      return { color1: '#7dd3fc', color2: '#818cf8', color3: '#34d399' };
+    case 'Scanner':
+      return { color1: '#0ea5e9', color2: '#38bdf8', color3: '#ffffff' };
+    case 'SoftAurora':
+      return { color1: '#38bdf8', color2: '#818cf8' };
+    case 'PixelBlast':
+      return { color: '#38bdf8', accentColor: '#818cf8' };
+    case 'PlasmaWave':
+      return { colors: ['#38bdf8', '#34d399'] };
+    case 'LightPillar':
+      return { topColor: '#38bdf8', bottomColor: '#818cf8' };
+    case 'FloatingLines':
+      return { linesGradient: ['#38bdf8', '#e0f2fe'] };
+    case 'ShapeGrid':
+      return { lineColor: '#1e293b', hoverColor: '#38bdf8' };
+    case 'SideRays':
+      return { rayColor1: '#38bdf8', rayColor2: '#818cf8' };
+    case 'MagnetLines':
+      return { lineColor: '#38bdf8', accentColor: '#e0f2fe' };
+    case 'RippleGrid':
+      return { color: '#38bdf8' };
+    case 'LiquidChrome':
+      return { color: '#7dd3fc' };
+    case 'MicroSlats':
+      return { color: '#38bdf8', glintColor: '#ffffff', backgroundColor: '#050912' };
+    case 'CursorGrid':
+      return { color: '#38bdf8', gridColor: '#1e293b' };
+    case 'EvilEye':
+      return { eyeColor: '#38bdf8', backgroundColor: '#050912' };
+    case 'MetaBalls':
+      return { color: '#38bdf8', cursorBallColor: '#818cf8', enableTransparency: true };
+    case 'Noise':
+      return { opacity: 0.35 };
     default:
       break;
   }
 
-  // Fallback heuristics for remaining components
   if (n.includes('text') || n.includes('heading')) return { text: 'Live Preview', children: 'Live Preview' };
   if (n.includes('carousel') || n.includes('gallery') || n.includes('wall')) return { items: GALLERY_ITEMS, images: SAMPLE_IMAGES };
-  if (n.includes('card')) return { children: wrapBox(name, 'Interactive preview') };
+  if (n.includes('card')) return { children: wrapBox(name, 'Interactive preview'), image: sample1, imageSrc: sample1 };
   if (n.includes('button')) return { children: name };
-  if (n.includes('menu') || n.includes('nav')) return { items: NAV_ITEMS.slice(0, 4) };
+  if (n.includes('menu') || n.includes('nav')) return { items: NAV_ITEMS };
   if (n.includes('cursor')) return { color: '#38bdf8' };
-  if (n.includes('image') || n.includes('photo')) return { src: sample1, image: sample1, images: SAMPLE_IMAGES };
-  return {};
-}
-
-function GALLERY_IMAGES_ONLY() {
-  return GALLERY_ITEMS.map(g => ({ src: g.image, alt: g.title }));
+  if (n.includes('image') || n.includes('photo')) return { src: sample1, image: sample1, imageSrc: sample1, images: SAMPLE_IMAGES };
+  return { src: sample1, imageSrc: sample1 };
 }

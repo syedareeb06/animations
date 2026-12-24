@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary.jsx';
+import CustomizePanel from './CustomizePanel.jsx';
+import componentProps from '../data/componentProps.json';
 import { getPreviewProps } from '../utils/previewProps.jsx';
 
 const modules = import.meta.glob('./reactbits/*.jsx');
@@ -7,8 +9,27 @@ const modules = import.meta.glob('./reactbits/*.jsx');
 export default function PreviewModal({ item, selected, onToggleSelect, onClose, onCopy }) {
   const [Comp, setComp] = useState(null);
   const [loadErr, setLoadErr] = useState('');
+  const [overrides, setOverrides] = useState({});
+  const [renderKey, setRenderKey] = useState(0);
+
+  const defs = componentProps[item.name] || [];
+  const baseProps = useMemo(() => getPreviewProps(item.name, true), [item.name]);
+
+  // Seed initial displayed values with baseProps overrides so sliders/colors reflect live preview accurately
+  const initialValues = useMemo(() => {
+    const out = {};
+    for (const p of defs) {
+      out[p.key] = baseProps[p.key] !== undefined ? baseProps[p.key] : p.def;
+    }
+    return out;
+  }, [defs, baseProps]);
+
+  const currentValues = { ...initialValues, ...overrides };
+  const mergedProps = { ...baseProps, ...overrides };
 
   useEffect(() => {
+    setOverrides({});
+    setRenderKey(0);
     let active = true;
     setComp(null);
     setLoadErr('');
@@ -40,18 +61,35 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const props = getPreviewProps(item.name);
+  const handlePropChange = (key, val) => {
+    setOverrides(prev => ({ ...prev, [key]: val }));
+  };
+
+  const handleReset = () => {
+    setOverrides({});
+    setRenderKey(k => k + 1);
+  };
+
+  const handleCopyJsx = () => {
+    const parts = Object.entries(overrides).map(([k, v]) => {
+      if (typeof v === 'string') return `${k}="${v}"`;
+      if (typeof v === 'boolean') return v ? k : `${k}={false}`;
+      return `${k}={${JSON.stringify(v)}}`;
+    });
+    const jsx = parts.length ? `<${item.name} ${parts.join(' ')} />` : `<${item.name} />`;
+    onCopy(jsx, `Copied JSX for ${item.name}!`);
+  };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={`Preview ${item.name}`} onClick={onClose}>
-      <div className="modal-card" onClick={e => e.stopPropagation()}>
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={`Customize ${item.name}`} onClick={onClose}>
+      <div className="modal-card modal-card-wide" onClick={e => e.stopPropagation()}>
         <header className="modal-header">
           <div>
             <h2>{item.name}</h2>
             <p>{item.description || 'React Bits live component preview'}</p>
           </div>
           <div className="modal-actions">
-            <button type="button" className="btn-ghost" onClick={() => onCopy(item.name)}>
+            <button type="button" className="btn-ghost" onClick={() => onCopy(item.name, `Copied "${item.name}"`)}>
               Copy Name
             </button>
             <button
@@ -67,21 +105,32 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
           </div>
         </header>
 
-        <div className="modal-stage">
-          <ErrorBoundary key={item.name}>
-            {loadErr ? (
-              <div className="preview-fallback">
-                <h4>Preview unavailable</h4>
-                <p>{loadErr}</p>
-              </div>
-            ) : !Comp ? (
-              <div className="preview-loading">Loading {item.name}…</div>
-            ) : (
-              <div className="preview-host">
-                <Comp {...props} />
-              </div>
-            )}
-          </ErrorBoundary>
+        <div className="modal-scroll-body">
+          <div className="modal-stage">
+            <ErrorBoundary key={`${item.name}-${renderKey}`}>
+              {loadErr ? (
+                <div className="preview-fallback">
+                  <h4>Preview unavailable</h4>
+                  <p>{loadErr}</p>
+                </div>
+              ) : !Comp ? (
+                <div className="preview-loading">Loading {item.name}…</div>
+              ) : (
+                <div className="preview-host">
+                  <Comp key={renderKey} {...mergedProps} />
+                </div>
+              )}
+            </ErrorBoundary>
+          </div>
+
+          <CustomizePanel
+            componentName={item.name}
+            defs={defs}
+            values={currentValues}
+            onChange={handlePropChange}
+            onReset={handleReset}
+            onCopyJsx={handleCopyJsx}
+          />
         </div>
 
         <footer className="modal-footer">

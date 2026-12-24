@@ -763,3 +763,220 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* Updated Expand/Customize pill button on card */
+.expand-btn {
+  width: auto !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+}
+
+/* Modal Scroll & Wide Layout */
+.modal-card-wide {
+  width: min(1140px, 100%);
+  max-height: 94vh;
+}
+
+.modal-scroll-body {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-scroll-body .modal-stage {
+  min-height: 360px;
+  max-height: none;
+  border-bottom: 1px solid var(--border);
+}
+
+/* React Bits Pro-Style Customize Panel */
+.customize-panel {
+  background: #0a0a0d;
+  padding: 20px 22px 24px;
+}
+
+.customize-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.customize-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.customize-head-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.customize-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  background: #0f0f13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.ctrl-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #18181d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  overflow: hidden;
+}
+
+.ctrl-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cbd5e1;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.ctrl-val {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  z-index: 2;
+  min-width: 34px;
+  text-align: right;
+}
+
+/* Slider styling with subtle tick feel */
+.ctrl-slider input[type='range'] {
+  flex: 1;
+  min-width: 56px;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  cursor: pointer;
+}
+
+.ctrl-slider input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 22px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.ctrl-slider input[type='range']::-moz-range-thumb {
+  width: 12px;
+  height: 22px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+/* Color Picker */
+.ctrl-color-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctrl-hex {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.ctrl-color input[type='color'] {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Text Input */
+.ctrl-text input[type='text'] {
+  flex: 1;
+  min-width: 70px;
+  background: #0f0f13;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #f8fafc;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+}
+
+/* Toggle Switch */
+.rb-switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #2b2b33;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.rb-switch.on {
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+}
+
+.rb-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f8fafc;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.rb-switch.on .rb-switch-thumb {
+  transform: translateX(16px);
+  background: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .customize-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .customize-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -41,7 +41,14 @@ const SECTIONS = [
   { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' }
 ];
 
-const BG_PAGE_SIZE = 9;
+const PAGE_SIZES = {
+  'Backgrounds': 9,
+  'Text Animations': 12,
+  'Animations': 12,
+  'Micro Interactions': 12,
+  'UI Components': 12,
+  'Sounds': 40
+};
 
 function loadSaved(key, fallback) {
   try {
@@ -127,12 +134,18 @@ export default function App() {
   }, [section, query]);
 
   const isBgSection = section === 'Backgrounds';
-  const totalBgPages = Math.max(1, Math.ceil(filteredComponents.length / BG_PAGE_SIZE));
+  const pageSize = PAGE_SIZES[section] || 12;
+  const activeTotal = section === 'Sounds' ? filteredSounds.length : filteredComponents.length;
+  const totalPages = Math.max(1, Math.ceil(activeTotal / pageSize));
   const visibleComponents = useMemo(() => {
-    if (!isBgSection) return filteredComponents;
-    const start = (bgPage - 1) * BG_PAGE_SIZE;
-    return filteredComponents.slice(start, start + BG_PAGE_SIZE);
-  }, [filteredComponents, isBgSection, bgPage]);
+    const start = (bgPage - 1) * pageSize;
+    return filteredComponents.slice(start, start + pageSize);
+  }, [filteredComponents, bgPage, pageSize]);
+
+  const visibleSounds = useMemo(() => {
+    const start = (bgPage - 1) * pageSize;
+    return filteredSounds.slice(start, start + pageSize);
+  }, [filteredSounds, bgPage, pageSize]);
 
   const filteredSounds = useMemo(() => {
     if (section !== 'Sounds') return [];
@@ -218,13 +231,13 @@ export default function App() {
             <h2>{activeMeta?.label}</h2>
             <p>{activeMeta?.desc}</p>
           </div>
-          {isBgSection && totalBgPages > 1 && (
+          {totalPages > 1 && (
             <div className="pager">
               <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => setBgPage(p => Math.max(1, p - 1))}>
                 ← Prev
               </button>
-              <span>Page {bgPage} / {totalBgPages}</span>
-              <button type="button" className="btn-ghost" disabled={bgPage === totalBgPages} onClick={() => setBgPage(p => Math.min(totalBgPages, p + 1))}>
+              <span>Page {bgPage} of {totalPages} ({activeTotal} items)</span>
+              <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => setBgPage(p => Math.min(totalPages, p + 1))}>
                 Next →
               </button>
             </div>
@@ -242,46 +255,59 @@ export default function App() {
                   selected={selected.includes(item.name)}
                   onToggleSelect={toggleSelect}
                   onExpand={setPreviewItem}
-                  onCopy={name => copyText(name, `Copied "${name}"`)}
+                  onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
                 />
               ))}
             </div>
 
-            {isBgSection && totalBgPages > 1 && (
+            {totalPages > 1 && (
               <div className="pager pager-bottom">
                 <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                   ← Prev Page
                 </button>
-                <span>Page {bgPage} of {totalBgPages} ({filteredComponents.length} live shaders)</span>
-                <button type="button" className="btn-ghost" disabled={bgPage === totalBgPages} onClick={() => { setBgPage(p => Math.min(totalBgPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                <span>Page {bgPage} of {totalPages} ({activeTotal} live {isBgSection ? 'shaders' : 'items'})</span>
+                <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => { setBgPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                   Next Page →
                 </button>
               </div>
             )}
           </>
         ) : (
-          <div className="sound-grid">
-            {filteredSounds.map(item => {
-              const isSel = selected.includes(item.name);
-              return (
-                <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
-                  <div className="card-head">
-                    <h3>{item.name.replace(/^Sound/, '')}</h3>
-                    <span className="cat-badge">Sound</span>
-                  </div>
-                  <p className="card-desc">{item.description || item.fileName}</p>
-                  <div className="card-actions">
-                    <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
-                      {playing === item.name ? 'Playing…' : '▶ Play'}
-                    </button>
-                    <button type="button" className={isSel ? 'btn-selected' : 'btn-ghost'} onClick={() => toggleSelect(item.name)}>
-                      {isSel ? '✓' : '+'}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <>
+            <div className="sound-grid">
+              {visibleSounds.map(item => {
+                const isSel = selected.includes(item.name);
+                return (
+                  <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
+                    <div className="card-head">
+                      <h3>{item.name.replace(/^Sound/, '')}</h3>
+                      <span className="cat-badge">Sound</span>
+                    </div>
+                    <p className="card-desc">{item.description || item.fileName}</p>
+                    <div className="card-actions">
+                      <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
+                        {playing === item.name ? 'Playing…' : '▶ Play'}
+                      </button>
+                      <button type="button" className={isSel ? 'btn-selected' : 'btn-ghost'} onClick={() => toggleSelect(item.name)}>
+                        {isSel ? '✓' : '+'}
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            {totalPages > 1 && (
+              <div className="pager pager-bottom">
+                <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  ← Prev Page
+                </button>
+                <span>Page {bgPage} of {totalPages} ({activeTotal} sounds)</span>
+                <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => { setBgPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  Next Page →
+                </button>
+              </div>
+            )}
+          </>
         )}
       </main>
 
@@ -300,7 +326,7 @@ export default function App() {
           selected={selected.includes(previewItem.name)}
           onToggleSelect={toggleSelect}
           onClose={() => setPreviewItem(null)}
-          onCopy={name => copyText(name, `Copied "${name}"`)}
+          onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
         />
       )}
 

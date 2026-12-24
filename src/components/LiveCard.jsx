@@ -19,12 +19,34 @@ const GLOBAL_OVERLAY_ONLY = new Set([
   'StaggeredMenu'
 ]);
 
+const FULL_BLEED_SET = new Set([
+  'PaperCrumple',
+  'GridDistortion',
+  'PatternWaves',
+  'ShapeWaves',
+  'AeroShards',
+  'RippleDistortion',
+  'DitherVeil',
+  'HalftoneReveal',
+  'PixelSwap',
+  'PixelTransition',
+  'ShapeBlur',
+  'Noise',
+  'Ribbons',
+  'MetaBalls',
+  'PixelTrail',
+  'ScrollExpand',
+  'FocusLens',
+  'CursorGrid'
+]);
+
 export default function LiveCard({ item, isBackground, selected, onToggleSelect, onExpand, onCopy }) {
   const hostRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [Comp, setComp] = useState(null);
   const [err, setErr] = useState('');
   const isOverlayOnly = GLOBAL_OVERLAY_ONLY.has(item.name);
+  const isFullBleed = isBackground || FULL_BLEED_SET.has(item.name);
 
   useEffect(() => {
     if (isOverlayOnly) return;
@@ -96,7 +118,7 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
           </div>
         ) : (
           <ErrorBoundary key={item.name}>
-            <div className={`live-mount ${isBackground ? 'live-mount-bg' : ''}`}>
+            <div className={`live-mount ${isFullBleed ? 'live-mount-bg' : ''}`}>
               <Comp {...props} />
             </div>
           </ErrorBoundary>
@@ -105,11 +127,11 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
         <button
           type="button"
           className="expand-btn"
-          title={`Expand ${item.name}`}
-          aria-label={`Expand ${item.name}`}
+          title={`Customize ${item.name}`}
+          aria-label={`Customize ${item.name}`}
           onClick={() => onExpand(item)}
         >
-          ⤢
+          Customize ⤢
         </button>
       </div>
 
