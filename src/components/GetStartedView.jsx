@@ -26,6 +26,15 @@ const TOOLS = [
   }
 ];
 
+const EXTRA_FREE_REGISTRIES = [
+  { name: 'Animate UI', count: '789 items', url: 'https://animate-ui.com', reg: 'https://animate-ui.com/r/registry.json' },
+  { name: 'SmoothUI', count: '476 items', url: 'https://smoothui.dev', reg: 'https://smoothui.dev/r/registry.json' },
+  { name: 'Tailark', count: '476 items', url: 'https://tailark.com', reg: 'https://tailark.com/r/registry.json' },
+  { name: 'Spectrum UI', count: '315 items', url: 'https://ui.spectrumhq.in', reg: 'https://ui.spectrumhq.in/r/registry.json' },
+  { name: 'Cult UI', count: '307 items', url: 'https://www.cult-ui.com', reg: 'https://www.cult-ui.com/r/registry.json' },
+  { name: 'Bundui', count: '217 items', url: 'https://bundui.io', reg: 'https://bundui.io/r/registry.json' }
+];
+
 const REGISTRY_SNIPPET = `{
   "registries": {
     "@react-bits": "https://reactbits.dev/r/{name}.json"
@@ -187,6 +196,31 @@ export default function GetStartedView({ totalComponents, totalSounds, onCopy })
                 <span>↗</span>
               </div>
               <p>{tool.desc}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="gs-card">
+        <div className="gs-card-head">
+          <div>
+            <h3>More Verified Free Open-Source Registries (Queued Batches)</h3>
+            <p className="muted">
+              Additional public shadcn-compatible registries ready to browse or pull directly via CLI.
+            </p>
+          </div>
+          <a className="btn-ghost" href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" rel="noreferrer">
+            Awesome List ↗
+          </a>
+        </div>
+        <div className="gs-tools-grid">
+          {EXTRA_FREE_REGISTRIES.map(lib => (
+            <a key={lib.name} className="gs-tool-card" href={lib.url} target="_blank" rel="noreferrer">
+              <div className="gs-tool-title">
+                <strong>{lib.name}</strong>
+                <span>{lib.count}</span>
+              </div>
+              <p style={{ wordBreak: 'break-all' }}>{lib.reg}</p>
             </a>
           ))}
         </div>

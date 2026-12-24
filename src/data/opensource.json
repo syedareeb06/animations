@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T12:50:58.848Z",
-  "totalItems": 235,
+  "updatedAt": "2026-12-24T15:22:34.709Z",
+  "totalItems": 477,
   "sources": [
     {
       "id": "magicui",
@@ -2740,6 +2740,3281 @@
           "files": [
             "tilt.tsx"
           ]
+        }
+      ]
+    },
+    {
+      "id": "eldoraui",
+      "name": "Eldora UI",
+      "count": 55,
+      "failed": 0,
+      "items": [
+        {
+          "name": "animated-badge",
+          "title": "animated-badge",
+          "description": "An animated badge component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "lucide-react"
+          ],
+          "files": [
+            "animated-badge.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/animated-badge.json"
+        },
+        {
+          "name": "animated-frameworks",
+          "title": "animated-frameworks",
+          "description": "An animated frameworks component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react"
+          ],
+          "files": [
+            "animated-frameworks.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/animated-frameworks.json"
+        },
+        {
+          "name": "animated-grid-pattern",
+          "title": "animated-grid-pattern",
+          "description": "An animated grid pattern component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "three",
+            "react-three-fiber"
+          ],
+          "files": [
+            "animated-grid-pattern.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/animated-grid-pattern.json"
+        },
+        {
+          "name": "animated-list",
+          "title": "animated-list",
+          "description": "An animated list component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "animated-list.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/animated-list.json"
+        },
+        {
+          "name": "animated-shiny-button",
+          "title": "animated-shiny-button",
+          "description": "An animated shiny button component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "animated-shiny-button.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/animated-shiny-button.json"
+        },
+        {
+          "name": "blur-in-text",
+          "title": "blur-in-text",
+          "description": "A blur in text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "blur-in-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/blur-in-text.json"
+        },
+        {
+          "name": "browser",
+          "title": "browser",
+          "description": "A browser SVG component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "lucide-react"
+          ],
+          "files": [
+            "browser.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/browser.json"
+        },
+        {
+          "name": "card-flip-hover",
+          "title": "card-flip-hover",
+          "description": "A card flip hover component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "card-flip-hover.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/card-flip-hover.json"
+        },
+        {
+          "name": "clerk-otp",
+          "title": "clerk-otp",
+          "description": "A clerk OTP component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "motion"
+          ],
+          "files": [
+            "clerk-otp.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/clerk-otp.json"
+        },
+        {
+          "name": "cobe-globe",
+          "title": "cobe-globe",
+          "description": "A cobe globe component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react-spring",
+            "cobe",
+            "react"
+          ],
+          "files": [
+            "cobe-globe.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/cobe-globe.json"
+        },
+        {
+          "name": "cta-01",
+          "title": "cta-01",
+          "description": "CTA with heading, grid background, and animated side lines.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react",
+            "next-themes"
+          ],
+          "files": [
+            "page.tsx",
+            "cta.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/cta-01.json"
+        },
+        {
+          "name": "cta-02",
+          "title": "cta-02",
+          "description": "CTA with heading, button, and orbiting app icons.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react",
+            "next-themes"
+          ],
+          "files": [
+            "page.tsx",
+            "cta-02.tsx",
+            "orbiting-circle.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/cta-02.json"
+        },
+        {
+          "name": "cta-03",
+          "title": "cta-03",
+          "description": "CTA with heading, button, and ripple background.",
+          "type": "registry:block",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "page.tsx",
+            "cta-03.tsx",
+            "ripple-bg.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/cta-03.json"
+        },
+        {
+          "name": "dock-text",
+          "title": "dock-text",
+          "description": "A dock text component with interactive hover effects.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "motion"
+          ],
+          "files": [
+            "dock-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/dock-text.json"
+        },
+        {
+          "name": "fade-text",
+          "title": "fade-text",
+          "description": "A combined fade text component with support for in, up, and down directions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "fade-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/fade-text.json"
+        },
+        {
+          "name": "features-01",
+          "title": "features-01",
+          "description": "Features section with accordion and image carousel.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react",
+            "@radix-ui/react-accordion",
+            "lucide-react"
+          ],
+          "files": [
+            "page.tsx",
+            "features.tsx",
+            "section.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/features-01.json"
+        },
+        {
+          "name": "font-weight-text",
+          "title": "font-weight-text",
+          "description": "A font weight text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "font-weight-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/font-weight-text.json"
+        },
+        {
+          "name": "footer-01",
+          "title": "footer-01",
+          "description": "A footer.",
+          "type": "registry:block",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "page.tsx",
+            "footer.tsx",
+            "theme-toggler.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/footer-01.json"
+        },
+        {
+          "name": "github-inline-comments",
+          "title": "github-inline-comments",
+          "description": "A github inline comments component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "lucide-react"
+          ],
+          "files": [
+            "github-inline-comments.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/github-inline-comments.json"
+        },
+        {
+          "name": "gradual-spacing-text",
+          "title": "gradual-spacing-text",
+          "description": "A gradual spacing text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "gradual-spacing-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/gradual-spacing-text.json"
+        },
+        {
+          "name": "grid",
+          "title": "grid",
+          "description": "A grid component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "grid.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/grid.json"
+        },
+        {
+          "name": "hacker-background",
+          "title": "hacker-background",
+          "description": "A hacker background component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "hacker-background.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/hacker-background.json"
+        },
+        {
+          "name": "header-01",
+          "title": "header-01",
+          "description": "A simple header.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react",
+            "lucide-react",
+            "next-themes"
+          ],
+          "files": [
+            "page.tsx",
+            "navbar.tsx",
+            "nav-menu.tsx",
+            "theme-toggle.tsx",
+            "nav-links.ts"
+          ],
+          "cliUrl": "https://eldoraui.site/r/header-01.json"
+        },
+        {
+          "name": "header-02",
+          "title": "header-02",
+          "description": "A simple header.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react",
+            "lucide-react",
+            "next-themes"
+          ],
+          "files": [
+            "page.tsx",
+            "navbar.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/header-02.json"
+        },
+        {
+          "name": "holographic-card",
+          "title": "holographic-card",
+          "description": "An interactive card with a holographic gradient and mouse‑reactive tilt effect.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "motion"
+          ],
+          "files": [
+            "holographic-card.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/holographic-card.json"
+        },
+        {
+          "name": "integrations",
+          "title": "integrations",
+          "description": "An integrations component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "motion",
+            "lucide-react"
+          ],
+          "files": [
+            "integrations.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/integrations.json"
+        },
+        {
+          "name": "ipad",
+          "title": "ipad",
+          "description": "An iPad SVG component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "ipad.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/ipad.json"
+        },
+        {
+          "name": "iphone-17-pro",
+          "title": "iphone-17-pro",
+          "description": "An iPhone 17 Pro SVG component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "iphone-17-pro.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/iphone-17-pro.json"
+        },
+        {
+          "name": "letter-pull-up-text",
+          "title": "letter-pull-up-text",
+          "description": "A letter pull up text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "letter-pull-up-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/letter-pull-up-text.json"
+        },
+        {
+          "name": "live-button",
+          "title": "live-button",
+          "description": "A live button component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "live-button.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/live-button.json"
+        },
+        {
+          "name": "logo-cloud-01",
+          "title": "logo-cloud-01",
+          "description": "A simple logo cloud.",
+          "type": "registry:block",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "page.tsx",
+            "logo-cloud.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/logo-cloud-01.json"
+        },
+        {
+          "name": "logo-cloud-02",
+          "title": "logo-cloud-02",
+          "description": "A logo cloud with flex wrap layout.",
+          "type": "registry:block",
+          "dependencies": [],
+          "files": [
+            "page.tsx",
+            "logo-cloud-02.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/logo-cloud-02.json"
+        },
+        {
+          "name": "logo-cloud-03",
+          "title": "logo-cloud-03",
+          "description": "A logo cloud with marquee effect.",
+          "type": "registry:block",
+          "dependencies": [],
+          "files": [
+            "page.tsx",
+            "marquee.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/logo-cloud-03.json"
+        },
+        {
+          "name": "logo-cloud-04",
+          "title": "logo-cloud-04",
+          "description": "A logo cloud with motion.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react"
+          ],
+          "files": [
+            "page.tsx",
+            "logo-cloud-04.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/logo-cloud-04.json"
+        },
+        {
+          "name": "logo-timeline",
+          "title": "logo-timeline",
+          "description": "An animated logo timeline component with horizontal scrolling logos.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "motion"
+          ],
+          "files": [
+            "logo-timeline.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/logo-timeline.json"
+        },
+        {
+          "name": "macbook-pro",
+          "title": "macbook-pro",
+          "description": "A MacBook Pro SVG component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "macbook-pro.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/macbook-pro.json"
+        },
+        {
+          "name": "map",
+          "title": "map",
+          "description": "An animated map component with location markers.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "map.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/map.json"
+        },
+        {
+          "name": "marquee",
+          "title": "marquee",
+          "description": "A performant, customizable marquee (scrolling text/content) component.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "marquee.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/marquee.json"
+        },
+        {
+          "name": "multi-direction-slide-text",
+          "title": "multi-direction-slide-text",
+          "description": "A multi direction slide text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "multi-direction-slide-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/multi-direction-slide-text.json"
+        },
+        {
+          "name": "novatrix-background",
+          "title": "novatrix-background",
+          "description": "A novatrix background component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "ogl"
+          ],
+          "files": [
+            "novatrix-background.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/novatrix-background.json"
+        },
+        {
+          "name": "orbit-rotation",
+          "title": "orbit-rotation",
+          "description": "An orbit rotation component with customizable icons.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "react-icons"
+          ],
+          "files": [
+            "orbit-rotation.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/orbit-rotation.json"
+        },
+        {
+          "name": "photon-beam",
+          "title": "photon-beam",
+          "description": "A photon beam background component with animated light trails.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "three"
+          ],
+          "files": [
+            "photon-beam.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/photon-beam.json"
+        },
+        {
+          "name": "pricing-01",
+          "title": "pricing-01",
+          "description": "A pricing section.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react"
+          ],
+          "files": [
+            "page.tsx",
+            "pricing.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/pricing-01.json"
+        },
+        {
+          "name": "pricing-02",
+          "title": "pricing-02",
+          "description": "A pricing table with a dropdown menu.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react"
+          ],
+          "files": [
+            "page.tsx",
+            "pricing-table.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/pricing-02.json"
+        },
+        {
+          "name": "safari-browser",
+          "title": "safari-browser",
+          "description": "A safari browser component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "safari-browser.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/safari-browser.json"
+        },
+        {
+          "name": "scale-letter-text",
+          "title": "scale-letter-text",
+          "description": "A scale letter text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react"
+          ],
+          "files": [
+            "scale-letter-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/scale-letter-text.json"
+        },
+        {
+          "name": "seperate-away-text",
+          "title": "seperate-away-text",
+          "description": "A seperate away text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "seperate-away-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/seperate-away-text.json"
+        },
+        {
+          "name": "svg-ripple-effect",
+          "title": "svg-ripple-effect",
+          "description": "An SVG ripple effect component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "svg-ripple-effect.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/svg-ripple-effect.json"
+        },
+        {
+          "name": "terminal",
+          "title": "terminal",
+          "description": "A terminal component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "lucide-react",
+            "react-icons/go"
+          ],
+          "files": [
+            "terminal.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/terminal.json"
+        },
+        {
+          "name": "testimonal-01",
+          "title": "testimonal-01",
+          "description": "A testimonial slider.",
+          "type": "registry:block",
+          "dependencies": [
+            "react-icons/md"
+          ],
+          "files": [
+            "page.tsx",
+            "carousel.tsx",
+            "section.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/testimonal-01.json"
+        },
+        {
+          "name": "testimonal-02",
+          "title": "testimonal-02",
+          "description": "A testimonial marquee.",
+          "type": "registry:block",
+          "dependencies": [
+            "motion/react"
+          ],
+          "files": [
+            "page.tsx",
+            "marquee.tsx",
+            "testimonals.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/testimonal-02.json"
+        },
+        {
+          "name": "testimonal-03",
+          "title": "testimonal-03",
+          "description": "A testimonial card grid.",
+          "type": "registry:block",
+          "dependencies": [],
+          "files": [
+            "page.tsx",
+            "testimonal-03.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/testimonal-03.json"
+        },
+        {
+          "name": "testimonal-slider",
+          "title": "testimonal-slider",
+          "description": "A testimonial slider component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react",
+            "@headlessui/react"
+          ],
+          "files": [
+            "testimonal-slider.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/testimonal-slider.json"
+        },
+        {
+          "name": "wavy-text",
+          "title": "wavy-text",
+          "description": "A wavy text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "wavy-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/wavy-text.json"
+        },
+        {
+          "name": "word-pull-up-text",
+          "title": "word-pull-up-text",
+          "description": "A word pull up text component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "react",
+            "clsx"
+          ],
+          "files": [
+            "word-pull-up-text.tsx"
+          ],
+          "cliUrl": "https://eldoraui.site/r/word-pull-up-text.json"
+        }
+      ]
+    },
+    {
+      "id": "kokonutui",
+      "name": "Kokonut UI",
+      "count": 147,
+      "failed": 0,
+      "items": [
+        {
+          "name": "account-card",
+          "title": "Account Card",
+          "description": "A connected social account with its platform on the avatar, its followers, and two weeks of posts as tiny bars. Hover a bar to see that day.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "account-card.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/account-card.json"
+        },
+        {
+          "name": "action-search-bar",
+          "title": "Command Palette",
+          "description": "⌘K command palette with nested pages, fuzzy matching and in-row progress for running actions.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "action-search-bar.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/action-search-bar.json"
+        },
+        {
+          "name": "activity-terrain",
+          "title": "Activity Terrain",
+          "description": "A contribution heatmap that tilts up into a 3D terrain you can turn, built with React and canvas.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "activity-terrain.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/activity-terrain.json"
+        },
+        {
+          "name": "ai-3d-model",
+          "title": "AI 3D Model",
+          "description": "A prompt becomes an object you can turn in your hand. A cloud of points settles into a vase, follow-ups reshape and glaze it, and it downloads ready for a 3D printer.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion",
+            "three"
+          ],
+          "files": [
+            "ai-3d-model.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-3d-model.json"
+        },
+        {
+          "name": "ai-agent-lanes",
+          "title": "AI Agent Lanes",
+          "description": "A lead agent hands work to sub-agents that run side by side. Each gets a lane of tool calls, and you can scrub through the whole run.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-agent-lanes.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-agent-lanes.json"
+        },
+        {
+          "name": "ai-attachment",
+          "title": "AI Attachment",
+          "description": "A file dropped into the chat uploads, then the assistant reads it page by page. Page citations in the answer light up the page they point at.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "ai-attachment.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-attachment.json"
+        },
+        {
+          "name": "ai-autocomplete",
+          "title": "AI Autocomplete",
+          "description": "A text box that suggests how your sentence ends in grey after the caret. Tab takes it all, the right arrow takes one word, and typing the same letters keeps it.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "ai-autocomplete.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-autocomplete.json"
+        },
+        {
+          "name": "ai-branches",
+          "title": "AI Conversation Branches",
+          "description": "A chat where editing a message starts a new branch. A small tree beside it shows every version, and you can jump between them.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-branches.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-branches.json"
+        },
+        {
+          "name": "ai-chat",
+          "title": "AI Chat",
+          "description": "An AI chat interface that keeps your place. Your message moves to the top and the reply streams into the space below it, a pill brings you back when you scroll away, and every reply has Copy, rating and Retry.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-chat.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-chat.json"
+        },
+        {
+          "name": "ai-checkout",
+          "title": "AI Checkout",
+          "description": "An order the assistant puts together, paid without leaving the chat. The button fills while the charge runs, then the card folds into a one-line receipt.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-checkout.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-checkout.json"
+        },
+        {
+          "name": "ai-checkpoint",
+          "title": "AI Checkpoint",
+          "description": "A point in the conversation you can go back to. Restore one and the turns after it fold into a stack you can redo, while the message you sent hands itself back to the composer to edit.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-checkpoint.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-checkpoint.json"
+        },
+        {
+          "name": "ai-citations",
+          "title": "AI Inline Citations",
+          "description": "An answer with source chips beside each claim. One preview glides between chips and lights up the sentence it backs.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-citations.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-citations.json"
+        },
+        {
+          "name": "ai-code-run",
+          "title": "AI Code Run",
+          "description": "The assistant runs a short Python script in the reply. A marker steps down the lines, the output prints, and the chart it draws grows in.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-code-run.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-code-run.json"
+        },
+        {
+          "name": "ai-composer",
+          "title": "AI Composer",
+          "description": "A chat composer that shows what the model will read. Type @ to pull in files, docs, chats and pages as tokens in the message, and watch each one get read when you send.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion",
+            "@base-ui/react"
+          ],
+          "files": [
+            "ai-composer.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-composer.json"
+        },
+        {
+          "name": "ai-connect",
+          "title": "AI Connect",
+          "description": "A tool call that stops because an app is not connected. Connect it right in the message, and the call picks up where it stopped.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-connect.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-connect.json"
+        },
+        {
+          "name": "ai-context-meter",
+          "title": "AI Context Meter",
+          "description": "How full the context window is, as a ring in the prompt footer that opens a breakdown by source and compacts when it fills.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "ai-context-meter.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-context-meter.json"
+        },
+        {
+          "name": "ai-diff-review",
+          "title": "AI Diff Review",
+          "description": "A coding agent's edits streaming in file by file, then reviewed per file with accept, reject and undo.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-diff-review.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-diff-review.json"
+        },
+        {
+          "name": "ai-file-tree",
+          "title": "AI File Tree",
+          "description": "The files an agent changed, as a folder tree that grows while it writes. Counts climb on the file being written and roll up into each folder, and single-child folders join into one row.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-file-tree.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-file-tree.json"
+        },
+        {
+          "name": "ai-handoff",
+          "title": "AI Handoff",
+          "description": "The assistant hands the chat to a person, with what they will see so you don't repeat yourself. The queue counts down and the agent joins the thread.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-handoff.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-handoff.json"
+        },
+        {
+          "name": "ai-inline-edit",
+          "title": "AI Inline Edit",
+          "description": "Select text in a document and ask AI to rewrite it. The edit streams in place as a word-level diff you accept, discard or try again.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-inline-edit.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-inline-edit.json"
+        },
+        {
+          "name": "ai-input-search",
+          "title": "AI Input Search",
+          "description": "AI composer with a Tools menu (browse, investigate, draft, run code, reason), a model picker and a live trace that stacks each source's avatar as it is read.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion",
+            "@base-ui/react"
+          ],
+          "files": [
+            "ai-input-search.tsx",
+            "use-auto-resize-textarea.ts"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-input-search.json"
+        },
+        {
+          "name": "ai-loading",
+          "title": "AI State Loading",
+          "description": "AI agent progress as a list of steps with a live log, elapsed time and a summary when done.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-loading.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-loading.json"
+        },
+        {
+          "name": "ai-memory",
+          "title": "AI Memory",
+          "description": "An assistant that saves what it learns about you into a memory list. New facts replace the ones they contradict, and you can edit or forget any of them.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-memory.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-memory.json"
+        },
+        {
+          "name": "ai-message-queue",
+          "title": "AI Message Queue",
+          "description": "Keep typing while the agent works. Follow-ups stack above the composer, where you can reorder, edit or send one now, and go in one by one when the run ends.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-message-queue.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-message-queue.json"
+        },
+        {
+          "name": "ai-model-selector",
+          "title": "AI Model Selector",
+          "description": "Pick a model and how hard it thinks. Effort is a detent track that reshapes for each model and keeps your level when you switch.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-model-selector.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-model-selector.json"
+        },
+        {
+          "name": "ai-music",
+          "title": "AI Music",
+          "description": "A record that is cut while the song generates. The needle cuts the groove turn by turn, then plays it back, and you can spin the disc by hand to scrub.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-music.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-music.json"
+        },
+        {
+          "name": "ai-order-status",
+          "title": "AI Order Status",
+          "description": "A live delivery card in the reply. The courier moves along the route while the ETA counts down, and the route turns green on arrival.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-order-status.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-order-status.json"
+        },
+        {
+          "name": "ai-plan",
+          "title": "AI Plan",
+          "description": "The steps an agent plans to take, written in as it drafts them, then worked through. The rail fills to the running step, each finished step draws its check, and the plan folds once it is done.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-plan.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-plan.json"
+        },
+        {
+          "name": "ai-post",
+          "title": "AI Post",
+          "description": "A post the assistant sent to several accounts at once. Each row counts the characters against that network's limit and shows when it went out, or when it will.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-post.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-post.json"
+        },
+        {
+          "name": "ai-prompt",
+          "title": "AI Input Selector",
+          "description": "An AI chat input with a model menu, a separate Effort control, file chips you can drop or paste, a / command menu, and Stop while replying.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion",
+            "@base-ui/react"
+          ],
+          "files": [
+            "ai-prompt.tsx",
+            "use-auto-resize-textarea.ts"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-prompt.json"
+        },
+        {
+          "name": "ai-reasoning",
+          "title": "AI Reasoning",
+          "description": "The model's thinking as it streams, as a chain of thoughts, searches and reads. The live step is lit and the thread draws down to it, then the chain folds into \"Thought for 12s\".",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-reasoning.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-reasoning.json"
+        },
+        {
+          "name": "ai-redact",
+          "title": "AI Redact",
+          "description": "Masks names, emails, card numbers and keys as placeholders before a prompt is sent, then fills the real values back into the reply.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-redact.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-redact.json"
+        },
+        {
+          "name": "ai-schedule",
+          "title": "AI Schedule",
+          "description": "Meeting times the assistant found, each with a strip of both calendars so you can see why it is free. Booking folds the list into the event.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-schedule.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-schedule.json"
+        },
+        {
+          "name": "ai-send",
+          "title": "AI Send",
+          "description": "An email the assistant drafted, editable in place. Send starts a short countdown you can undo before anything goes out.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-send.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-send.json"
+        },
+        {
+          "name": "ai-sketch",
+          "title": "AI Sketch",
+          "description": "A canvas that understands rough drawings. Boxes, circles, diamonds and arrows snap into clean shapes as you lift the pen, ready to send to a model as data.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion",
+            "perfect-freehand"
+          ],
+          "files": [
+            "ai-sketch.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-sketch.json"
+        },
+        {
+          "name": "ai-sources",
+          "title": "AI Sources",
+          "description": "The pages a reply used, folded into one pill of stacked site marks. Open it and each mark flies to its row in the list, with the line from the page that backs the reply.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-sources.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-sources.json"
+        },
+        {
+          "name": "ai-stack-trace",
+          "title": "AI Stack Trace",
+          "description": "A tool call that failed, with its stack. Your own frames come first and open on the line that threw, a caret under the column; library frames fold into one row. Retry, or ask the agent to fix it.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-stack-trace.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-stack-trace.json"
+        },
+        {
+          "name": "ai-suggestions",
+          "title": "AI Suggestions",
+          "description": "Prompts you can send in one tap. Point at a chip and it writes itself into the composer as a preview; tap it and the chip grows into your message, then follow-ups arrive under the reply.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-suggestions.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-suggestions.json"
+        },
+        {
+          "name": "ai-terminal",
+          "title": "AI Terminal",
+          "description": "A command the agent runs, typed in, then its output as it streams. The output follows the newest line unless you scroll up, and once the command exits it folds to the last lines with the exit code.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-terminal.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-terminal.json"
+        },
+        {
+          "name": "ai-test-results",
+          "title": "AI Test Results",
+          "description": "A test run by the agent. One tick per test fills in as each finishes, suites count up as they run, and a failing suite opens on its own to the assertion with expected against received.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-test-results.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-test-results.json"
+        },
+        {
+          "name": "ai-text-loading",
+          "title": "AI Text Loading",
+          "description": "AI thinking text with a soft wave through the letters and words that swap letter by letter.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "ai-text-loading.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-text-loading.json"
+        },
+        {
+          "name": "ai-todo",
+          "title": "AI Todo",
+          "description": "The agent's to-do list, split into what is left and what is done. A finished task draws its check and strike, then slides down into Done, and tasks the agent adds midway arrive highlighted.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-todo.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-todo.json"
+        },
+        {
+          "name": "ai-token-alternatives",
+          "title": "AI Token Alternatives",
+          "description": "An answer where every unsure word shows what else the model weighed. Pick another word and the reply writes itself again from there.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-token-alternatives.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-token-alternatives.json"
+        },
+        {
+          "name": "ai-tool-approval",
+          "title": "AI Tool Approval",
+          "description": "Approve or deny an agent's tool calls. Destructive calls need a press and hold, and decided calls fold into a trace with their output.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-tool-approval.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-tool-approval.json"
+        },
+        {
+          "name": "ai-tool-calls",
+          "title": "AI Tool Calls",
+          "description": "Tool calls inside a chat reply. Each call streams in as one row with a live timer, then they fold into a single line once the answer is ready.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-tool-calls.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-tool-calls.json"
+        },
+        {
+          "name": "ai-translate",
+          "title": "AI Translate",
+          "description": "A translation you can follow. Each part of the sentence flies along a coloured thread to its place in the other language and changes into it on the way.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-translate.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-translate.json"
+        },
+        {
+          "name": "ai-upload",
+          "title": "AI Upload",
+          "description": "A drop zone the assistant shows when a post needs photos or a video. Each file uploads with its own progress, and one button hands the links back to the chat.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-upload.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-upload.json"
+        },
+        {
+          "name": "ai-vision",
+          "title": "AI Vision",
+          "description": "A photo the model answers from. It traces what it sees, then each thing lifts out of the photo as a cut-out and lands inside the sentence that mentions it.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "ai-vision.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-vision.json"
+        },
+        {
+          "name": "ai-voice",
+          "title": "AI Voice",
+          "description": "Voice input with a scrolling waveform, then a take you can play back, discard or send.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "ai-voice.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ai-voice.json"
+        },
+        {
+          "name": "amount-pad",
+          "title": "Amount Pad",
+          "description": "A numeric keypad for sending money. Digits spring into place, commas slide them along, and the amount shrinks to fit as it grows.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "amount-pad.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/amount-pad.json"
+        },
+        {
+          "name": "apple-activity-card",
+          "title": "Apple Activity Card",
+          "description": "Activity rings that draw with a count-up, lap past 100% with a shadowed end cap and dim to focus, built with React and Motion.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "apple-activity-card.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/apple-activity-card.json"
+        },
+        {
+          "name": "attract-button",
+          "title": "Magnet Button",
+          "description": "A magnetic call-to-action button wrapped in a field of iron filings that align to its field and lean toward your cursor.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "attract-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/attract-button.json"
+        },
+        {
+          "name": "avatar-picker",
+          "title": "Avatar Picker",
+          "description": "Generated avatars from a name, morphing as you type, on a 3D coin you can flick, tap or shuffle.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "avatar-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/avatar-picker.json"
+        },
+        {
+          "name": "background-paths",
+          "title": "Background Paths",
+          "description": "A ribbon of lines in one color that keeps flowing at any size and parts around the cursor.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "background-paths.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/background-paths.json"
+        },
+        {
+          "name": "balloon-text",
+          "title": "Balloon Text",
+          "description": "A word blown up in foil. Letters inflate as you type, dent under your thumb, and drift off when you delete them.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "balloon-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/balloon-text.json"
+        },
+        {
+          "name": "bell-button",
+          "title": "Bell Button",
+          "description": "A subscribe button whose bell swings and rings, with a clapper that really strikes.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "bell-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/bell-button.json"
+        },
+        {
+          "name": "bento-grid",
+          "title": "Widget Grid",
+          "description": "A draggable bento grid of dashboard widgets you lift, move and resize on 6 columns, with spring physics and full keyboard support.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "bento-grid.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/bento-grid.json"
+        },
+        {
+          "name": "boarding-pass",
+          "title": "Boarding Pass",
+          "description": "A boarding pass that keeps itself current. When the gate or times change, only the changed characters roll over, the old value struck through.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "boarding-pass.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/boarding-pass.json"
+        },
+        {
+          "name": "break-glass-button",
+          "title": "Break Glass Button",
+          "description": "A dangerous action kept behind a pane of glass. Three taps shatter it, and the button works until new glass goes in.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "break-glass-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/break-glass-button.json"
+        },
+        {
+          "name": "card-field",
+          "title": "Card Field",
+          "description": "A one-row credit card input for checkout. The number groups the way the brand prints it, then slides to its last four to make room for expiry and CVC.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "card-field.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/card-field.json"
+        },
+        {
+          "name": "card-flip",
+          "title": "Flick Card",
+          "description": "A 3D flip card you spin with a drag or a flick, with thickness, light and a floor shadow that follow the angle.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "card-flip.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/card-flip.json"
+        },
+        {
+          "name": "card-stack",
+          "title": "Throw Deck",
+          "description": "A swipeable card stack. Drag or flick the top card off and it goes under the deck, with arrow keys and a details view.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "card-stack.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/card-stack.json"
+        },
+        {
+          "name": "carousel-cards",
+          "title": "Momentum Rail",
+          "description": "A card carousel you flick with momentum, snapping on a spring, with scroll-driven cover-flow depth and parallax.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "carousel-cards.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/carousel-cards.json"
+        },
+        {
+          "name": "cart-button",
+          "title": "Cart Button",
+          "description": "An Add button that opens into a quantity stepper in place, with a bin at one and press-and-hold to repeat.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "cart-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/cart-button.json"
+        },
+        {
+          "name": "caustics-background",
+          "title": "Caustics Background",
+          "description": "A hero on the floor of a pool. Light ripples across it, clicks drop rings that bend the light, and the headline's shadow wobbles below.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "caustics-background.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/caustics-background.json"
+        },
+        {
+          "name": "clip-trimmer",
+          "title": "Clip Trimmer",
+          "description": "A video trimmer timeline with a filmstrip, handles that snap to whole seconds and a playhead that loops the kept range.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "clip-trimmer.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/clip-trimmer.json"
+        },
+        {
+          "name": "command-button",
+          "title": "Command Button",
+          "description": "A button with its shortcut drawn as keycaps that sink as you press the real keys.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "command-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/command-button.json"
+        },
+        {
+          "name": "contact-sheet",
+          "title": "Contact Sheet",
+          "description": "Pick from a shoot the way photographers do. Circle a frame in china marker, click again to strike it, and look through a loupe at the detail first.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "contact-sheet.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/contact-sheet.json"
+        },
+        {
+          "name": "cradle-text",
+          "title": "Cradle Text",
+          "description": "A headline hung like a Newton's cradle, so a knock on one letter clacks through the word, built with React and pendulum physics.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "cradle-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/cradle-text.json"
+        },
+        {
+          "name": "currency-transfer",
+          "title": "Currency Transfer",
+          "description": "Transfer tracker that converts the amount in place, walks through each step on a filling rail and ends with a copyable reference.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "currency-transfer.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/currency-transfer.json"
+        },
+        {
+          "name": "detent-dial",
+          "title": "Detent Dial",
+          "description": "A rotary knob input that clicks from notch to notch and coasts when flicked, built with React and Motion.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "detent-dial.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/detent-dial.json"
+        },
+        {
+          "name": "dot-field",
+          "title": "Dot Field",
+          "description": "An interactive dot background. The halftone dot membrane ripples behind a swipe and rings out from a click, built with React and Canvas.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "dot-field.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/dot-field.json"
+        },
+        {
+          "name": "drape-background",
+          "title": "Drape Background",
+          "description": "A pleated curtain in a breeze that you can push and pull, built with React, WebGL and a cloth simulation.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "drape-background.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/drape-background.json"
+        },
+        {
+          "name": "dynamic-text",
+          "title": "Dynamic Text",
+          "description": "Morphing text where shared letters travel, old ones fall and new ones land, with decode and cycle modes.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "dynamic-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/dynamic-text.json"
+        },
+        {
+          "name": "empty-state",
+          "title": "Empty State",
+          "description": "An empty list that shows what is missing and turns into it: the card in the drawing becomes your first project, ready to rename.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "empty-state.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/empty-state.json"
+        },
+        {
+          "name": "extruded-text",
+          "title": "Extruded Text",
+          "description": "Zinc 3D extruded text lit by your pointer, with letters that press in like keycaps.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "extruded-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/extruded-text.json"
+        },
+        {
+          "name": "file-upload",
+          "title": "File Upload",
+          "description": "A multi-file upload queue with per-file progress, retry and cancel.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "file-upload.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/file-upload.json"
+        },
+        {
+          "name": "flow-field",
+          "title": "Wind",
+          "description": "A flow field background. Streamlines part around the cursor, swirl in its wake and scatter on click, built with React and Canvas.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "flow-field.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/flow-field.json"
+        },
+        {
+          "name": "focal-point-picker",
+          "title": "Focal Point Picker",
+          "description": "Set where a photo's subject is and see every crop follow it live. Hover a crop to see what it cuts.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "focal-point-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/focal-point-picker.json"
+        },
+        {
+          "name": "glitch-text",
+          "title": "Glitch Text",
+          "description": "Flat text that cuts into hard-shifted bands with a thin red/cyan split, on idle, hover or text change.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "glitch-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/glitch-text.json"
+        },
+        {
+          "name": "gradient-button",
+          "title": "Gradient Button",
+          "description": "Layered gradient button with emerald, purple and orange variants, a gradient border, a soft inner glow, press feedback and an optional icon.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "gradient-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/gradient-button.json"
+        },
+        {
+          "name": "halftone-background",
+          "title": "Halftone Background",
+          "description": "Any image, or a lit sphere, printed as a halftone dot screen, with a loupe that looks closer under the cursor, built with React and canvas.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "halftone-background.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/halftone-background.json"
+        },
+        {
+          "name": "helpful-rating",
+          "title": "Helpful Rating",
+          "description": "A page rating whose face changes with each answer, then asks what went wrong or what helped, with quick reasons and an optional note.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "helpful-rating.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/helpful-rating.json"
+        },
+        {
+          "name": "hold-button",
+          "title": "Hold Button",
+          "description": "Press and hold to confirm, with a fill that drains back on early release and a drawn check on completion.",
+          "type": "registry:component",
+          "dependencies": [
+            "class-variance-authority",
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "hold-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/hold-button.json"
+        },
+        {
+          "name": "ink-background",
+          "title": "Ink Background",
+          "description": "A hero written in ink on water. Stir it and the letters bleed, click to drop ink, and the headline gathers itself again. Built with WebGL.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "ink-background.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/ink-background.json"
+        },
+        {
+          "name": "inline-alert",
+          "title": "Inline Alert",
+          "description": "An alert that does something about the problem: it lists the failed checks, re-runs them one by one, and turns from red to green when they pass.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "inline-alert.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/inline-alert.json"
+        },
+        {
+          "name": "lenticular-card",
+          "title": "Lenticular Card",
+          "description": "A ribbed postcard that holds several pictures at once. Tilt it and one slides into the next.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "lenticular-card.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/lenticular-card.json"
+        },
+        {
+          "name": "lightbox-grid",
+          "title": "Lightbox Grid",
+          "description": "A photo gallery grid whose thumbnails open into a lightbox and fly back to their slot when you drag them down.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "lightbox-grid.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/lightbox-grid.json"
+        },
+        {
+          "name": "liquid-gauge",
+          "title": "Liquid Gauge",
+          "description": "A liquid progress gauge for usage meters. The liquid sloshes, ripples and bubbles, built with React and a wave simulation.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "liquid-gauge.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/liquid-gauge.json"
+        },
+        {
+          "name": "liquid-glass-button",
+          "title": "Liquid Glass Button",
+          "description": "A liquid glass button that grows into its own menu when you press it, then shrinks back to say what happened.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "liquid-glass-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/liquid-glass-button.json"
+        },
+        {
+          "name": "liquid-slider",
+          "title": "Liquid Slider",
+          "description": "A vertical slider you fill like a glass, with a sloshing surface and rising bubbles.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "liquid-slider.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/liquid-slider.json"
+        },
+        {
+          "name": "loader",
+          "title": "Loader",
+          "description": "Animated loading indicator with rotating gradient rings, size variants and customizable title text. Built with React and Tailwind CSS.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "loader.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/loader.json"
+        },
+        {
+          "name": "location-picker",
+          "title": "Location Picker",
+          "description": "Set a pickup point the way ride apps do. Drag the map under a fixed pin; it lifts off its shadow, glides onto the nearest curb, drops, and the street rolls in.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "location-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/location-picker.json"
+        },
+        {
+          "name": "marker-text",
+          "title": "Marker Text",
+          "description": "Hand-drawn highlights, underlines, circles, boxes and strikes that draw themselves in reading order when the text comes into view.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "marker-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/marker-text.json"
+        },
+        {
+          "name": "marking-menu",
+          "title": "Marking Menu",
+          "description": "A radial menu you hold to open or flick to pick blind, built with React and Motion.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "marking-menu.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/marking-menu.json"
+        },
+        {
+          "name": "metric-card",
+          "title": "Metric Card",
+          "description": "A revenue KPI card. Scrub a day, drag a range, or pick a segment; the number rolls, the line morphs and the breakdown follows.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "metric-card.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/metric-card.json"
+        },
+        {
+          "name": "morph-popover",
+          "title": "Morph Popover",
+          "description": "A button that grows into the form it opens, with its label sliding up to become the title, then shrinks into a confirmation.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "morph-popover.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/morph-popover.json"
+        },
+        {
+          "name": "morphic-navbar",
+          "title": "Split Nav",
+          "description": "An animated navbar that splits around the active link, with drag-to-scrub, flick projection and an optional compact fold.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "morphic-navbar.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/morphic-navbar.json"
+        },
+        {
+          "name": "notification-stack",
+          "title": "Notification Stack",
+          "description": "Stacked notifications that fan out on hover and swipe away, built with React and Tailwind CSS.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "notification-stack.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/notification-stack.json"
+        },
+        {
+          "name": "now-playing",
+          "title": "Now Playing",
+          "description": "A music player card with a spinning disc you can grab and turn to scrub, built with React and Tailwind CSS.",
+          "type": "registry:component",
+          "dependencies": [
+            "class-variance-authority",
+            "lucide-react"
+          ],
+          "files": [
+            "now-playing.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/now-playing.json"
+        },
+        {
+          "name": "page-flip",
+          "title": "Page Flip",
+          "description": "A page flip book you turn by the corner. Drag a page over the spine or tap to turn it.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "page-flip.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/page-flip.json"
+        },
+        {
+          "name": "particle-button",
+          "title": "Particle Button",
+          "description": "A loading button for async actions, with a spinner, a drawn check and a particle burst on success.",
+          "type": "registry:component",
+          "dependencies": [
+            "class-variance-authority",
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "particle-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/particle-button.json"
+        },
+        {
+          "name": "patch-cable",
+          "title": "Patch Cable",
+          "description": "Connect one app to another by plugging in a cable. It hangs, swings and snaps into the socket like a real one.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "patch-cable.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/patch-cable.json"
+        },
+        {
+          "name": "photo-straighten",
+          "title": "Photo Straighten",
+          "description": "Level a crooked photo on a ruler you drag or flick. The crop grows to hide the corners, and a grid shows while you adjust.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "photo-straighten.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/photo-straighten.json"
+        },
+        {
+          "name": "platform-picker",
+          "title": "Platform Picker",
+          "description": "The add-an-account panel. Pick a platform from the grid, read what connecting it takes, and come back to the grid with the new account counted.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "platform-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/platform-picker.json"
+        },
+        {
+          "name": "plucked-text",
+          "title": "Plucked Text",
+          "description": "A headline sitting on a string you can pluck, strum and let ring, built with React and real string physics.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "plucked-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/plucked-text.json"
+        },
+        {
+          "name": "profile-dropdown",
+          "title": "Account Menu",
+          "description": "A profile dropdown. The account card morphs into its own menu, with account switching, status, theme and hold-to-sign-out.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "profile-dropdown.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/profile-dropdown.json"
+        },
+        {
+          "name": "promise-toast",
+          "title": "Promise Toast",
+          "description": "A toast notification that follows a task: the ring spins while it works, closes into a check or a warning when it lands, and offers Undo or Retry. Toasts stack, fan out on hover and swipe away.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "promise-toast.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/promise-toast.json"
+        },
+        {
+          "name": "pull-cord",
+          "title": "Pull Cord",
+          "description": "A lamp switch you pull on a swinging cord, built with React and a rope simulation.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "pull-cord.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/pull-cord.json"
+        },
+        {
+          "name": "rain-glass-background",
+          "title": "Rain Glass Background",
+          "description": "A hero seen through a rainy window. Drops gather and run, each a tiny lens on the view, and dragging wipes the fog off the glass.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "rain-glass-background.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/rain-glass-background.json"
+        },
+        {
+          "name": "receipt-printer",
+          "title": "Receipt Printer",
+          "description": "A receipt that prints line by line, then tears off and falls when you pull it, built with React.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "receipt-printer.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/receipt-printer.json"
+        },
+        {
+          "name": "save-button",
+          "title": "Save Button",
+          "description": "A bookmark button that files into collections. Tap to save to the last one, then change it or make a new one from the strip.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "save-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/save-button.json"
+        },
+        {
+          "name": "save-status",
+          "title": "Save Status",
+          "description": "An autosave pill for editors that says Editing, Saving or Saved, counts changes while offline, and syncs them when the connection comes back.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "save-status.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/save-status.json"
+        },
+        {
+          "name": "scroll-index",
+          "title": "Scroll Index",
+          "description": "A table of contents rail for long pages, with a tick per heading that you can hover, click or drag to scrub, built with React.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "scroll-index.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/scroll-index.json"
+        },
+        {
+          "name": "seat-map",
+          "title": "Seat Map",
+          "description": "Pick seats for a show. Drag along a row to take several, and it points out any single seat you'd leave stranded.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "seat-map.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/seat-map.json"
+        },
+        {
+          "name": "shadow-text",
+          "title": "Shadow Text",
+          "description": "A headline that works as a sundial. Each letter casts a long, soft shadow set by the reader's clock, and bringing the pointer close turns it into a lamp.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "shadow-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/shadow-text.json"
+        },
+        {
+          "name": "shape-hero",
+          "title": "Shape Hero",
+          "description": "A landing page hero section where shapes drop in, pile up under the headline and can be grabbed and thrown.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "shape-hero.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/shape-hero.json"
+        },
+        {
+          "name": "signature-pad",
+          "title": "Signature Pad",
+          "description": "A signature field with a sprung pen tip, speed-weighted ink and SVG output.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "signature-pad.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/signature-pad.json"
+        },
+        {
+          "name": "slide-text-button",
+          "title": "Slide Text Button",
+          "description": "Animated link button with a vertical text slide on hover and default and ghost variants, built with React, Next.js Link, and Tailwind CSS.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "slide-text-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/slide-text-button.json"
+        },
+        {
+          "name": "slide-to-confirm",
+          "title": "Slide to Confirm",
+          "description": "A confirm control for payments and other actions you can't take back. Slide the thumb to the end, or flick it.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "slide-to-confirm.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/slide-to-confirm.json"
+        },
+        {
+          "name": "slot-picker",
+          "title": "Slot Picker",
+          "description": "A time slot picker for booking meetings on a day rail. Drag a meeting into a free gap; it hops over existing bookings, resizes in place and shows the host's local time.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "slot-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/slot-picker.json"
+        },
+        {
+          "name": "smooth-drawer",
+          "title": "Smooth Drawer",
+          "description": "A checkout bottom sheet on Vaul snap points, peeking at the total and dragging up for details.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion",
+            "vaul"
+          ],
+          "files": [
+            "smooth-drawer.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/smooth-drawer.json"
+        },
+        {
+          "name": "smooth-tab",
+          "title": "Swipe Tabs",
+          "description": "Animated tabs with a swipeable panel, a drag-tracked indicator and spring physics.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion",
+            "lucide-react"
+          ],
+          "files": [
+            "smooth-tab.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/smooth-tab.json"
+        },
+        {
+          "name": "spending-ring",
+          "title": "Spending Ring",
+          "description": "A spending breakdown donut chart you spin like a dial. Flick the ring and it settles with a category under the marker.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "spending-ring.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/spending-ring.json"
+        },
+        {
+          "name": "split-flap-text",
+          "title": "Split Flap Text",
+          "description": "Departure-board lettering for headlines and status lines. Each tile flips only as far as its new letter, on a hinge, a beat after its neighbour.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "split-flap-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/split-flap-text.json"
+        },
+        {
+          "name": "spoiler-text",
+          "title": "Spoiler Text",
+          "description": "Inline text hidden under drifting specks, like a chat spoiler. A click blows the specks away from the point you touched.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "spoiler-text.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/spoiler-text.json"
+        },
+        {
+          "name": "stack-panel",
+          "title": "Stack Panel",
+          "description": "A panel that drills into pages like settings on a phone. The tapped row's label flies up into the title, and a swipe right takes you back.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "stack-panel.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/stack-panel.json"
+        },
+        {
+          "name": "stacked-empty-state",
+          "title": "Stacked Empty State",
+          "description": "An empty list drawn as a blank post on top of two others, fanned out like one post going to several places. The cards spread a little on hover.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "stacked-empty-state.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/stacked-empty-state.json"
+        },
+        {
+          "name": "status-island",
+          "title": "Status Island",
+          "description": "A Dynamic Island style pill that reports background work, reshaping as tasks change and opening into a list of everything in flight.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "status-island.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/status-island.json"
+        },
+        {
+          "name": "stay-picker",
+          "title": "Stay Picker",
+          "description": "A date range picker for booking stays. Every night shows its price, sold-out nights are hatched, and your stay is one pill that wraps across weeks.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "stay-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/stay-picker.json"
+        },
+        {
+          "name": "switch-button",
+          "title": "Switch Button",
+          "description": "A light and dark mode theme toggle whose sun folds into a moon while the new theme spreads from the button as a circle.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "switch-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/switch-button.json"
+        },
+        {
+          "name": "synced-transcript",
+          "title": "Synced Transcript",
+          "description": "A transcript that follows the spoken word, lets you click any word to jump there, and waits when you scroll away.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "synced-transcript.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/synced-transcript.json"
+        },
+        {
+          "name": "team-selector",
+          "title": "Team Selector",
+          "description": "Seat picker with a scrubbable number, generated avatars and an optional rolling price line.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion",
+            "lucide-react"
+          ],
+          "files": [
+            "team-selector.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/team-selector.json"
+        },
+        {
+          "name": "tear-button",
+          "title": "Tear Button",
+          "description": "A confirm button you tear off like a ticket stub, hole by hole.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "tear-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/tear-button.json"
+        },
+        {
+          "name": "timezone-planner",
+          "title": "Time Zone Planner",
+          "description": "Find a meeting time across time zones. Turn the meeting round a 24-hour dial where each ring is someone's day.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "timezone-planner.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/timezone-planner.json"
+        },
+        {
+          "name": "tip-selector",
+          "title": "Tip Selector",
+          "description": "A tip picker for checkout, set on a tape you drag and flick. The ticks you pass fill in, the amounts roll, and Round up makes the total a whole amount.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "tip-selector.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/tip-selector.json"
+        },
+        {
+          "name": "toolbar",
+          "title": "Tool Dock",
+          "description": "A floating editor toolbar like Figma's, with a sliding selection plate, shortcut tooltips and flyouts, that you can throw to any edge.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "toolbar.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/toolbar.json"
+        },
+        {
+          "name": "topo-background",
+          "title": "Topo Background",
+          "description": "A topographic contour map background that drifts, rises under the cursor and ripples on click, built with React and Canvas.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "topo-background.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/topo-background.json"
+        },
+        {
+          "name": "type-writer",
+          "title": "Typing Text",
+          "description": "A typewriter effect that makes the odd typo and corrects it, erases by selecting, and blinks its caret only when idle, built with React and Motion.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "type-writer.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/type-writer.json"
+        },
+        {
+          "name": "undo-button",
+          "title": "Undo Button",
+          "description": "An action button that gives you a few seconds to take it back, with the time left drawn around its own edge.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "undo-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/undo-button.json"
+        },
+        {
+          "name": "uptime-card",
+          "title": "Uptime Card",
+          "description": "A status page card with 90 days per service that swell under the cursor, and a day you click opens its incident log.",
+          "type": "registry:component",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "uptime-card.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/uptime-card.json"
+        },
+        {
+          "name": "use-auto-resize-textarea",
+          "title": "Use Auto Resize Textarea",
+          "description": "React hook that auto-resizes a textarea to fit its content between a min and max height.",
+          "type": "registry:hook",
+          "dependencies": [],
+          "files": [
+            "use-auto-resize-textarea.ts"
+          ],
+          "cliUrl": "https://kokonutui.com/r/use-auto-resize-textarea.json"
+        },
+        {
+          "name": "use-click-outside",
+          "title": "Use Click Outside",
+          "description": "React hook that runs a callback when the user clicks outside the referenced element.",
+          "type": "registry:hook",
+          "dependencies": [],
+          "files": [
+            "use-click-outside.ts"
+          ],
+          "cliUrl": "https://kokonutui.com/r/use-click-outside.json"
+        },
+        {
+          "name": "use-copy-to-clipboard",
+          "title": "Use Copy To Clipboard",
+          "description": "React hook that copies text to the clipboard and exposes a copied state with a reset timeout.",
+          "type": "registry:hook",
+          "dependencies": [],
+          "files": [
+            "use-copy-to-clipboard.ts"
+          ],
+          "cliUrl": "https://kokonutui.com/r/use-copy-to-clipboard.json"
+        },
+        {
+          "name": "use-mobile",
+          "title": "Use Mobile",
+          "description": "React hook that reports whether the viewport is below the 768px mobile breakpoint.",
+          "type": "registry:hook",
+          "dependencies": [],
+          "files": [
+            "use-mobile.ts"
+          ],
+          "cliUrl": "https://kokonutui.com/r/use-mobile.json"
+        },
+        {
+          "name": "v0-button",
+          "title": "V0 Button",
+          "description": "Open in v0 button that sends a component registry JSON to v0.dev for instant editing, built with React, the shadcn Button, and Tailwind CSS.",
+          "type": "registry:component",
+          "dependencies": [],
+          "files": [
+            "v0-button.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/v0-button.json"
+        },
+        {
+          "name": "wheel-picker",
+          "title": "Wheel Picker",
+          "description": "iOS-style 3D drum picker with flick momentum, built with React and Motion.",
+          "type": "registry:component",
+          "dependencies": [
+            "motion"
+          ],
+          "files": [
+            "wheel-picker.tsx"
+          ],
+          "cliUrl": "https://kokonutui.com/r/wheel-picker.json"
+        }
+      ]
+    },
+    {
+      "id": "kibo-ui",
+      "name": "Kibo UI",
+      "count": 40,
+      "failed": 0,
+      "items": [
+        {
+          "name": "announcement",
+          "title": "announcement",
+          "description": "A compound badge designed to display an announcement.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/announcement.json"
+        },
+        {
+          "name": "avatar-stack",
+          "title": "avatar-stack",
+          "description": "Avatar Stack is a component that allows you to stack and overlap avatars.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/avatar-stack.json"
+        },
+        {
+          "name": "banner",
+          "title": "banner",
+          "description": "A banner is a full-width component that can be used to show a message and action to the user.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/banner.json"
+        },
+        {
+          "name": "calendar",
+          "title": "calendar",
+          "description": "The calendar view displays features on a grid calendar. Specifically it shows the end date of each feature, and groups features by day.",
+          "type": "registry:ui",
+          "dependencies": [
+            "date-fns",
+            "jotai",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/calendar.json"
+        },
+        {
+          "name": "choicebox",
+          "title": "choicebox",
+          "description": "Choiceboxes are a great way to show radio or checkbox options with a card style.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react",
+            "radix-ui"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/choicebox.json"
+        },
+        {
+          "name": "code-block",
+          "title": "code-block",
+          "description": "Provides syntax highlighting, line numbers, and copy to clipboard functionality for code blocks.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "@shikijs/transformers",
+            "lucide-react",
+            "react-icons",
+            "shiki"
+          ],
+          "files": [
+            "index.tsx",
+            "server.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/code-block.json"
+        },
+        {
+          "name": "color-picker",
+          "title": "color-picker",
+          "description": "Allows users to select a color. Modeled after the color picker in Figma.",
+          "type": "registry:ui",
+          "dependencies": [
+            "color",
+            "lucide-react",
+            "radix-ui"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/color-picker.json"
+        },
+        {
+          "name": "combobox",
+          "title": "combobox",
+          "description": "Autocomplete input and command palette with a list of suggestions.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/combobox.json"
+        },
+        {
+          "name": "comparison",
+          "title": "comparison",
+          "description": "A slider-based component for comparing two items in an overlay.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/comparison.json"
+        },
+        {
+          "name": "contribution-graph",
+          "title": "contribution-graph",
+          "description": "A GitHub-style contribution graph component that displays activity levels over time.",
+          "type": "registry:ui",
+          "dependencies": [
+            "date-fns"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/contribution-graph.json"
+        },
+        {
+          "name": "credit-card",
+          "title": "credit-card",
+          "description": "Credit card components for displaying and validating credit card information.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react-svg-credit-card-payment-icons"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/credit-card.json"
+        },
+        {
+          "name": "cursor",
+          "title": "cursor",
+          "description": "A cursor component, great for realtime interactive applications.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/cursor.json"
+        },
+        {
+          "name": "deck",
+          "title": "deck",
+          "description": "A Tinder-like swipeable card stack component with smooth animations.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/deck.json"
+        },
+        {
+          "name": "dialog-stack",
+          "title": "dialog-stack",
+          "description": "Composable stacked dialogs, useful for creating a wizard, nested form or multi-step process. It provides a consistent layout and styling for each dialog, and includes navigation component.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "radix-ui"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/dialog-stack.json"
+        },
+        {
+          "name": "dropzone",
+          "title": "dropzone",
+          "description": "Allows users to drag-and-drop files into a container to upload or process them.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react",
+            "react-dropzone"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/dropzone.json"
+        },
+        {
+          "name": "editor",
+          "title": "editor",
+          "description": "The Editor component is a powerful and flexible text editor that allows you to create and edit rich text content.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@floating-ui/dom",
+            "@tiptap/core",
+            "@tiptap/extension-code-block-lowlight",
+            "@tiptap/extension-list",
+            "@tiptap/extension-subscript",
+            "@tiptap/extension-superscript",
+            "@tiptap/extension-table",
+            "@tiptap/extension-text-style",
+            "@tiptap/extension-typography",
+            "@tiptap/extensions",
+            "@tiptap/pm",
+            "@tiptap/react",
+            "@tiptap/starter-kit",
+            "@tiptap/suggestion",
+            "fuse.js",
+            "lowlight",
+            "lucide-react",
+            "tippy.js"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/editor.json"
+        },
+        {
+          "name": "gantt",
+          "title": "gantt",
+          "description": "The Gantt chart is a powerful tool for visualizing project schedules and tracking the progress of tasks. It provides a clear, hierarchical view of tasks, allowing you to easily identify manage project timelines.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@dnd-kit/core",
+            "@dnd-kit/modifiers",
+            "@uidotdev/usehooks",
+            "date-fns",
+            "jotai",
+            "lodash.throttle",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/gantt.json"
+        },
+        {
+          "name": "glimpse",
+          "title": "glimpse",
+          "description": "A component that shows a preview of a URL when hovering over a link.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx",
+            "server.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/glimpse.json"
+        },
+        {
+          "name": "image-crop",
+          "title": "image-crop",
+          "description": "Helps you crop images to a specific size or aspect ratio.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react",
+            "radix-ui",
+            "react-image-crop"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/image-crop.json"
+        },
+        {
+          "name": "image-zoom",
+          "title": "image-zoom",
+          "description": "Image zoom is a component that allows you to zoom in on an image.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react-medium-image-zoom"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/image-zoom.json"
+        },
+        {
+          "name": "kanban",
+          "title": "kanban",
+          "description": "A kanban board is a visual tool that helps you manage and visualize your work. It is a board with columns, and each column represents a status, e.g. \"Backlog\", \"In Progress\", \"Done\".",
+          "type": "registry:ui",
+          "dependencies": [
+            "@dnd-kit/core",
+            "@dnd-kit/sortable",
+            "@dnd-kit/utilities",
+            "tunnel-rat"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/kanban.json"
+        },
+        {
+          "name": "list",
+          "title": "list",
+          "description": "List views are a great way to show a list of tasks grouped by status and ranked by priority.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@dnd-kit/core",
+            "@dnd-kit/modifiers"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/list.json"
+        },
+        {
+          "name": "marquee",
+          "title": "marquee",
+          "description": "Marquees are a great way to show a list of items in a horizontal scrolling motion.",
+          "type": "registry:ui",
+          "dependencies": [
+            "react-fast-marquee"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/marquee.json"
+        },
+        {
+          "name": "mini-calendar",
+          "title": "mini-calendar",
+          "description": "A composable mini calendar component for picking dates close to today.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "date-fns",
+            "lucide-react",
+            "radix-ui"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/mini-calendar.json"
+        },
+        {
+          "name": "pill",
+          "title": "pill",
+          "description": "A flexible badge component designed for a variety of use cases.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/pill.json"
+        },
+        {
+          "name": "qr-code",
+          "title": "qr-code",
+          "description": "QR Code is a component that generates a QR code from a string.",
+          "type": "registry:ui",
+          "dependencies": [
+            "culori",
+            "qrcode"
+          ],
+          "files": [
+            "index.tsx",
+            "server.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/qr-code.json"
+        },
+        {
+          "name": "rating",
+          "title": "rating",
+          "description": "A star rating component with keyboard navigation and hover effects.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/rating.json"
+        },
+        {
+          "name": "reel",
+          "title": "reel",
+          "description": "A composable Reel component that looks like Instagram Stories - a full-height, 9:16 aspect ratio container with video playback and progress indicators.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "index.tsx",
+            "reel-controlled.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/reel.json"
+        },
+        {
+          "name": "relative-time",
+          "title": "relative-time",
+          "description": "A component that displays time in various timezones.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/relative-time.json"
+        },
+        {
+          "name": "sandbox",
+          "title": "sandbox",
+          "description": "The sandbox component allows you to preview and test components in a sandboxed environment.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@codesandbox/sandpack-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/sandbox.json"
+        },
+        {
+          "name": "snippet",
+          "title": "snippet",
+          "description": "Snippet is a component that allows you to display and copy code in a tabbed interface.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/snippet.json"
+        },
+        {
+          "name": "spinner",
+          "title": "spinner",
+          "description": "A spinner is a visual indicator that shows progress or activity.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/spinner.json"
+        },
+        {
+          "name": "status",
+          "title": "status",
+          "description": "Status components are used to display the uptime of a service.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/status.json"
+        },
+        {
+          "name": "stories",
+          "title": "stories",
+          "description": "A composable Stories component - a carousel of individual video cards like you'd see on Facebook.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/stories.json"
+        },
+        {
+          "name": "table",
+          "title": "table",
+          "description": "Table views are used to display data in a tabular format. They are useful for displaying large amounts of data in a structured way.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@tanstack/react-table",
+            "jotai",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/table.json"
+        },
+        {
+          "name": "tags",
+          "title": "tags",
+          "description": "Tags are a way to apply multiple labels to an item.",
+          "type": "registry:ui",
+          "dependencies": [
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/tags.json"
+        },
+        {
+          "name": "theme-switcher",
+          "title": "theme-switcher",
+          "description": "A component to switch between light, dark and system theme.",
+          "type": "registry:ui",
+          "dependencies": [
+            "@radix-ui/react-use-controllable-state",
+            "lucide-react",
+            "motion"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/theme-switcher.json"
+        },
+        {
+          "name": "ticker",
+          "title": "ticker",
+          "description": "A composable finance ticker for displaying symbols, prices and changes.",
+          "type": "registry:ui",
+          "dependencies": [],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/ticker.json"
+        },
+        {
+          "name": "tree",
+          "title": "tree",
+          "description": "A composable tree component with animated expand/collapse and customizable nodes.",
+          "type": "registry:ui",
+          "dependencies": [
+            "motion",
+            "lucide-react"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/tree.json"
+        },
+        {
+          "name": "video-player",
+          "title": "video-player",
+          "description": "A composable, shadcn/ui styled video player component that uses the media-chrome library.",
+          "type": "registry:ui",
+          "dependencies": [
+            "media-chrome"
+          ],
+          "files": [
+            "index.tsx"
+          ],
+          "cliUrl": "https://www.kibo-ui.com/r/video-player.json"
         }
       ]
     }

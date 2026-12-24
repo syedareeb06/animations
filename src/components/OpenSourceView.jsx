@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import opensourceData from '../data/opensource.json';
 
 export const OPENSOURCE_ITEMS = opensourceData.sources.flatMap(source =>
@@ -6,22 +6,35 @@ export const OPENSOURCE_ITEMS = opensourceData.sources.flatMap(source =>
     ...item,
     sourceId: source.id,
     sourceName: source.name,
-    localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\`
+    localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
   }))
 );
 
 const SOURCE_FILTERS = [
-  { id: 'all', label: 'All Sources' },
+  { id: 'all', label: `All Sources (${OPENSOURCE_ITEMS.length})` },
   ...opensourceData.sources.map(s => ({ id: s.id, label: `${s.name} (${s.count})` }))
 ];
 
+const PAGE_SIZE = 30;
+
 export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDownload }) {
   const [sourceFilter, setSourceFilter] = useState('all');
+  const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [sourceFilter]);
 
   const items = useMemo(
     () => (sourceFilter === 'all' ? OPENSOURCE_ITEMS : OPENSOURCE_ITEMS.filter(i => i.sourceId === sourceFilter)),
     [sourceFilter]
   );
+
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const visible = useMemo(() => {
+    const start = (page - 1) * PAGE_SIZE;
+    return items.slice(start, start + PAGE_SIZE);
+  }, [items, page]);
 
   return (
     <div className="os-wrap">
@@ -37,12 +50,12 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
           </button>
         ))}
         <span className="muted" style={{ marginLeft: 'auto', fontSize: '0.84rem' }}>
-          Saved locally in <code>animation/opensource/</code> · {OPENSOURCE_ITEMS.length} free items
+          Saved in <code>animation/opensource/</code> · {OPENSOURCE_ITEMS.length} free downloadable items
         </span>
       </div>
 
       <div className="os-grid">
-        {items.map(item => {
+        {visible.map(item => {
           const selKey = `${item.sourceId}:${item.name}`;
           const isSel = selected.includes(selKey);
           const fileList = (item.files || []).join(', ');
@@ -74,13 +87,23 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
                 >
                   Copy Name
                 </button>
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  onClick={() => onCopy(`${item.localPath}${item.files?.[0] || item.name}`, `Copied local path!`)}
-                >
-                  Copy Path
-                </button>
+                {item.cliUrl ? (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => onCopy(`npx shadcn@latest add ${item.cliUrl}`, `Copied CLI install for ${item.name}!`)}
+                  >
+                    Copy CLI
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    onClick={() => onCopy(`${item.localPath}${item.files?.[0] || item.name}`, 'Copied local path!')}
+                  >
+                    Copy Path
+                  </button>
+                )}
                 <button
                   type="button"
                   className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'}
@@ -112,6 +135,28 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
           );
         })}
       </div>
+
+      {totalPages > 1 && (
+        <div className="pager pager-bottom">
+          <button
+            type="button"
+            className="btn-ghost"
+            disabled={page === 1}
+            onClick={() => { setPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          >
+            ← Prev Page
+          </button>
+          <span>Page {page} of {totalPages} ({items.length} items)</span>
+          <button
+            type="button"
+            className="btn-ghost"
+            disabled={page === totalPages}
+            onClick={() => { setPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          >
+            Next Page →
+          </button>
+        </div>
+      )}
     </div>
   );
 }
