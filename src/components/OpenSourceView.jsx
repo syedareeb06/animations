@@ -50,7 +50,7 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
           </button>
         ))}
         <span className="muted" style={{ marginLeft: 'auto', fontSize: '0.84rem' }}>
-          Saved in <code>animation/opensource/</code> · {OPENSOURCE_ITEMS.length} free downloadable items
+          {OPENSOURCE_ITEMS.length} free items across 12 registries (local ZIP + live CLI)
         </span>
       </div>
 
@@ -66,7 +66,7 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
                   <h3>{item.title || item.name}</h3>
                   <p className="card-desc">{item.description || item.name}</p>
                 </div>
-                <span className="cat-badge">{item.sourceName}</span>
+                <span className="cat-badge">{item.sourceName}{item.remoteOnly ? ' · CLI' : ''}</span>
               </div>
 
               <div className="os-meta">
@@ -124,7 +124,9 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
                       sourceId: item.sourceId,
                       sourceName: item.sourceName,
                       files: item.files,
-                      dependencies: item.dependencies
+                      dependencies: item.dependencies,
+                      cliUrl: item.cliUrl,
+                      remoteOnly: Boolean(item.remoteOnly)
                     })
                   }
                 >

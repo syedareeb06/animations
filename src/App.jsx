@@ -115,7 +115,9 @@ export default function App() {
           sourceId: os.sourceId,
           sourceName: os.sourceName,
           files: os.files,
-          dependencies: os.dependencies
+          dependencies: os.dependencies,
+          cliUrl: os.cliUrl,
+          remoteOnly: Boolean(os.remoteOnly)
         };
       }
     }
@@ -486,7 +488,7 @@ export default function App() {
                           <button
                             type="button"
                             className="btn-download-row"
-                            onClick={() => handleDownloadOne({ kind: 'opensource', name: item.name, title: item.title, sourceId: item.sourceId, sourceName: item.sourceName, files: item.files, dependencies: item.dependencies })}
+                            onClick={() => handleDownloadOne({ kind: 'opensource', name: item.name, title: item.title, sourceId: item.sourceId, sourceName: item.sourceName, files: item.files, dependencies: item.dependencies, cliUrl: item.cliUrl, remoteOnly: Boolean(item.remoteOnly) })}
                           >
                             ⬇ Download Files (.zip)
                           </button>

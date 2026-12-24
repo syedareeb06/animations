@@ -204,9 +204,9 @@ export default function GetStartedView({ totalComponents, totalSounds, onCopy })
       <section className="gs-card">
         <div className="gs-card-head">
           <div>
-            <h3>More Verified Free Open-Source Registries (Queued Batches)</h3>
+            <h3>All 6 Extra Free Open-Source Registries — Integrated ✓</h3>
             <p className="muted">
-              Additional public shadcn-compatible registries ready to browse or pull directly via CLI.
+              Now searchable directly in the <strong>Open-Source Catalog</strong> tab (local files + one-click CLI install).
             </p>
           </div>
           <a className="btn-ghost" href="https://github.com/birobirobiro/awesome-shadcn-ui" target="_blank" rel="noreferrer">

@@ -110,6 +110,19 @@ function buildReadme(records, deps) {
   return lines.join('\n');
 }
 
+async function fetchRemoteRegistryFiles(rec) {
+  const res = await fetch(rec.cliUrl);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const files = Array.isArray(data.files) ? data.files : [];
+  return files
+    .filter(f => typeof f.content === 'string' && f.path)
+    .map(f => ({
+      zipPath: `opensource/${rec.sourceId}/${f.path.split('/').pop()}`,
+      content: f.content
+    }));
+}
+
 export async function downloadBundle(records, zipName = 'animations-bundle.zip') {
   if (!records || records.length === 0) throw new Error('No items selected to download.');
   const { default: JSZip } = await import('jszip');
@@ -118,12 +131,17 @@ export async function downloadBundle(records, zipName = 'animations-bundle.zip')
   const seenPaths = new Set();
   const depsSet = new Set();
   const tasks = [];
+  const remoteRecs = [];
 
   for (const rec of records) {
     (rec.dependencies || []).forEach(d => {
       const cleaned = cleanDep(d);
       if (cleaned) depsSet.add(cleaned);
     });
+    if (rec.remoteOnly && rec.cliUrl) {
+      remoteRecs.push(rec);
+      continue;
+    }
     for (const entry of buildEntriesForRecord(rec)) {
       if (seenPaths.has(entry.zipPath)) continue;
       seenPaths.add(entry.zipPath);
@@ -131,19 +149,34 @@ export async function downloadBundle(records, zipName = 'animations-bundle.zip')
     }
   }
 
-  await Promise.all(
-    tasks.map(async entry => {
+  let fileCount = 0;
+  await Promise.all([
+    ...tasks.map(async entry => {
       const text = await fetchText(entry.url);
       zip.file(entry.zipPath, text);
+      fileCount += 1;
+    }),
+    ...remoteRecs.map(async rec => {
+      const remoteFiles = await fetchRemoteRegistryFiles(rec);
+      for (const rf of remoteFiles) {
+        if (seenPaths.has(rf.zipPath)) continue;
+        seenPaths.add(rf.zipPath);
+        zip.file(rf.zipPath, rf.content);
+        fileCount += 1;
+      }
     })
-  );
+  ]);
+
+  if (fileCount === 0) {
+    throw new Error('Upstream returned no downloadable files — use Copy CLI instead.');
+  }
 
   const deps = [...depsSet].sort();
   zip.file('README.txt', buildReadme(records, deps));
 
   const blob = await zip.generateAsync({ type: 'blob' });
   triggerBlobDownload(blob, zipName);
-  return { fileCount: tasks.length, deps };
+  return { fileCount, deps };
 }
 
 export function downloadSingleItem(rec) {
