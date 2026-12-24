@@ -4,6 +4,7 @@ import sample3 from '../assets/sample-3.jpeg';
 import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
+import torusKnotUrl from '../assets/torus-knot.obj?url';
 import { ScrollStackItem } from '../components/reactbits/ScrollStack.jsx';
 
 export const SAMPLE_IMAGES = [sample1, sample2, sample3, sample4, sample5, sample6];
@@ -352,6 +353,30 @@ export function getPreviewProps(name, full = false) {
       };
     case 'HoloCard':
       return { image: sample4, backImage: sample3, alt: 'Royal Discus Holo Card', width: full ? 260 : 170, radius: 14 };
+    case 'Antigravity':
+      return {
+        count: 650,
+        colors: ['#38bdf8', '#818cf8', '#34d399'],
+        autoAnimate: true,
+        intro: false,
+        particleSize: 1.8,
+        ambient: 0.3,
+        waveSpeed: 0.7,
+        fieldStrength: 10,
+        opacity: 1
+      };
+    case 'ModelViewer':
+      return {
+        url: torusKnotUrl,
+        width: full ? 460 : 320,
+        height: full ? 360 : 225,
+        autoRotate: true,
+        autoRotateSpeed: 0.9,
+        environment: 'studio',
+        exposure: 1.25,
+        shadow: true,
+        fit: 0.82
+      };
     case 'ReflectiveCard':
       return {
         name: 'Alex Rivera',
@@ -360,7 +385,12 @@ export function getPreviewProps(name, full = false) {
         status: 'Online',
         idLabel: 'ID',
         idValue: 'RB-2026',
-        theme: 'dark',
+        theme: 'light',
+        tint: '#7dd3fc',
+        shine: 2.2,
+        glare: 0.9,
+        metalness: 0.9,
+        roughness: 0.24,
         intro: false,
         width: full ? 260 : 210,
         height: full ? 350 : 285,

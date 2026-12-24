@@ -23,7 +23,6 @@ const GLOBAL_OVERLAY_ONLY = new Set([
   'GhostCursor',
   'GlowCursor',
   'SwarmCursor',
-  'ModelViewer',
   'Lanyard',
   'StaggeredMenu'
 ]);
@@ -62,7 +61,9 @@ const FULL_BLEED_SET = new Set([
   'DriftWall',
   'DepthCarousel',
   'AccordionGallery',
-  'ChromaGrid'
+  'ChromaGrid',
+  'ModelViewer',
+  'Antigravity'
 ]);
 
 export default function LiveCard({ item, isBackground, paused = false, selected, onToggleSelect, onExpand, onCopy }) {
@@ -89,7 +90,7 @@ export default function LiveCard({ item, isBackground, paused = false, selected,
           setInView(false);
         }
       },
-      { rootMargin: isWebGL ? '40px' : '220px', threshold: 0.01 }
+      { rootMargin: isWebGL ? '60px' : '220px', threshold: 0 }
     );
 
     observer.observe(el);
