@@ -164,7 +164,7 @@ export default function LiveCard({ item, isBackground, selected, onToggleSelect,
       <div className="live-card-body">
         <div className="card-head">
           <h3>{item.name}</h3>
-          <span className="cat-badge">{item.category.split(' ')[0]}</span>
+          <span className="cat-badge">{item.category}</span>
         </div>
         <p className="card-desc">{item.description || 'Interactive React Bits component.'}</p>
         <div className="dep-row">

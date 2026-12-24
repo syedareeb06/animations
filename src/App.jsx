@@ -119,35 +119,51 @@ export default function App() {
     return counts;
   }, []);
 
+  const isSearching = query.trim().length > 0;
+
   const filteredComponents = useMemo(() => {
-    if (section === 'Sounds') return [];
     const q = query.trim().toLowerCase();
-    return ALL_COMPONENTS.filter(item => {
-      const matchCat = item.category === section;
-      const matchQ = !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q);
-      return matchCat && matchQ;
-    });
+    if (q) {
+      return ALL_COMPONENTS.filter(item =>
+        item.name.toLowerCase().includes(q) ||
+        (item.description || '').toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
+      );
+    }
+    if (section === 'Sounds') return [];
+    return ALL_COMPONENTS.filter(item => item.category === section);
   }, [section, query]);
 
   const filteredSounds = useMemo(() => {
-    if (section !== 'Sounds') return [];
     const q = query.trim().toLowerCase();
-    return ALL_SOUNDS.filter(item => !q || item.name.toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q));
+    if (q) {
+      return ALL_SOUNDS.filter(item =>
+        item.name.toLowerCase().includes(q) ||
+        (item.description || '').toLowerCase().includes(q)
+      );
+    }
+    if (section !== 'Sounds') return [];
+    return ALL_SOUNDS;
   }, [section, query]);
 
-  const isBgSection = section === 'Backgrounds';
-  const pageSize = PAGE_SIZES[section] || 12;
-  const activeTotal = section === 'Sounds' ? filteredSounds.length : filteredComponents.length;
-  const totalPages = Math.max(1, Math.ceil(activeTotal / pageSize));
+  const isBgSection = !isSearching && section === 'Backgrounds';
+  const pageSize = isSearching ? 12 : (PAGE_SIZES[section] || 12);
+  const activeTotal = isSearching
+    ? filteredComponents.length + filteredSounds.length
+    : section === 'Sounds'
+    ? filteredSounds.length
+    : filteredComponents.length;
+  const totalPages = Math.max(1, Math.ceil((isSearching ? filteredComponents.length : activeTotal) / pageSize));
   const visibleComponents = useMemo(() => {
     const start = (bgPage - 1) * pageSize;
     return filteredComponents.slice(start, start + pageSize);
   }, [filteredComponents, bgPage, pageSize]);
 
   const visibleSounds = useMemo(() => {
+    if (isSearching) return filteredSounds.slice(0, 40);
     const start = (bgPage - 1) * pageSize;
     return filteredSounds.slice(start, start + pageSize);
-  }, [filteredSounds, bgPage, pageSize]);
+  }, [filteredSounds, bgPage, pageSize, isSearching]);
 
   const activeMeta = SECTIONS.find(s => s.key === section);
 
@@ -210,10 +226,15 @@ export default function App() {
             <input
               type="search"
               className="search-box"
-              placeholder={`Search in ${activeMeta?.label}…`}
+              placeholder="Search ALL 241 animations & 200 sounds…"
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
+            {isSearching && (
+              <button type="button" className="btn-ghost" onClick={() => setQuery('')}>
+                Clear Search
+              </button>
+            )}
             <button type="button" className="btn-ghost" onClick={() => setBasketOpen(true)}>
               View Selection ({selected.length})
             </button>
@@ -224,10 +245,14 @@ export default function App() {
       <main className="container grid-section">
         <div className="section-banner">
           <div>
-            <h2>{activeMeta?.label}</h2>
-            <p>{activeMeta?.desc}</p>
+            <h2>{isSearching ? `Search Results for "${query.trim()}"` : activeMeta?.label}</h2>
+            <p>
+              {isSearching
+                ? `Found ${filteredComponents.length} component${filteredComponents.length === 1 ? '' : 's'} and ${filteredSounds.length} sound${filteredSounds.length === 1 ? '' : 's'} across all sections.`
+                : activeMeta?.desc}
+            </p>
           </div>
-          {totalPages > 1 && (
+          {!isSearching && totalPages > 1 && (
             <div className="pager">
               <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => setBgPage(p => Math.max(1, p - 1))}>
                 ← Prev
@@ -240,7 +265,81 @@ export default function App() {
           )}
         </div>
 
-        {section !== 'Sounds' ? (
+        {isSearching ? (
+          activeTotal === 0 ? (
+            <div className="preview-fallback" style={{ margin: '48px auto' }}>
+              <h4>No matches found</h4>
+              <p>Nothing matched &ldquo;{query.trim()}&rdquo; in any section.</p>
+              <button type="button" className="btn-primary" onClick={() => setQuery('')}>
+                Clear Search
+              </button>
+            </div>
+          ) : (
+            <>
+              {filteredComponents.length > 0 && (
+                <div style={{ marginBottom: 36 }}>
+                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
+                    Components ({filteredComponents.length})
+                  </h3>
+                  <div className="live-grid">
+                    {visibleComponents.map(item => (
+                      <LiveCard
+                        key={item.name}
+                        item={item}
+                        isBackground={item.category === 'Backgrounds'}
+                        selected={selected.includes(item.name)}
+                        onToggleSelect={toggleSelect}
+                        onExpand={setPreviewItem}
+                        onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
+                      />
+                    ))}
+                  </div>
+                  {totalPages > 1 && (
+                    <div className="pager pager-bottom">
+                      <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                        ← Prev Page
+                      </button>
+                      <span>Page {bgPage} of {totalPages} ({filteredComponents.length} matching components)</span>
+                      <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => { setBgPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                        Next Page →
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {filteredSounds.length > 0 && (
+                <div>
+                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
+                    UI Sounds ({filteredSounds.length})
+                  </h3>
+                  <div className="sound-grid">
+                    {visibleSounds.map(item => {
+                      const isSel = selected.includes(item.name);
+                      return (
+                        <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
+                          <div className="card-head">
+                            <h3>{item.name.replace(/^Sound/, '')}</h3>
+                            <span className="cat-badge">Sound</span>
+                          </div>
+                          <p className="card-desc">{item.description || item.fileName}</p>
+                          <div className="card-actions">
+                            <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
+                              {playing === item.name ? 'Playing…' : '▶ Play'}
+                            </button>
+                            <button type="button" className={isSel ? 'btn-selected' : 'btn-ghost'} onClick={() => toggleSelect(item.name)}>
+                              {isSel ? '✓' : '+'}
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </>
+          )
+        ) : section !== 'Sounds' ? (
           <>
             <div className={`live-grid ${isBgSection ? 'live-grid-bg' : ''}`}>
               {visibleComponents.map(item => (
