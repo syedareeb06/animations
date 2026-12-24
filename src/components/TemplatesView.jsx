@@ -10,6 +10,11 @@ import GlassDock from '../templates/GlassDock.jsx';
 import MegaDropdown from '../templates/MegaDropdown.jsx';
 import CollapsibleSidebar from '../templates/CollapsibleSidebar.jsx';
 import BreadcrumbBar from '../templates/BreadcrumbBar.jsx';
+import ComparisonTable from '../templates/ComparisonTable.jsx';
+import ChangelogTimeline from '../templates/ChangelogTimeline.jsx';
+import LogoMarquee from '../templates/LogoMarquee.jsx';
+import FeatureSpotlight from '../templates/FeatureSpotlight.jsx';
+import CtaBanner from '../templates/CtaBanner.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -32,6 +37,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'MegaDropdown', group: 'Navigation', desc: 'Horizontal nav bar with multi-column mega-dropdown and featured highlight card.', Component: MegaDropdown },
   { name: 'CollapsibleSidebar', group: 'Navigation', desc: 'Smoothly collapsible app sidebar with unread badges and compact icon-rail mode.', Component: CollapsibleSidebar, compact: true },
   { name: 'BreadcrumbBar', group: 'Navigation', desc: 'Interactive breadcrumb trail with segment dropdown switchers and copy-path button.', Component: BreadcrumbBar, compact: true },
+  { name: 'ComparisonTable', group: 'Marketing', desc: 'Interactive feature comparison matrix with column highlight.', Component: ComparisonTable },
+  { name: 'ChangelogTimeline', group: 'Marketing', desc: 'Filterable vertical release timeline (Feature, Perf, Fix).', Component: ChangelogTimeline, compact: true },
+  { name: 'LogoMarquee', group: 'Marketing', desc: 'Infinite partner logo marquee with pause-on-hover and speed toggle.', Component: LogoMarquee, compact: true },
+  { name: 'FeatureSpotlight', group: 'Marketing', desc: 'Tabbed feature spotlight paired with a live animated metric card.', Component: FeatureSpotlight },
+  { name: 'CtaBanner', group: 'Marketing', desc: 'Glowing gradient CTA banner with inline email capture and confirmation.', Component: CtaBanner },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -44,7 +54,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy }) {
   const [group, setGroup] = useState('All');
