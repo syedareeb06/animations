@@ -1,33 +1,40 @@
 import { useEffect, useMemo, useState } from 'react';
-import opensourceData from '../data/opensource.json';
-
-export const OPENSOURCE_ITEMS = opensourceData.sources.flatMap(source =>
-  (source.items || []).map(item => ({
-    ...item,
-    sourceId: source.id,
-    sourceName: source.name,
-    localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
-  }))
-);
-
-const SOURCE_FILTERS = [
-  { id: 'all', label: `All Sources (${OPENSOURCE_ITEMS.length})` },
-  ...opensourceData.sources.map(s => ({ id: s.id, label: `${s.name} (${s.count})` }))
-];
 
 const PAGE_SIZE = 30;
 
-export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDownload }) {
+export default function OpenSourceView({ data, loading, error, selected, onToggleSelect, onCopy, onDownload }) {
   const [sourceFilter, setSourceFilter] = useState('all');
   const [page, setPage] = useState(1);
+
+  const sources = data?.sources || [];
+  const allItems = useMemo(
+    () =>
+      sources.flatMap(source =>
+        (source.items || []).map(item => ({
+          ...item,
+          sourceId: source.id,
+          sourceName: source.name,
+          localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
+        }))
+      ),
+    [sources]
+  );
+
+  const sourceFilters = useMemo(
+    () => [
+      { id: 'all', label: `All Sources (${allItems.length})` },
+      ...sources.map(s => ({ id: s.id, label: `${s.name} (${s.count})` }))
+    ],
+    [sources, allItems.length]
+  );
 
   useEffect(() => {
     setPage(1);
   }, [sourceFilter]);
 
   const items = useMemo(
-    () => (sourceFilter === 'all' ? OPENSOURCE_ITEMS : OPENSOURCE_ITEMS.filter(i => i.sourceId === sourceFilter)),
-    [sourceFilter]
+    () => (sourceFilter === 'all' ? allItems : allItems.filter(i => i.sourceId === sourceFilter)),
+    [sourceFilter, allItems]
   );
 
   const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
@@ -36,10 +43,28 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
     return items.slice(start, start + PAGE_SIZE);
   }, [items, page]);
 
+  if (loading) {
+    return (
+      <div className="preview-fallback" style={{ margin: '48px auto' }}>
+        <h4>Loading Open-Source Catalog…</h4>
+        <p>Fetching 2,437 free items across 12 registries.</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="preview-fallback" style={{ margin: '48px auto' }}>
+        <h4>Could not load catalog</h4>
+        <p>{error}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="os-wrap">
       <div className="tpl-gallery-filter">
-        {SOURCE_FILTERS.map(f => (
+        {sourceFilters.map(f => (
           <button
             key={f.id}
             type="button"
@@ -50,7 +75,7 @@ export default function OpenSourceView({ selected, onToggleSelect, onCopy, onDow
           </button>
         ))}
         <span className="muted" style={{ marginLeft: 'auto', fontSize: '0.84rem' }}>
-          {OPENSOURCE_ITEMS.length} free items across 12 registries (local ZIP + live CLI)
+          {allItems.length} free items across {sources.length} registries (local ZIP + live CLI)
         </span>
       </div>
 

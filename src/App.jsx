@@ -5,7 +5,7 @@ import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
 import GetStartedView from './components/GetStartedView.jsx';
 import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
-import OpenSourceView, { OPENSOURCE_ITEMS } from './components/OpenSourceView.jsx';
+import OpenSourceView from './components/OpenSourceView.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
 import { downloadBundle, downloadSingleItem } from './utils/downloadUtils.js';
 
@@ -73,7 +73,37 @@ export default function App() {
   const [playing, setPlaying] = useState('');
   const [downloading, setDownloading] = useState(false);
   const [showAllOsSearch, setShowAllOsSearch] = useState(false);
+  const [osData, setOsData] = useState(null);
+  const [osLoading, setOsLoading] = useState(false);
+  const [osError, setOsError] = useState('');
   const searchInputRef = useRef(null);
+
+  const openSourceItems = useMemo(() => {
+    if (!osData?.sources) return [];
+    return osData.sources.flatMap(source =>
+      (source.items || []).map(item => ({
+        ...item,
+        sourceId: source.id,
+        sourceName: source.name,
+        localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
+      }))
+    );
+  }, [osData]);
+
+  useEffect(() => {
+    const needOs = section === 'Open-Source' || query.trim().length > 0;
+    if (!needOs || osData || osLoading) return;
+    setOsLoading(true);
+    setOsError('');
+    fetch('./data/opensource.json')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(json => setOsData(json))
+      .catch(err => setOsError(err?.message || 'Failed to load open-source catalog'))
+      .finally(() => setOsLoading(false));
+  }, [section, query, osData, osLoading]);
 
   useEffect(() => {
     localStorage.setItem('rb_selected', JSON.stringify(selected));
@@ -106,7 +136,7 @@ export default function App() {
   const resolveDownloadRecord = key => {
     if (key.includes(':')) {
       const [srcId, name] = key.split(':');
-      const os = OPENSOURCE_ITEMS.find(i => i.sourceId === srcId && i.name === name);
+      const os = openSourceItems.find(i => i.sourceId === srcId && i.name === name);
       if (os) {
         return {
           kind: 'opensource',
@@ -194,14 +224,19 @@ export default function App() {
   };
 
   const sectionCounts = useMemo(() => {
-    const counts = { Sounds: ALL_SOUNDS.length, Templates: TEMPLATE_ITEMS.length, 'Open-Source': OPENSOURCE_ITEMS.length, 'Get Started': 5 };
+    const counts = {
+      Sounds: ALL_SOUNDS.length,
+      Templates: TEMPLATE_ITEMS.length,
+      'Open-Source': openSourceItems.length || 2437,
+      'Get Started': 5
+    };
     SECTIONS.forEach(s => {
       if (s.key !== 'Sounds' && s.key !== 'Templates' && s.key !== 'Open-Source' && s.key !== 'Get Started') {
         counts[s.key] = ALL_COMPONENTS.filter(c => c.category === s.key).length;
       }
     });
     return counts;
-  }, []);
+  }, [openSourceItems.length]);
 
   const isSearching = query.trim().length > 0;
 
@@ -231,13 +266,13 @@ export default function App() {
   const filteredOpenSource = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return OPENSOURCE_ITEMS.filter(item =>
+    return openSourceItems.filter(item =>
       item.name.toLowerCase().includes(q) ||
       (item.title || '').toLowerCase().includes(q) ||
       (item.description || '').toLowerCase().includes(q) ||
       item.sourceName.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [query, openSourceItems]);
 
   const filteredSounds = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -274,7 +309,7 @@ export default function App() {
 
   const selectedDeps = useMemo(() => {
     const set = new Set();
-    const lookup = [...ALL_COMPONENTS, ...ALL_SOUNDS, ...OPENSOURCE_ITEMS.map(i => ({ ...i, name: `${i.sourceId}:${i.name}` }))];
+    const lookup = [...ALL_COMPONENTS, ...ALL_SOUNDS, ...openSourceItems.map(i => ({ ...i, name: `${i.sourceId}:${i.name}` }))];
     selected.forEach(name => {
       const found = lookup.find(x => x.name === name);
       (found?.dependencies || []).forEach(d => {
@@ -282,7 +317,19 @@ export default function App() {
       });
     });
     return [...set].sort();
-  }, [selected]);
+  }, [selected, openSourceItems]);
+
+  const selectAllVisible = () => {
+    const names = section === 'Sounds'
+      ? visibleSounds.map(s => s.name)
+      : visibleComponents.map(c => c.name);
+    if (names.length === 0) return;
+    setSelected(prev => {
+      const merged = new Set([...prev, ...names]);
+      notify(`Added ${merged.size - prev.length} items from this page`);
+      return [...merged];
+    });
+  };
 
   const promptText = useMemo(() => {
     if (selected.length === 0) return '';
@@ -308,7 +355,7 @@ export default function App() {
               <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Components</div>
               <div className="stat-pill"><strong>{TEMPLATE_ITEMS.length}</strong> Templates</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
-              <div className="stat-pill"><strong>{OPENSOURCE_ITEMS.length}</strong> Open-Source</div>
+              <div className="stat-pill"><strong>{openSourceItems.length || 2437}</strong> Open-Source</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
             </div>
           </div>
@@ -334,13 +381,18 @@ export default function App() {
               ref={searchInputRef}
               type="search"
               className="search-box"
-              placeholder={`Search ALL ${ALL_COMPONENTS.length} components, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${OPENSOURCE_ITEMS.length} open-source… (press /)`}
+              placeholder={`Search ALL ${ALL_COMPONENTS.length} components, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${openSourceItems.length || 2437} open-source… (press /)`}
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
             {isSearching && (
               <button type="button" className="btn-ghost" onClick={() => setQuery('')}>
                 Clear Search
+              </button>
+            )}
+            {!isSearching && section !== 'Get Started' && section !== 'Templates' && section !== 'Open-Source' && (
+              <button type="button" className="btn-ghost" onClick={selectAllVisible}>
+                + Select Page
               </button>
             )}
             <button type="button" className="btn-ghost" onClick={() => setBasketOpen(true)}>
@@ -549,6 +601,9 @@ export default function App() {
           />
         ) : section === 'Open-Source' ? (
           <OpenSourceView
+            data={osData}
+            loading={osLoading}
+            error={osError}
             selected={selected}
             onToggleSelect={toggleSelect}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
@@ -640,6 +695,15 @@ export default function App() {
           </button>
           <button type="button" className="btn-ghost" onClick={() => setBasketOpen(true)}>
             Copy List
+          </button>
+          <button
+            type="button"
+            className="btn-ghost"
+            title="Clear selection"
+            aria-label="Clear selection"
+            onClick={() => { setSelected([]); notify('Selection cleared'); }}
+          >
+            ×
           </button>
         </div>
       )}

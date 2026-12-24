@@ -26,6 +26,11 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
   const [loadErr, setLoadErr] = useState('');
   const [overrides, setOverrides] = useState({});
   const [renderKey, setRenderKey] = useState(0);
+  const [stageBg, setStageBg] = useState('dark');
+  const [panelTab, setPanelTab] = useState('customize');
+  const [codeFiles, setCodeFiles] = useState([]);
+  const [codeLoading, setCodeLoading] = useState(false);
+  const [activeFileIdx, setActiveFileIdx] = useState(0);
 
   const defs = componentProps[item.name] || [];
   const baseProps = useMemo(() => getPreviewProps(item.name, true), [item.name]);
@@ -45,6 +50,9 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
   useEffect(() => {
     setOverrides({});
     setRenderKey(0);
+    setPanelTab('customize');
+    setCodeFiles([]);
+    setActiveFileIdx(0);
     let active = true;
     setComp(null);
     setLoadErr('');
@@ -74,6 +82,33 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
       active = false;
     };
   }, [item.name]);
+
+  useEffect(() => {
+    if (panelTab !== 'code' || codeFiles.length > 0) return;
+    let active = true;
+    setCodeLoading(true);
+    const files = item.files || [];
+    Promise.all(
+      files.map(async f => {
+        const base = f.split('/').pop();
+        const res = await fetch(`./downloads/reactbits/${base}`);
+        const text = res.ok ? await res.text() : `// Unable to load ${base}`;
+        return { name: base, content: text };
+      })
+    )
+      .then(loaded => {
+        if (active) setCodeFiles(loaded);
+      })
+      .catch(() => {
+        if (active) setCodeFiles([{ name: 'error.txt', content: '// Could not load source files.' }]);
+      })
+      .finally(() => {
+        if (active) setCodeLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [panelTab, item.files, codeFiles.length]);
 
   useEffect(() => {
     const onKey = e => {
@@ -133,7 +168,42 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
         </header>
 
         <div className="modal-scroll-body">
-          <div className="modal-stage">
+          <div className="modal-stage-toolbar">
+            <div className="tpl-segmented" role="group" aria-label="Stage background">
+              {['dark', 'light', 'checker'].map(bg => (
+                <button
+                  key={bg}
+                  type="button"
+                  className={stageBg === bg ? 'active' : ''}
+                  onClick={() => setStageBg(bg)}
+                >
+                  {bg[0].toUpperCase() + bg.slice(1)}
+                </button>
+              ))}
+            </div>
+            <div className="tpl-segmented" role="tablist" aria-label="Inspector mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={panelTab === 'customize'}
+                className={panelTab === 'customize' ? 'active' : ''}
+                onClick={() => setPanelTab('customize')}
+              >
+                Customize
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={panelTab === 'code'}
+                className={panelTab === 'code' ? 'active' : ''}
+                onClick={() => setPanelTab('code')}
+              >
+                View / Copy Code
+              </button>
+            </div>
+          </div>
+
+          <div className={`modal-stage modal-stage-${stageBg}`}>
             <ErrorBoundary key={`${item.name}-${renderKey}`}>
               {loadErr ? (
                 <div className="preview-fallback">
@@ -167,14 +237,56 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
             </ErrorBoundary>
           </div>
 
-          <CustomizePanel
-            componentName={item.name}
-            defs={defs}
-            values={currentValues}
-            onChange={handlePropChange}
-            onReset={handleReset}
-            onCopyJsx={handleCopyJsx}
-          />
+          {panelTab === 'customize' ? (
+            <CustomizePanel
+              componentName={item.name}
+              defs={defs}
+              values={currentValues}
+              onChange={handlePropChange}
+              onReset={handleReset}
+              onCopyJsx={handleCopyJsx}
+            />
+          ) : (
+            <div className="modal-code-panel">
+              {codeLoading ? (
+                <div className="preview-loading">Loading source files…</div>
+              ) : codeFiles.length === 0 ? (
+                <div className="preview-loading">No source files found.</div>
+              ) : (
+                <>
+                  <div className="modal-code-head">
+                    <div className="modal-code-tabs">
+                      {codeFiles.map((cf, idx) => (
+                        <button
+                          key={cf.name}
+                          type="button"
+                          className={`cat-pill ${activeFileIdx === idx ? 'active' : ''}`}
+                          onClick={() => setActiveFileIdx(idx)}
+                        >
+                          {cf.name}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-primary btn-sm"
+                      onClick={() =>
+                        onCopy(
+                          codeFiles[activeFileIdx]?.content || '',
+                          `Copied ${codeFiles[activeFileIdx]?.name}!`
+                        )
+                      }
+                    >
+                      Copy {codeFiles[activeFileIdx]?.name}
+                    </button>
+                  </div>
+                  <pre className="modal-code-pre">
+                    <code>{codeFiles[activeFileIdx]?.content}</code>
+                  </pre>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         <footer className="modal-footer modal-footer-install">

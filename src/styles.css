@@ -1358,3 +1358,73 @@ code {
 .basket-bar {
   flex-wrap: wrap;
 }
+
+/* Preview Modal Stage Toolbar & Code Viewer */
+.modal-stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.modal-stage-light {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.modal-stage-checker {
+  background-color: #1e293b !important;
+  background-image:
+    linear-gradient(45deg, #334155 25%, transparent 25%),
+    linear-gradient(-45deg, #334155 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #334155 75%),
+    linear-gradient(-45deg, transparent 75%, #334155 75%) !important;
+  background-size: 22px 22px !important;
+  background-position: 0 0, 0 11px, 11px -11px, -11px 0 !important;
+}
+
+.modal-code-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #070b14;
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.modal-code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.modal-code-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.modal-code-pre {
+  margin: 0;
+  padding: 16px;
+  max-height: 360px;
+  overflow: auto;
+  background: #050912;
+}
+
+.modal-code-pre code {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre;
+}
