@@ -7,6 +7,7 @@ import CodeViewerModal from './components/CodeViewerModal.jsx';
 import GetStartedView from './components/GetStartedView.jsx';
 import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
 import OpenSourceView from './components/OpenSourceView.jsx';
+import OpenSourceStage from './components/OpenSourceStage.jsx';
 import { playSound } from './sounds/react-bits-sound.js';
 import { downloadBundle, downloadSingleItem } from './utils/downloadUtils.js';
 
@@ -524,6 +525,7 @@ export default function App() {
                       const isSel = selected.includes(selKey);
                       return (
                         <article key={selKey} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
+                          <OpenSourceStage item={item} />
                           <div className="card-head">
                             <div>
                               <h3>{item.title || item.name}</h3>

@@ -1428,3 +1428,296 @@ code {
   line-height: 1.55;
   white-space: pre;
 }
+
+
+/* Animated Visual Mini-Stages for Open-Source Catalog Cards */
+.os-stage {
+  position: relative;
+  height: 118px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.14), #070b14 70%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.os-live-link {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: rgba(7, 11, 20, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  padding: 3px 9px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.os-live-link:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.os-viz-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.os-orb {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: 0.65;
+  animation: osDrift 6s ease-in-out infinite alternate;
+}
+
+.os-orb.a { background: #38bdf8; top: -20px; left: 8%; }
+.os-orb.b { background: #818cf8; bottom: -25px; right: 8%; animation-delay: -2.5s; }
+
+.os-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes osDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(18px, 10px) scale(1.18); }
+}
+
+.os-viz-text span {
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #e2e8f0, #38bdf8, #818cf8, #e2e8f0);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: osShimmer 3.8s linear infinite;
+}
+
+@keyframes osShimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 240% 50%; }
+}
+
+.os-viz-cursor {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+}
+
+.os-cursor-ring {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.55);
+  animation: osPing 2.2s ease-out infinite;
+}
+
+.os-cursor-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 18px #38bdf8;
+}
+
+@keyframes osPing {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.os-viz-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 64px;
+  width: 130px;
+}
+
+.os-viz-chart span {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #38bdf8, #6366f1);
+  animation: osBar 2s ease-in-out infinite alternate;
+}
+
+@keyframes osBar {
+  from { opacity: 0.65; transform: scaleY(0.84); transform-origin: bottom; }
+  to { opacity: 1; transform: scaleY(1.06); transform-origin: bottom; }
+}
+
+.os-viz-btn span {
+  display: inline-block;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: #05111c;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+}
+
+.os-viz-nav {
+  display: flex;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.os-viz-nav i {
+  width: 24px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.os-viz-nav i.active {
+  width: 34px;
+  background: #38bdf8;
+}
+
+.os-viz-modal {
+  width: 150px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+}
+
+.os-viz-modal-bar {
+  width: 60%;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.55);
+}
+
+.os-viz-modal-line {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.os-viz-modal-line.short { width: 72%; }
+
+.os-viz-device {
+  width: 64px;
+  height: 86px;
+  border-radius: 14px;
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  padding: 5px;
+  background: #0b1220;
+}
+
+.os-viz-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(155deg, #0ea5e9, #6366f1);
+  opacity: 0.78;
+}
+
+.os-viz-form {
+  width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.os-viz-input {
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.os-viz-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.os-viz-chips i {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(129, 140, 248, 0.35);
+}
+
+.os-viz-ai {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.os-ai-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  animation: osPing 2.4s ease-in-out infinite alternate;
+}
+
+.os-ai-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 90px;
+}
+
+.os-ai-lines i {
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(226, 232, 240, 0.35);
+}
+
+.os-ai-lines i:last-child { width: 65%; }
+
+.os-viz-card {
+  position: relative;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 23, 42, 0.65);
+  overflow: hidden;
+}
+
+.os-viz-card strong {
+  display: block;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.os-viz-card small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}

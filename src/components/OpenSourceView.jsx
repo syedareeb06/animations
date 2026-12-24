@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import OpenSourceStage from './OpenSourceStage.jsx';
 
 const PAGE_SIZE = 30;
 
@@ -86,6 +87,7 @@ export default function OpenSourceView({ data, loading, error, selected, onToggl
           const fileList = (item.files || []).join(', ');
           return (
             <article key={selKey} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
+              <OpenSourceStage item={item} />
               <div className="card-head">
                 <div>
                   <h3>{item.title || item.name}</h3>

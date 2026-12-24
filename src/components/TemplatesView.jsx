@@ -35,6 +35,11 @@ import CartDrawer from '../templates/CartDrawer.jsx';
 import ImageLightbox from '../templates/ImageLightbox.jsx';
 import VideoBannerHero from '../templates/VideoBannerHero.jsx';
 import ReviewBreakdown from '../templates/ReviewBreakdown.jsx';
+import AiChatWindow from '../templates/AiChatWindow.jsx';
+import ModelSwitcherPill from '../templates/ModelSwitcherPill.jsx';
+import ThinkingIndicator from '../templates/ThinkingIndicator.jsx';
+import CitationChips from '../templates/CitationChips.jsx';
+import PromptComposer from '../templates/PromptComposer.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -82,6 +87,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ImageLightbox', group: 'E-Commerce', desc: 'Thumbnail gallery with full-panel lightbox preview and prev/next navigation.', Component: ImageLightbox },
   { name: 'VideoBannerHero', group: 'E-Commerce', desc: 'Ambient animated gradient media hero with glass CTA and play/pause toggle.', Component: VideoBannerHero },
   { name: 'ReviewBreakdown', group: 'E-Commerce', desc: 'Customer rating summary with interactive star-filter distribution bars.', Component: ReviewBreakdown, compact: true },
+  { name: 'AiChatWindow', group: 'AI & Agents', desc: 'Interactive chat bubbles with typing pulse and quick-prompt chips.', Component: AiChatWindow, compact: true },
+  { name: 'ModelSwitcherPill', group: 'AI & Agents', desc: 'Model selector pill with speed/reasoning tags and context badges.', Component: ModelSwitcherPill, compact: true },
+  { name: 'ThinkingIndicator', group: 'AI & Agents', desc: 'Animated multi-stage agent reasoning timeline with replay.', Component: ThinkingIndicator, compact: true },
+  { name: 'CitationChips', group: 'AI & Agents', desc: 'Prose with interactive inline citation badges and source preview card.', Component: CitationChips, compact: true },
+  { name: 'PromptComposer', group: 'AI & Agents', desc: 'Multi-line prompt composer with attachment chips and mode switcher.', Component: PromptComposer, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
@@ -94,7 +104,7 @@ export const TEMPLATE_ITEMS = [
   { name: 'FooterMega', group: 'Sections', desc: '4-column responsive footer with newsletter input.', Component: FooterMega }
 ];
 
-const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'E-Commerce', 'Sections'];
+const GROUPS = ['All', 'Data & Charts', 'Navigation', 'Marketing', 'App & Forms', 'Mouse & Motion', 'Modern UI', 'E-Commerce', 'AI & Agents', 'Sections'];
 
 export default function TemplatesView({ selected, onToggleSelect, onCopy, onDownload, onViewCode }) {
   const [group, setGroup] = useState('All');
