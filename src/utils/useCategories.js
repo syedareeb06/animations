@@ -11,6 +11,7 @@ export const USE_CATEGORIES = [
   { key: 'AI & Agents', label: 'AI & Agents', desc: 'Chat windows, model switchers, thinking traces, prompt composers, and citations.' },
   { key: 'E-Commerce', label: 'E-Commerce', desc: 'Product grids, shopping bags, lightboxes, reviews, shipping trackers, and store UI.' },
   { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' },
+  { key: 'External', label: 'External / Auth-Gated', desc: 'Items that could not be mirrored locally (e.g. HTTP 401 auth-gated or unavailable upstream). Kept separate so every main category stays 100% self-hosted.' },
   { key: 'Get Started', label: 'Get Started & Tools', desc: 'CLI installation (shadcn / jsrepo), MCP server, AI skill, and browser tools.' }
 ];
 
@@ -451,6 +452,9 @@ const OS_EXACT_OVERRIDES = {
 };
 
 export function categorizeOpenSource(item) {
+  if (item.mirrorFailed || item.remoteOnly) {
+    return 'External';
+  }
   const exact = OS_EXACT_OVERRIDES[`${item.sourceId}:${item.name}`];
   if (exact) return exact;
 

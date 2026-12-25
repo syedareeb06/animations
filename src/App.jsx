@@ -415,8 +415,8 @@ export default function App() {
             <h3>{item.title || item.name}</h3>
             <p className="card-desc">{item.description || item.name}</p>
           </div>
-          <span className={`cat-badge ${item.isLive ? 'is-live-pill' : ''}`}>
-            {item.isLive ? '● Live' : 'Catalog'}
+          <span className={`cat-badge ${item.isLive ? 'is-live-pill' : item.mirrorFailed || item.remoteOnly ? 'is-external-pill' : ''}`}>
+            {item.isLive ? '● Live' : item.mirrorFailed || item.remoteOnly ? (item.mirrorReason || 'External / 401') : 'Local Self-Hosted'}
           </span>
         </div>
 
@@ -460,7 +460,7 @@ export default function App() {
             </div>
             <div className="hero-stats">
               <div className="stat-pill"><strong>{totalLiveCount}</strong> Live Self-Hosted</div>
-              <div className="stat-pill"><strong>{ALL_UNIFIED.length}</strong> Total Items</div>
+              <div className="stat-pill"><strong>{ALL_UNIFIED.filter(i => i.category !== 'External').length}</strong> Self-Hosted Items</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
             </div>

@@ -1,0 +1,716 @@
+"use client";
+
+import { Toggle } from "@base-ui/react/toggle";
+import { ToggleGroup } from "@base-ui/react/toggle-group";
+import { EMPTY_ARRAY } from "@base-ui/utils/empty";
+import { ReactStore, useStore } from "@base-ui/utils/store";
+import { useIsoLayoutEffect } from "@base-ui/utils/useIsoLayoutEffect";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
+import { useTimeout } from "@base-ui/utils/useTimeout";
+import { cn } from "cn";
+import * as React from "react";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/bases/base/ui/dialog";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/registry/bases/base/ui/input-group";
+import {
+  ShortcutRecorder,
+  type ShortcutRecorderProps,
+  ShortcutRecorderTrigger,
+} from "@/registry/bases/base/ui/shortcut-recorder";
+import { IconPlaceholder } from "@/registry/icons/icon-placeholder";
+
+const ALL_GROUPS = "all";
+const GROUP_SLOT = "shortcuts-dialog-group";
+const GROUP_HEADING_SLOT = "shortcuts-dialog-group-heading";
+const HINT_SLOT = "shortcuts-dialog-hint";
+const ANNOUNCE_DELAY = 500;
+const ANNOUNCEMENT_DURATION = 1000;
+
+const QUERY_ALIASES: Record<string, string> = {
+  alt: "option",
+  cmd: "command",
+  ctrl: "control",
+  return: "enter",
+};
+
+const MODIFIER_WORDS = new Set(
+  "alt cmd command control ctrl meta option shift ⌃ ⌘ ⌥ ⇧".split(" "),
+);
+
+interface ShortcutsDialogEntry {
+  element: HTMLElement;
+  groupId: string | null;
+  groupValue: string | undefined;
+  keywords: string;
+  isMatch: boolean;
+}
+
+interface ShortcutsDialogState {
+  query: string;
+  group: string;
+  total: number;
+  matchIds: ReadonlySet<string>;
+  matchGroupIds: ReadonlySet<string | null>;
+  message: React.ReactNode;
+}
+
+function getSearchText({
+  element,
+  groupValue = "",
+  keywords,
+}: ShortcutsDialogEntry) {
+  const heading = element
+    .closest(`[data-slot="${GROUP_SLOT}"]`)
+    ?.querySelector(`[data-slot="${GROUP_HEADING_SLOT}"]`);
+  const texts = [heading?.textContent ?? groupValue, keywords];
+
+  const walker = element.ownerDocument.createTreeWalker(
+    element,
+    NodeFilter.SHOW_TEXT,
+  );
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement?.closest(`[data-slot="${HINT_SLOT}"]`)) continue;
+    texts.push(node.nodeValue ?? "");
+  }
+  return texts.join(" ").toLowerCase().split(/\s+/);
+}
+
+function getIsMatch(entry: ShortcutsDialogEntry, query: string, group: string) {
+  if (group !== ALL_GROUPS && entry.groupValue !== group) return false;
+
+  const words = query
+    .toLowerCase()
+    .split(/\s+|(?<=\w)\+/)
+    .filter(Boolean);
+  if (words.length === 0) return true;
+
+  const hasModifier = words.some((word) => MODIFIER_WORDS.has(word));
+
+  const texts = getSearchText(entry);
+  const getHasWord = (word: string) =>
+    texts.some((text) => {
+      if (word.length > 1) return text.includes(word);
+      return hasModifier ? text === word : text.startsWith(word);
+    });
+
+  return words.every((word) => {
+    const alias = QUERY_ALIASES[word];
+    return getHasWord(word) || (alias !== undefined && getHasWord(alias));
+  });
+}
+
+const shortcutsDialogSelectors = {
+  query: (state: ShortcutsDialogState) => state.query,
+  group: (state: ShortcutsDialogState) => state.group,
+  message: (state: ShortcutsDialogState) => state.message,
+  isEmpty: (state: ShortcutsDialogState) =>
+    state.total > 0 && state.matchIds.size === 0,
+  isItemVisible: (state: ShortcutsDialogState, id: string) =>
+    state.matchIds.has(id),
+  isGroupVisible: (state: ShortcutsDialogState, id: string) =>
+    state.matchGroupIds.has(id),
+};
+
+type ShortcutsDialogStore = ReturnType<typeof createShortcutsDialogStore>;
+
+function createShortcutsDialogStore() {
+  const store = new ReactStore<
+    ShortcutsDialogState,
+    Record<string, never>,
+    typeof shortcutsDialogSelectors
+  >(
+    {
+      query: "",
+      group: ALL_GROUPS,
+      total: 0,
+      matchIds: new Set(),
+      matchGroupIds: new Set(),
+      message: null,
+    },
+    {},
+    shortcutsDialogSelectors,
+  );
+  const entries = new Map<string, ShortcutsDialogEntry>();
+
+  function updateMatches() {
+    const matches = [...entries].filter(([, entry]) => entry.isMatch);
+    store.update({
+      total: entries.size,
+      matchIds: new Set(matches.map(([id]) => id)),
+      matchGroupIds: new Set(matches.map(([, entry]) => entry.groupId)),
+    });
+  }
+
+  function filter(query: string, group: string) {
+    for (const entry of entries.values()) {
+      entry.isMatch = getIsMatch(entry, query, group);
+    }
+    store.update({ query, group });
+    updateMatches();
+  }
+
+  function getIsShown(entry: ShortcutsDialogEntry) {
+    const { element } = entry;
+    return (
+      element.contains(element.ownerDocument.activeElement) ||
+      getIsMatch(entry, store.state.query, store.state.group)
+    );
+  }
+
+  function refresh() {
+    let isChanged = false;
+    for (const entry of entries.values()) {
+      const isMatch = getIsShown(entry);
+      if (isMatch !== entry.isMatch) isChanged = true;
+      entry.isMatch = isMatch;
+    }
+    if (isChanged) updateMatches();
+  }
+
+  function register(id: string, entry: Omit<ShortcutsDialogEntry, "isMatch">) {
+    const nextEntry = { ...entry, isMatch: false };
+    nextEntry.isMatch = getIsShown(nextEntry);
+    entries.set(id, nextEntry);
+    updateMatches();
+    return () => {
+      entries.delete(id);
+      updateMatches();
+    };
+  }
+
+  return Object.assign(store, { filter, refresh, register });
+}
+
+const ShortcutsDialogContext = React.createContext<{
+  store: ShortcutsDialogStore;
+  inputRef: React.RefObject<HTMLInputElement | null>;
+} | null>(null);
+
+function useShortcutsDialog(name: string) {
+  const context = React.useContext(ShortcutsDialogContext);
+  if (!context) {
+    throw new Error(
+      `\`${name}\` must be used within \`ShortcutsDialogContent\`.`,
+    );
+  }
+  return context;
+}
+
+const ShortcutsDialogGroupContext = React.createContext<{
+  id: string;
+  value: string | undefined;
+} | null>(null);
+
+const ShortcutsDialogItemContext = React.createContext<string | null>(null);
+
+function ShortcutsDialog(props: React.ComponentProps<typeof Dialog>) {
+  return <Dialog {...props} />;
+}
+
+function ShortcutsDialogTrigger(
+  props: React.ComponentProps<typeof DialogTrigger>,
+) {
+  return <DialogTrigger {...props} />;
+}
+
+function ShortcutsDialogContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof DialogContent>) {
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
+  return (
+    <DialogContent
+      initialFocus={() => inputRef.current ?? true}
+      className={cn(
+        "flex h-160 max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-160 *:data-[slot=dialog-close]:top-0 *:data-[slot=dialog-close]:right-3 *:data-[slot=dialog-close]:bottom-[calc(100%-3.5rem)] *:data-[slot=dialog-close]:my-auto",
+        className,
+      )}
+      {...props}
+    >
+      <ShortcutsDialogProvider inputRef={inputRef}>
+        {children}
+      </ShortcutsDialogProvider>
+    </DialogContent>
+  );
+}
+
+function ShortcutsDialogProvider({
+  inputRef,
+  children,
+}: {
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  children?: React.ReactNode;
+}) {
+  const [store] = React.useState(createShortcutsDialogStore);
+  const context = React.useMemo(() => ({ store, inputRef }), [store, inputRef]);
+
+  return (
+    <ShortcutsDialogContext.Provider value={context}>
+      {children}
+    </ShortcutsDialogContext.Provider>
+  );
+}
+
+function ShortcutsDialogHeader({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="shortcuts-dialog-header"
+      className={cn("flex min-h-14 shrink-0 items-center justify-between gap-1.5 py-2 pr-14 pl-5", className)}
+      {...props}
+    />
+  );
+}
+
+function ShortcutsDialogTitle(props: React.ComponentProps<typeof DialogTitle>) {
+  return <DialogTitle {...props} />;
+}
+
+function ShortcutsDialogToolbar({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="shortcuts-dialog-toolbar"
+      className={cn("flex shrink-0 flex-col gap-2 border-b px-5 pb-2", className)}
+      {...props}
+    />
+  );
+}
+
+function ShortcutsDialogInput({
+  ref,
+  className,
+  children,
+  placeholder = "Search shortcuts",
+  "aria-label": ariaLabel = placeholder,
+  onChange,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof InputGroupInput>,
+  "value" | "defaultValue" | "children"
+> & { children?: React.ReactNode }) {
+  const { store, inputRef } = useShortcutsDialog("ShortcutsDialogInput");
+  const [query, setQuery] = React.useState(store.state.query);
+  const composedRef = useMergedRefs(ref, inputRef);
+
+  return (
+    <InputGroup data-slot="shortcuts-dialog-input-wrapper">
+      <InputGroupAddon>
+        <IconPlaceholder
+          lucide="SearchIcon"
+          tabler="IconSearch"
+          hugeicons="Search01Icon"
+          phosphor="MagnifyingGlassIcon"
+          remixicon="RiSearchLine"
+          aria-hidden="true"
+        />
+      </InputGroupAddon>
+      <InputGroupInput
+        type="search"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder={placeholder}
+        aria-label={ariaLabel}
+        className={cn("[&::-webkit-search-cancel-button]:appearance-none", className)}
+        {...props}
+        ref={composedRef}
+        value={query}
+        onChange={(event) => {
+          onChange?.(event);
+          setQuery(event.target.value);
+          store.filter(event.target.value, store.state.group);
+        }}
+      />
+      {children && (
+        <InputGroupAddon align="inline-end">{children}</InputGroupAddon>
+      )}
+    </InputGroup>
+  );
+}
+
+function ShortcutsDialogFilter({
+  className,
+  "aria-label": ariaLabel = "Show",
+  ...props
+}: Omit<
+  React.ComponentProps<typeof ToggleGroup>,
+  "value" | "defaultValue" | "onValueChange" | "multiple"
+>) {
+  const { store } = useShortcutsDialog("ShortcutsDialogFilter");
+  const group = useStore(store, shortcutsDialogSelectors.group);
+
+  return (
+    <ToggleGroup
+      data-slot="shortcuts-dialog-filter"
+      aria-label={ariaLabel}
+      className={cn("flex flex-wrap gap-1", className)}
+      {...props}
+      value={[group]}
+      onValueChange={([nextGroup]) => {
+        if (nextGroup) store.filter(store.state.query, nextGroup);
+      }}
+    />
+  );
+}
+
+function ShortcutsDialogFilterItem({
+  value = ALL_GROUPS,
+  className,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof Toggle>,
+  "pressed" | "defaultPressed" | "onPressedChange" | "value"
+> & { value?: string }) {
+  return (
+    <Toggle
+      data-slot="shortcuts-dialog-filter-item"
+      value={value}
+      className={cn("inline-flex h-7 items-center rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-[color,box-shadow] outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-accent aria-pressed:text-accent-foreground forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none", className)}
+      {...props}
+    />
+  );
+}
+
+function ShortcutsDialogList({
+  ref,
+  className,
+  "aria-label": ariaLabel = "Shortcuts",
+  ...props
+}: React.ComponentProps<"div">) {
+  const { store } = useShortcutsDialog("ShortcutsDialogList");
+  const query = useStore(store, shortcutsDialogSelectors.query);
+  const group = useStore(store, shortcutsDialogSelectors.group);
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const composedRef = useMergedRefs(ref, listRef);
+
+  useIsoLayoutEffect(() => {
+    if (listRef.current) listRef.current.scrollTop = 0;
+  }, [query, group]);
+
+  useIsoLayoutEffect(() => {
+    if (!listRef.current) return;
+    const observer = new MutationObserver(store.refresh);
+    observer.observe(listRef.current, {
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    return () => observer.disconnect();
+  }, [store]);
+
+  return (
+    <div
+      role="region"
+      tabIndex={0}
+      aria-label={ariaLabel}
+      data-slot="shortcuts-dialog-list"
+      className={cn("min-h-0 flex-1 scroll-pt-10 overflow-y-auto [scrollbar-gutter:stable] border-3 border-transparent bg-inherit outline-none focus-visible:border-ring/50 px-2.25 pb-2.25", className)}
+      {...props}
+      ref={composedRef}
+    />
+  );
+}
+
+interface ShortcutsDialogEmptyProps extends Omit<
+  React.ComponentProps<"p">,
+  "children"
+> {
+  children?: React.ReactNode | ((query: string) => React.ReactNode);
+}
+
+function ShortcutsDialogEmpty({
+  ref,
+  className,
+  children = "No shortcuts found.",
+  ...props
+}: ShortcutsDialogEmptyProps) {
+  const { store } = useShortcutsDialog("ShortcutsDialogEmpty");
+  const isEmpty = useStore(store, shortcutsDialogSelectors.isEmpty);
+  const query = useStore(store, shortcutsDialogSelectors.query).trim();
+  const [announcement, setAnnouncement] = React.useState("");
+  const announcedRef = React.useRef("");
+  const messageRef = React.useRef<HTMLParagraphElement>(null);
+  const composedRef = useMergedRefs(ref, messageRef);
+  const announceTimeout = useTimeout();
+  const clearAnnouncementTimeout = useTimeout();
+  const hasNoResults = isEmpty && query !== "";
+
+  useIsoLayoutEffect(() => {
+    if (!hasNoResults) {
+      announceTimeout.clear();
+      clearAnnouncementTimeout.clear();
+      announcedRef.current = "";
+      setAnnouncement("");
+      return;
+    }
+
+    announceTimeout.start(ANNOUNCE_DELAY, () => {
+      const message = messageRef.current?.textContent ?? "";
+      if (message === announcedRef.current) return;
+      announcedRef.current = message;
+      setAnnouncement(message);
+      // Left in place, the copy would be read again before the visible message.
+      clearAnnouncementTimeout.start(ANNOUNCEMENT_DURATION, () =>
+        setAnnouncement(""),
+      );
+    });
+  }, [hasNoResults, query, announceTimeout, clearAnnouncementTimeout]);
+
+  return (
+    <>
+      <span aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </span>
+      {isEmpty && (
+        <p
+          data-slot="shortcuts-dialog-empty"
+          className={cn("px-1.5 py-10 text-center text-sm text-muted-foreground", className)}
+          {...props}
+          ref={composedRef}
+        >
+          {typeof children === "function" ? children(query) : children}
+        </p>
+      )}
+    </>
+  );
+}
+
+interface ShortcutsDialogGroupProps extends React.ComponentProps<"section"> {
+  heading?: React.ReactNode;
+  value?: string;
+}
+
+function ShortcutsDialogGroup({
+  heading,
+  value,
+  className,
+  children,
+  ...props
+}: ShortcutsDialogGroupProps) {
+  const { store } = useShortcutsDialog("ShortcutsDialogGroup");
+  const id = React.useId();
+  const headingId = `${id}-heading`;
+  const isVisible = useStore(
+    store,
+    shortcutsDialogSelectors.isGroupVisible,
+    id,
+  );
+  const context = React.useMemo(() => ({ id, value }), [id, value]);
+
+  return (
+    <ShortcutsDialogGroupContext.Provider value={context}>
+      <section
+        data-slot={GROUP_SLOT}
+        aria-labelledby={heading ? headingId : undefined}
+        hidden={!isVisible}
+        className={cn(
+          "bg-inherit",
+          !heading && "nth-[1_of_section:not([hidden])]:pt-2.25",
+          className,
+        )}
+        {...props}
+      >
+        {heading && (
+          <h3
+            id={headingId}
+            data-slot={GROUP_HEADING_SLOT}
+            className="sticky top-0 z-10 bg-inherit pt-4 pb-1.5 text-xs font-medium text-muted-foreground px-2"
+          >
+            {heading}
+          </h3>
+        )}
+        <dl>{children}</dl>
+      </section>
+    </ShortcutsDialogGroupContext.Provider>
+  );
+}
+
+interface ShortcutsDialogItemProps extends React.ComponentProps<"div"> {
+  keywords?: string[];
+}
+
+function ShortcutsDialogItem({
+  keywords = EMPTY_ARRAY,
+  ref,
+  className,
+  ...props
+}: ShortcutsDialogItemProps) {
+  const { store } = useShortcutsDialog("ShortcutsDialogItem");
+  const group = React.useContext(ShortcutsDialogGroupContext);
+  const id = React.useId();
+  const itemRef = React.useRef<HTMLDivElement>(null);
+  const composedRef = useMergedRefs(ref, itemRef);
+  const isVisible = useStore(store, shortcutsDialogSelectors.isItemVisible, id);
+  const groupId = group?.id ?? null;
+  const groupValue = group?.value;
+  const keywordsText = keywords.join(" ");
+
+  useIsoLayoutEffect(() => {
+    if (!itemRef.current) return;
+    return store.register(id, {
+      element: itemRef.current,
+      groupId,
+      groupValue,
+      keywords: keywordsText,
+    });
+  }, [store, id, groupId, groupValue, keywordsText]);
+
+  return (
+    <ShortcutsDialogItemContext.Provider value={`${id}-label`}>
+      <div
+        data-slot="shortcuts-dialog-item"
+        hidden={!isVisible}
+        className={cn(
+          "flex min-h-8 items-center justify-between gap-4 rounded-lg py-1 text-sm hover:bg-accent/50 has-data-recording:bg-accent/50 has-data-recording:ring-1 has-data-recording:ring-ring has-data-recording:ring-inset group/shortcuts-dialog-item px-2",
+          className,
+        )}
+        {...props}
+        ref={composedRef}
+      />
+    </ShortcutsDialogItemContext.Provider>
+  );
+}
+
+function ShortcutsDialogItemLabel({
+  className,
+  ...props
+}: Omit<React.ComponentProps<"dt">, "id">) {
+  const labelId = React.useContext(ShortcutsDialogItemContext);
+
+  return (
+    <dt
+      data-slot="shortcuts-dialog-item-label"
+      className={cn("min-w-0", className)}
+      {...props}
+      id={labelId ?? undefined}
+    />
+  );
+}
+
+function ShortcutsDialogItemKeys({
+  className,
+  ...props
+}: React.ComponentProps<"dd">) {
+  return (
+    <dd
+      data-slot="shortcuts-dialog-item-keys"
+      className={cn("flex max-w-2/3 shrink-0 flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-xs text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+interface ShortcutsDialogRecorderProps extends ShortcutRecorderProps {
+  hint?: React.ReactNode;
+}
+
+function ShortcutsDialogRecorder({
+  hint = "Change",
+  className,
+  children,
+  onMessageChange,
+  ...props
+}: ShortcutsDialogRecorderProps) {
+  const { store } = useShortcutsDialog("ShortcutsDialogRecorder");
+  const labelId = React.useContext(ShortcutsDialogItemContext);
+  const hintId = React.useId();
+
+  return (
+    <ShortcutRecorder
+      className={cn("flex-nowrap gap-1.5", className)}
+      onMessageChange={(message) => {
+        onMessageChange?.(message);
+        store.set("message", message);
+      }}
+      {...props}
+    >
+      <span
+        id={hintId}
+        aria-hidden="true"
+        data-slot={HINT_SLOT}
+        className="hidden text-xs text-muted-foreground opacity-0 group-focus-within/shortcuts-dialog-item:opacity-100 group-hover/shortcuts-dialog-item:opacity-100 group-has-data-recording/shortcuts-dialog-item:hidden sm:inline"
+      >
+        {hint}
+      </span>
+      {children ?? (
+        <ShortcutRecorderTrigger
+          variant="ghost"
+          aria-labelledby={labelId ?? undefined}
+          aria-describedby={hintId}
+        />
+      )}
+    </ShortcutRecorder>
+  );
+}
+
+function ShortcutsDialogFooter({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="shortcuts-dialog-footer"
+      className={cn("flex min-h-11 shrink-0 items-center justify-between gap-2 border-t px-5 py-1 text-xs text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
+
+function ShortcutsDialogStatus({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"p">) {
+  const { store } = useShortcutsDialog("ShortcutsDialogStatus");
+  const message = useStore(store, shortcutsDialogSelectors.message);
+
+  return (
+    <p
+      role="status"
+      data-slot="shortcuts-dialog-status"
+      className={cn("min-w-0", className)}
+      {...props}
+    >
+      <span key={message == null ? "status" : "message"}>
+        {message ?? children}
+      </span>
+    </p>
+  );
+}
+
+export {
+  ShortcutsDialog,
+  ShortcutsDialogContent,
+  ShortcutsDialogEmpty,
+  ShortcutsDialogFilter,
+  ShortcutsDialogFilterItem,
+  ShortcutsDialogFooter,
+  ShortcutsDialogGroup,
+  ShortcutsDialogHeader,
+  ShortcutsDialogInput,
+  ShortcutsDialogItem,
+  ShortcutsDialogItemKeys,
+  ShortcutsDialogItemLabel,
+  ShortcutsDialogList,
+  ShortcutsDialogRecorder,
+  ShortcutsDialogStatus,
+  ShortcutsDialogTitle,
+  ShortcutsDialogToolbar,
+  ShortcutsDialogTrigger,
+};

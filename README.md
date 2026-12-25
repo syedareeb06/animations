@@ -2,7 +2,7 @@
 
 **Live Website:** [https://syedareeb06.github.io/animations/](https://syedareeb06.github.io/animations/)
 
-Interactive live browser, customizer, downloader, and selector hub organized by **use case** (NOT by website) — with **740 live running components** (**242** React Bits + **95** original templates + **403** compiled upstream open-source `.tsx` components), **200 playable UI sound effects**, and **5,252 additional catalog items** (**6,197 total items**).
+Interactive live browser, customizer, downloader, and selector hub organized by **use case** (NOT by website) — with **740 live running components** (**242** React Bits + **95** original templates + **403** compiled upstream `.tsx` components), **3,605 locally mirrored free open-source items** (zero upstream dependency!), **200 playable UI sound effects**, and a separate **External / Auth-Gated** tab (`2,055` un-mirrorable items, mostly `reui` HTTP `401`).
 
 ## Live Links
 - **Website (GitHub Pages):** https://syedareeb06.github.io/animations/
@@ -10,7 +10,7 @@ Interactive live browser, customizer, downloader, and selector hub organized by 
 
 ## Features
 - **Always-Live Inline Previews:** Every card animates live as you scroll, with real example text, local sample images, logos, and interactive controls.
-- **Use-Case Categories (Zero Source-Based Tabs):** Organized purely by what each item does — `Text Animations`, `Animations & Motion`, `Micro Interactions`, `UI Components`, `Templates & Sections`, `Backgrounds & Shaders`, `Data & Charts`, `Navigation`, `Forms & Inputs`, `AI & Agents`, `E-Commerce`, `UI Sounds`, and `Get Started & Tools`.
+- **Use-Case Categories (Zero Source-Based Tabs):** Organized purely by what each item does — `Text Animations`, `Animations & Motion`, `Micro Interactions`, `UI Components`, `Templates & Sections`, `Backgrounds & Shaders`, `Data & Charts`, `Navigation`, `Forms & Inputs`, `AI & Agents`, `E-Commerce`, `UI Sounds`, `Get Started & Tools` — plus a separate **`External / Auth-Gated`** tab for the `2,055` items that could not be mirrored (`2,053` `reui` HTTP `401` + `2` `coss` items).
 - **In-Site Live Execution (No External Demo Redirects):** Live items (React Bits, original templates, and compiled upstream `.tsx` components from Magic UI, Aceternity UI, Motion Primitives, and Eldora UI) render **directly inside the site** using Tailwind v4 utilities, `motion/react`, `lucide-react`, and Vite shims — sorted **Live First** in every category, with a **`Show Live Only`** filter toggle.
 - **Get Started & CLI Install:** Includes `Get Started & Tools` (shadcn/jsrepo CLI setup, `components.json` registry config, MCP Server & AI Skill setup, official `reactbits.dev/tools` links) plus per-component install commands inside every **`Customize ⤢`** modal.
 - **Unified Global Search:** Search across all **6,192 items** (`242` React Bits + `200` sounds + `90` original templates + `5,660` open-source items) simultaneously regardless of the active section.

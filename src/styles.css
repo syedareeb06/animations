@@ -1760,3 +1760,10 @@ code {
     grid-column: span 1;
   }
 }
+
+
+.cat-badge.is-external-pill {
+  background: rgba(127, 29, 29, 0.6);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
