@@ -1111,6 +1111,354 @@ export const OS_LIVE_DEMOS = {
         </div>
       )
     }))
+  ),
+
+  // === BATCH 4: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (137 TOTAL) ===
+  'magicui:ripple-button': makeLazy(() =>
+    import('../os-vendor/magicui/ripple-button.tsx').then(m => ({
+      default: () => (
+        <m.RippleButton rippleColor="#38bdf8" className="border-sky-400/40 bg-slate-900 text-slate-100 text-xs">
+          Click for Ripple
+        </m.RippleButton>
+      )
+    }))
+  ),
+  'magicui:ripple': makeLazy(() =>
+    import('../os-vendor/magicui/ripple.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Ripple mainCircleSize={56} mainCircleOpacity={0.28} numCircles={5} />
+          <span className="relative z-10 text-xs font-bold text-sky-200">Ripple</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:shine-border': makeLazy(() =>
+    import('../os-vendor/magicui/shine-border.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-24 w-52 items-center justify-center overflow-hidden rounded-xl bg-slate-900/90 border border-slate-700/60">
+          <m.ShineBorder shineColor={['#38bdf8', '#818cf8', '#f472b6']} />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Shine Border</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:spinning-text': makeLazy(() =>
+    import('../os-vendor/magicui/spinning-text.tsx').then(m => ({
+      default: () => (
+        <m.SpinningText radius={4} fontSize={0.85} duration={8} className="font-bold text-sky-300">
+          {'animate • build • ship • '}
+        </m.SpinningText>
+      )
+    }))
+  ),
+  'magicui:striped-pattern': makeLazy(() =>
+    import('../os-vendor/magicui/striped-pattern.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.StripedPattern className="stroke-sky-400/25 [mask-image:radial-gradient(120px_circle_at_center,white,transparent)]" />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Striped Pattern</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:terminal': makeLazy(() =>
+    import('../os-vendor/magicui/terminal.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.Terminal className="!max-h-32 !max-w-full bg-slate-950 border-slate-700 text-xs">
+            <m.TypingAnimation className="text-sky-300">$ npm run build</m.TypingAnimation>
+            <m.AnimatedSpan className="text-emerald-400">✓ Compiled cleanly</m.AnimatedSpan>
+            <m.AnimatedSpan className="text-slate-300">Ready on localhost</m.AnimatedSpan>
+          </m.Terminal>
+        </div>
+      )
+    }))
+  ),
+  'magicui:text-3d-flip': makeLazy(() =>
+    import('../os-vendor/magicui/text-3d-flip.tsx').then(m => ({
+      default: () => (
+        <m.default className="text-xl font-extrabold text-sky-300">3D Flip Text</m.default>
+      )
+    }))
+  ),
+  'magicui:text-animate': makeLazy(() =>
+    import('../os-vendor/magicui/text-animate.tsx').then(m => ({
+      default: () => (
+        <m.TextAnimate animation="blurInUp" by="character" once={false} className="text-xl font-extrabold text-slate-100">
+          Text Animate
+        </m.TextAnimate>
+      )
+    }))
+  ),
+  'magicui:warp-background': makeLazy(() =>
+    import('../os-vendor/magicui/warp-background.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-32 overflow-hidden rounded-lg">
+          <m.WarpBackground className="!p-4 h-32 flex items-center justify-center border-slate-700 bg-slate-950">
+            <span className="relative z-10 text-sm font-bold text-sky-200">Warp Space</span>
+          </m.WarpBackground>
+        </div>
+      )
+    }))
+  ),
+  'magicui:floating-3d-particles': makeLazy(() =>
+    import('../os-vendor/magicui/floating-3d-particles.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Floating3DParticles className="absolute inset-0" />
+          <span className="relative z-10 text-xs font-bold text-sky-200">3D Particles</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:lens': makeLazy(() =>
+    import('../os-vendor/magicui/lens.tsx').then(m => ({
+      default: () => (
+        <m.Lens zoomFactor={1.7} lensSize={80}>
+          <img src={sample3} alt="Lens preview" className="h-24 w-44 rounded-lg object-cover" />
+        </m.Lens>
+      )
+    }))
+  ),
+  'magicui:safari': makeLazy(() =>
+    import('../os-vendor/magicui/safari.tsx').then(m => ({
+      default: () => <m.Safari url="syedareeb06.github.io/animations" imageSrc={sample6} className="h-28 w-auto" />
+    }))
+  ),
+  'magicui:iphone': makeLazy(() =>
+    import('../os-vendor/magicui/iphone.tsx').then(m => ({
+      default: () => <m.Iphone src={sample4} className="h-32 w-auto" />
+    }))
+  ),
+  'magicui:dither': makeLazy(() =>
+    import('../os-vendor/magicui/dither.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Dither className="h-full w-full" />
+          <span className="relative z-10 text-xs font-bold text-white bg-slate-950/70 px-2 py-0.5 rounded">Dither</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:evervault-card': makeLazy(() =>
+    import('../os-vendor/aceternity/evervault-card.tsx').then(m => ({
+      default: () => (
+        <div className="h-32 w-52">
+          <m.EvervaultCard text="hover" className="!p-0" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:glare-card': makeLazy(() =>
+    import('../os-vendor/aceternity/glare-card.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.GlareCard className="flex flex-col items-center justify-center p-4 !w-52 !aspect-video">
+            <span className="text-sm font-bold text-white">Glare Card</span>
+            <span className="text-xs text-slate-300">Hover foil effect</span>
+          </m.GlareCard>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:glowing-stars': makeLazy(() =>
+    import('../os-vendor/aceternity/glowing-stars.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.GlowingStarsBackgroundCard className="!max-h-32 !p-3">
+            <m.GlowingStarsTitle className="!text-sm">Glowing Stars</m.GlowingStarsTitle>
+          </m.GlowingStarsBackgroundCard>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:hero-highlight': makeLazy(() =>
+    import('../os-vendor/aceternity/hero-highlight.tsx').then(m => ({
+      default: () => (
+        <m.HeroHighlight containerClassName="!h-32 !min-h-0 rounded-lg bg-slate-950">
+          <span className="text-sm font-bold text-slate-100">
+            Built to <m.Highlight className="text-white">stand out</m.Highlight>
+          </span>
+        </m.HeroHighlight>
+      )
+    }))
+  ),
+  'aceternity:image-generation-loader': makeLazy(() =>
+    import('../os-vendor/aceternity/image-generation-loader.tsx').then(m => ({
+      default: () => (
+        <div className="h-28 w-44 overflow-hidden rounded-xl">
+          <m.ImageGenerationLoader />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:infinite-moving-cards': makeLazy(() =>
+    import('../os-vendor/aceternity/infinite-moving-cards.tsx').then(m => ({
+      default: () => (
+        <div className="w-full overflow-hidden">
+          <m.InfiniteMovingCards
+            speed="fast"
+            direction="left"
+            items={[
+              { quote: 'Zero redirects, all live.', name: 'Studio', title: 'UI' },
+              { quote: 'Fast Vite bundling.', name: 'Core', title: 'Dev' },
+              { quote: 'Clean zip downloads.', name: 'Pack', title: 'Kit' }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:lamp': makeLazy(() =>
+    import('../os-vendor/aceternity/lamp.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-32 overflow-hidden rounded-lg">
+          <m.LampContainer className="!min-h-0 !h-32">
+            <span className="text-sm font-bold text-sky-100">Lamp Glow</span>
+          </m.LampContainer>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:bento-grid': makeLazy(() =>
+    import('../os-vendor/aceternity/bento-grid.tsx').then(m => ({
+      default: () => (
+        <m.BentoGrid className="!grid-cols-2 !gap-2 w-full">
+          <m.BentoGridItem title="Motion" description="Live physics" className="!p-2.5 !space-y-1 bg-slate-900 border-slate-700" />
+          <m.BentoGridItem title="Shaders" description="WebGL ready" className="!p-2.5 !space-y-1 bg-slate-900 border-slate-700" />
+        </m.BentoGrid>
+      )
+    }))
+  ),
+  'aceternity:focus-cards': makeLazy(() =>
+    import('../os-vendor/aceternity/focus-cards.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.FocusCards
+            cards={[
+              { title: 'Aurora', src: sample3 },
+              { title: 'Prism', src: sample4 },
+              { title: 'Wave', src: sample5 }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:word-pull-up-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/word-pull-up-text.tsx').then(m => ({
+      default: () => (
+        <m.WordPullUpText text="Word Pull Up" className="!text-xl !md:text-xl !lg:text-xl !xl:text-xl text-sky-300" />
+      )
+    }))
+  ),
+  'eldoraui:seperate-away-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/seperate-away-text.tsx').then(m => ({
+      default: () => (
+        <m.SeparateAwayText textLeft="SPLIT" textRight="LIVE" className="!text-xl !md:text-xl !lg:text-xl !xl:text-xl text-slate-100" />
+      )
+    }))
+  ),
+  'eldoraui:clerk-otp': makeLazy(() =>
+    import('../os-vendor/eldoraui/clerk-otp.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:pricing': makeLazy(() =>
+    import('../os-vendor/eldoraui/pricing.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <m.PricingSection />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-loading': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-loading.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-context-meter': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-context-meter.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-chat': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-chat.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:action-search-bar': makeLazy(() =>
+    import('../os-vendor/kokonutui/action-search-bar.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.75] origin-top-left w-[133%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:bg-animated-gradient': makeLazy(() =>
+    import('../os-vendor/cult-ui/bg-animated-gradient.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg">
+          <m.GradientAnimation />
+          <span className="absolute inset-0 z-10 flex items-center justify-center text-xs font-bold text-white">Animated Gradient</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:circuit-board': makeLazy(() =>
+    import('../os-vendor/cult-ui/circuit-board.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.CircuitBoard className="absolute inset-0" />
+          <span className="relative z-10 text-xs font-bold text-sky-200 bg-slate-950/75 px-2 py-0.5 rounded">Circuit Board</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:code-block': makeLazy(() =>
+    import('../os-vendor/cult-ui/code-block.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.CodeBlock code={`const live = true;\nconsole.log("Ready!");`} language="ts" />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:edge-blur': makeLazy(() =>
+    import('../os-vendor/cult-ui/edge-blur.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-28 w-56 overflow-hidden rounded-xl border border-slate-700">
+          <img src={sample5} alt="Edge blur sample" className="h-full w-full object-cover" />
+          <m.EdgeBlur />
+          <span className="absolute inset-0 z-10 flex items-center justify-center text-xs font-bold text-white">Edge Blur</span>
+        </div>
+      )
+    }))
   )
 };
 
