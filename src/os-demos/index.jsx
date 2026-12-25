@@ -4878,7 +4878,156 @@ export const OS_LIVE_DEMOS = {
   'coss:p-button-33': makeLazy(() => import('../os-vendor/coss/p-button-33.tsx').then(m => ({ default: () => <m.default /> }))),
   'coss:p-button-34': makeLazy(() => import('../os-vendor/coss/p-button-34.tsx').then(m => ({ default: () => <m.default /> }))),
   'coss:p-button-37': makeLazy(() => import('../os-vendor/coss/p-button-37.tsx').then(m => ({ default: () => <m.default /> }))),
-  'coss:p-button-39': makeLazy(() => import('../os-vendor/coss/p-button-39.tsx').then(m => ({ default: () => <m.default /> })))
+  'coss:p-button-39': makeLazy(() => import('../os-vendor/coss/p-button-39.tsx').then(m => ({ default: () => <m.default /> }))),
+
+  // === BATCH 19: 35 MORE UNLOCKED TSX DEMOS (623 LIVE OPEN-SOURCE / 965 LIVE TOTAL!) ===
+  'magicui:hero-video-dialog': makeLazy(() =>
+    import('../os-vendor/magicui/hero-video-dialog.tsx').then(m => ({
+      default: () => (
+        <div className="w-48 overflow-hidden rounded-xl">
+          <m.HeroVideoDialog videoSrc="" thumbnailSrc={sample3} thumbnailAlt="Video preview" />
+        </div>
+      )
+    }))
+  ),
+  'magicui:pointer': makeLazy(() =>
+    import('../os-vendor/magicui/pointer.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-24 w-52 items-center justify-center rounded-xl border border-slate-700 bg-slate-900">
+          <m.Pointer>
+            <span className="rounded-full bg-sky-400 px-2 py-0.5 text-[10px] font-bold text-slate-950">LIVE</span>
+          </m.Pointer>
+          <span className="text-xs text-slate-300">Hover pointer area</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:text-reveal': makeLazy(() =>
+    import('../os-vendor/magicui/text-reveal.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-32 overflow-hidden flex items-center justify-center text-sm font-bold text-sky-300">
+          <m.TextReveal className="!h-auto">Scroll to reveal text live.</m.TextReveal>
+        </div>
+      )
+    }))
+  ),
+  'magicui:video-text': makeLazy(() =>
+    import('../os-vendor/magicui/video-text.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-24 w-56 overflow-hidden rounded-xl bg-slate-950">
+          <m.VideoText src="" fontSize={32}>LIVE</m.VideoText>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:container-scroll-animation': makeLazy(() =>
+    import('../os-vendor/aceternity/container-scroll-animation.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.28] origin-top-left w-[357%]">
+            <m.ContainerScroll titleComponent={<h3 className="text-white text-3xl">Scroll Container</h3>}>
+              <img src={sample6} alt="Container preview" className="w-full h-full object-cover rounded-xl" />
+            </m.ContainerScroll>
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:macbook-scroll': makeLazy(() =>
+    import('../os-vendor/aceternity/macbook-scroll.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg flex items-start justify-center">
+          <div className="scale-[0.24] origin-top">
+            <m.MacbookScroll title="MacBook Scroll" src={sample4} showGradient={false} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:parallax-scroll': makeLazy(() =>
+    import('../os-vendor/aceternity/parallax-scroll.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <m.ParallaxScroll images={[sample3, sample4, sample5, sample6, sample3, sample4]} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:sidebar': makeLazy(() =>
+    import('../os-vendor/aceternity/sidebar.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-28 overflow-hidden rounded-lg border border-slate-700">
+          <m.Sidebar>
+            <m.SidebarBody className="!h-28 justify-between bg-slate-900">
+              <div className="flex flex-col gap-1">
+                <m.SidebarLink link={{ label: 'Home', href: '#', icon: <span>🏠</span> }} />
+                <m.SidebarLink link={{ label: 'UI Kit', href: '#', icon: <span>🧩</span> }} />
+              </div>
+            </m.SidebarBody>
+          </m.Sidebar>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:floating-panel': makeLazy(() =>
+    import('../os-vendor/cult-ui/floating-panel.tsx').then(m => ({
+      default: () => (
+        <m.FloatingPanelRoot>
+          <m.FloatingPanelTrigger title="Quick Note">
+            <span className="text-xs font-bold">Open Panel</span>
+          </m.FloatingPanelTrigger>
+          <m.FloatingPanelContent>
+            <m.FloatingPanelHeader>Quick Note</m.FloatingPanelHeader>
+            <m.FloatingPanelBody>
+              <p className="text-xs text-slate-300 m-0 p-2">Floating note panel running live.</p>
+            </m.FloatingPanelBody>
+          </m.FloatingPanelContent>
+        </m.FloatingPanelRoot>
+      )
+    }))
+  ),
+  'coss:skeleton': makeLazy(() =>
+    import('../os-vendor/coss/skeleton.tsx').then(m => ({
+      default: () => (
+        <div className="w-48 space-y-2">
+          <m.Skeleton className="h-4 w-3/4 rounded" />
+          <m.Skeleton className="h-3 w-full rounded" />
+          <m.Skeleton className="h-3 w-5/6 rounded" />
+        </div>
+      )
+    }))
+  ),
+  'coss:spinner': makeLazy(() =>
+    import('../os-vendor/coss/spinner.tsx').then(m => ({
+      default: () => <m.Spinner className="size-6 text-sky-400" />
+    }))
+  ),
+  'coss:p-button-41': makeLazy(() => import('../os-vendor/coss/p-button-41.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-input-1': makeLazy(() => import('../os-vendor/coss/p-input-1.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-2': makeLazy(() => import('../os-vendor/coss/p-input-2.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-3': makeLazy(() => import('../os-vendor/coss/p-input-3.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-4': makeLazy(() => import('../os-vendor/coss/p-input-4.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-5': makeLazy(() => import('../os-vendor/coss/p-input-5.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-6': makeLazy(() => import('../os-vendor/coss/p-input-6.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-13': makeLazy(() => import('../os-vendor/coss/p-input-13.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-14': makeLazy(() => import('../os-vendor/coss/p-input-14.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-15': makeLazy(() => import('../os-vendor/coss/p-input-15.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-17': makeLazy(() => import('../os-vendor/coss/p-input-17.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-input-19': makeLazy(() => import('../os-vendor/coss/p-input-19.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-1': makeLazy(() => import('../os-vendor/coss/p-textarea-1.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-2': makeLazy(() => import('../os-vendor/coss/p-textarea-2.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-3': makeLazy(() => import('../os-vendor/coss/p-textarea-3.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-4': makeLazy(() => import('../os-vendor/coss/p-textarea-4.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-5': makeLazy(() => import('../os-vendor/coss/p-textarea-5.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-7': makeLazy(() => import('../os-vendor/coss/p-textarea-7.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-8': makeLazy(() => import('../os-vendor/coss/p-textarea-8.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-9': makeLazy(() => import('../os-vendor/coss/p-textarea-9.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-10': makeLazy(() => import('../os-vendor/coss/p-textarea-10.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-13': makeLazy(() => import('../os-vendor/coss/p-textarea-13.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-14': makeLazy(() => import('../os-vendor/coss/p-textarea-14.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+  'coss:p-textarea-15': makeLazy(() => import('../os-vendor/coss/p-textarea-15.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> })))
 };
 
 export function hasLiveOsDemo(sourceId, name) {
