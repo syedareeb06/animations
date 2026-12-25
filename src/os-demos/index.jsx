@@ -3914,6 +3914,204 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/spectrumui/reaction-bar.tsx').then(m => ({
       default: () => <m.ReactionBar />
     }))
+  ),
+
+  // === BATCH 14: 35 MORE SPECTRUMUI TSX DEMOS (473 LIVE OPEN-SOURCE / 810 LIVE TOTAL!) ===
+  'spectrumui:agent-plan': makeLazy(() =>
+    import('../os-vendor/spectrumui/agent-plan.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.AgentPlan /></div></div>
+    }))
+  ),
+  'spectrumui:alertthree': makeLazy(() =>
+    import('../os-vendor/spectrumui/alertthree.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.78] origin-center"><m.default /></div>
+    }))
+  ),
+  'spectrumui:animateddemo': makeLazy(() =>
+    import('../os-vendor/spectrumui/animateddemo.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.6] origin-top-left w-[166%]"><m.Chart /></div></div>
+    }))
+  ),
+  'spectrumui:approval-card': makeLazy(() =>
+    import('../os-vendor/spectrumui/approval-card.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.ApprovalCard /></div></div>
+    }))
+  ),
+  'spectrumui:autosize-textarea': makeLazy(() =>
+    import('../os-vendor/spectrumui/autosize-textarea.tsx').then(m => ({
+      default: () => <div className="w-56"><m.AutosizeTextarea placeholder="Auto-resizing input..." className="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-slate-100" /></div>
+    }))
+  ),
+  'spectrumui:avatar-stack': makeLazy(() =>
+    import('../os-vendor/spectrumui/avatar-stack.tsx').then(m => ({
+      default: () => <m.AvatarStack />
+    }))
+  ),
+  'spectrumui:bento-grid': makeLazy(() =>
+    import('../os-vendor/spectrumui/bento-grid.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.BentoGrid /></div></div>
+    }))
+  ),
+  'spectrumui:code-block': makeLazy(() =>
+    import('../os-vendor/spectrumui/code-block.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.CodeBlock /></div></div>
+    }))
+  ),
+  'spectrumui:conversation-list': makeLazy(() =>
+    import('../os-vendor/spectrumui/conversation-list.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.ConversationList /></div></div>
+    }))
+  ),
+  'spectrumui:data-table': makeLazy(() =>
+    import('../os-vendor/spectrumui/data-table.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.62] origin-top-left w-[161%]">
+            <m.DataTable
+              columns={[
+                { key: 'name', label: 'Component' },
+                { key: 'status', label: 'Status' }
+              ]}
+              data={[
+                { name: 'Aurora', status: 'Live' },
+                { name: 'Particles', status: 'Live' }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'spectrumui:diff-view': makeLazy(() =>
+    import('../os-vendor/spectrumui/diff-view.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.DiffView /></div></div>
+    }))
+  ),
+  'spectrumui:discloseimage': makeLazy(() =>
+    import('../os-vendor/spectrumui/discloseimage.tsx').then(m => ({
+      default: () => <div className="w-32 h-28 overflow-hidden rounded-lg"><m.default src={sample3} alt="Disclose preview" /></div>
+    }))
+  ),
+  'spectrumui:dock': makeLazy(() =>
+    import('../os-vendor/spectrumui/dock.tsx').then(m => ({
+      default: () => (
+        <m.Dock>
+          {['🏠', '⚡', '🎨', '⚙'].map((icon, i) => (
+            <m.DockIcon key={i}><span className="text-lg">{icon}</span></m.DockIcon>
+          ))}
+        </m.Dock>
+      )
+    }))
+  ),
+  'spectrumui:error-state': makeLazy(() =>
+    import('../os-vendor/spectrumui/error-state.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.ErrorState /></div></div>
+    }))
+  ),
+  'spectrumui:inline-code': makeLazy(() =>
+    import('../os-vendor/spectrumui/inline-code.tsx').then(m => ({
+      default: () => <m.InlineCode>npm run build</m.InlineCode>
+    }))
+  ),
+  'spectrumui:inline-edit': makeLazy(() =>
+    import('../os-vendor/spectrumui/inline-edit.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.78] origin-center"><m.InlineEdit /></div>
+    }))
+  ),
+  'spectrumui:insight-cards': makeLazy(() =>
+    import('../os-vendor/spectrumui/insight-cards.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.58] origin-top-left w-[172%]"><m.InsightCards /></div></div>
+    }))
+  ),
+  'spectrumui:kbd-key': makeLazy(() =>
+    import('../os-vendor/spectrumui/kbd-key.tsx').then(m => ({
+      default: () => <m.KbdCombo keys={['⌘', 'K']} />
+    }))
+  ),
+  'spectrumui:loading-state': makeLazy(() =>
+    import('../os-vendor/spectrumui/loading-state.tsx').then(m => ({
+      default: () => <div className="scale-[0.72] origin-center"><m.LoadingState /></div>
+    }))
+  ),
+  'spectrumui:logincard': makeLazy(() =>
+    import('../os-vendor/spectrumui/logincard.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
+    }))
+  ),
+  'spectrumui:memory-chips': makeLazy(() =>
+    import('../os-vendor/spectrumui/memory-chips.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.MemoryChips /></div></div>
+    }))
+  ),
+  'spectrumui:nav-list-card': makeLazy(() =>
+    import('../os-vendor/spectrumui/nav-list-card.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.62] origin-top-left w-[161%]"><m.NavListCard items={m.PLANNING_NAV_ITEMS} title="Planning" /></div></div>
+    }))
+  ),
+  'spectrumui:price-figure': makeLazy(() =>
+    import('../os-vendor/spectrumui/price-figure.tsx').then(m => ({
+      default: () => <m.PriceFigure value={49.99} className="text-3xl font-extrabold text-sky-300" />
+    }))
+  ),
+  'spectrumui:profiledemo': makeLazy(() =>
+    import('../os-vendor/spectrumui/profiledemo.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.58] origin-top-left w-[172%]"><m.default /></div></div>
+    }))
+  ),
+  'spectrumui:quota-banner': makeLazy(() =>
+    import('../os-vendor/spectrumui/quota-banner.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.72] origin-center"><m.QuotaBanner /></div>
+    }))
+  ),
+  'spectrumui:recent-activity': makeLazy(() =>
+    import('../os-vendor/spectrumui/recent-activity.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.62] origin-top-left w-[161%]"><m.RecentActivity /></div></div>
+    }))
+  ),
+  'spectrumui:scratch-card': makeLazy(() =>
+    import('../os-vendor/spectrumui/scratch-card.tsx').then(m => ({
+      default: () => <div className="scale-[0.72] origin-center"><m.ScratchCard /></div>
+    }))
+  ),
+  'spectrumui:share-button': makeLazy(() =>
+    import('../os-vendor/spectrumui/share-button.tsx').then(m => ({
+      default: () => <m.ShareButton />
+    }))
+  ),
+  'spectrumui:skeleton-reveal': makeLazy(() =>
+    import('../os-vendor/spectrumui/skeleton-reveal.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.78] origin-center"><m.SkeletonReveal /></div>
+    }))
+  ),
+  'spectrumui:spotlight': makeLazy(() =>
+    import('../os-vendor/spectrumui/spotlight.tsx').then(m => ({
+      default: () => <div className="relative h-28 w-56 overflow-hidden rounded-xl bg-slate-950 border border-slate-700"><m.Spotlight /><span className="relative z-10 text-xs font-bold text-sky-200 flex items-center justify-center h-full">Spotlight</span></div>
+    }))
+  ),
+  'spectrumui:star-rating': makeLazy(() =>
+    import('../os-vendor/spectrumui/star-rating.tsx').then(m => ({
+      default: () => <m.StarRating />
+    }))
+  ),
+  'spectrumui:status-tracker': makeLazy(() =>
+    import('../os-vendor/spectrumui/status-tracker.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.7] origin-top-left w-[142%]"><m.StatusTracker /></div></div>
+    }))
+  ),
+  'spectrumui:suggestion-banner': makeLazy(() =>
+    import('../os-vendor/spectrumui/suggestion-banner.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.75] origin-center"><m.SuggestionBanner /></div>
+    }))
+  ),
+  'spectrumui:swipe-to-delete': makeLazy(() =>
+    import('../os-vendor/spectrumui/swipe-to-delete.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.75] origin-top-left w-[133%]"><m.SwipeToDelete /></div></div>
+    }))
+  ),
+  'spectrumui:task-checkbox': makeLazy(() =>
+    import('../os-vendor/spectrumui/task-checkbox.tsx').then(m => ({
+      default: () => <m.TaskCheckbox label="Self-hosted live build" />
+    }))
   )
 };
 
