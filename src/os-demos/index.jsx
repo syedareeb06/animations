@@ -5,6 +5,16 @@ import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
 
+function AiTokenCounterDemo({ Comp }) {
+  const srcRef = useRef(null);
+  return (
+    <div ref={srcRef} className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5">
+      <span className="text-[11px] text-slate-400">Tokens:</span>
+      <Comp sourceRef={srcRef} token={1240} className="m-0 text-lg font-mono font-bold text-sky-300" />
+    </div>
+  );
+}
+
 function AnimateUiThemeDemo({ ThemeTogglerButton }) {
   const [theme, setTheme] = useState('dark');
   const resolved = theme === 'system' ? 'dark' : theme;
@@ -1645,7 +1655,13 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/cult-ui/bg-animated-gradient.tsx').then(m => ({
       default: () => (
         <div className="relative h-32 w-full overflow-hidden rounded-lg">
-          <m.GradientAnimation />
+          <m.GradientAnimation
+            animationDuration={6}
+            gradients={[
+              { centerX: 25, centerY: 35, stops: [{ color: '#38bdf8', position: 0 }, { color: '#0f172a', position: 70 }] },
+              { centerX: 75, centerY: 65, stops: [{ color: '#818cf8', position: 0 }, { color: '#0f172a', position: 70 }] }
+            ]}
+          />
           <span className="absolute inset-0 z-10 flex items-center justify-center text-xs font-bold text-white">Animated Gradient</span>
         </div>
       )
@@ -2089,8 +2105,15 @@ export const OS_LIVE_DEMOS = {
   'aceternity:notch': makeLazy(() =>
     import('../os-vendor/aceternity/notch.tsx').then(m => ({
       default: () => (
-        <div className="scale-90 origin-center">
-          <m.Notch value="Live Status · OK" />
+        <div className="scale-90 origin-center flex items-center justify-center min-h-[56px]">
+          <m.Notch
+            className="static!"
+            offset={0}
+            items={[
+              { id: 'mode', label: 'Mode', defaultValue: 'live', options: [{ id: 'live', label: 'Live' }, { id: 'code', label: 'Code' }] },
+              { id: 'fps', label: 'FPS', defaultValue: '60', options: [{ id: '60', label: '60' }, { id: '120', label: '120' }] }
+            ]}
+          />
         </div>
       )
     }))
@@ -2979,7 +3002,7 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/cult-ui/typewriter.tsx').then(m => ({
       default: () => (
         <div className="text-lg font-bold text-sky-300">
-          <m.Typewriter delay={0.4} baseText="Live: " texts={['Motion', 'Shaders', 'Components']} />
+          <m.Typewriter delay={0} baseText="Live: " texts={['Motion', 'Shaders', 'Components']} />
         </div>
       )
     }))
@@ -3472,8 +3495,8 @@ export const OS_LIVE_DEMOS = {
           <div className="scale-[0.45] origin-top-left w-[222%]">
             <m.LayoutGrid
               cards={[
-                { id: 1, content: <p className="text-white">Aurora</p>, className: 'md:col-span-2', thumbnail: sample3 },
-                { id: 2, content: <p className="text-white">Prism</p>, className: 'col-span-1', thumbnail: sample4 }
+                { id: 1, content: <p className="text-white">Aurora</p>, className: 'md:col-span-2 h-32', thumbnail: sample3 },
+                { id: 2, content: <p className="text-white">Prism</p>, className: 'col-span-1 h-32', thumbnail: sample4 }
               ]}
             />
           </div>
@@ -3563,7 +3586,17 @@ export const OS_LIVE_DEMOS = {
   ),
   'cult-ui:collab-toolbar': makeLazy(() =>
     import('../os-vendor/cult-ui/collab-toolbar.tsx').then(m => ({
-      default: () => <div className="scale-75 origin-center"><m.CollabToolbar /></div>
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.CollabToolbar
+            groups={[['phone', 'compass', 'desktop'], ['chat', 'inbox'], 'avatars']}
+            avatars={[
+              { name: 'Ava', imageUrl: sample3 },
+              { name: 'Leo', imageUrl: sample4 }
+            ]}
+          />
+        </div>
+      )
     }))
   ),
   'cult-ui:illustration-comment-bubble': makeLazy(() =>
@@ -3665,7 +3698,7 @@ export const OS_LIVE_DEMOS = {
   ),
   'bundui:fireworks': makeLazy(() =>
     import('../os-vendor/bundui/fireworks.tsx').then(m => ({
-      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+      default: () => <div className="relative h-32 w-60 overflow-hidden rounded-lg bg-slate-950"><m.default><span className="sr-only">Fireworks</span></m.default></div>
     }))
   ),
   'bundui:flip-card': makeLazy(() =>
@@ -3680,12 +3713,12 @@ export const OS_LIVE_DEMOS = {
   ),
   'bundui:floating-paths': makeLazy(() =>
     import('../os-vendor/bundui/floating-paths.tsx').then(m => ({
-      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.FloatingPathsBackground title="Floating Paths" /></div>
+      default: () => <div className="relative h-32 w-60 overflow-hidden rounded-lg bg-slate-950"><m.FloatingPathsBackground title="Floating Paths" /></div>
     }))
   ),
   'bundui:fluid-particles': makeLazy(() =>
     import('../os-vendor/bundui/fluid-particles.tsx').then(m => ({
-      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+      default: () => <div className="relative h-32 w-60 overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
     }))
   ),
   'bundui:gradient-border': makeLazy(() =>
@@ -3764,7 +3797,7 @@ export const OS_LIVE_DEMOS = {
   ),
   'bundui:stars': makeLazy(() =>
     import('../os-vendor/bundui/stars.tsx').then(m => ({
-      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.StarsBackground /></div>
+      default: () => <div className="relative h-32 w-60 overflow-hidden rounded-lg bg-slate-950"><m.StarsBackground /></div>
     }))
   ),
   'bundui:text-gradient-scroll': makeLazy(() =>
@@ -3883,7 +3916,7 @@ export const OS_LIVE_DEMOS = {
   ),
   'paceui:ai-token-counter': makeLazy(() =>
     import('../os-vendor/paceui/ai-token-counter.tsx').then(m => ({
-      default: () => <m.AiTokenCounter className="text-lg font-mono font-bold text-sky-300" />
+      default: () => <AiTokenCounterDemo Comp={m.AiTokenCounter} />
     }))
   ),
   'paceui:bouncing-text': makeLazy(() =>
@@ -3893,7 +3926,20 @@ export const OS_LIVE_DEMOS = {
   ),
   'paceui:dot-loader': makeLazy(() =>
     import('../os-vendor/paceui/dot-loader.tsx').then(m => ({
-      default: () => <m.DotLoader className="text-sky-300" />
+      default: () => (
+        <m.DotLoader
+          frames={[
+            [0, 1, 9, 10],
+            [2, 3, 11, 12],
+            [18, 19, 27, 28],
+            [20, 21, 29, 30],
+            [36, 37, 45, 46],
+            [38, 39, 47, 48]
+          ]}
+          dotClassName="bg-slate-800 [&.active]:bg-sky-400"
+          className="p-2"
+        />
+      )
     }))
   ),
   'paceui:draw-line-text': makeLazy(() =>
@@ -4246,7 +4292,7 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:kbd-key': makeLazy(() =>
     import('../os-vendor/spectrumui/kbd-key.tsx').then(m => ({
-      default: () => <m.KbdCombo keys={['⌘', 'K']} />
+      default: () => <m.KbdCombo keys="meta+k" />
     }))
   ),
   'spectrumui:loading-state': makeLazy(() =>
@@ -4590,7 +4636,10 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/bundui/delivery-card.tsx').then(m => ({
       default: () => (
         <div className="w-full scale-[0.75] origin-center">
-          <m.default address={{ name: 'Areeb Studio', street: '42 Motion Ave', apt: 'Suite 9', city: 'Hyderabad', state: 'TS', zip: '500001' }} />
+          <m.default
+            address={{ name: 'Areeb Studio', street: '42 Motion Ave', apt: 'Suite 9', city: 'Hyderabad', country: 'India' }}
+            delivery={{ type: 'Express Delivery', date: 'Dec 28, 2026', time: '2:00 PM – 5:00 PM' }}
+          />
         </div>
       )
     }))
@@ -4787,7 +4836,11 @@ export const OS_LIVE_DEMOS = {
   ),
   'paceui:rating': makeLazy(() =>
     import('../os-vendor/paceui/rating.tsx').then(m => ({
-      default: () => <m.RatingStars value={4} onChange={() => {}} />
+      default: () => (
+        <m.Rating defaultValue={4}>
+          <m.RatingStars />
+        </m.Rating>
+      )
     }))
   ),
   'paceui:reveal-on-scroll': makeLazy(() =>
@@ -5673,13 +5726,13 @@ export const OS_LIVE_DEMOS = {
   'coss:p-toggle-group-7': makeLazy(() => import('../os-vendor/coss/p-toggle-group-7.tsx').then(m => ({ default: () => <div className="flex items-center justify-center p-2"><m.default /></div> }))),
   'coss:p-toggle-group-8': makeLazy(() => import('../os-vendor/coss/p-toggle-group-8.tsx').then(m => ({ default: () => <div className="flex items-center justify-center p-2"><m.default /></div> }))),
   'coss:p-toggle-group-9': makeLazy(() => import('../os-vendor/coss/p-toggle-group-9.tsx').then(m => ({ default: () => <div className="flex items-center justify-center p-2"><m.default /></div> }))),
-  'cult-ui:color-picker': makeLazy(() => import('../os-vendor/cult-ui/color-picker.tsx').then(m => ({ default: () => <div className="scale-90 origin-center"><m.ColorPicker defaultValue="#38bdf8" /></div> }))),
+  'cult-ui:color-picker': makeLazy(() => import('../os-vendor/cult-ui/color-picker.tsx').then(m => ({ default: () => <div className="scale-90 origin-center"><m.ColorPicker color="#38bdf8" onChange={() => {}} /></div> }))),
   'cult-ui:halo-button': makeLazy(() => import('../os-vendor/cult-ui/halo-button.tsx').then(m => ({ default: () => <div className="flex items-center gap-2"><m.HaloButton>Get Started</m.HaloButton><m.HaloButton variant="outline">Docs</m.HaloButton></div> }))),
   'cult-ui:halo-input': makeLazy(() => import('../os-vendor/cult-ui/halo-input.tsx').then(m => ({ default: () => <div className="w-56"><m.HaloInput placeholder="Enter email..." /></div> }))),
   'cult-ui:halo-notification': makeLazy(() => import('../os-vendor/cult-ui/halo-notification.tsx').then(m => ({ default: () => <div className="w-60 scale-90 origin-center"><m.HaloPolishedToastSurface title="Deployed" description="All 1,200+ components are live." /></div> }))),
   'cult-ui:halo-progress': makeLazy(() => import('../os-vendor/cult-ui/halo-progress.tsx').then(m => ({ default: () => <div className="w-56"><m.HaloProgress label="Build progress" value={74} showValue /></div> }))),
   'cult-ui:halo-segmented': makeLazy(() => import('../os-vendor/cult-ui/halo-segmented.tsx').then(m => ({ default: () => <m.HaloSegmented items={[{ value: 'day', label: 'Day' }, { value: 'wk', label: 'Week' }, { value: 'mo', label: 'Month' }]} defaultValue="wk" /> }))),
-  'cult-ui:halo-switch': makeLazy(() => import('../os-vendor/cult-ui/halo-switch.tsx').then(m => ({ default: () => <m.HaloSwitch defaultChecked label="Live FX" /> }))),
+  'cult-ui:halo-switch': makeLazy(() => import('../os-vendor/cult-ui/halo-switch.tsx').then(m => ({ default: () => <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer"><m.HaloSwitch defaultChecked /> Live FX</label> }))),
   'cult-ui:halo-tabs': makeLazy(() => import('../os-vendor/cult-ui/halo-tabs.tsx').then(m => ({ default: () => <m.HaloTabs defaultValue="a" className="w-56"><m.HaloTabsList><m.HaloTabsTrigger value="a">Preview</m.HaloTabsTrigger><m.HaloTabsTrigger value="b">Code</m.HaloTabsTrigger></m.HaloTabsList></m.HaloTabs> }))),
   'cult-ui:halo-toggle-group': makeLazy(() => import('../os-vendor/cult-ui/halo-toggle-group.tsx').then(m => ({ default: () => <m.HaloToggleGroup items={[{ value: 'l', label: 'Left' }, { value: 'c', label: 'Center' }, { value: 'r', label: 'Right' }]} defaultValue="c" /> }))),
   'paceui:analytics-2': makeLazy(() => import('../os-vendor/paceui/analytics-2.tsx').then(m => ({ default: () => <div className="w-64 max-h-44 overflow-hidden scale-[0.72] origin-center"><m.Analytics2 /></div> }))),
@@ -5869,23 +5922,23 @@ export const OS_LIVE_DEMOS = {
   'intentui:progress-circle': makeLazy(() => import('../os-vendor/intentui/progress-circle.tsx').then(m => ({ default: () => <m.ProgressCircle value={76} className="size-10 text-sky-400" /> }))),
   'intentui:separator': makeLazy(() => import('../os-vendor/intentui/separator.tsx').then(m => ({ default: () => <div className="w-48 flex flex-col gap-2 text-xs text-slate-300"><span>Top</span><m.Separator /><span>Bottom</span></div> }))),
   'intentui:skeleton': makeLazy(() => import('../os-vendor/intentui/skeleton.tsx').then(m => ({ default: () => <div className="flex w-48 flex-col gap-2"><m.Skeleton className="h-4 w-3/4" /><m.Skeleton className="h-3 w-full" /></div> }))),
-  'intentui:switch': makeLazy(() => import('../os-vendor/intentui/switch.tsx').then(m => ({ default: () => <m.Switch defaultSelected className="text-xs text-slate-200">Notifications</m.Switch> }))),
+  'intentui:switch': makeLazy(() => import('../os-vendor/intentui/switch.tsx').then(m => ({ default: () => <m.SwitchField><m.Switch defaultSelected className="text-xs text-slate-200">Notifications</m.Switch></m.SwitchField> }))),
   'intentui:textarea': makeLazy(() => import('../os-vendor/intentui/textarea.tsx').then(m => ({ default: () => <div className="w-52"><m.Textarea placeholder="Write notes..." rows={2} /></div> }))),
   'intentui:toggle': makeLazy(() => import('../os-vendor/intentui/toggle.tsx').then(m => ({ default: () => <m.Toggle defaultSelected size="sm">Star</m.Toggle> }))),
   // --- Batch 29 (+14 intentui wave 2!) ---
-  'intentui:checkbox': makeLazy(() => import('../os-vendor/intentui/checkbox.tsx').then(m => ({ default: () => <m.Checkbox defaultSelected className="text-xs text-slate-200">Accept terms</m.Checkbox> }))),
+  'intentui:checkbox': makeLazy(() => import('../os-vendor/intentui/checkbox.tsx').then(m => ({ default: () => <m.CheckboxField><m.Checkbox defaultSelected className="text-xs text-slate-200">Accept terms</m.Checkbox></m.CheckboxField> }))),
   'intentui:field': makeLazy(() => import('../os-vendor/intentui/field.tsx').then(m => ({ default: () => <m.FieldGroup className="w-52"><m.Label>Project name</m.Label><m.Description>Shown in your workspace</m.Description></m.FieldGroup> }))),
   'intentui:leaderboard': makeLazy(() => import('../os-vendor/intentui/leaderboard.tsx').then(m => ({ default: () => <m.Leaderboard className="w-56"><m.LeaderboardHeader><m.LeaderboardTitle className="text-xs">Top Sources</m.LeaderboardTitle></m.LeaderboardHeader></m.Leaderboard> }))),
   'intentui:native-select': makeLazy(() => import('../os-vendor/intentui/native-select.tsx').then(m => ({ default: () => <m.NativeSelect className="w-48 text-xs"><m.NativeSelectContent><option>Option A</option><option>Option B</option></m.NativeSelectContent></m.NativeSelect> }))),
   'intentui:note': makeLazy(() => import('../os-vendor/intentui/note.tsx').then(m => ({ default: () => <m.Note intent="info" className="w-60 text-xs">100% self-hosted live component.</m.Note> }))),
   'intentui:progress-list': makeLazy(() => import('../os-vendor/intentui/progress-list.tsx').then(m => ({ default: () => <m.ProgressList className="w-60 text-[10px]"><m.ProgressListItem id="1">Build</m.ProgressListItem><m.ProgressListItem id="2">Test</m.ProgressListItem><m.ProgressListItem id="3">Live</m.ProgressListItem></m.ProgressList> }))),
-  'intentui:radio': makeLazy(() => import('../os-vendor/intentui/radio.tsx').then(m => ({ default: () => <m.RadioGroup defaultValue="a" className="flex gap-3 text-xs text-slate-200"><m.Radio value="a">One</m.Radio><m.Radio value="b">Two</m.Radio></m.RadioGroup> }))),
+  'intentui:radio': makeLazy(() => import('../os-vendor/intentui/radio.tsx').then(m => ({ default: () => <m.RadioGroup defaultValue="a" className="flex gap-3 text-xs text-slate-200"><m.RadioField><m.Radio value="a">One</m.Radio></m.RadioField><m.RadioField><m.Radio value="b">Two</m.Radio></m.RadioField></m.RadioGroup> }))),
   'intentui:scroll-area': makeLazy(() => import('../os-vendor/intentui/scroll-area.tsx').then(m => ({ default: () => <m.ScrollArea className="h-24 w-52 rounded-lg border border-slate-700 bg-slate-900 p-2 text-xs text-slate-300"><div>Scroll line 1</div><div>Scroll line 2</div><div>Scroll line 3</div><div>Scroll line 4</div><div>Scroll line 5</div></m.ScrollArea> }))),
   'intentui:slider': makeLazy(() => import('../os-vendor/intentui/slider.tsx').then(m => ({ default: () => <div className="w-52"><m.Slider defaultValue={60}><span className="text-xs text-slate-200">Opacity</span><m.SliderOutput /></m.Slider></div> }))),
   'intentui:tabs': makeLazy(() => import('../os-vendor/intentui/tabs.tsx').then(m => ({ default: () => <m.Tabs className="w-56"><m.TabList><m.Tab id="a">Preview</m.Tab><m.Tab id="b">Code</m.Tab></m.TabList></m.Tabs> }))),
   'intentui:tag-group': makeLazy(() => import('../os-vendor/intentui/tag-group.tsx').then(m => ({ default: () => <m.TagGroup aria-label="Tags"><m.TagList className="flex gap-1.5"><m.Tag>React</m.Tag><m.Tag>Motion</m.Tag><m.Tag>UI</m.Tag></m.TagList></m.TagGroup> }))),
   'intentui:toggle-group': makeLazy(() => import('../os-vendor/intentui/toggle-group.tsx').then(m => ({ default: () => <m.ToggleGroup><m.ToggleGroupItem id="l">L</m.ToggleGroupItem><m.ToggleGroupItem id="c">C</m.ToggleGroupItem><m.ToggleGroupItem id="r">R</m.ToggleGroupItem></m.ToggleGroup> }))),
-  'intentui:tooltip': makeLazy(() => import('../os-vendor/intentui/tooltip.tsx').then(m => ({ default: () => <m.Tooltip><m.TooltipTrigger className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-100 cursor-pointer">Hover me</m.TooltipTrigger></m.Tooltip> }))),
+  'intentui:tooltip': makeLazy(() => import('../os-vendor/intentui/tooltip.tsx').then(m => ({ default: () => <m.TooltipTrigger><button type="button" className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-100 cursor-pointer">Hover me</button><m.Tooltip>Live tooltip</m.Tooltip></m.TooltipTrigger> }))),
   'intentui:color-slider': makeLazy(() => import('../os-vendor/intentui/color-slider.tsx').then(m => ({ default: () => <div className="w-52"><m.ColorSlider channel="hue" defaultValue="hsl(200, 100%, 50%)"><m.ColorSliderOutput className="text-xs text-slate-300" /><m.ColorSliderTrack /></m.ColorSlider></div> }))),
   // --- Batch 30 (+29 hextaui!) ---
   'hextaui:alert': makeLazy(() => import('../os-vendor/hextaui/alert.tsx').then(m => ({ default: () => <m.Alert className="w-56 text-xs"><m.AlertTitle>Heads up</m.AlertTitle><m.AlertDescription>HextaUI live alert.</m.AlertDescription></m.Alert> }))),
@@ -6143,7 +6196,7 @@ export const OS_LIVE_DEMOS = {
   'smoothui:product-card': makeLazy(() => import('../os-vendor/smoothui/product-card.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default title="Studio Pack" price={49} image={sample3} /></div> }))),
   'smoothui:progress': makeLazy(() => import('../os-vendor/smoothui/progress.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default value={68} label="Build" /></div> }))),
   'smoothui:rolling-text': makeLazy(() => import('../os-vendor/smoothui/rolling-text.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default text="ANIMATED" className="text-xl font-extrabold text-sky-300" /></div> }))),
-  'smoothui:scroll-image-reveal': makeLazy(() => import('../os-vendor/smoothui/scroll-image-reveal.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default src={sample4} alt="Reveal demo" /></div> }))),
+  'smoothui:scroll-image-reveal': makeLazy(() => import('../os-vendor/smoothui/scroll-image-reveal.tsx').then(m => ({ default: () => <div className="w-52 h-28 overflow-hidden rounded-xl"><m.default src={sample4} alt="Reveal demo" className="h-28 w-52" /></div> }))),
   'smoothui:scrub-value': makeLazy(() => import('../os-vendor/smoothui/scrub-value.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default label="Opacity" defaultValue={64} min={0} max={100} /></div> }))),
   'smoothui:sdf-blob-transition': makeLazy(() => import('../os-vendor/smoothui/sdf-blob-transition.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={m.default} label="SDF Blob" /></div> }))),
   'smoothui:shader-reveal-transition': makeLazy(() => import('../os-vendor/smoothui/shader-reveal-transition.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={m.default} label="Shader" /></div> }))),
@@ -6212,7 +6265,7 @@ export const OS_LIVE_DEMOS = {
   'smoothui:velvet-orbit': makeLazy(() => import('../os-vendor/smoothui/velvet-orbit.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl"><m.default className="relative h-full w-full flex items-center justify-center"><span className="relative z-10 text-xs font-bold text-white drop-shadow pointer-events-none">Velvet Orbit</span></m.default></div> }))),
   'smoothui:window-light': makeLazy(() => import('../os-vendor/smoothui/window-light.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl"><m.default className="relative h-full w-full flex items-center justify-center"><span className="relative z-10 text-xs font-bold text-white drop-shadow pointer-events-none">Window Light</span></m.default></div> }))),
   'smoothui:ai-approval': makeLazy(() => import('../os-vendor/smoothui/ai-approval.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default question="Deploy release v2.4?" options={[{ id: "yes", label: "Approve", detail: "Ship live" }, { id: "no", label: "Reject", destructive: true }]} /></div> }))),
-  'smoothui:ai-branch': makeLazy(() => import('../os-vendor/smoothui/ai-branch.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default><div className="p-2 text-xs text-slate-200">Option A: Spring physics</div><div className="p-2 text-xs text-sky-300">Option B: GLSL shader</div></m.default></div> }))),
+  'smoothui:ai-branch': makeLazy(() => import('../os-vendor/smoothui/ai-branch.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.AIBranch defaultBranch={0}><m.AIBranchMessages><div className="p-2 text-xs text-slate-200">Option A: Spring physics</div><div className="p-2 text-xs text-sky-300">Option B: GLSL shader</div></m.AIBranchMessages><m.AIBranchSelector from="assistant"><m.AIBranchPrevious /><m.AIBranchPage /><m.AIBranchNext /></m.AIBranchSelector></m.AIBranch></div> }))),
   'smoothui:ai-conversation': makeLazy(() => import('../os-vendor/smoothui/ai-conversation.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default contentKey="1"><div className="flex flex-col gap-1.5 text-xs"><div className="rounded-lg bg-slate-800 px-2.5 py-1.5">Show live shaders</div><div className="rounded-lg bg-sky-500/20 px-2.5 py-1.5 text-sky-200">21 GLSL shaders ready!</div></div></m.default></div> }))),
   'smoothui:ai-diff': makeLazy(() => import('../os-vendor/smoothui/ai-diff.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default title="Card.tsx" lines={[{ kind: "context", number: 1, content: "const live = true;" }, { kind: "removed", number: 2, content: "const ext = true;" }, { kind: "added", number: 2, content: "const ext = false;" }]} /></div> }))),
   'smoothui:ai-reasoning': makeLazy(() => import('../os-vendor/smoothui/ai-reasoning.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default defaultOpen><p className="text-[11px] text-slate-300 m-0">Scanned local registry, resolved all shims, verified clean Vite build.</p></m.default></div> }))),
@@ -6318,12 +6371,12 @@ export const OS_LIVE_DEMOS = {
   'diceui:scroller': makeLazy(() => import('../os-vendor/diceui/scroller.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Scroller className="h-24 w-48 rounded-lg border border-slate-700 p-2 text-[11px] text-slate-300">{Array.from({ length: 8 }, (_, i) => <div key={i} className="py-1 border-b border-slate-800">Scroll row #{i + 1}</div>)}</m.Scroller></div> }))),
   'diceui:speed-dial': makeLazy(() => import('../os-vendor/diceui/speed-dial.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.SpeedDial><m.SpeedDialTrigger className="rounded-full bg-sky-500 size-10 text-slate-950 font-bold">+</m.SpeedDialTrigger><m.SpeedDialContent><m.SpeedDialItem><m.SpeedDialAction>Copy</m.SpeedDialAction></m.SpeedDialItem></m.SpeedDialContent></m.SpeedDial></div> }))),
   'diceui:stack': makeLazy(() => import('../os-vendor/diceui/stack.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Stack className="w-44 h-24">{["Layer 1","Layer 2","Layer 3"].map((t,i) => <m.StackItem key={i} className="rounded-lg border border-slate-700 bg-slate-900 p-2 text-[11px] text-sky-200">{t}</m.StackItem>)}</m.Stack></div> }))),
-  'diceui:time-picker': makeLazy(() => import('../os-vendor/diceui/time-picker.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.TimePicker className="w-48"><m.TimePickerInputGroup><m.TimePickerHour className="text-xs" /><m.TimePickerMinute className="text-xs" /></m.TimePickerInputGroup></m.TimePicker></div> }))),
+  'diceui:time-picker': makeLazy(() => import('../os-vendor/diceui/time-picker.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.TimePicker className="w-48"><m.TimePickerInputGroup><m.TimePickerInput className="text-xs" /><m.TimePickerTrigger /></m.TimePickerInputGroup></m.TimePicker></div> }))),
   'bundui:pricing-sections-01': makeLazy(() => import('../os-vendor/bundui/pricing-sections-01.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
   'bundui:pricing-sections-02': makeLazy(() => import('../os-vendor/bundui/pricing-sections-02.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
   'bundui:testimonials-02': makeLazy(() => import('../os-vendor/bundui/testimonials-02.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
   'bundui:testimonials-03': makeLazy(() => import('../os-vendor/bundui/testimonials-03.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
-  'smoothui:ascii-render': makeLazy(() => import('../os-vendor/smoothui/ascii-render.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="relative h-32 w-56 overflow-hidden rounded-xl"><m.default src={sample3} alt="ASCII render" className="h-full w-full" /></div></div> }))),
+  'smoothui:ascii-render': makeLazy(() => import('../os-vendor/smoothui/ascii-render.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="relative h-32 w-56 overflow-hidden rounded-xl"><m.default source={{ src: sample3, type: "image" }} alt="ASCII render" className="h-full w-full" /></div></div> }))),
   'smoothui:current-card': makeLazy(() => import('../os-vendor/smoothui/current-card.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default first={{ src: sample3, alt: "First" }} second={{ src: sample4, alt: "Second" }} /></div> }))),
   'smoothui:dither-image': makeLazy(() => import('../os-vendor/smoothui/dither-image.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="relative h-32 w-56 overflow-hidden rounded-xl"><m.default src={sample5} alt="Dither image" className="h-full w-full" /></div></div> }))),
   'smoothui:glyph-bloom': makeLazy(() => import('../os-vendor/smoothui/glyph-bloom.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="relative h-32 w-56 overflow-hidden rounded-xl"><m.default src={sample4} alt="Glyph bloom" printed className="h-full w-full" /></div></div> }))),
@@ -6359,7 +6412,7 @@ export const OS_LIVE_DEMOS = {
   'coss:p-toggle-4': makeLazy(() => import('../os-vendor/coss/p-toggle-4.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'coss:p-toggle-5': makeLazy(() => import('../os-vendor/coss/p-toggle-5.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'coss:p-toggle-6': makeLazy(() => import('../os-vendor/coss/p-toggle-6.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
-  'cult-ui:texture-button': makeLazy(() => import('../os-vendor/cult-ui/texture-button.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default>Texture Button</m.default></div> }))),
+  'cult-ui:texture-button': makeLazy(() => import('../os-vendor/cult-ui/texture-button.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.TextureButton>Texture Button</m.TextureButton></div> }))),
   'spectrumui:alertdemo': makeLazy(() => import('../os-vendor/spectrumui/alertdemo.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'spectrumui:alertfour': makeLazy(() => import('../os-vendor/spectrumui/alertfour.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'spectrumui:demoevent': makeLazy(() => import('../os-vendor/spectrumui/demoevent.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
@@ -6552,7 +6605,7 @@ export const OS_LIVE_DEMOS = {
   'spectrumui:accordion-demo': makeLazy(() => import('../os-vendor/spectrumui/accordion-demo.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'spectrumui:loading-button-usage': makeLazy(() => import('../os-vendor/spectrumui/loading-button-usage.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'cult-ui:halo-field': makeLazy(() => import('../os-vendor/cult-ui/halo-field.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center"><m.HaloField><m.HaloFieldContent><m.HaloFieldTitle>Halo Field</m.HaloFieldTitle><m.HaloFieldDescription>Interactive container field.</m.HaloFieldDescription></m.HaloFieldContent></m.HaloField></div> }))),
-  'cult-ui:cutout-card': makeLazy(() => import('../os-vendor/cult-ui/cutout-card.tsx').then(m => ({ default: () => <div className="w-56 max-h-44 overflow-hidden scale-90 origin-center"><m.CutoutCard><m.CutoutCardMedia><m.CutoutCardImage src={sample3} alt="Cutout" className="h-28 w-full object-cover" /></m.CutoutCardMedia></m.CutoutCard></div> }))),
+  'cult-ui:cutout-card': makeLazy(() => import('../os-vendor/cult-ui/cutout-card.tsx').then(m => ({ default: () => <div className="w-56 h-32 overflow-hidden scale-90 origin-center"><m.CutoutCard className="w-56 h-32"><m.CutoutCardMedia className="h-32 w-full"><m.CutoutCardImage src={sample3} alt="Cutout" className="h-32 w-full object-cover" /></m.CutoutCardMedia></m.CutoutCard></div> }))),
   'smoothui:area-chart': makeLazy(() => import('../components/smoothui/area-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.AreaChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><m.Area dataKey="v" /></m.AreaChart></div> }))),
   'smoothui:bar-chart': makeLazy(() => Promise.all([import('../components/smoothui/bar-chart/index.tsx'), import('../components/smoothui/bar-chart/bar.tsx')]).then(([m, b]) => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.BarChart data={SUI_DATA} height={120} className="w-full"><b.Bar dataKey="v" /></m.BarChart></div> }))),
   'smoothui:line-chart': makeLazy(() => import('../components/smoothui/line-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.LineChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><m.Line dataKey="v" /></m.LineChart></div> }))),

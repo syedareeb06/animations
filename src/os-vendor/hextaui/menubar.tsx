@@ -86,7 +86,7 @@ function Menubar({ className, children, ref, ...props }: MenubarProps) {
 }
 
 function MenubarMenu<Payload>(props: MenuPrimitive.Root.Props<Payload>) {
-  return <DropdownMenu {...props} />
+  return <MenuPrimitive.Root {...props} />
 }
 
 function MenubarTrigger<Payload>({

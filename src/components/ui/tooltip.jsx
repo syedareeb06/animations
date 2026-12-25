@@ -57,7 +57,8 @@ export function TooltipTrigger({ children, render, asChild, handle, payload, ...
     onBlur: hide,
   };
   if (render && React.isValidElement(render)) {
-    return React.cloneElement(render, { ...handlers, ...props }, children);
+    const resolvedChildren = children !== undefined ? children : render.props?.children;
+    return React.cloneElement(render, { ...handlers, ...props }, resolvedChildren);
   }
   if (asChild && React.isValidElement(children)) {
     return React.cloneElement(children, { ...handlers, ...props });

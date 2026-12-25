@@ -21,17 +21,19 @@ export function Command({ className, children, ...props }) {
   );
 }
 
-export function CommandDialog({ open, onOpenChange, children }) {
-  if (!open) return null;
+const CommandDialogContext = createContext({ open: false, setOpen: () => {} });
+
+export function CommandDialog({ open: ctrlOpen, onOpenChange, children }) {
+  const [innerOpen, setInnerOpen] = useState(false);
+  const open = ctrlOpen !== undefined ? ctrlOpen : innerOpen;
+  const setOpen = (next) => {
+    if (ctrlOpen === undefined) setInnerOpen(next);
+    onOpenChange?.(next);
+  };
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onClick={() => onOpenChange?.(false)}
-    >
-      <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-        <Command>{children}</Command>
-      </div>
-    </div>
+    <CommandDialogContext.Provider value={{ open, setOpen }}>
+      {children}
+    </CommandDialogContext.Provider>
   );
 }
 
@@ -122,14 +124,38 @@ export function CommandShortcut({ className, ...props }) {
 }
 
 export function CommandDialogTrigger({ render, children, onClick, className, ...props }) {
-  if (render) return <span onClick={onClick} className={cn('inline-flex cursor-pointer', className)}>{render}</span>;
-  return <button type="button" onClick={onClick} className={cn('cursor-pointer', className)} {...props}>{children}</button>;
+  const { setOpen } = useContext(CommandDialogContext);
+  const handleClick = (e) => {
+    onClick?.(e);
+    setOpen(true);
+  };
+  if (render && typeof render === 'object') {
+    const resolvedChildren = children !== undefined ? children : render.props?.children;
+    return (
+      <span onClick={handleClick} className={cn('inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100', className)} {...props}>
+        {resolvedChildren}
+      </span>
+    );
+  }
+  return <button type="button" onClick={handleClick} className={cn('inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100', className)} {...props}>{children}</button>;
 }
 
 export function CommandDialogPopup({ className, children, ...props }) {
+  const { open, setOpen } = useContext(CommandDialogContext);
+  if (!open) return null;
   return (
-    <div data-slot="command-dialog-popup" className={cn('w-full max-w-md rounded-xl border border-border bg-popover p-2 shadow-xl', className)} {...props}>
-      {children}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      onClick={() => setOpen(false)}
+    >
+      <div
+        data-slot="command-dialog-popup"
+        onClick={(e) => e.stopPropagation()}
+        className={cn('w-full max-w-md rounded-xl border border-border bg-popover p-2 shadow-xl', className)}
+        {...props}
+      >
+        {children}
+      </div>
     </div>
   );
 }

@@ -9,11 +9,13 @@ const ComboCtx = React.createContext({
   items: []
 });
 
-export function Combobox({ items = [], value, defaultValue = '', onValueChange, open: ctrlOpen, onOpenChange, children }) {
-  const [innerVal, setInnerVal] = React.useState(defaultValue);
+export function Combobox({ items = [], multiple = false, value, defaultValue, onValueChange, open: ctrlOpen, onOpenChange, children }) {
+  const initialDefault = defaultValue !== undefined ? defaultValue : (multiple ? [] : '');
+  const [innerVal, setInnerVal] = React.useState(initialDefault);
   const [innerOpen, setInnerOpen] = React.useState(false);
   const [query, setQuery] = React.useState('');
-  const curVal = value !== undefined ? value : innerVal;
+  const rawVal = value !== undefined ? value : innerVal;
+  const curVal = multiple ? (Array.isArray(rawVal) ? rawVal : (rawVal ? [rawVal] : [])) : rawVal;
   const open = ctrlOpen !== undefined ? ctrlOpen : innerOpen;
 
   const setOpen = next => {
@@ -21,13 +23,22 @@ export function Combobox({ items = [], value, defaultValue = '', onValueChange, 
     onOpenChange?.(next);
   };
   const setValue = next => {
+    if (multiple) {
+      const exists = curVal.some(v => (v?.value ?? v) === (next?.value ?? next));
+      const updated = exists
+        ? curVal.filter(v => (v?.value ?? v) !== (next?.value ?? next))
+        : [...curVal, next];
+      if (value === undefined) setInnerVal(updated);
+      onValueChange?.(updated);
+      return;
+    }
     if (value === undefined) setInnerVal(next);
     onValueChange?.(next);
     setOpen(false);
   };
 
   return (
-    <ComboCtx.Provider value={{ open, setOpen, query, setQuery, value: curVal, setValue, items }}>
+    <ComboCtx.Provider value={{ open, setOpen, query, setQuery, value: curVal, setValue, items, multiple }}>
       <div className="relative inline-block w-full text-left">{children}</div>
     </ComboCtx.Provider>
   );
