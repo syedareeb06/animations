@@ -5170,7 +5170,306 @@ export const OS_LIVE_DEMOS = {
   'tailark:sva': makeLazy(() => import('../os-vendor/tailark/sva.tsx').then(m => ({ default: () => <m.SVA className="h-9 w-auto text-slate-100" /> }))),
   'tailark:tailwindcss': makeLazy(() => import('../os-vendor/tailark/tailwindcss.tsx').then(m => ({ default: () => <m.TailwindCSS className="h-8 w-auto" /> }))),
   'tailark:vercel': makeLazy(() => import('../os-vendor/tailark/vercel.tsx').then(m => ({ default: () => <m.Vercel className="h-8 w-auto text-slate-100" /> }))),
-  'tailark:vs-code': makeLazy(() => import('../os-vendor/tailark/vs-code.tsx').then(m => ({ default: () => <m.VisualStudioCode className="h-10 w-auto" /> })))
+  'tailark:vs-code': makeLazy(() => import('../os-vendor/tailark/vs-code.tsx').then(m => ({ default: () => <m.VisualStudioCode className="h-10 w-auto" /> }))),
+  // --- Batch 21 (+42 live upstream TSX components unlocked via zero-dep UI shims) ---
+  'aceternity:background-cubes-grid': makeLazy(() =>
+    import('../os-vendor/aceternity/background-cubes-grid.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-40 w-64 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <m.BackgroundCubesGrid className="h-full w-full" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:canvas-reveal-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/canvas-reveal-effect.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-36 w-60 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <m.CanvasRevealEffect animationSpeed={3} containerClassName="bg-slate-950" colors={[[56, 189, 248], [168, 85, 247]]} dotSize={2} />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:svg-bands': makeLazy(() =>
+    import('../os-vendor/cult-ui/svg-bands.tsx').then(m => ({
+      default: () => (
+        <div className="flex w-56 flex-col gap-2 text-sky-400">
+          <m.FlatSingleAngleBandSvg className="h-8 w-full" />
+          <m.CastleWallBandSvg className="h-8 w-full text-purple-400" />
+          <m.SymmetricVBandSvg className="h-8 w-full text-emerald-400" />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:svg-shapes': makeLazy(() =>
+    import('../os-vendor/cult-ui/svg-shapes.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center gap-3 text-sky-400">
+          <m.TriangleShapeSvg className="size-10" />
+          <m.CircleShapeSvg className="size-10 text-purple-400" />
+          <m.EllipseShapeSvg className="size-10 text-emerald-400" />
+          <m.SemicircleShapeSvg className="size-10 text-amber-400" />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:browser': makeLazy(() =>
+    import('../os-vendor/eldoraui/browser.tsx').then(m => ({
+      default: () => (
+        <div className="w-64 origin-center scale-90">
+          <m.Browser image={sample4} initialUrl="https://syedareeb06.github.io/animations/" showWindowControls />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:github-inline-comments': makeLazy(() =>
+    import('../os-vendor/eldoraui/github-inline-comments.tsx').then(m => ({
+      default: () => (
+        <div className="w-64 max-h-40 overflow-hidden rounded-lg text-[10px]">
+          <m.default
+            fileName="App.tsx"
+            diff={[
+              { kind: 'hunk', content: '@@ -12,4 +12,4 @@' },
+              { kind: 'context', old: 12, new: 12, content: 'export function Hero() {' },
+              { kind: 'del', old: 13, new: null, content: '  return <h1>Hello</h1>' },
+              { kind: 'add', old: null, new: 13, content: '  return <Sparkles>Live</Sparkles>' },
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:novatrix-background': makeLazy(() =>
+    import('../os-vendor/eldoraui/novatrix-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-slate-800">
+          <m.default color={[0.3, 0.7, 1]} speed={1.0} amplitude={0.12} mouseReact />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:photon-beam': makeLazy(() =>
+    import('../os-vendor/eldoraui/photon-beam.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:lightbox-grid': makeLazy(() =>
+    import('../os-vendor/kokonutui/lightbox-grid.tsx').then(m => ({
+      default: () => (
+        <div className="w-60 max-h-44 overflow-hidden">
+          <m.default
+            images={[
+              { src: sample3, alt: 'Gallery shot 1', width: 800, height: 600, caption: 'Studio Wave' },
+              { src: sample4, alt: 'Gallery shot 2', width: 800, height: 600, caption: 'Glass Horizon' },
+              { src: sample5, alt: 'Gallery shot 3', width: 800, height: 600, caption: 'Neon Drift' },
+              { src: sample6, alt: 'Gallery shot 4', width: 800, height: 600, caption: 'Midnight Grid' },
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:stack-panel': makeLazy(() =>
+    import('../os-vendor/kokonutui/stack-panel.tsx').then(m => ({
+      default: () => (
+        <div className="w-60 scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:switch-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/switch-button.tsx').then(m => ({
+      default: () => <m.default size="default" showLabel />
+    }))
+  ),
+  'magicui:animated-theme-toggler': makeLazy(() =>
+    import('../os-vendor/magicui/animated-theme-toggler.tsx').then(m => ({
+      default: () => {
+        const [dark, setDark] = useState(true);
+        return (
+          <div className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-xs transition-colors ${dark ? 'border-slate-700 bg-slate-900 text-slate-100' : 'border-slate-300 bg-slate-100 text-slate-900'}`}>
+            <span>{dark ? 'Dark' : 'Light'}</span>
+            <m.AnimatedThemeToggler theme={dark ? 'dark' : 'light'} onThemeChange={t => setDark(t === 'dark')} />
+          </div>
+        );
+      }
+    }))
+  ),
+  'magicui:icon-cloud': makeLazy(() =>
+    import('../os-vendor/magicui/icon-cloud.tsx').then(m => ({
+      default: () => (
+        <div className="flex h-40 w-40 items-center justify-center overflow-hidden scale-75">
+          <m.IconCloud images={[sample3, sample4, sample5, sample6, sample3, sample4, sample5, sample6]} showControl={false} />
+        </div>
+      )
+    }))
+  ),
+  'motion-primitives:in-view': makeLazy(() =>
+    import('../os-vendor/motion-primitives/in-view.tsx').then(m => ({
+      default: () => (
+        <m.InView
+          variants={{ hidden: { opacity: 0, y: 12, filter: 'blur(4px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)' } }}
+          transition={{ duration: 0.45 }}
+        >
+          <div className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-xs font-medium text-sky-300">
+            Animated In View
+          </div>
+        </m.InView>
+      )
+    }))
+  ),
+  'paceui:ai-response-writer': makeLazy(() =>
+    import('../os-vendor/paceui/ai-response-writer.tsx').then(m => ({
+      default: () => (
+        <m.AiResponseWriter
+          className="h-24 w-60 rounded-xl border border-slate-700 bg-slate-900 p-3 text-xs leading-relaxed text-slate-200"
+          text="Streaming response complete. All components are self-hosted and ready to copy into your project."
+        />
+      )
+    }))
+  ),
+  'paceui:ai-suggestions': makeLazy(() =>
+    import('../os-vendor/paceui/ai-suggestions.tsx').then(m => ({
+      default: () => (
+        <div className="w-60 overflow-hidden">
+          <m.AISuggestions>
+            <m.AISuggestion suggestion="Build landing hero" />
+            <m.AISuggestion suggestion="Add pricing table" />
+            <m.AISuggestion suggestion="Export ZIP" />
+          </m.AISuggestions>
+        </div>
+      )
+    }))
+  ),
+  'paceui:animated-stack': makeLazy(() =>
+    import('../os-vendor/paceui/animated-stack.tsx').then(m => ({
+      default: () => (
+        <div className="w-52">
+          <m.AnimatedStack visibleCount={3} gap={6} offset={6}>
+            <div className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100">Notification 1 · Deployed</div>
+            <div className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-slate-200">Notification 2 · Synced</div>
+            <div className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs text-slate-300">Notification 3 · Ready</div>
+          </m.AnimatedStack>
+        </div>
+      )
+    }))
+  ),
+  'paceui:distort-text': makeLazy(() =>
+    import('../os-vendor/paceui/distort-text.tsx').then(m => ({
+      default: () => (
+        <m.DistortText className="cursor-crosshair text-sm font-bold tracking-wide text-sky-300">
+          Hover to distort text
+        </m.DistortText>
+      )
+    }))
+  ),
+  'paceui:education-1': makeLazy(() =>
+    import('../os-vendor/paceui/education-1.tsx').then(m => ({
+      default: () => <div className="w-64 max-h-40 overflow-hidden scale-75 origin-center"><m.Education1 /></div>
+    }))
+  ),
+  'paceui:liquid-cursor': makeLazy(() =>
+    import('../os-vendor/paceui/liquid-cursor.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-28 w-56 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+          <m.LiquidCursor size={34} />
+          <span className="text-xs text-slate-300">Move cursor inside</span>
+        </div>
+      )
+    }))
+  ),
+  'paceui:liquid-glass': makeLazy(() =>
+    import('../os-vendor/paceui/liquid-glass.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-28 w-56 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-gradient-to-br from-sky-500/30 via-slate-900 to-purple-500/30">
+          <m.LiquidGlass width={72} height={72} borderRadius={18} />
+          <span className="text-xs font-semibold text-white">Liquid Glass</span>
+        </div>
+      )
+    }))
+  ),
+  'paceui:overlay-effect': makeLazy(() =>
+    import('../os-vendor/paceui/overlay-effect.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-28 w-56 items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
+          <m.OverlayEffect effect="type-2" />
+          <span className="relative z-10 text-xs font-semibold text-sky-200">Overlay Effect</span>
+        </div>
+      )
+    }))
+  ),
+  'paceui:rolling-number': makeLazy(() =>
+    import('../os-vendor/paceui/rolling-number.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-2xl font-bold text-sky-300">
+          <m.RollingNumber targetNumber={4829} duration={1.4} height={32} />
+        </div>
+      )
+    }))
+  ),
+  'paceui:stagger-on-scroll': makeLazy(() =>
+    import('../os-vendor/paceui/stagger-on-scroll.tsx').then(m => ({
+      default: () => (
+        <m.StaggerOnScroll effect="scale" className="grid grid-cols-3 gap-2">
+          <div className="h-10 w-12 rounded-lg bg-sky-500/30 border border-sky-400/40" />
+          <div className="h-10 w-12 rounded-lg bg-purple-500/30 border border-purple-400/40" />
+          <div className="h-10 w-12 rounded-lg bg-emerald-500/30 border border-emerald-400/40" />
+        </m.StaggerOnScroll>
+      )
+    }))
+  ),
+  'paceui:testimonials-1': makeLazy(() =>
+    import('../os-vendor/paceui/testimonials-1.tsx').then(m => ({
+      default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.6] origin-center"><m.Testimonials1 /></div>
+    }))
+  ),
+  'paceui:tilt-card': makeLazy(() =>
+    import('../os-vendor/paceui/tilt-card.tsx').then(m => ({
+      default: () => (
+        <m.TiltCard maxTilt={14} className="rounded-xl border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 px-5 py-4 text-xs font-semibold text-slate-100">
+          Hover to 3D Tilt
+        </m.TiltCard>
+      )
+    }))
+  ),
+  'paceui:widget-1': makeLazy(() =>
+    import('../os-vendor/paceui/widget-1.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.Widget1 /></div>
+    }))
+  ),
+  'paceui:widget-5': makeLazy(() =>
+    import('../os-vendor/paceui/widget-5.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.Widget5 /></div>
+    }))
+  ),
+  'spectrumui:accordion-card': makeLazy(() => import('../os-vendor/spectrumui/accordion-card.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
+  'spectrumui:accordion-filled': makeLazy(() => import('../os-vendor/spectrumui/accordion-filled.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
+  'spectrumui:accordion-generative': makeLazy(() => import('../os-vendor/spectrumui/accordion-generative.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
+  'spectrumui:accordion-ghost': makeLazy(() => import('../os-vendor/spectrumui/accordion-ghost.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center"><m.default /></div> }))),
+  'spectrumui:alerttwo': makeLazy(() => import('../os-vendor/spectrumui/alerttwo.tsx').then(m => ({ default: () => <div className="w-60 scale-90 origin-center"><m.default /></div> }))),
+  'spectrumui:circular': makeLazy(() => import('../os-vendor/spectrumui/circular.tsx').then(m => ({ default: () => <div className="scale-75 origin-center"><m.default /></div> }))),
+  'spectrumui:kanbanboard': makeLazy(() => import('../os-vendor/spectrumui/kanbanboard.tsx').then(m => ({ default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.6] origin-center"><m.default /></div> }))),
+  'spectrumui:skeleton-card': makeLazy(() => import('../os-vendor/spectrumui/skeleton-card.tsx').then(m => ({ default: () => <div className="scale-90 origin-center"><m.SkeletonCard /></div> }))),
+  'spectrumui:spinner-size': makeLazy(() => import('../os-vendor/spectrumui/spinner-size.tsx').then(m => ({ default: () => <m.default /> }))),
+  'spectrumui:spinner-toggle': makeLazy(() => import('../os-vendor/spectrumui/spinner-toggle.tsx').then(m => ({ default: () => <m.default /> }))),
+  'spectrumui:spinner-with-text': makeLazy(() => import('../os-vendor/spectrumui/spinner-with-text.tsx').then(m => ({ default: () => <m.default /> }))),
+  'tailark:suggestion': makeLazy(() =>
+    import('../os-vendor/tailark/suggestion.tsx').then(m => ({
+      default: () => (
+        <m.Suggestions className="w-56">
+          <m.Suggestion suggestion="Create hero" />
+          <m.Suggestion suggestion="Dark mode" />
+        </m.Suggestions>
+      )
+    }))
+  ),
+  'tailark:vs-codium': makeLazy(() => import('../os-vendor/tailark/vs-codium.tsx').then(m => ({ default: () => <m.VSCodium className="h-10 w-auto" /> }))),
+  'tailark:y-combinator': makeLazy(() => import('../os-vendor/tailark/y-combinator.tsx').then(m => ({ default: () => <m.YCombinator className="h-10 w-auto" /> })))
 };
 
 export function hasLiveOsDemo(sourceId, name) {
