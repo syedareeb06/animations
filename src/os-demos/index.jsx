@@ -8218,6 +8218,185 @@ OS_LIVE_DEMOS['intentui:sidebar'] = makeLazy(() =>
   }))
 );
 
+// Batch 68: 42 spectrumui (15 data tables + alerts, navbars, footers, empty states, text/motion) + 3 cult-ui (+45)
+const BATCH68_SPEC_TABLES = [
+  ['api-keys-table', 'ApiKeysTable'],
+  ['audit-log-table', 'AuditLogTable'],
+  ['customers-table', 'CustomersTable'],
+  ['deployments-table', 'DeploymentsTable'],
+  ['feature-flags-table', 'FeatureFlagsTable'],
+  ['files-table', 'FilesTable'],
+  ['inventory-table', 'InventoryTable'],
+  ['invoices-table', 'InvoicesTable'],
+  ['leaderboard-table', 'LeaderboardTable'],
+  ['market-table', 'MarketTable'],
+  ['orders-table', 'OrdersTable'],
+  ['payments-table', 'PaymentsTable'],
+  ['team-members-table', 'TeamMembersTable'],
+  ['tickets-table', 'TicketsTable'],
+  ['top-pages-table', 'TopPagesTable'],
+];
+const BATCH68_SPEC_GLOB = import.meta.glob('../os-vendor/spectrumui/*.tsx');
+for (const [name, exp] of BATCH68_SPEC_TABLES) {
+  const loader = BATCH68_SPEC_GLOB[`../os-vendor/spectrumui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m[exp] || m.default;
+      return {
+        default: () => (
+          <div className="w-64 max-h-40 overflow-hidden scale-[0.42] origin-top-left pointer-events-none">
+            <div className="w-[580px]"><C /></div>
+          </div>
+        ),
+      };
+    })
+  );
+}
+
+const BATCH68_SPEC_DEFAULTS = [
+  ['alert-1', 'alertdemo.tsx', 'scale-[0.8]'],
+  ['alert-2', 'alerttwo.tsx', 'scale-[0.8]'],
+  ['alert-3', 'alertthree.tsx', 'scale-[0.8]'],
+  ['alert-4', 'alertfour.tsx', 'scale-[0.8]'],
+  ['animated-card', 'animatedcard.tsx', 'scale-[0.65]'],
+  ['animated-wave-footer', 'animatefooter.tsx', 'scale-[0.38]'],
+  ['autosize-textarea-max-height', 'autosize-textarea-with-max-height.tsx', 'scale-[0.78]'],
+  ['autosize-textarea-ref', 'autosize-textarea-with-ref.tsx', 'scale-[0.78]'],
+  ['circular-navbar', 'circular.tsx', 'scale-[0.7]'],
+  ['contact-card-footer', 'contact-card-footer.tsx', 'scale-[0.36]'],
+  ['dock-glass', 'dock-glass.tsx', 'scale-[0.78]'],
+  ['event-calendar', 'demoevent.tsx', 'scale-[0.68]'],
+  ['floating-navbar', 'floatingnavbar.tsx', 'scale-[0.62]'],
+  ['floatingparticle-footer', 'particlefooter.tsx', 'scale-[0.36]'],
+  ['http-status-code', 'demostatus.tsx', 'scale-[0.62]'],
+  ['input-model', 'inputmodel.tsx', 'scale-[0.58]'],
+  ['login-card', 'logincard.tsx', 'scale-[0.58]'],
+  ['skeleton', 'skeleton-demo.tsx', 'scale-[0.8]'],
+  ['status-badge', 'statusdemo.tsx', 'scale-[0.85]'],
+];
+for (const [name, fn, sc] of BATCH68_SPEC_DEFAULTS) {
+  const loader = BATCH68_SPEC_GLOB[`../os-vendor/spectrumui/${fn}`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return {
+        default: () => (
+          <div className={`max-h-40 overflow-hidden flex items-center justify-center ${sc} origin-center`}>
+            <C />
+          </div>
+        ),
+      };
+    })
+  );
+}
+
+OS_LIVE_DEMOS['spectrumui:animated-SVG-chart'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/animateddemo.tsx').then(({ Chart }) => ({
+    default: () => <div className="scale-[0.62] origin-center"><Chart /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:autosize-textarea-dependecies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/autosize-textarea.tsx').then(({ AutosizeTextarea }) => ({
+    default: () => <AutosizeTextarea placeholder="Auto-resizing textarea..." className="w-52 bg-slate-900 border-slate-700 text-xs text-slate-100" />,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:disclose-image'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/discloseimage.tsx').then(({ default: DiscloseImage }) => ({
+    default: () => <div className="scale-[0.55] origin-center"><DiscloseImage src={sample3} alt="Disclose" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:floating-label-input'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/floating-label-input.tsx').then(({ FloatingLabelInput }) => ({
+    default: () => <div className="w-48"><FloatingLabelInput id="b68-fl" label="Email address" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:ink'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/ink-morph.tsx').then(({ InkMorphText }) => ({
+    default: () => <div className="scale-[0.82] origin-center"><InkMorphText text="Ink Morph" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:invite-empty'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/invite-empty.tsx').then(({ InviteEmpty }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.55] origin-center"><InviteEmpty /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:orbital-letters'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/orbital-text.tsx').then(({ OrbitalText }) => ({
+    default: () => <div className="scale-[0.68] origin-center"><OrbitalText text="Orbital" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:webhook-empty'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/webhook-empty.tsx').then(({ WebhookEmpty }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.55] origin-center"><WebhookEmpty /></div>,
+  }))
+);
+
+// Batch 68: 3 cult-ui items unlocked by hover-card & aspect-ratio shims
+OS_LIVE_DEMOS['cult-ui:ai-instructions'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/ai-instructions.tsx').then(({ Instructions, InstructionsTrigger, InstructionsContent, InstructionsSearch, InstructionsList, InstructionsGroup, InstructionsItem }) => ({
+    default: () => (
+      <Instructions>
+        <InstructionsTrigger />
+        <InstructionsContent>
+          <InstructionsSearch placeholder="Search rules..." />
+          <InstructionsList>
+            <InstructionsGroup heading="Style">
+              <InstructionsItem instruction={{ id: '1', title: 'Keep concise', description: 'Short answers', content: 'Be brief.' }} />
+            </InstructionsGroup>
+          </InstructionsList>
+        </InstructionsContent>
+      </Instructions>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:intro-disclosure'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/intro-disclosure.tsx').then(({ IntroDisclosure }) => {
+    function Demo() {
+      const [open, setOpen] = useState(false);
+      return (
+        <div className="flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="rounded-lg border border-sky-500/50 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 cursor-pointer"
+          >
+            Start Tour
+          </button>
+          <IntroDisclosure
+            open={open}
+            setOpen={setOpen}
+            featureId="b68-demo"
+            steps={[
+              { title: 'Browse', short_description: 'Filter by use case', full_description: 'Explore live self-hosted UI components.' },
+              { title: 'Copy', short_description: 'View code or zip', full_description: 'Everything runs locally with zero external dependencies.' },
+            ]}
+          />
+        </div>
+      );
+    }
+    return { default: Demo };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:prompt-library'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/prompt-library.tsx').then(({ PromptLibrary, PromptLibraryTrigger, PromptLibraryContent, PromptLibrarySearch, PromptLibraryList, PromptLibraryGroup, PromptLibraryItem }) => ({
+    default: () => (
+      <PromptLibrary>
+        <PromptLibraryTrigger />
+        <PromptLibraryContent>
+          <PromptLibrarySearch placeholder="Search prompts..." />
+          <PromptLibraryList>
+            <PromptLibraryGroup heading="Design">
+              <PromptLibraryItem prompt={{ id: '1', title: 'Polish Hero', description: 'Tighten layout', content: 'Refine hero spacing.' }} />
+            </PromptLibraryGroup>
+          </PromptLibraryList>
+        </PromptLibraryContent>
+      </PromptLibrary>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
