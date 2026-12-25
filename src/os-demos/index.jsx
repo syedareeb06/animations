@@ -5,12 +5,43 @@ import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
 
+function RelayRouteDemo({ RelayRoute }) {
+  const layoutRef = useRef(null);
+  const srcRef = useRef(null);
+  const dstRef = useRef(null);
+  return (
+    <div ref={layoutRef} className="relative flex h-24 w-56 items-center justify-between px-4">
+      <span ref={srcRef} className="z-10 rounded-full border border-sky-400/60 bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-sky-300">Client</span>
+      <span ref={dstRef} className="z-10 rounded-full border border-emerald-400/60 bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-emerald-300">Edge</span>
+      <RelayRoute source={srcRef} destination={dstRef} layout={layoutRef} reduced={false} run />
+    </div>
+  );
+}
+
 function SwapDemo({ Swap }) {
   const [on, setOn] = useState(true);
   return (
     <button type="button" onClick={() => setOn(v => !v)} className="bg-sky-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg border-0 cursor-pointer">
       <Swap state={on}>{s => <span>{s ? 'State A · Click' : 'State B · Click'}</span>}</Swap>
     </button>
+  );
+}
+
+function SpectrumSpotlightDemo({ Spotlight }) {
+  const mx = useMotionValue(110);
+  const my = useMotionValue(56);
+  return (
+    <div
+      onMouseMove={e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set(e.clientX - r.left);
+        my.set(e.clientY - r.top);
+      }}
+      className="relative h-28 w-56 overflow-hidden rounded-xl bg-slate-950 border border-slate-700"
+    >
+      <Spotlight mouseX={mx} mouseY={my} isHovered />
+      <span className="relative z-10 text-xs font-bold text-sky-200 flex items-center justify-center h-full">Move Cursor</span>
+    </div>
   );
 }
 
@@ -3727,7 +3758,11 @@ export const OS_LIVE_DEMOS = {
   ),
   'smoothui:particle-field': makeLazy(() =>
     import('../os-vendor/smoothui/particle-field.tsx').then(m => ({
-      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.ParticleField /></div>
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.ParticleField level={0.65} mode="idle" reduced={false} />
+        </div>
+      )
     }))
   ),
   'smoothui:press-glow': makeLazy(() =>
@@ -3737,17 +3772,39 @@ export const OS_LIVE_DEMOS = {
   ),
   'smoothui:route': makeLazy(() =>
     import('../os-vendor/smoothui/route.tsx').then(m => ({
-      default: () => <div className="relative h-28 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center"><m.RelayRoute /></div>
+      default: () => <RelayRouteDemo RelayRoute={m.RelayRoute} />
     }))
   ),
   'smoothui:signal-pipe': makeLazy(() =>
     import('../os-vendor/smoothui/signal-pipe.tsx').then(m => ({
-      default: () => <div className="relative h-28 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center"><m.SignalPipe /></div>
+      default: () => (
+        <div className="relative h-24 w-56 overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center">
+          <svg viewBox="0 0 220 80" className="w-full h-full">
+            <m.SignalPipe d="M 10 40 C 70 10, 150 70, 210 40" pulse={1} circuit="#38bdf8" />
+          </svg>
+        </div>
+      )
     }))
   ),
   'smoothui:ticket': makeLazy(() =>
     import('../os-vendor/smoothui/ticket.tsx').then(m => ({
-      default: () => <div className="scale-[0.72] origin-center"><m.Ticket ticket={{ id: 'RB-775', from: 'NYC', to: 'TYO', gate: 'A4', seat: '12A', date: '2026-12-25', passenger: 'Areeb' }} /></div>
+      default: () => (
+        <div className="scale-[0.65] origin-center">
+          <m.Ticket
+            ticket={{
+              airline: 'Studio Air',
+              flight: 'RB-775',
+              from: 'NYC',
+              to: 'TYO',
+              gate: 'A4',
+              seat: '12A',
+              boardTime: '09:30',
+              departureTime: '10:05',
+              passenger: 'Areeb'
+            }}
+          />
+        </div>
+      )
     }))
   ),
   'paceui:ai-token-counter': makeLazy(() =>
@@ -3897,7 +3954,13 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:orbital-char': makeLazy(() =>
     import('../os-vendor/spectrumui/orbital-char.tsx').then(m => ({
-      default: () => <m.OrbitalChar />
+      default: () => (
+        <div className="flex items-center justify-center gap-1 text-2xl font-extrabold text-sky-300">
+          {'LIVE'.split('').map((ch, idx) => (
+            <m.OrbitalChar key={idx} char={ch} index={idx} radius={18} duration={3} decay={0.8} />
+          ))}
+        </div>
+      )
     }))
   ),
   'spectrumui:password-strength': makeLazy(() =>
@@ -3919,7 +3982,20 @@ export const OS_LIVE_DEMOS = {
   // === BATCH 14: 35 MORE SPECTRUMUI TSX DEMOS (473 LIVE OPEN-SOURCE / 810 LIVE TOTAL!) ===
   'spectrumui:agent-plan': makeLazy(() =>
     import('../os-vendor/spectrumui/agent-plan.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.AgentPlan /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.65] origin-top-left w-[153%]">
+            <m.AgentPlan
+              title="Proposed plan"
+              steps={[
+                { id: '1', title: 'Inspect local components', detail: 'Verify exports and dependencies' },
+                { id: '2', title: 'Wire interactive props', detail: 'Pass sample data for live mount' },
+                { id: '3', title: 'Build & deploy', detail: 'Push verified bundle to GitHub Pages' }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:alertthree': makeLazy(() =>
@@ -3944,7 +4020,15 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:avatar-stack': makeLazy(() =>
     import('../os-vendor/spectrumui/avatar-stack.tsx').then(m => ({
-      default: () => <m.AvatarStack />
+      default: () => (
+        <m.AvatarStack
+          items={[
+            { id: '1', name: 'Areeb', src: sample3 },
+            { id: '2', name: 'Maya', src: sample4 },
+            { id: '3', name: 'Devon', src: sample5 }
+          ]}
+        />
+      )
     }))
   ),
   'spectrumui:bento-grid': makeLazy(() =>
@@ -3954,12 +4038,34 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:code-block': makeLazy(() =>
     import('../os-vendor/spectrumui/code-block.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.CodeBlock /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.CodeBlock
+              filename="demo.tsx"
+              language="tsx"
+              code={`export function Hello() {\n  return <div>Self-hosted live!</div>;\n}`}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:conversation-list': makeLazy(() =>
     import('../os-vendor/spectrumui/conversation-list.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.ConversationList /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.65] origin-top-left w-[153%]">
+            <m.ConversationList
+              conversations={[
+                { id: 'c1', title: 'Build animations gallery', group: 'Today', pinned: true },
+                { id: 'c2', title: 'Fix self-hosted demos', group: 'Today' },
+                { id: 'c3', title: 'Optimize Vite chunks', group: 'Yesterday' }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:data-table': makeLazy(() =>
@@ -3968,13 +4074,14 @@ export const OS_LIVE_DEMOS = {
         <div className="w-full max-h-36 overflow-hidden rounded-lg">
           <div className="scale-[0.62] origin-top-left w-[161%]">
             <m.DataTable
+              rowId={r => r.id}
               columns={[
-                { key: 'name', label: 'Component' },
-                { key: 'status', label: 'Status' }
+                { id: 'name', header: 'Component' },
+                { id: 'status', header: 'Status' }
               ]}
               data={[
-                { name: 'Aurora', status: 'Live' },
-                { name: 'Particles', status: 'Live' }
+                { id: '1', name: 'Aurora', status: 'Live' },
+                { id: '2', name: 'Particles', status: 'Live' }
               ]}
             />
           </div>
@@ -3984,7 +4091,27 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:diff-view': makeLazy(() =>
     import('../os-vendor/spectrumui/diff-view.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.DiffView /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.65] origin-top-left w-[153%]">
+            <m.DiffView
+              diffs={[
+                {
+                  id: 'd1',
+                  path: 'src/App.jsx',
+                  additions: 1,
+                  deletions: 1,
+                  lines: [
+                    { type: 'context', text: 'const mode = "hosted";' },
+                    { type: 'remove', text: 'const live = false;' },
+                    { type: 'add', text: 'const live = true;' }
+                  ]
+                }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:discloseimage': makeLazy(() =>
@@ -4015,12 +4142,32 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:inline-edit': makeLazy(() =>
     import('../os-vendor/spectrumui/inline-edit.tsx').then(m => ({
-      default: () => <div className="w-full scale-[0.78] origin-center"><m.InlineEdit /></div>
+      default: () => (
+        <div className="w-full scale-[0.78] origin-center">
+          <m.InlineEdit
+            before="This library is "
+            selection="pretty nice"
+            after=" and runs offline."
+            suggestion="100% self-hosted"
+          />
+        </div>
+      )
     }))
   ),
   'spectrumui:insight-cards': makeLazy(() =>
     import('../os-vendor/spectrumui/insight-cards.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.58] origin-top-left w-[172%]"><m.InsightCards /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.58] origin-top-left w-[172%]">
+            <m.InsightCards
+              insights={[
+                { id: 'i1', label: 'Live Items', value: '826', change: 14, spark: [4, 7, 6, 9, 12] },
+                { id: 'i2', label: 'Templates', value: '100', change: 5, spark: [2, 3, 5, 7, 9] }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:kbd-key': makeLazy(() =>
@@ -4040,7 +4187,18 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:memory-chips': makeLazy(() =>
     import('../os-vendor/spectrumui/memory-chips.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.MemoryChips /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.MemoryChips
+              memories={[
+                { id: 'm1', fact: 'Prefers zero external redirects' },
+                { id: 'm2', fact: 'Uses React + Vite' }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:nav-list-card': makeLazy(() =>
@@ -4060,7 +4218,11 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:quota-banner': makeLazy(() =>
     import('../os-vendor/spectrumui/quota-banner.tsx').then(m => ({
-      default: () => <div className="w-full scale-[0.72] origin-center"><m.QuotaBanner /></div>
+      default: () => (
+        <div className="w-full scale-[0.72] origin-center">
+          <m.QuotaBanner used={82} limit={100} />
+        </div>
+      )
     }))
   ),
   'spectrumui:recent-activity': makeLazy(() =>
@@ -4070,7 +4232,15 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:scratch-card': makeLazy(() =>
     import('../os-vendor/spectrumui/scratch-card.tsx').then(m => ({
-      default: () => <div className="scale-[0.72] origin-center"><m.ScratchCard /></div>
+      default: () => (
+        <div className="scale-[0.72] origin-center">
+          <m.ScratchCard>
+            <div className="flex h-24 w-48 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 text-sm font-extrabold text-white">
+              Revealed!
+            </div>
+          </m.ScratchCard>
+        </div>
+      )
     }))
   ),
   'spectrumui:share-button': makeLazy(() =>
@@ -4080,12 +4250,23 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:skeleton-reveal': makeLazy(() =>
     import('../os-vendor/spectrumui/skeleton-reveal.tsx').then(m => ({
-      default: () => <div className="w-full scale-[0.78] origin-center"><m.SkeletonReveal /></div>
+      default: () => (
+        <div className="w-full scale-[0.78] origin-center">
+          <m.SkeletonReveal
+            loading={false}
+            skeleton={<div className="h-12 w-48 rounded-lg bg-slate-800 animate-pulse" />}
+          >
+            <div className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-xs font-bold text-sky-300">
+              Content Revealed Live!
+            </div>
+          </m.SkeletonReveal>
+        </div>
+      )
     }))
   ),
   'spectrumui:spotlight': makeLazy(() =>
     import('../os-vendor/spectrumui/spotlight.tsx').then(m => ({
-      default: () => <div className="relative h-28 w-56 overflow-hidden rounded-xl bg-slate-950 border border-slate-700"><m.Spotlight /><span className="relative z-10 text-xs font-bold text-sky-200 flex items-center justify-center h-full">Spotlight</span></div>
+      default: () => <SpectrumSpotlightDemo Spotlight={m.Spotlight} />
     }))
   ),
   'spectrumui:star-rating': makeLazy(() =>
@@ -4095,7 +4276,20 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:status-tracker': makeLazy(() =>
     import('../os-vendor/spectrumui/status-tracker.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.7] origin-top-left w-[142%]"><m.StatusTracker /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.7] origin-top-left w-[142%]">
+            <m.StatusTracker
+              activeIndex={1}
+              stages={[
+                { id: 's1', label: 'Build' },
+                { id: 's2', label: 'Verify' },
+                { id: 's3', label: 'Live' }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:suggestion-banner': makeLazy(() =>
@@ -4105,7 +4299,15 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:swipe-to-delete': makeLazy(() =>
     import('../os-vendor/spectrumui/swipe-to-delete.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.75] origin-top-left w-[133%]"><m.SwipeToDelete /></div></div>
+      default: () => (
+        <div className="w-56 overflow-hidden rounded-lg">
+          <m.SwipeToDelete onDelete={() => {}}>
+            <div className="bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-100 rounded-lg">
+              ← Swipe row left
+            </div>
+          </m.SwipeToDelete>
+        </div>
+      )
     }))
   ),
   'spectrumui:task-checkbox': makeLazy(() =>
@@ -4117,12 +4319,24 @@ export const OS_LIVE_DEMOS = {
   // === BATCH 15 (FINALE): 11 REMAINING SPECTRUMUI TSX DEMOS (484 LIVE OPEN-SOURCE / 826 LIVE TOTAL!) ===
   'spectrumui:task-rows': makeLazy(() =>
     import('../os-vendor/spectrumui/task-rows.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.TaskRows /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.68] origin-top-left w-[147%]">
+            <m.TaskRows
+              tasks={[
+                { id: 't1', title: 'Mirror registries', status: 'completed' },
+                { id: 't2', title: 'Fix demo props', status: 'running' },
+                { id: 't3', title: 'Deploy Pages', status: 'queued' }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:text-states': makeLazy(() =>
     import('../os-vendor/spectrumui/text-states.tsx').then(m => ({
-      default: () => <div className="scale-90 origin-center"><m.TextStates /></div>
+      default: () => <div className="scale-90 origin-center"><m.TextStates text="Live Motion" /></div>
     }))
   ),
   'spectrumui:thinking-dots': makeLazy(() =>
@@ -4148,7 +4362,7 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:undo-pill': makeLazy(() =>
     import('../os-vendor/spectrumui/undo-pill.tsx').then(m => ({
-      default: () => <m.UndoPill />
+      default: () => <m.UndoPill open onUndo={() => {}} />
     }))
   ),
   'spectrumui:voice-input': makeLazy(() =>
@@ -4158,7 +4372,19 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:web-search': makeLazy(() =>
     import('../os-vendor/spectrumui/web-search.tsx').then(m => ({
-      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.WebSearch /></div></div>
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.68] origin-top-left w-[147%]">
+            <m.WebSearch
+              query="self-hosted animations"
+              results={[
+                { id: 'r1', title: 'Animations Gallery', domain: 'syedareeb06.github.io', state: 'read' },
+                { id: 'r2', title: 'Local Templates', domain: 'github.com', state: 'reading' }
+              ]}
+            />
+          </div>
+        </div>
+      )
     }))
   ),
   'spectrumui:statusdemo': makeLazy(() =>
@@ -4173,7 +4399,13 @@ export const OS_LIVE_DEMOS = {
   ),
   'spectrumui:infinite-scroll-dependecies': makeLazy(() =>
     import('../os-vendor/spectrumui/infinite-scroll-dependecies.tsx').then(m => ({
-      default: () => <div className="w-full max-h-32 overflow-hidden"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+      default: () => (
+        <div className="w-full max-h-32 overflow-hidden rounded-lg border border-slate-700/60 bg-slate-900 p-2 text-xs text-sky-200 text-center">
+          <m.default isLoading={false} hasMore={false} next={() => {}}>
+            <div>Scroll Sentinel Active</div>
+          </m.default>
+        </div>
+      )
     }))
   )
 };
