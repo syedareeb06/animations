@@ -7343,6 +7343,479 @@ for (const [name, renderFn] of Object.entries(BATCH65_SMOOTHUI_MF)) {
   );
 }
 
+// Batch 66: 31 intentui primitives & Recharts charts + 9 magicui/motion-primitives/aceternity quick wins
+const B66_CHART_DATA = [
+  { m: 'Jan', v: 42, b: 28 },
+  { m: 'Feb', v: 64, b: 35 },
+  { m: 'Mar', v: 53, b: 41 },
+  { m: 'Apr', v: 82, b: 49 },
+];
+const B66_CHART_CONFIG = {
+  v: { label: 'Views', color: '#38bdf8' },
+  b: { label: 'Copies', color: '#a78bfa' },
+};
+const B66_PIE_DATA = [
+  { name: 'UI', value: 42 },
+  { name: 'FX', value: 28 },
+  { name: '3D', value: 18 },
+];
+const B66_PIE_CONFIG = {
+  UI: { label: 'UI', color: '#38bdf8' },
+  FX: { label: 'FX', color: '#a78bfa' },
+  '3D': { label: '3D', color: '#34d399' },
+};
+const B66_RADAR_DATA = [
+  { metric: 'Speed', a: 86, b: 70 },
+  { metric: 'FX', a: 92, b: 64 },
+  { metric: 'A11y', a: 78, b: 84 },
+  { metric: 'DX', a: 94, b: 72 },
+  { metric: 'Size', a: 80, b: 66 },
+];
+const B66_RADIAL_DATA = [
+  { name: 'React', score: 90, fill: '#38bdf8' },
+  { name: 'Motion', score: 78, fill: '#a78bfa' },
+  { name: 'Charts', score: 65, fill: '#34d399' },
+];
+
+OS_LIVE_DEMOS['magicui:dock'] = makeLazy(() =>
+  import('../os-vendor/magicui/dock.tsx').then(({ Dock, DockIcon }) => ({
+    default: () => (
+      <Dock direction="middle" iconSize={34} iconMagnification={50} className="mt-0 bg-slate-900/80 border-slate-700/60">
+        {['Home', 'FX', 'UI', 'Code'].map((label) => (
+          <DockIcon key={label} className="bg-slate-800/90 text-[10px] font-semibold text-sky-200 border border-slate-700/60">
+            {label}
+          </DockIcon>
+        ))}
+      </Dock>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['magicui:glare-hover'] = makeLazy(() =>
+  import('../os-vendor/magicui/glare-hover.tsx').then(({ GlareHover }) => ({
+    default: () => (
+      <GlareHover width="200px" height="96px" background="#0f172a" className="rounded-xl flex items-center justify-center border border-slate-700/60">
+        <span className="text-sm font-semibold text-sky-200">Glare Hover</span>
+      </GlareHover>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['magicui:rainbow-button'] = makeLazy(() =>
+  import('../os-vendor/magicui/rainbow-button.tsx').then(({ RainbowButton }) => ({
+    default: () => <RainbowButton size="sm">Rainbow Button</RainbowButton>,
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:accordion'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/accordion.tsx').then(({ Accordion, AccordionItem, AccordionTrigger, AccordionContent }) => ({
+    default: () => (
+      <Accordion className="w-56 divide-y divide-slate-800 text-xs text-slate-200" transition={{ duration: 0.2 }}>
+        <AccordionItem value="a">
+          <AccordionTrigger className="w-full py-2 text-left font-medium text-sky-200">Motion Ready</AccordionTrigger>
+          <AccordionContent className="pb-2 text-slate-400">Smooth spring accordion.</AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="b">
+          <AccordionTrigger className="w-full py-2 text-left font-medium text-sky-200">Self-Hosted</AccordionTrigger>
+          <AccordionContent className="pb-2 text-slate-400">Zero external links.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:animated-group'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/animated-group.tsx').then(({ AnimatedGroup }) => ({
+    default: () => (
+      <AnimatedGroup preset="blur-slide" className="flex gap-2">
+        {['FX', 'UI', '3D'].map((t) => (
+          <div key={t} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-sky-200">{t}</div>
+        ))}
+      </AnimatedGroup>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:dock'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/dock.tsx').then(({ Dock, DockItem, DockLabel, DockIcon }) => ({
+    default: () => (
+      <div className="scale-[0.78] origin-center">
+        <Dock className="items-end pb-2 bg-slate-900/90 border border-slate-700/60" panelHeight={52} magnification={64}>
+          {['Home', 'Apps', 'Labs', 'Docs'].map((l) => (
+            <DockItem key={l} className="aspect-square rounded-full bg-slate-800 border border-slate-700/70">
+              <DockLabel>{l}</DockLabel>
+              <DockIcon><span className="text-[10px] font-bold text-sky-300">{l.slice(0, 2)}</span></DockIcon>
+            </DockItem>
+          ))}
+        </Dock>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:image-comparison'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/image-comparison.tsx').then(({ ImageComparison, ImageComparisonImage, ImageComparisonSlider }) => ({
+    default: () => (
+      <ImageComparison className="w-56 h-32 rounded-xl border border-slate-700/60" enableHover>
+        <ImageComparisonImage src={sample3} alt="Before" position="left" />
+        <ImageComparisonImage src={sample4} alt="After" position="right" />
+        <ImageComparisonSlider className="w-0.5 bg-sky-300" />
+      </ImageComparison>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['aceternity:glowing-effect'] = makeLazy(() =>
+  import('../os-vendor/aceternity/glowing-effect.tsx').then(({ GlowingEffect }) => ({
+    default: () => (
+      <div className="relative w-52 h-24 rounded-xl border border-slate-700/60 bg-slate-900 p-4 flex items-center justify-center">
+        <GlowingEffect disabled={false} glow proximity={64} spread={36} borderWidth={2} />
+        <span className="relative z-10 text-sm font-semibold text-sky-200">Glowing Border</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['aceternity:input'] = makeLazy(() =>
+  import('../os-vendor/aceternity/input.tsx').then(({ Input }) => ({
+    default: () => <Input placeholder="Hover glow input..." className="w-52 bg-slate-900 text-slate-100 border border-slate-700" />,
+  }))
+);
+
+// Batch 66: intentui charts & primitives
+OS_LIVE_DEMOS['intentui:chart'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/chart.tsx'), import('recharts')]).then(([{ Chart, XAxis, YAxis, CartesianGrid }, { BarChart, Bar }]) => ({
+    default: () => (
+      <div className="w-60">
+        <Chart config={B66_CHART_CONFIG} data={B66_CHART_DATA} dataKey="m" containerHeight={130}>
+          <BarChart data={B66_CHART_DATA}>
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="m" />
+            <YAxis hide />
+            <Bar dataKey="v" fill="#38bdf8" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </Chart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:area-chart'] = makeLazy(() =>
+  import('../os-vendor/intentui/area-chart.tsx').then(({ AreaChart }) => ({
+    default: () => (
+      <div className="w-60">
+        <AreaChart className="[&_div]:min-h-[120px]" containerHeight={120} data={B66_CHART_DATA} dataKey="m" config={B66_CHART_CONFIG} hideYAxis legend={false} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:bar-chart'] = makeLazy(() =>
+  import('../os-vendor/intentui/bar-chart.tsx').then(({ BarChart }) => ({
+    default: () => (
+      <div className="w-60">
+        <BarChart containerHeight={120} data={B66_CHART_DATA} dataKey="m" config={B66_CHART_CONFIG} hideYAxis legend={false} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:line-chart'] = makeLazy(() =>
+  import('../os-vendor/intentui/line-chart.tsx').then(({ LineChart }) => ({
+    default: () => (
+      <div className="w-60">
+        <LineChart containerHeight={120} data={B66_CHART_DATA} dataKey="m" config={B66_CHART_CONFIG} hideYAxis legend={false} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:pie-chart'] = makeLazy(() =>
+  import('../os-vendor/intentui/pie-chart.tsx').then(({ PieChart }) => ({
+    default: () => (
+      <div className="w-56">
+        <PieChart containerHeight={130} data={B66_PIE_DATA} dataKey="value" nameKey="name" config={B66_PIE_CONFIG} variant="donut" showLabel />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:radar-chart'] = makeLazy(() =>
+  import('../os-vendor/intentui/radar-chart.tsx').then(({ RadarChart }) => ({
+    default: () => (
+      <div className="w-56">
+        <RadarChart containerHeight={140} data={B66_RADAR_DATA} dataKey="metric" config={{ a: { label: 'Live', color: '#38bdf8' }, b: { label: 'Base', color: '#a78bfa' } }} series={[{ dataKey: 'a', name: 'Live' }, { dataKey: 'b', name: 'Base' }]} legend={false} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:radial-bar-chart'] = makeLazy(() =>
+  import('../os-vendor/intentui/radial-bar-chart.tsx').then(({ RadialBarChart }) => ({
+    default: () => (
+      <div className="w-56">
+        <RadialBarChart containerHeight={140} data={B66_RADIAL_DATA} dataKey="score" nameKey="name" config={{ score: { label: 'Score', color: '#38bdf8' } }} series={[{ dataKey: 'score', name: 'Score' }]} legend={false} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:breadcrumbs'] = makeLazy(() =>
+  import('../os-vendor/intentui/breadcrumbs.tsx').then(({ Breadcrumbs, BreadcrumbsItem }) => ({
+    default: () => (
+      <Breadcrumbs>
+        <BreadcrumbsItem href="#home">Home</BreadcrumbsItem>
+        <BreadcrumbsItem href="#ui">UI</BreadcrumbsItem>
+        <BreadcrumbsItem>Gallery</BreadcrumbsItem>
+      </Breadcrumbs>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:choice-box'] = makeLazy(() =>
+  import('../os-vendor/intentui/choice-box.tsx').then(({ ChoiceBox, ChoiceBoxItem, ChoiceBoxLabel, ChoiceBoxDescription }) => ({
+    default: () => (
+      <div className="w-56 scale-90 origin-center">
+        <ChoiceBox aria-label="Plan" selectionMode="single" defaultSelectedKeys={['pro']} gap={2} columns={2}>
+          <ChoiceBoxItem id="free" textValue="Free"><ChoiceBoxLabel>Free</ChoiceBoxLabel><ChoiceBoxDescription>Core FX</ChoiceBoxDescription></ChoiceBoxItem>
+          <ChoiceBoxItem id="pro" textValue="Pro"><ChoiceBoxLabel>Pro</ChoiceBoxLabel><ChoiceBoxDescription>All Kits</ChoiceBoxDescription></ChoiceBoxItem>
+        </ChoiceBox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-thumb'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/color-thumb.tsx'), import('react-aria-components')]).then(([{ ColorThumb }, { ColorArea }]) => ({
+    default: () => (
+      <ColorArea defaultValue="hsl(200, 80%, 50%)" className="relative h-24 w-44 rounded-lg border border-slate-700/60">
+        <ColorThumb />
+      </ColorArea>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-area'] = makeLazy(() =>
+  import('../os-vendor/intentui/color-area.tsx').then(({ ColorArea }) => ({
+    default: () => <ColorArea defaultValue="hsl(210, 85%, 55%)" className="size-28 rounded-lg" />,
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-field'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/color-field.tsx'), import('../os-vendor/intentui/field.tsx'), import('../os-vendor/intentui/input.tsx')]).then(([{ ColorField }, { Label }, { Input }]) => ({
+    default: () => (
+      <ColorField defaultValue="#38bdf8" className="w-44">
+        <Label className="text-xs text-slate-300">Accent Color</Label>
+        <Input />
+      </ColorField>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-wheel'] = makeLazy(() =>
+  import('../os-vendor/intentui/color-wheel.tsx').then(({ ColorWheel }) => ({
+    default: () => <div className="scale-[0.58] origin-center"><ColorWheel defaultValue="hsl(200, 90%, 55%)" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['intentui:date-field'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/date-field.tsx'), import('../os-vendor/intentui/field.tsx')]).then(([{ DateField, DateInput }, { Label }]) => ({
+    default: () => (
+      <DateField className="w-48">
+        <Label className="text-xs text-slate-300">Release Date</Label>
+        <DateInput />
+      </DateField>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:dialog'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/dialog.tsx'), import('../os-vendor/intentui/button.tsx')]).then(([{ DialogTrigger, Dialog, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose }, { Button }]) => ({
+    default: () => (
+      <DialogTrigger>
+        <Button intent="primary" size="sm">Open Dialog</Button>
+        <Dialog>
+          <DialogHeader><DialogTitle>IntentUI Dialog</DialogTitle><DialogDescription>Self-hosted modal preview.</DialogDescription></DialogHeader>
+          <DialogFooter><DialogClose>Close</DialogClose></DialogFooter>
+        </Dialog>
+      </DialogTrigger>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:dropdown'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/dropdown.tsx'), import('react-aria-components')]).then(([{ DropdownItem, DropdownLabel, DropdownSeparator }, { ListBox }]) => ({
+    default: () => (
+      <ListBox aria-label="Actions" className="w-44 rounded-lg border border-slate-700 bg-slate-900 p-1 text-xs">
+        <DropdownItem id="view"><DropdownLabel>Preview Live</DropdownLabel></DropdownItem>
+        <DropdownSeparator />
+        <DropdownItem id="copy"><DropdownLabel>Copy Code</DropdownLabel></DropdownItem>
+      </ListBox>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:file-trigger'] = makeLazy(() =>
+  import('../os-vendor/intentui/file-trigger.tsx').then(({ FileTrigger }) => ({
+    default: () => <FileTrigger size="sm" intent="outline">Upload File</FileTrigger>,
+  }))
+);
+OS_LIVE_DEMOS['intentui:grid-list'] = makeLazy(() =>
+  import('../os-vendor/intentui/grid-list.tsx').then(({ GridList, GridListItem, GridListLabel }) => ({
+    default: () => (
+      <GridList aria-label="Components" className="w-48 text-xs">
+        <GridListItem id="a" textValue="Shaders"><GridListLabel>Shaders</GridListLabel></GridListItem>
+        <GridListItem id="b" textValue="Charts"><GridListLabel>Charts</GridListLabel></GridListItem>
+      </GridList>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:list-box'] = makeLazy(() =>
+  import('../os-vendor/intentui/list-box.tsx').then(({ ListBox, ListBoxItem, ListBoxLabel }) => ({
+    default: () => (
+      <ListBox aria-label="Kits" selectionMode="single" defaultSelectedKeys={['ui']} className="w-44 text-xs">
+        <ListBoxItem id="ui" textValue="UI Kit"><ListBoxLabel>UI Kit</ListBoxLabel></ListBoxItem>
+        <ListBoxItem id="fx" textValue="Motion FX"><ListBoxLabel>Motion FX</ListBoxLabel></ListBoxItem>
+      </ListBox>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:menu'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/menu.tsx'), import('../os-vendor/intentui/button.tsx')]).then(([{ MenuTrigger, Menu, MenuItem, MenuLabel, MenuSeparator }, { Button }]) => ({
+    default: () => (
+      <MenuTrigger>
+        <Button intent="outline" size="sm">Open Menu</Button>
+        <Menu>
+          <MenuItem id="a"><MenuLabel>Preview</MenuLabel></MenuItem>
+          <MenuSeparator />
+          <MenuItem id="b"><MenuLabel>Download Zip</MenuLabel></MenuItem>
+        </Menu>
+      </MenuTrigger>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:number-field'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/number-field.tsx'), import('../os-vendor/intentui/field.tsx')]).then(([{ NumberField, NumberInput }, { Label }]) => ({
+    default: () => (
+      <NumberField defaultValue={42} minValue={0} className="w-44">
+        <Label className="text-xs text-slate-300">Quantity</Label>
+        <NumberInput />
+      </NumberField>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:popover'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/popover.tsx'), import('../os-vendor/intentui/button.tsx')]).then(([{ PopoverTrigger, Popover, PopoverHeader, PopoverTitle, PopoverBody }, { Button }]) => ({
+    default: () => (
+      <PopoverTrigger>
+        <Button intent="outline" size="sm">Open Popover</Button>
+        <Popover>
+          <PopoverHeader><PopoverTitle>Live Details</PopoverTitle></PopoverHeader>
+          <PopoverBody className="text-xs">100% self-hosted preview.</PopoverBody>
+        </Popover>
+      </PopoverTrigger>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:search-field'] = makeLazy(() =>
+  import('../os-vendor/intentui/search-field.tsx').then(({ SearchField, SearchInput }) => ({
+    default: () => (
+      <SearchField aria-label="Search" className="w-48">
+        <SearchInput placeholder="Search kits..." />
+      </SearchField>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:select'] = makeLazy(() =>
+  import('../os-vendor/intentui/select.tsx').then(({ Select, SelectTrigger, SelectContent, SelectItem, SelectLabel }) => ({
+    default: () => (
+      <Select aria-label="Framework" defaultSelectedKey="react" className="w-44">
+        <SelectTrigger />
+        <SelectContent>
+          <SelectItem id="react"><SelectLabel>React 19</SelectLabel></SelectItem>
+          <SelectItem id="vite"><SelectLabel>Vite 6</SelectLabel></SelectItem>
+        </SelectContent>
+      </Select>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:sheet'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/sheet.tsx'), import('../os-vendor/intentui/button.tsx')]).then(([{ SheetTrigger, Sheet, SheetHeader, SheetTitle, SheetBody }, { Button }]) => ({
+    default: () => (
+      <SheetTrigger>
+        <Button intent="outline" size="sm">Open Sheet</Button>
+        <Sheet position="right">
+          <SheetHeader><SheetTitle>Inspector</SheetTitle></SheetHeader>
+          <SheetBody className="text-xs">Interactive IntentUI sheet.</SheetBody>
+        </Sheet>
+      </SheetTrigger>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:table'] = makeLazy(() =>
+  import('../os-vendor/intentui/table.tsx').then(({ Table, TableHeader, TableColumn, TableBody, TableRow, TableCell }) => ({
+    default: () => (
+      <div className="w-60 scale-[0.82] origin-center">
+        <Table aria-label="Stats">
+          <TableHeader>
+            <TableColumn isRowHeader>Kit</TableColumn>
+            <TableColumn>Status</TableColumn>
+          </TableHeader>
+          <TableBody>
+            <TableRow><TableCell>Motion</TableCell><TableCell>Live</TableCell></TableRow>
+            <TableRow><TableCell>Charts</TableCell><TableCell>Live</TableCell></TableRow>
+          </TableBody>
+        </Table>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:text-field'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/text-field.tsx'), import('../os-vendor/intentui/field.tsx'), import('../os-vendor/intentui/input.tsx')]).then(([{ TextField }, { Label }, { Input }]) => ({
+    default: () => (
+      <TextField className="w-48">
+        <Label className="text-xs text-slate-300">Project Name</Label>
+        <Input placeholder="React Uis" />
+      </TextField>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:text'] = makeLazy(() =>
+  import('../os-vendor/intentui/text.tsx').then(({ Text, Strong, Code }) => ({
+    default: () => (
+      <Text className="text-xs text-slate-300 max-w-[210px] text-center">
+        Build with <Strong className="text-sky-200">React Uis</Strong> and <Code>npm run dev</Code>.
+      </Text>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:toolbar'] = makeLazy(() =>
+  import('../os-vendor/intentui/toolbar.tsx').then(({ Toolbar, ToolbarGroup, ToolbarItem, ToolbarSeparator }) => ({
+    default: () => (
+      <Toolbar aria-label="Editor">
+        <ToolbarGroup>
+          <ToolbarItem size="sm">B</ToolbarItem>
+          <ToolbarItem size="sm">I</ToolbarItem>
+        </ToolbarGroup>
+        <ToolbarSeparator />
+        <ToolbarGroup>
+          <ToolbarItem size="sm">U</ToolbarItem>
+        </ToolbarGroup>
+      </Toolbar>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:tracker'] = makeLazy(() =>
+  import('../os-vendor/intentui/tracker.tsx').then(({ Tracker }) => ({
+    default: () => (
+      <div className="w-56">
+        <Tracker
+          data={[
+            { color: 'bg-emerald-500', tooltip: 'Operational' },
+            { color: 'bg-emerald-500', tooltip: 'Operational' },
+            { color: 'bg-amber-400', tooltip: 'Degraded' },
+            { color: 'bg-emerald-500', tooltip: 'Operational' },
+            { color: 'bg-emerald-500', tooltip: 'Operational' },
+            { color: 'bg-emerald-500', tooltip: 'Operational' },
+            { color: 'bg-sky-400', tooltip: 'Deploy' },
+            { color: 'bg-emerald-500', tooltip: 'Operational' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:tree'] = makeLazy(() =>
+  import('../os-vendor/intentui/tree.tsx').then(({ Tree, TreeItem, TreeContent }) => ({
+    default: () => (
+      <Tree aria-label="Files" defaultExpandedKeys={['src']} className="w-48 text-xs">
+        <TreeItem id="src" textValue="src">
+          <TreeContent>src</TreeContent>
+          <TreeItem id="app" textValue="App.jsx">
+            <TreeContent>App.jsx</TreeContent>
+          </TreeItem>
+        </TreeItem>
+      </Tree>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
