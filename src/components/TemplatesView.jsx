@@ -75,6 +75,11 @@ import DataTableSortable from '../templates/DataTableSortable.jsx';
 import CalendarMiniPicker from '../templates/CalendarMiniPicker.jsx';
 import DiffViewerCard from '../templates/DiffViewerCard.jsx';
 import ProgressStepBar from '../templates/ProgressStepBar.jsx';
+import KeyboardShortcutsModal from '../templates/KeyboardShortcutsModal.jsx';
+import TagFilterBar from '../templates/TagFilterBar.jsx';
+import RichTextToolbar from '../templates/RichTextToolbar.jsx';
+import HeatmapGrid from '../templates/HeatmapGrid.jsx';
+import SplitPaneResizable from '../templates/SplitPaneResizable.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -162,6 +167,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'CalendarMiniPicker', group: 'App & Forms', desc: 'Interactive month calendar date picker with prev/next controls.', Component: CalendarMiniPicker, compact: true },
   { name: 'DiffViewerCard', group: 'Modern UI', desc: 'Code diff viewer with add/remove highlights and copy-patched button.', Component: DiffViewerCard, compact: true },
   { name: 'ProgressStepBar', group: 'Data & Charts', desc: 'Animated shipping/order progress tracker with step advance/reset.', Component: ProgressStepBar, compact: true },
+  { name: 'KeyboardShortcutsModal', group: 'Modern UI', desc: 'Interactive shortcut cheat-sheet with search, category tabs, and lit keycaps.', Component: KeyboardShortcutsModal, compact: true },
+  { name: 'TagFilterBar', group: 'Navigation', desc: 'Scrollable tag filter pill bar with sort dropdown, result counter, and reset.', Component: TagFilterBar, compact: true },
+  { name: 'RichTextToolbar', group: 'App & Forms', desc: 'Interactive text formatting toolbar with live preview and word/char count.', Component: RichTextToolbar, compact: true },
+  { name: 'HeatmapGrid', group: 'Data & Charts', desc: '24-week GitHub-style activity heatmap with palette switcher and hover tooltips.', Component: HeatmapGrid },
+  { name: 'SplitPaneResizable', group: 'Sections', desc: 'Draggable split-pane editor/preview workspace with ratio presets.', Component: SplitPaneResizable },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
