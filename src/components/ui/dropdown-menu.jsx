@@ -13,4 +13,5 @@ export {
   MenuSub as DropdownMenuSub,
   MenuSubTrigger as DropdownMenuSubTrigger,
   MenuSubPopup as DropdownMenuSubContent,
+  MenuPortal as DropdownMenuPortal,
 } from './menu.jsx';

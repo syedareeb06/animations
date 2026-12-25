@@ -82,6 +82,7 @@ export const MenuShortcut = ({ className, ...props }) => <span className={cn('ml
 export const MenuSub = ({ children }) => <>{children}</>;
 export const MenuSubTrigger = ({ className, children, ...props }) => <MenuItem className={className} {...props}>{children}</MenuItem>;
 export const MenuSubPopup = ({ className, ...props }) => <div className={cn('pl-2', className)} {...props} />;
+export const MenuPortal = ({ children }) => <>{children}</>;
 export function MenuCreateHandle() { return { _listeners: new Set() }; }
 export function MenuLinkItem({ className, render, children, href = '#', ...props }) {
   if (render && React.isValidElement(render)) return React.cloneElement(render, { className: cn('flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs text-slate-200 hover:bg-slate-800 no-underline', className), ...props }, children);

@@ -55,3 +55,5 @@ export function SheetClose({ render, children, ...props }) {
 export function SheetPortal({ children }) { return <>{children}</>; }
 export function SheetOverlay() { return null; }
 export const SheetPopup = SheetContent;
+export function DialogLayerProvider({ children }) { return <>{children}</>; }
+export function useDialogLayer() { return { depth: 0, register: () => () => {}, hasChildLayer: false }; }
