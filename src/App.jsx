@@ -380,7 +380,10 @@ export default function App() {
             <button type="button" className="btn-ghost" onClick={() => copyText(`import ${item.name} from './templates/${item.name}.jsx';`, `Copied import for ${item.name}!`)}>
               Copy Import
             </button>
-            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'template', name: item.name, dependencies: [] })}>
+            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'template', name: item.name, dependencies: [], initialTab: 'customize' })}>
+              Customize ⤢
+            </button>
+            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'template', name: item.name, dependencies: [], initialTab: 'code' })}>
               View Code
             </button>
             <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(item.name)}>
@@ -433,7 +436,12 @@ export default function App() {
               Copy Path
             </button>
           )}
-          <button type="button" className="btn-ghost" onClick={() => setCodeModalItem(dlRecord)}>
+          {item.isLive && (
+            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ ...dlRecord, initialTab: 'customize' })}>
+              Customize ⤢
+            </button>
+          )}
+          <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ ...dlRecord, initialTab: 'code' })}>
             View Code
           </button>
           <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(selKey)}>

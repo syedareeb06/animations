@@ -4661,7 +4661,138 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/spectrumui/footer.tsx').then(m => ({
       default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
     }))
-  )
+  ),
+
+  // === BATCH 17: 34 MORE UNLOCKED TSX DEMOS (553 LIVE OPEN-SOURCE / 895 LIVE TOTAL!) ===
+  'cult-ui:organic-button': makeLazy(() =>
+    import('../os-vendor/cult-ui/organic-button.tsx').then(m => ({
+      default: () => <m.OrganicButton>Organic CTA</m.OrganicButton>
+    }))
+  ),
+  'spectrumui:particlefooter': makeLazy(() =>
+    import('../os-vendor/spectrumui/particlefooter.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
+    }))
+  ),
+  'spectrumui:testimonials': makeLazy(() =>
+    import('../os-vendor/spectrumui/testimonials.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
+    }))
+  ),
+  'paceui:cookie-consent-3': makeLazy(() =>
+    import('../os-vendor/paceui/cookie-consent-3.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.65] origin-center"><m.CookieConsent3 /></div>
+    }))
+  ),
+  'paceui:flip-reveal': makeLazy(() =>
+    import('../os-vendor/paceui/flip-reveal.tsx').then(m => ({
+      default: () => (
+        <m.FlipReveal keys={['all']}>
+          <div className="flex gap-2">
+            <m.FlipRevealItem flipKey="a"><div className="rounded-lg bg-sky-500/20 border border-sky-400/40 px-3 py-2 text-xs font-bold text-sky-200">Card A</div></m.FlipRevealItem>
+            <m.FlipRevealItem flipKey="b"><div className="rounded-lg bg-indigo-500/20 border border-indigo-400/40 px-3 py-2 text-xs font-bold text-indigo-200">Card B</div></m.FlipRevealItem>
+          </div>
+        </m.FlipReveal>
+      )
+    }))
+  ),
+  'paceui:profile-peek': makeLazy(() =>
+    import('../os-vendor/paceui/profile-peek.tsx').then(m => ({
+      default: () => (
+        <m.ProfilePeek
+          trigger={<span className="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-xs font-bold text-sky-300 cursor-pointer">@areeb</span>}
+          content={<div className="p-2 text-xs text-slate-200">Creator · 895 live components</div>}
+        />
+      )
+    }))
+  ),
+  'paceui:promo-1': makeLazy(() =>
+    import('../os-vendor/paceui/promo-1.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.Promo1 /></div></div>
+    }))
+  ),
+  'paceui:rating': makeLazy(() =>
+    import('../os-vendor/paceui/rating.tsx').then(m => ({
+      default: () => <m.RatingStars value={4} onChange={() => {}} />
+    }))
+  ),
+  'paceui:reveal-on-scroll': makeLazy(() =>
+    import('../os-vendor/paceui/reveal-on-scroll.tsx').then(m => ({
+      default: () => (
+        <m.RevealOnScroll>
+          <div className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-bold text-sky-300">Reveal On Scroll</div>
+        </m.RevealOnScroll>
+      )
+    }))
+  ),
+  'paceui:stat-1': makeLazy(() =>
+    import('../os-vendor/paceui/stat-1.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.45] origin-top-left w-[222%]"><m.Stat1 /></div></div>
+    }))
+  ),
+  'paceui:stat-2': makeLazy(() =>
+    import('../os-vendor/paceui/stat-2.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.45] origin-top-left w-[222%]"><m.Stat2 /></div></div>
+    }))
+  ),
+  'paceui:stat-3': makeLazy(() =>
+    import('../os-vendor/paceui/stat-3.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.45] origin-top-left w-[222%]"><m.Stat3 /></div></div>
+    }))
+  ),
+  'paceui:work': makeLazy(() =>
+    import('../os-vendor/paceui/work.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.35] origin-top-left w-[285%]"><m.SelectedWork /></div></div>
+    }))
+  ),
+  'coss:chat-unread-divider': makeLazy(() =>
+    import('../os-vendor/coss/chat-unread-divider.tsx').then(m => ({
+      default: () => <div className="w-56"><m.ChatUnreadDivider>New Messages</m.ChatUnreadDivider></div>
+    }))
+  ),
+  'coss:empty': makeLazy(() =>
+    import('../os-vendor/coss/empty.tsx').then(m => ({
+      default: () => (
+        <m.Empty className="!p-3">
+          <m.EmptyHeader>
+            <m.EmptyTitle className="text-sm text-slate-100">Nothing here yet</m.EmptyTitle>
+            <m.EmptyDescription className="text-xs text-slate-400">Select items to bundle.</m.EmptyDescription>
+          </m.EmptyHeader>
+        </m.Empty>
+      )
+    }))
+  ),
+  'coss:frame': makeLazy(() =>
+    import('../os-vendor/coss/frame.tsx').then(m => ({
+      default: () => (
+        <m.Frame className="w-56">
+          <m.FramePanel className="p-3 text-xs text-sky-200">Framed UI Panel</m.FramePanel>
+        </m.Frame>
+      )
+    }))
+  ),
+  'coss:kbd': makeLazy(() =>
+    import('../os-vendor/coss/kbd.tsx').then(m => ({
+      default: () => <m.KbdGroup><m.Kbd>⌘</m.Kbd><m.Kbd>K</m.Kbd></m.KbdGroup>
+    }))
+  ),
+  'coss:p-badge-1': makeLazy(() => import('../os-vendor/coss/p-badge-1.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-2': makeLazy(() => import('../os-vendor/coss/p-badge-2.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-3': makeLazy(() => import('../os-vendor/coss/p-badge-3.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-4': makeLazy(() => import('../os-vendor/coss/p-badge-4.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-5': makeLazy(() => import('../os-vendor/coss/p-badge-5.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-6': makeLazy(() => import('../os-vendor/coss/p-badge-6.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-7': makeLazy(() => import('../os-vendor/coss/p-badge-7.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-8': makeLazy(() => import('../os-vendor/coss/p-badge-8.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-9': makeLazy(() => import('../os-vendor/coss/p-badge-9.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-10': makeLazy(() => import('../os-vendor/coss/p-badge-10.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-11': makeLazy(() => import('../os-vendor/coss/p-badge-11.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-12': makeLazy(() => import('../os-vendor/coss/p-badge-12.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-13': makeLazy(() => import('../os-vendor/coss/p-badge-13.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-14': makeLazy(() => import('../os-vendor/coss/p-badge-14.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-15': makeLazy(() => import('../os-vendor/coss/p-badge-15.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-16': makeLazy(() => import('../os-vendor/coss/p-badge-16.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-17': makeLazy(() => import('../os-vendor/coss/p-badge-17.tsx').then(m => ({ default: () => <m.default /> })))
 };
 
 export function hasLiveOsDemo(sourceId, name) {
