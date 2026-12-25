@@ -7261,6 +7261,53 @@ OS_LIVE_DEMOS['paceui:dashboard-table-3'] = makeLazy(() =>
   }))
 );
 
+// --- Batch 64 (+33 multi-file smoothui shaders, transitions & interactive widgets) ---
+const SMOOTHUI_MF_GLOB = import.meta.glob('../os-vendor/smoothui-mf/*/index.tsx');
+const BATCH64_SMOOTHUI_MF = {
+  'allocation-halo': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.7] origin-center flex items-center justify-center"><C segments={[{ label: 'UI', value: 45, ink: '#38bdf8' }, { label: 'FX', value: 35, ink: '#818cf8' }, { label: '3D', value: 20, ink: '#34d399' }]} /></div>,
+  'barcode-scan': (C) => <div className="w-56 max-h-36 overflow-hidden scale-[0.82] origin-center"><C /></div>,
+  'dust-away': (C) => <div className="w-48 h-28 overflow-hidden rounded-xl"><C src={sample3} alt="Dust away" className="h-full w-full" /></div>,
+  'dynamic-island': (C) => <div className="scale-[0.8] origin-center"><C /></div>,
+  'ember-wave': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C className="h-full w-full" /></div>,
+  'folding-atlas': (C) => <div className="scale-[0.78] origin-center"><C /></div>,
+  'gel-type': (C) => <div className="w-60 h-28 overflow-hidden flex items-center justify-center"><C text="GEL FX" className="h-full w-full" /></div>,
+  'gravity-stars': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C className="h-full w-full" count={60} connect><span className="relative z-10 text-xs font-bold text-white">Gravity Stars</span></C></div>,
+  'holographic-foil': (C) => <div className="w-48 h-28 overflow-hidden rounded-xl"><C className="h-full w-full rounded-xl bg-slate-900 flex items-center justify-center text-xs font-bold text-white">Holo Foil</C></div>,
+  'infinite-slider': (C) => <div className="w-60 overflow-hidden"><C gap={12}>{['UI', 'FX', 'WebGL', 'Motion'].map(t => <span key={t} className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-sky-300">{t}</span>)}</C></div>,
+  'jade-core': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C className="h-full w-full flex items-center justify-center"><span className="relative z-10 text-xs font-bold text-white">Jade Core</span></C></div>,
+  'letter-silt': (C) => <div className="w-56 h-28 overflow-hidden flex items-center justify-center"><C text="SILT" className="h-full w-full" /></div>,
+  'liquid-metal': (C) => <div className="w-48 h-28 overflow-hidden rounded-xl"><C className="h-full w-full flex items-center justify-center text-xs font-bold text-white">Liquid Metal</C></div>,
+  'meadow-type': (C) => <div className="w-60 h-28 overflow-hidden rounded-xl bg-slate-950"><C text="MEADOW" className="h-full w-full" /></div>,
+  'mercury-knot': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C className="h-full w-full flex items-center justify-center"><span className="relative z-10 text-xs font-bold text-white">Mercury Knot</span></C></div>,
+  'organic-merge-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Organic" /></div>,
+  'pagination': (C) => <div className="scale-[0.85] origin-center"><C page={2} totalPages={8} onPageChange={() => {}} /></div>,
+  'peelable-sticker': (C) => <div className="scale-[0.78] origin-center"><C label="Peel me" back={<div className="p-2 text-xs text-sky-300">Revealed!</div>}><div className="size-20 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-xs font-bold text-slate-950">Peel FX</div></C></div>,
+  'progressive-blur': (C) => <div className="relative h-28 w-52 overflow-hidden rounded-xl"><img src={sample4} alt="Blur" className="h-full w-full object-cover" /><C className="absolute inset-x-0 bottom-0 h-14" /></div>,
+  'radial-circles-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Radial" /></div>,
+  'sdf-circle-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="SDF Circle" /></div>,
+  'shader-reveal-circle-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Circle" /></div>,
+  'shader-reveal-luma-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Luma" /></div>,
+  'shader-reveal-noise-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Noise" /></div>,
+  'shader-reveal-planetary-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Planetary" /></div>,
+  'shader-reveal-push-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Push" /></div>,
+  'shader-reveal-stripes-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Stripes" /></div>,
+  'shader-reveal-wipe-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Wipe" /></div>,
+  'shader-reveal-zoom-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Zoom" /></div>,
+  'siri-orb': (C) => <div className="flex items-center justify-center"><C size="96px" /></div>,
+  'tidal-gauge': (C) => <div className="w-56 scale-[0.82] origin-center"><C value={74} label="Tide Level" /></div>,
+  'warped-circle-transition': (C) => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={C} label="Warped" /></div>,
+  'voice-bloom': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.75] origin-center"><C state="listening" level={0.65} onStart={() => {}} /></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH64_SMOOTHUI_MF)) {
+  const loader = SMOOTHUI_MF_GLOB[`../os-vendor/smoothui-mf/${name}/index.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
