@@ -1,8 +1,21 @@
-import { lazy, useEffect, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
 import sample3 from '../assets/sample-3.jpeg';
 import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
+
+function AnimatedBeamDemo({ Beam }) {
+  const containerRef = useRef(null);
+  const fromRef = useRef(null);
+  const toRef = useRef(null);
+  return (
+    <div ref={containerRef} className="relative flex h-24 w-56 items-center justify-between px-4">
+      <div ref={fromRef} className="z-10 h-9 w-9 rounded-full border border-sky-400/50 bg-slate-900 flex items-center justify-center text-xs font-bold text-sky-300">UI</div>
+      <div ref={toRef} className="z-10 h-9 w-9 rounded-full border border-indigo-400/50 bg-slate-900 flex items-center justify-center text-xs font-bold text-indigo-300">API</div>
+      <Beam containerRef={containerRef} fromRef={fromRef} toRef={toRef} curvature={-20} gradientStartColor="#38bdf8" gradientStopColor="#818cf8" />
+    </div>
+  );
+}
 
 function TextMorphDemo({ Comp }) {
   const [idx, setIdx] = useState(0);
@@ -1458,6 +1471,335 @@ export const OS_LIVE_DEMOS = {
           <span className="absolute inset-0 z-10 flex items-center justify-center text-xs font-bold text-white">Edge Blur</span>
         </div>
       )
+    }))
+  ),
+
+  // === BATCH 5: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (172 TOTAL / 504 LIVE!) ===
+  'magicui:backlight': makeLazy(() =>
+    import('../os-vendor/magicui/backlight.tsx').then(m => ({
+      default: () => (
+        <m.Backlight blur={16}>
+          <img src={sample3} alt="Backlight preview" className="h-20 w-36 rounded-lg object-cover" />
+        </m.Backlight>
+      )
+    }))
+  ),
+  'magicui:progressive-blur': makeLazy(() =>
+    import('../os-vendor/magicui/progressive-blur.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-28 w-56 overflow-hidden rounded-xl border border-slate-700">
+          <img src={sample4} alt="Progressive blur" className="h-full w-full object-cover" />
+          <m.ProgressiveBlur height="55%" position="bottom" />
+          <span className="absolute bottom-2 left-3 z-10 text-xs font-bold text-white">Progressive Blur</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:scroll-progress': makeLazy(() =>
+    import('../os-vendor/magicui/scroll-progress.tsx').then(m => ({
+      default: () => (
+        <div className="w-56 flex flex-col gap-2">
+          <span className="text-xs text-slate-400">Live Scroll Bar</span>
+          <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <m.ScrollProgress className="!relative !inset-auto !h-full" />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'magicui:scroll-based-velocity': makeLazy(() =>
+    import('../os-vendor/magicui/scroll-based-velocity.tsx').then(m => ({
+      default: () => (
+        <div className="w-full overflow-hidden">
+          <m.ScrollVelocityContainer>
+            <m.ScrollVelocityRow baseVelocity={6} direction={1} className="text-sm font-extrabold text-sky-300">
+              LIVE MOTION · ZERO REDIRECTS ·
+            </m.ScrollVelocityRow>
+          </m.ScrollVelocityContainer>
+        </div>
+      )
+    }))
+  ),
+  'magicui:animated-beam': makeLazy(() =>
+    import('../os-vendor/magicui/animated-beam.tsx').then(m => ({
+      default: () => <AnimatedBeamDemo Beam={m.AnimatedBeam} />
+    }))
+  ),
+  'aceternity:3d-marquee': makeLazy(() =>
+    import('../os-vendor/aceternity/3d-marquee.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-32 overflow-hidden rounded-lg">
+          <m.ThreeDMarquee
+            className="!h-32"
+            images={[sample3, sample4, sample5, sample6, sample3, sample4, sample5, sample6]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:canvas-text': makeLazy(() =>
+    import('../os-vendor/aceternity/canvas-text.tsx').then(m => ({
+      default: () => (
+        <m.CanvasText text="LIVE CANVAS" className="text-2xl font-extrabold" />
+      )
+    }))
+  ),
+  'aceternity:cloud-shader': makeLazy(() =>
+    import('../os-vendor/aceternity/cloud-shader.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.CloudShader className="h-full w-full" />
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-bold text-white">Cloud Shader</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:direction-aware-hover': makeLazy(() =>
+    import('../os-vendor/aceternity/direction-aware-hover.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.DirectionAwareHover imageUrl={sample5} className="!h-32 !w-52">
+            <p className="font-bold text-sm m-0">Direction Hover</p>
+          </m.DirectionAwareHover>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:gooey-input': makeLazy(() =>
+    import('../os-vendor/aceternity/gooey-input.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.GooeyInput />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:layout-text-flip': makeLazy(() =>
+    import('../os-vendor/aceternity/layout-text-flip.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.LayoutTextFlip text="Ship " words={['Fast', 'Live', 'Clean']} />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:liquid-glass': makeLazy(() =>
+    import('../os-vendor/aceternity/liquid-glass.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-28 w-56 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-500/30 via-indigo-500/30 to-emerald-500/20">
+          <m.LiquidGlass>
+            <span className="px-4 py-2 text-xs font-bold text-white block">Liquid Glass</span>
+          </m.LiquidGlass>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:loader': makeLazy(() =>
+    import('../os-vendor/aceternity/loader.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center gap-5">
+          <m.LoaderOne />
+          <m.LoaderTwo />
+          <m.LoaderFour text="Loading..." />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:magnetic-button': makeLazy(() =>
+    import('../os-vendor/aceternity/magnetic-button.tsx').then(m => ({
+      default: () => (
+        <m.MagneticButton>
+          <span className="rounded-full bg-sky-400 px-5 py-2 text-xs font-bold text-slate-950 block">Magnetic</span>
+        </m.MagneticButton>
+      )
+    }))
+  ),
+  'aceternity:moving-border': makeLazy(() =>
+    import('../os-vendor/aceternity/moving-border.tsx').then(m => ({
+      default: () => (
+        <m.Button borderRadius="1rem" className="bg-slate-900 text-sky-200 border-slate-700 text-xs font-bold px-4 py-2">
+          Moving Border
+        </m.Button>
+      )
+    }))
+  ),
+  'eldoraui:cta': makeLazy(() =>
+    import('../os-vendor/eldoraui/cta.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.45] origin-top-left w-[222%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:ipad': makeLazy(() =>
+    import('../os-vendor/eldoraui/ipad.tsx').then(m => ({
+      default: () => <m.Ipad src={sample3} className="h-28 w-auto" />
+    }))
+  ),
+  'eldoraui:iphone-17-pro': makeLazy(() =>
+    import('../os-vendor/eldoraui/iphone-17-pro.tsx').then(m => ({
+      default: () => <m.Iphone17Pro src={sample4} className="h-32 w-auto" />
+    }))
+  ),
+  'eldoraui:macbook-pro': makeLazy(() =>
+    import('../os-vendor/eldoraui/macbook-pro.tsx').then(m => ({
+      default: () => <m.MacbookPro src={sample6} className="h-28 w-auto" />
+    }))
+  ),
+  'eldoraui:safari-browser': makeLazy(() =>
+    import('../os-vendor/eldoraui/safari-browser.tsx').then(m => ({
+      default: () => <m.Safari url="syedareeb06.github.io" imageSrc={sample5} className="h-28 w-auto" />
+    }))
+  ),
+  'eldoraui:svg-ripple-effect': makeLazy(() =>
+    import('../os-vendor/eldoraui/svg-ripple-effect.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center">
+          <m.default image={sample3} />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-model-selector': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-model-selector.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-reasoning': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-reasoning.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.82] origin-top-left w-[122%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-sources': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-sources.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-suggestions': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-suggestions.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-terminal': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-terminal.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.78] origin-top-left w-[128%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-citations': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-citations.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-memory': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-memory.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.78] origin-top-left w-[128%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:account-card': makeLazy(() =>
+    import('../os-vendor/kokonutui/account-card.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.82] origin-top-left w-[122%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:apple-watch-ultra': makeLazy(() =>
+    import('../os-vendor/cult-ui/apple-watch-ultra.tsx').then(m => ({
+      default: () => (
+        <div className="scale-[0.55] origin-center">
+          <m.AppleWatchUltra />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:bg-image-texture': makeLazy(() =>
+    import('../os-vendor/cult-ui/bg-image-texture.tsx').then(m => ({
+      default: () => (
+        <m.BackgroundImageTexture variant="grid-noise" className="h-28 w-56 rounded-xl flex items-center justify-center bg-slate-900">
+          <span className="text-xs font-bold text-sky-200">Grid Texture</span>
+        </m.BackgroundImageTexture>
+      )
+    }))
+  ),
+  'cult-ui:dock': makeLazy(() =>
+    import('../os-vendor/cult-ui/dock.tsx').then(m => ({
+      default: () => (
+        <m.Dock>
+          {['🏠', '✨', '📊', '⚙'].map((icon, i) => (
+            <m.DockCard key={i}>
+              <m.DockCardInner>
+                <span className="text-lg">{icon}</span>
+              </m.DockCardInner>
+            </m.DockCard>
+          ))}
+        </m.Dock>
+      )
+    }))
+  ),
+  'cult-ui:grid-beam': makeLazy(() =>
+    import('../os-vendor/cult-ui/grid-beam.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.GridBeam className="h-full w-full flex items-center justify-center">
+            <span className="relative z-10 text-xs font-bold text-sky-200">Grid Beam</span>
+          </m.GridBeam>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:minimal-card': makeLazy(() =>
+    import('../os-vendor/cult-ui/minimal-card.tsx').then(m => ({
+      default: () => (
+        <m.default className="w-52 p-3 text-slate-100 bg-slate-900 border-slate-700">
+          <div className="text-sm font-bold text-sky-300">Minimal Card</div>
+          <div className="text-xs text-slate-400 mt-1">Soft rounded surface</div>
+        </m.default>
+      )
+    }))
+  ),
+  'cult-ui:neumorph-button': makeLazy(() =>
+    import('../os-vendor/cult-ui/neumorph-button.tsx').then(m => ({
+      default: () => <m.default intent="primary" size="small">Neumorph</m.default>
     }))
   )
 };
