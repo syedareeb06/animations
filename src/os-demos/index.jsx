@@ -3517,6 +3517,197 @@ export const OS_LIVE_DEMOS = {
         </m.default>
       )
     }))
+  ),
+
+  // === BATCH 12: 27 BUNDUI + TAILARK TSX DEMOS (403 LIVE OPEN-SOURCE / 740 LIVE TOTAL!) ===
+  'bundui:animated-beam': makeLazy(() =>
+    import('../os-vendor/bundui/animated-beam.tsx').then(m => ({
+      default: () => <AnimatedBeamDemo Beam={m.AnimatedBeam} />
+    }))
+  ),
+  'bundui:animated-tab': makeLazy(() =>
+    import('../os-vendor/bundui/animated-tab.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-85 origin-center">
+          <m.AnimatedTab
+            tabs={[
+              { name: 'UI', content: <div className="text-xs text-sky-200 p-2">Live UI tab content</div> },
+              { name: 'FX', content: <div className="text-xs text-indigo-200 p-2">Smooth spring motion</div> }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'bundui:animated-text': makeLazy(() =>
+    import('../os-vendor/bundui/animated-text.tsx').then(m => ({
+      default: () => <m.default text="Animated Live" className="text-xl font-extrabold text-sky-300" />
+    }))
+  ),
+  'bundui:counter-animation': makeLazy(() =>
+    import('../os-vendor/bundui/counter-animation.tsx').then(m => ({
+      default: () => <m.default number={740} suffix="+" className="text-4xl font-extrabold text-sky-300" />
+    }))
+  ),
+  'bundui:fireworks': makeLazy(() =>
+    import('../os-vendor/bundui/fireworks.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+    }))
+  ),
+  'bundui:flip-card': makeLazy(() =>
+    import('../os-vendor/bundui/flip-card.tsx').then(m => ({
+      default: () => (
+        <m.default className="w-44 h-24">
+          <div className="h-full w-full rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-xs font-bold text-sky-300">Front · Hover</div>
+          <div className="h-full w-full rounded-xl bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-xs font-bold text-white">Back Live!</div>
+        </m.default>
+      )
+    }))
+  ),
+  'bundui:floating-paths': makeLazy(() =>
+    import('../os-vendor/bundui/floating-paths.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.FloatingPathsBackground title="Floating Paths" /></div>
+    }))
+  ),
+  'bundui:fluid-particles': makeLazy(() =>
+    import('../os-vendor/bundui/fluid-particles.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+    }))
+  ),
+  'bundui:gradient-border': makeLazy(() =>
+    import('../os-vendor/bundui/gradient-border.tsx').then(m => ({
+      default: () => (
+        <m.default className="p-3 rounded-xl bg-slate-950">
+          <span className="text-xs font-bold text-sky-200">Gradient Border</span>
+        </m.default>
+      )
+    }))
+  ),
+  'bundui:image-reveal': makeLazy(() =>
+    import('../os-vendor/bundui/image-reveal.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.78] origin-center">
+          <m.default list={[{ img: sample3, label: 'Aurora' }, { img: sample4, label: 'Studio' }]} />
+        </div>
+      )
+    }))
+  ),
+  'bundui:interactive-image-slider': makeLazy(() =>
+    import('../os-vendor/bundui/interactive-image-slider.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-28 overflow-hidden rounded-lg">
+          <m.InteractiveImageSlider items={[sample3, sample4, sample5, sample6]} />
+        </div>
+      )
+    }))
+  ),
+  'bundui:magnetic-effect': makeLazy(() =>
+    import('../os-vendor/bundui/magnetic-effect.tsx').then(m => ({
+      default: () => (
+        <m.default>
+          <button type="button" className="rounded-full bg-sky-400 px-5 py-2 text-xs font-bold text-slate-950 border-0 cursor-pointer">Magnetic Pull</button>
+        </m.default>
+      )
+    }))
+  ),
+  'bundui:meteor-shower': makeLazy(() =>
+    import('../os-vendor/bundui/meteor-shower.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+    }))
+  ),
+  'bundui:mouse-trail': makeLazy(() =>
+    import('../os-vendor/bundui/mouse-trail.tsx').then(m => ({
+      default: () => <div className="relative h-28 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center"><m.MouseTrail /><span className="text-xs text-slate-400">Move cursor inside</span></div>
+    }))
+  ),
+  'bundui:parallax-card-effect': makeLazy(() =>
+    import('../os-vendor/bundui/parallax-card-effect.tsx').then(m => ({
+      default: () => (
+        <m.default>
+          <div className="w-44 h-20 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-xs font-bold text-sky-300">Parallax Card</div>
+        </m.default>
+      )
+    }))
+  ),
+  'bundui:payment-stepper': makeLazy(() =>
+    import('../os-vendor/bundui/payment-stepper.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.78] origin-center"><m.default currentStep={2} /></div>
+    }))
+  ),
+  'bundui:ripple-effect': makeLazy(() =>
+    import('../os-vendor/bundui/ripple-effect.tsx').then(m => ({
+      default: () => (
+        <m.RippleEffect>
+          <button type="button" className="rounded-lg bg-indigo-500 px-4 py-2 text-xs font-bold text-white border-0 cursor-pointer">Click Ripple</button>
+        </m.RippleEffect>
+      )
+    }))
+  ),
+  'bundui:snowfall': makeLazy(() =>
+    import('../os-vendor/bundui/snowfall.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+    }))
+  ),
+  'bundui:stars': makeLazy(() =>
+    import('../os-vendor/bundui/stars.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.StarsBackground /></div>
+    }))
+  ),
+  'bundui:text-gradient-scroll': makeLazy(() =>
+    import('../os-vendor/bundui/text-gradient-scroll.tsx').then(m => ({
+      default: () => <m.default text="Live motion runs directly in your site." className="!text-sm text-sky-200" />
+    }))
+  ),
+  'bundui:text-morph': makeLazy(() =>
+    import('../os-vendor/bundui/text-morph.tsx').then(m => ({
+      default: () => <m.default texts={['Fast', 'Live', 'Clean']} className="text-xl font-extrabold text-sky-300" />
+    }))
+  ),
+  'bundui:tilt-effect': makeLazy(() =>
+    import('../os-vendor/bundui/tilt-effect.tsx').then(m => ({
+      default: () => (
+        <m.TiltEffect>
+          <div className="w-44 h-20 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-xs font-bold text-sky-300">Tilt 3D</div>
+        </m.TiltEffect>
+      )
+    }))
+  ),
+  'tailark:loader': makeLazy(() =>
+    import('../os-vendor/tailark/loader.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center gap-4 text-sky-300">
+          <m.CircularLoader />
+          <m.PulseDotLoader />
+          <m.BarsLoader />
+          <m.DotsLoader />
+        </div>
+      )
+    }))
+  ),
+  'tailark:progressive-blur': makeLazy(() =>
+    import('../os-vendor/tailark/progressive-blur.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-28 w-56 overflow-hidden rounded-xl border border-slate-700">
+          <img src={sample6} alt="Progressive blur" className="h-full w-full object-cover" />
+          <m.ProgressiveBlur className="pointer-events-none absolute bottom-0 left-0 h-1/2 w-full" blurIntensity={1.5} />
+        </div>
+      )
+    }))
+  ),
+  'tailark:text-effect': makeLazy(() =>
+    import('../os-vendor/tailark/text-effect.tsx').then(m => ({
+      default: () => <m.TextEffect per="char" preset="fade" className="text-lg font-bold text-sky-300">Tailark Text Effect</m.TextEffect>
+    }))
+  ),
+  'tailark:text-scramble': makeLazy(() =>
+    import('../os-vendor/tailark/text-scramble.tsx').then(m => ({
+      default: () => <m.TextScramble className="text-lg font-mono font-bold text-emerald-300">SELF_HOSTED_UI</m.TextScramble>
+    }))
+  ),
+  'tailark:text-shimmer': makeLazy(() =>
+    import('../os-vendor/tailark/text-shimmer.tsx').then(m => ({
+      default: () => <m.TextShimmer className="text-lg font-extrabold [--base-color:#64748b] [--base-gradient-color:#e0f2fe]">Shimmer Live</m.TextShimmer>
+    }))
   )
 };
 

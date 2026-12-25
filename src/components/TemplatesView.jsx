@@ -80,6 +80,11 @@ import TagFilterBar from '../templates/TagFilterBar.jsx';
 import RichTextToolbar from '../templates/RichTextToolbar.jsx';
 import HeatmapGrid from '../templates/HeatmapGrid.jsx';
 import SplitPaneResizable from '../templates/SplitPaneResizable.jsx';
+import VoiceWaveformCard from '../templates/VoiceWaveformCard.jsx';
+import NotificationBellBadge from '../templates/NotificationBellBadge.jsx';
+import ShaderColorMixer from '../templates/ShaderColorMixer.jsx';
+import SpotlightMetricRow from '../templates/SpotlightMetricRow.jsx';
+import CommandPalettePro from '../templates/CommandPalettePro.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -172,6 +177,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'RichTextToolbar', group: 'App & Forms', desc: 'Interactive text formatting toolbar with live preview and word/char count.', Component: RichTextToolbar, compact: true },
   { name: 'HeatmapGrid', group: 'Data & Charts', desc: '24-week GitHub-style activity heatmap with palette switcher and hover tooltips.', Component: HeatmapGrid },
   { name: 'SplitPaneResizable', group: 'Sections', desc: 'Draggable split-pane editor/preview workspace with ratio presets.', Component: SplitPaneResizable },
+  { name: 'VoiceWaveformCard', group: 'AI & Agents', desc: 'Animated live voice waveform equalizer with Calm/Energetic/Pulse presets.', Component: VoiceWaveformCard, compact: true },
+  { name: 'NotificationBellBadge', group: 'Modern UI', desc: 'Interactive bell badge with unread counter, alert trigger, and dropdown feed.', Component: NotificationBellBadge, compact: true },
+  { name: 'ShaderColorMixer', group: 'Live FX', desc: 'Live CSS gradient color mixer with Hue/Angle sliders and copy-CSS button.', Component: ShaderColorMixer, compact: true },
+  { name: 'SpotlightMetricRow', group: 'Data & Charts', desc: '4-metric hover-spotlight KPI strip with per-tile accent glow.', Component: SpotlightMetricRow },
+  { name: 'CommandPalettePro', group: 'Navigation', desc: 'Searchable command palette with shortcut keycaps and last-action status.', Component: CommandPalettePro, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },

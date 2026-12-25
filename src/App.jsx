@@ -459,7 +459,7 @@ export default function App() {
               </p>
             </div>
             <div className="hero-stats">
-              <div className="stat-pill"><strong>{totalLiveCount}</strong> Live Now</div>
+              <div className="stat-pill"><strong>{totalLiveCount}</strong> Live Self-Hosted</div>
               <div className="stat-pill"><strong>{ALL_UNIFIED.length}</strong> Total Items</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
