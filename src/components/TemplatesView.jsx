@@ -85,6 +85,11 @@ import NotificationBellBadge from '../templates/NotificationBellBadge.jsx';
 import ShaderColorMixer from '../templates/ShaderColorMixer.jsx';
 import SpotlightMetricRow from '../templates/SpotlightMetricRow.jsx';
 import CommandPalettePro from '../templates/CommandPalettePro.jsx';
+import PricingTogglePro from '../templates/PricingTogglePro.jsx';
+import ActivityHeatmapMini from '../templates/ActivityHeatmapMini.jsx';
+import KeyboardKeycapRow from '../templates/KeyboardKeycapRow.jsx';
+import ProgressPillTracker from '../templates/ProgressPillTracker.jsx';
+import GlassStatusCard from '../templates/GlassStatusCard.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -182,6 +187,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'ShaderColorMixer', group: 'Live FX', desc: 'Live CSS gradient color mixer with Hue/Angle sliders and copy-CSS button.', Component: ShaderColorMixer, compact: true },
   { name: 'SpotlightMetricRow', group: 'Data & Charts', desc: '4-metric hover-spotlight KPI strip with per-tile accent glow.', Component: SpotlightMetricRow },
   { name: 'CommandPalettePro', group: 'Navigation', desc: 'Searchable command palette with shortcut keycaps and last-action status.', Component: CommandPalettePro, compact: true },
+  { name: 'PricingTogglePro', group: 'Marketing', desc: '3-way Monthly/Quarterly/Annual billing toggle with dynamic savings badge.', Component: PricingTogglePro, compact: true },
+  { name: 'ActivityHeatmapMini', group: 'Data & Charts', desc: 'Compact 50-day streak heatmap with click-to-inspect day detail.', Component: ActivityHeatmapMini, compact: true },
+  { name: 'KeyboardKeycapRow', group: 'Mouse & Motion', desc: 'Tactile 3D mechanical keycaps with press depth and trigger readout.', Component: KeyboardKeycapRow, compact: true },
+  { name: 'ProgressPillTracker', group: 'Data & Charts', desc: 'Multi-stage Build → Test → Optimize → Deploy pill stepper.', Component: ProgressPillTracker, compact: true },
+  { name: 'GlassStatusCard', group: 'Modern UI', desc: 'Frosted-glass live uptime/region status card with region switcher.', Component: GlassStatusCard, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },

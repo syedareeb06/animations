@@ -518,7 +518,18 @@ const OS_EXACT_OVERRIDES = {
   'spectrumui:status-tracker': 'Data & Charts',
   'spectrumui:suggestion-banner': 'AI & Agents',
   'spectrumui:swipe-to-delete': 'Micro Interactions',
-  'spectrumui:task-checkbox': 'Forms & Inputs'
+  'spectrumui:task-checkbox': 'Forms & Inputs',
+  'spectrumui:task-rows': 'AI & Agents',
+  'spectrumui:text-states': 'Text Animations',
+  'spectrumui:thinking-dots': 'AI & Agents',
+  'spectrumui:tilt-card': 'Animations',
+  'spectrumui:transfer-funds-card': 'E-Commerce',
+  'spectrumui:undo-pill': 'Micro Interactions',
+  'spectrumui:voice-input': 'AI & Agents',
+  'spectrumui:web-search': 'AI & Agents',
+  'spectrumui:statusdemo': 'Micro Interactions',
+  'spectrumui:spinner-dependencies': 'Micro Interactions',
+  'spectrumui:infinite-scroll-dependecies': 'Animations'
 };
 
 export function categorizeOpenSource(item) {

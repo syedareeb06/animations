@@ -4112,6 +4112,69 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/spectrumui/task-checkbox.tsx').then(m => ({
       default: () => <m.TaskCheckbox label="Self-hosted live build" />
     }))
+  ),
+
+  // === BATCH 15 (FINALE): 11 REMAINING SPECTRUMUI TSX DEMOS (484 LIVE OPEN-SOURCE / 826 LIVE TOTAL!) ===
+  'spectrumui:task-rows': makeLazy(() =>
+    import('../os-vendor/spectrumui/task-rows.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.TaskRows /></div></div>
+    }))
+  ),
+  'spectrumui:text-states': makeLazy(() =>
+    import('../os-vendor/spectrumui/text-states.tsx').then(m => ({
+      default: () => <div className="scale-90 origin-center"><m.TextStates /></div>
+    }))
+  ),
+  'spectrumui:thinking-dots': makeLazy(() =>
+    import('../os-vendor/spectrumui/thinking-dots.tsx').then(m => ({
+      default: () => <m.ThinkingDots />
+    }))
+  ),
+  'spectrumui:tilt-card': makeLazy(() =>
+    import('../os-vendor/spectrumui/tilt-card.tsx').then(m => ({
+      default: () => (
+        <m.TiltCard>
+          <m.TiltCardItem className="w-44 h-20 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-xs font-bold text-sky-300">
+            Tilt Card Live
+          </m.TiltCardItem>
+        </m.TiltCard>
+      )
+    }))
+  ),
+  'spectrumui:transfer-funds-card': makeLazy(() =>
+    import('../os-vendor/spectrumui/transfer-funds-card.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.58] origin-top-left w-[172%]"><m.TransferFundsCard /></div></div>
+    }))
+  ),
+  'spectrumui:undo-pill': makeLazy(() =>
+    import('../os-vendor/spectrumui/undo-pill.tsx').then(m => ({
+      default: () => <m.UndoPill />
+    }))
+  ),
+  'spectrumui:voice-input': makeLazy(() =>
+    import('../os-vendor/spectrumui/voice-input.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.82] origin-center"><m.VoiceInput /></div>
+    }))
+  ),
+  'spectrumui:web-search': makeLazy(() =>
+    import('../os-vendor/spectrumui/web-search.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.WebSearch /></div></div>
+    }))
+  ),
+  'spectrumui:statusdemo': makeLazy(() =>
+    import('../os-vendor/spectrumui/statusdemo.tsx').then(m => ({
+      default: () => <div className="scale-[0.85] origin-center"><m.default /></div>
+    }))
+  ),
+  'spectrumui:spinner-dependencies': makeLazy(() =>
+    import('../os-vendor/spectrumui/spinner-dependencies.tsx').then(m => ({
+      default: () => <m.Spinner />
+    }))
+  ),
+  'spectrumui:infinite-scroll-dependecies': makeLazy(() =>
+    import('../os-vendor/spectrumui/infinite-scroll-dependecies.tsx').then(m => ({
+      default: () => <div className="w-full max-h-32 overflow-hidden"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
   )
 };
 
