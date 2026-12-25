@@ -35,6 +35,7 @@ export default defineConfig({
       'next/link': path.resolve(__dirname, 'src/os-shims/next-link.jsx'),
       'next/image': path.resolve(__dirname, 'src/os-shims/next-image.jsx'),
       'next/navigation': path.resolve(__dirname, 'src/os-shims/next-navigation.js'),
+      'cmdk': path.resolve(__dirname, 'src/os-shims/cmdk.jsx'),
       'next-themes': path.resolve(__dirname, 'src/os-shims/next-themes.jsx')
     }
   },

@@ -9542,6 +9542,112 @@ for (const [name, renderFn] of Object.entries(BATCH73_SMOOTHUI_MF)) {
   );
 }
 
+// Batch 74: 19 spectrumui multiple-selector-* (via cmdk shim) + 4 spectrumui + 2 smoothui-mf headers (+25)
+const B74_MS_DEMOS = [
+  'multiple-selector-commandprops',
+  'multiple-selector-controlled',
+  'multiple-selector-creatable',
+  'multiple-selector-disabled',
+  'multiple-selector-fixed-option',
+  'multiple-selector-hide-clear-all',
+  'multiple-selector-manually-controlled',
+  'multiple-selector-max-selected',
+  'multiple-selector-max-text-length',
+  'multiple-selector-no-default-select',
+  'multiple-selector-no-placeholder-when-selected',
+  'multiple-selector-ref',
+  'multiple-selector-with-async-search',
+  'multiple-selector-with-async-search-and-creatable',
+  'multiple-selector-with-async-search-and-creatable-and-group',
+  'multiple-selector-with-async-search-and-onfocus',
+  'multiple-selector-with-disable-options',
+  'multiple-selector-with-group',
+  'multiple-selector-with-sync-search',
+];
+const B74_SPEC_GLOB = import.meta.glob('../os-vendor/spectrumui/multiple-selector-*.tsx');
+for (const name of B74_MS_DEMOS) {
+  const loader = B74_SPEC_GLOB[`../os-vendor/spectrumui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return {
+        default: () => (
+          <div className="w-60 max-h-40 overflow-hidden scale-[0.76] origin-center">
+            <C />
+          </div>
+        ),
+      };
+    })
+  );
+}
+
+OS_LIVE_DEMOS['spectrumui:command-palette'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/command-palette.tsx').then(({ CommandPalette }) => {
+    function Demo() {
+      const [open, setOpen] = useState(false);
+      return (
+        <div className="flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer"
+          >
+            ⌘K Command Palette
+          </button>
+          <CommandPalette isOpen={open} onClose={() => setOpen(false)} />
+        </div>
+      );
+    }
+    return { default: Demo };
+  })
+);
+OS_LIVE_DEMOS['spectrumui:dynamic-island'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/dynamic-island.tsx').then(({ DynamicIsland, DynamicIslandView }) => ({
+    default: () => (
+      <DynamicIsland compact={<span className="text-xs font-semibold text-sky-200">● Live</span>}>
+        <DynamicIslandView id="main" className="text-xs text-slate-100">
+          Dynamic Island Expanded
+        </DynamicIslandView>
+      </DynamicIsland>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:number-ticker'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/number-ticker.tsx').then(({ NumberTicker }) => ({
+    default: () => <NumberTicker value={3170} prefix="" suffix=" live" className="text-2xl font-bold text-sky-300" />,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:toast-stack'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/animated-toast-stack.tsx').then(({ AnimatedToastStack }) => ({
+    default: () => (
+      <div className="scale-[0.78] origin-center">
+        <AnimatedToastStack
+          position="top-center"
+          toasts={[
+            { id: '1', title: 'Deployed', description: 'Live on GitHub Pages', status: 'success' },
+            { id: '2', title: 'Mirrored', description: '3,605 free items', status: 'info' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+const BATCH74_SMOOTHUI_MF = {
+  'header-1': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'header-4': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH74_SMOOTHUI_MF)) {
+  const loader = SMOOTHUI_MF_GLOB[`../os-vendor/smoothui-mf/${name}/index.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
