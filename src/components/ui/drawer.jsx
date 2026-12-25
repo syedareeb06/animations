@@ -58,3 +58,13 @@ export function DrawerClose({ render, children, ...props }) {
 export function DrawerPortal({ children }) { return <>{children}</>; }
 export function DrawerOverlay() { return null; }
 export const DrawerSwipeArea = ({ className, ...props }) => <div className={cn('hidden', className)} {...props} />;
+
+export function DrawerMenu({ className, children, ...props }) { return <div data-slot="drawer-menu" className={cn('flex flex-col gap-0.5', className)} {...props}>{children}</div>; }
+export function DrawerMenuGroup({ className, children, ...props }) { return <div className={cn('py-1', className)} {...props}>{children}</div>; }
+export function DrawerMenuGroupLabel({ className, children, ...props }) { return <div className={cn('px-2 py-1 text-[10px] font-medium text-muted-foreground', className)} {...props}>{children}</div>; }
+export function DrawerMenuItem({ className, children, ...props }) { return <button type="button" className={cn('flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-accent cursor-pointer', className)} {...props}>{children}</button>; }
+export function DrawerMenuCheckboxItem({ className, checked, children, ...props }) { return <button type="button" className={cn('flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-accent cursor-pointer', className)} {...props}>{checked ? '✓ ' : ''}{children}</button>; }
+export function DrawerMenuRadioGroup({ children, ...props }) { return <div {...props}>{children}</div>; }
+export function DrawerMenuRadioItem({ className, children, ...props }) { return <button type="button" className={cn('flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-accent cursor-pointer', className)} {...props}>{children}</button>; }
+export function DrawerMenuSeparator({ className, ...props }) { return <div className={cn('my-1 h-px bg-border', className)} {...props} />; }
+export function DrawerMenuTrigger({ className, children, ...props }) { return <button type="button" className={cn('flex w-full items-center justify-between rounded px-2 py-1.5 text-xs hover:bg-accent cursor-pointer', className)} {...props}>{children}</button>; }

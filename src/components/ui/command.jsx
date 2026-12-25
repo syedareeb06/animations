@@ -150,3 +150,7 @@ export function CommandCollection({ children }) {
   if (typeof children === 'function') return null;
   return <>{children}</>;
 }
+
+export function CommandCreateHandle() {
+  return { open: () => {}, close: () => {}, isOpen: false };
+}

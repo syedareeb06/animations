@@ -24,6 +24,8 @@ export default defineConfig({
       '@/registry/bases/base/hooks/use-mobile': path.resolve(__dirname, 'src/hooks/use-mobile.js'),
       '@/registry/bases/base/components/visually-hidden-input': path.resolve(__dirname, 'src/os-shims/diceui/visually-hidden-input.jsx'),
       '@/registry/bases/base/ui': path.resolve(__dirname, 'src/components/ui'),
+      '@daypicker/react': path.resolve(__dirname, 'src/os-shims/daypicker.jsx'),
+      '@/registry/default/hooks/use-media-query': path.resolve(__dirname, 'src/hooks/use-media-query.js'),
       '@/registry/default/hooks/use-copy-to-clipboard': path.resolve(__dirname, 'src/hooks/use-copy-to-clipboard.js'),
       '@/registry/default/ui': path.resolve(__dirname, 'src/components/ui'),
       '@/registry/default/lib/utils': path.resolve(__dirname, 'src/lib/utils.js'),

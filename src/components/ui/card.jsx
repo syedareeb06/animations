@@ -41,3 +41,7 @@ export const CardFrameHeader = CardHeader;
 export const CardFrameTitle = CardTitle;
 export const CardFrameDescription = CardDescription;
 export const CardFrameFooter = CardFooter;
+
+export function CardFrameAction({ className, ...props }) {
+  return <div data-slot="card-frame-action" className={cn('ml-auto flex items-center gap-1', className)} {...props} />;
+}
