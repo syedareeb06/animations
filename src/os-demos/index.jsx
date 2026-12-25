@@ -1,4 +1,36 @@
 import { lazy, useEffect, useState } from 'react';
+import sample3 from '../assets/sample-3.jpeg';
+
+function AnimatedNumDemo({ Comp }) {
+  const [val, setVal] = useState(1240);
+  useEffect(() => {
+    const id = setInterval(() => setVal(v => (v >= 9500 ? 1240 : v + 820)), 1800);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="flex flex-col items-center">
+      <Comp value={val} className="text-3xl font-extrabold font-mono text-sky-300" springOptions={{ bounce: 0, duration: 900 }} />
+      <span className="text-xs text-slate-400 mt-1">Live Counter</span>
+    </div>
+  );
+}
+
+function DisclosureDemo({ Disclosure, DisclosureTrigger, DisclosureContent }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Disclosure open={open} onOpenChange={setOpen} className="w-56 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-slate-100">
+      <DisclosureTrigger>
+        <button type="button" className="w-full text-left text-xs font-bold text-sky-300 bg-transparent border-0 cursor-pointer flex justify-between items-center">
+          <span>Release Notes</span>
+          <span>{open ? '−' : '+'}</span>
+        </button>
+      </DisclosureTrigger>
+      <DisclosureContent>
+        <p className="text-xs text-slate-300 mt-2 mb-0">Smooth spring disclosure running live inside your site.</p>
+      </DisclosureContent>
+    </Disclosure>
+  );
+}
 
 function CircularDemo({ Comp }) {
   const [val, setVal] = useState(32);
@@ -335,6 +367,350 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/eldoraui/wavy-text.tsx').then(m => ({
       default: () => (
         <m.WavyText text="Wavy Motion" className="text-xl font-extrabold text-sky-300" />
+      )
+    }))
+  ),
+
+  // === BATCH 2: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS ===
+  'magicui:animated-grid-pattern': makeLazy(() =>
+    import('../os-vendor/magicui/animated-grid-pattern.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.AnimatedGridPattern numSquares={16} maxOpacity={0.35} duration={2.5} className="fill-sky-400/20 stroke-sky-400/25" />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Animated Grid</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:blur-fade': makeLazy(() =>
+    import('../os-vendor/magicui/blur-fade.tsx').then(m => ({
+      default: () => (
+        <m.BlurFade delay={0.1} inView={false}>
+          <div className="rounded-xl border border-sky-400/30 bg-slate-900/90 px-5 py-3 text-center">
+            <div className="text-base font-extrabold text-sky-300">Blur Fade</div>
+            <div className="text-xs text-slate-400">Smooth entrance</div>
+          </div>
+        </m.BlurFade>
+      )
+    }))
+  ),
+  'magicui:comic-text': makeLazy(() =>
+    import('../os-vendor/magicui/comic-text.tsx').then(m => ({
+      default: () => <m.ComicText fontSize={2}>POW!</m.ComicText>
+    }))
+  ),
+  'magicui:flickering-grid': makeLazy(() =>
+    import('../os-vendor/magicui/flickering-grid.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.FlickeringGrid squareSize={4} gridGap={6} color="#38bdf8" maxOpacity={0.45} flickerChance={0.25} className="absolute inset-0" />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Flickering Grid</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:hexagon-pattern': makeLazy(() =>
+    import('../os-vendor/magicui/hexagon-pattern.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.HexagonPattern className="stroke-sky-400/30 fill-sky-400/5" />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Hexagon Pattern</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:hyper-text': makeLazy(() =>
+    import('../os-vendor/magicui/hyper-text.tsx').then(m => ({
+      default: () => (
+        <m.HyperText className="text-xl font-extrabold text-sky-300">HYPER TEXT</m.HyperText>
+      )
+    }))
+  ),
+  'magicui:interactive-grid-pattern': makeLazy(() =>
+    import('../os-vendor/magicui/interactive-grid-pattern.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.InteractiveGridPattern width={28} height={28} squares={[14, 6]} className="stroke-slate-700/60" squaresClassName="hover:fill-sky-400/40" />
+          <span className="pointer-events-none relative z-10 text-xs font-bold text-slate-200">Hover cells</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:interactive-hover-button': makeLazy(() =>
+    import('../os-vendor/magicui/interactive-hover-button.tsx').then(m => ({
+      default: () => (
+        <m.InteractiveHoverButton className="border-sky-400/40 bg-slate-900 text-slate-100 text-xs">
+          Hover Me
+        </m.InteractiveHoverButton>
+      )
+    }))
+  ),
+  'magicui:light-rays': makeLazy(() =>
+    import('../os-vendor/magicui/light-rays.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.LightRays />
+          <span className="relative z-10 text-sm font-bold text-sky-200">Light Rays</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:line-shadow-text': makeLazy(() =>
+    import('../os-vendor/magicui/line-shadow-text.tsx').then(m => ({
+      default: () => (
+        <h3 className="text-3xl font-extrabold tracking-tight text-slate-100 m-0">
+          Fast <m.LineShadowText shadowColor="#38bdf8">Ship</m.LineShadowText>
+        </h3>
+      )
+    }))
+  ),
+  'magicui:magic-card': makeLazy(() =>
+    import('../os-vendor/magicui/magic-card.tsx').then(m => ({
+      default: () => (
+        <m.MagicCard className="w-56 h-24 rounded-xl border border-slate-700/60 bg-slate-900/90 flex items-center justify-center p-4 text-center" gradientColor="#1e3a5f">
+          <div>
+            <div className="text-sm font-bold text-sky-300">Magic Card</div>
+            <div className="text-xs text-slate-400">Move cursor inside</div>
+          </div>
+        </m.MagicCard>
+      )
+    }))
+  ),
+  'magicui:cool-mode': makeLazy(() =>
+    import('../os-vendor/magicui/cool-mode.tsx').then(m => ({
+      default: () => (
+        <m.CoolMode>
+          <button type="button" className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 border-0 cursor-pointer">
+            Click for Confetti
+          </button>
+        </m.CoolMode>
+      )
+    }))
+  ),
+  'aceternity:aurora-background': makeLazy(() =>
+    import('../os-vendor/aceternity/aurora-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg">
+          <m.AuroraBackground className="h-32 w-full">
+            <span className="relative z-10 text-sm font-bold text-slate-100">Aurora Background</span>
+          </m.AuroraBackground>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:background-beams-with-collision': makeLazy(() =>
+    import('../os-vendor/aceternity/background-beams-with-collision.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.BackgroundBeamsWithCollision className="h-32 min-h-0">
+            <span className="relative z-10 text-sm font-bold text-sky-200">Beams Collision</span>
+          </m.BackgroundBeamsWithCollision>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:background-gradient': makeLazy(() =>
+    import('../os-vendor/aceternity/background-gradient.tsx').then(m => ({
+      default: () => (
+        <m.BackgroundGradient className="rounded-xl bg-slate-950 px-5 py-3 text-center">
+          <div className="text-sm font-bold text-slate-100">Gradient Border</div>
+          <div className="text-xs text-slate-400">Animated glow</div>
+        </m.BackgroundGradient>
+      )
+    }))
+  ),
+  'aceternity:background-lines': makeLazy(() =>
+    import('../os-vendor/aceternity/background-lines.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.BackgroundLines className="h-32 flex items-center justify-center">
+            <span className="relative z-10 text-sm font-bold text-slate-100">Background Lines</span>
+          </m.BackgroundLines>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:background-ripple-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/background-ripple-effect.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.BackgroundRippleEffect rows={5} cols={12} cellSize={28} />
+          <span className="pointer-events-none relative z-10 text-xs font-bold text-sky-200">Click grid to ripple</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:colourful-text': makeLazy(() =>
+    import('../os-vendor/aceternity/colourful-text.tsx').then(m => ({
+      default: () => (
+        <h3 className="text-2xl font-extrabold m-0">
+          <m.default text="Colourful" />
+        </h3>
+      )
+    }))
+  ),
+  'aceternity:comet-card': makeLazy(() =>
+    import('../os-vendor/aceternity/comet-card.tsx').then(m => ({
+      default: () => (
+        <m.CometCard>
+          <div className="w-48 h-24 rounded-xl border border-slate-700 bg-slate-900/95 p-3 flex flex-col justify-center">
+            <div className="text-sm font-bold text-sky-300">Comet Card</div>
+            <div className="text-xs text-slate-400">Hover for 3D tilt</div>
+          </div>
+        </m.CometCard>
+      )
+    }))
+  ),
+  'aceternity:card-stack': makeLazy(() =>
+    import('../os-vendor/aceternity/card-stack.tsx').then(m => ({
+      default: () => (
+        <div className="pt-4">
+          <m.CardStack
+            items={[
+              { id: 1, name: 'Areeb', designation: 'Creator', content: <span className="text-xs">Smooth live card stacking inside your site.</span> },
+              { id: 2, name: 'Studio', designation: 'Design', content: <span className="text-xs">Auto-cycles with spring motion.</span> },
+              { id: 3, name: 'Vite', designation: 'Runtime', content: <span className="text-xs">Compiled directly with zero redirects.</span> }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'motion-primitives:spinning-text': makeLazy(() =>
+    import('../os-vendor/motion-primitives/spinning-text.tsx').then(m => ({
+      default: () => (
+        <m.SpinningText radius={4} fontSize={0.8} duration={8} className="font-bold text-sky-300">
+          {'live • motion • ui • '}
+        </m.SpinningText>
+      )
+    }))
+  ),
+  'motion-primitives:text-loop': makeLazy(() =>
+    import('../os-vendor/motion-primitives/text-loop.tsx').then(m => ({
+      default: () => (
+        <div className="text-base font-bold text-slate-100 flex items-center gap-2">
+          <span>Build</span>
+          <m.TextLoop className="text-sky-400">
+            <span>interfaces</span>
+            <span>animations</span>
+            <span>dashboards</span>
+          </m.TextLoop>
+        </div>
+      )
+    }))
+  ),
+  'motion-primitives:text-roll': makeLazy(() =>
+    import('../os-vendor/motion-primitives/text-roll.tsx').then(m => ({
+      default: () => (
+        <m.TextRoll className="text-2xl font-extrabold text-sky-300">ROLL LIVE</m.TextRoll>
+      )
+    }))
+  ),
+  'motion-primitives:text-shimmer': makeLazy(() =>
+    import('../os-vendor/motion-primitives/text-shimmer.tsx').then(m => ({
+      default: () => (
+        <m.TextShimmer className="text-xl font-extrabold [--base-color:#64748b] [--base-gradient-color:#e0f2fe]">
+          Shimmering Headline
+        </m.TextShimmer>
+      )
+    }))
+  ),
+  'motion-primitives:text-shimmer-wave': makeLazy(() =>
+    import('../os-vendor/motion-primitives/text-shimmer-wave.tsx').then(m => ({
+      default: () => (
+        <m.TextShimmerWave className="text-lg font-bold [--base-color:#38bdf8] [--base-gradient-color:#f8fafc]">
+          Wave Shimmer Text
+        </m.TextShimmerWave>
+      )
+    }))
+  ),
+  'motion-primitives:tilt': makeLazy(() =>
+    import('../os-vendor/motion-primitives/tilt.tsx').then(m => ({
+      default: () => (
+        <m.Tilt rotationFactor={12} isRevese>
+          <div className="w-48 h-20 rounded-xl border border-sky-400/35 bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center text-xs font-bold text-sky-300">
+            Hover 3D Tilt
+          </div>
+        </m.Tilt>
+      )
+    }))
+  ),
+  'motion-primitives:animated-number': makeLazy(() =>
+    import('../os-vendor/motion-primitives/animated-number.tsx').then(m => ({
+      default: () => <AnimatedNumDemo Comp={m.AnimatedNumber} />
+    }))
+  ),
+  'motion-primitives:disclosure': makeLazy(() =>
+    import('../os-vendor/motion-primitives/disclosure.tsx').then(m => ({
+      default: () => (
+        <DisclosureDemo
+          Disclosure={m.Disclosure}
+          DisclosureTrigger={m.DisclosureTrigger}
+          DisclosureContent={m.DisclosureContent}
+        />
+      )
+    }))
+  ),
+  'eldoraui:animated-shiny-button': makeLazy(() =>
+    import('../os-vendor/eldoraui/animated-shiny-button.tsx').then(m => ({
+      default: () => (
+        <m.AnimatedShinyButton>Launch Now</m.AnimatedShinyButton>
+      )
+    }))
+  ),
+  'eldoraui:blur-in-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/blur-in-text.tsx').then(m => ({
+      default: () => (
+        <m.BlurInText text="Blur In" className="!text-2xl !md:text-2xl !lg:text-2xl !xl:text-2xl text-slate-100" />
+      )
+    }))
+  ),
+  'eldoraui:card-flip-hover': makeLazy(() =>
+    import('../os-vendor/eldoraui/card-flip-hover.tsx').then(m => ({
+      default: () => (
+        <div className="w-28 h-28 overflow-hidden rounded-xl">
+          <m.CardFlipHover imageUrl={sample3} />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:hacker-background': makeLazy(() =>
+    import('../os-vendor/eldoraui/hacker-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center">
+          <m.HackerBackground color="#34d399" fontSize={12} speed={1} className="absolute inset-0" />
+          <span className="relative z-10 text-xs font-mono font-bold text-emerald-200 bg-slate-950/75 px-2 py-1 rounded">Hacker Matrix</span>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:holographic-card': makeLazy(() =>
+    import('../os-vendor/eldoraui/holographic-card.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.default topText="HOLO" bottomText="LIVE UI" />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:letter-pull-up-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/letter-pull-up-text.tsx').then(m => ({
+      default: () => (
+        <m.LetterPullUpText text="Pull Up" className="!text-2xl !md:text-2xl !lg:text-2xl !xl:text-2xl text-sky-300" />
+      )
+    }))
+  ),
+  'eldoraui:orbiting-circle': makeLazy(() =>
+    import('../os-vendor/eldoraui/orbiting-circle.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden">
+          <span className="text-xs font-bold text-sky-300">CORE</span>
+          <m.OrbitingCircles radius={44} iconSize={20} duration={10}>
+            <span className="w-3 h-3 rounded-full bg-sky-400" />
+            <span className="w-3 h-3 rounded-full bg-indigo-400" />
+            <span className="w-3 h-3 rounded-full bg-emerald-400" />
+          </m.OrbitingCircles>
+        </div>
       )
     }))
   )
