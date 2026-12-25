@@ -12,7 +12,7 @@ export const StaggeredMenu = ({
   displaySocials = true,
   displayItemNumbering = true,
   className,
-  logoUrl = '/src/assets/logos/reactbits-gh-white.svg',
+  logoUrl = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='%2338bdf8'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23020617' font-family='sans-serif' font-size='15' font-weight='800'>RU</text></svg>",
   menuButtonColor = '#fff',
   openMenuButtonColor = '#fff',
   accentColor = '#5227FF',
@@ -373,7 +373,7 @@ export const StaggeredMenu = ({
       <header className="staggered-menu-header" aria-label="Main navigation header">
         <div className="sm-logo" aria-label="Logo">
           <img
-            src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
+            src={logoUrl || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><rect width='36' height='36' rx='10' fill='%2338bdf8'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23020617' font-family='sans-serif' font-size='15' font-weight='800'>RU</text></svg>"}
             alt="Logo"
             className="sm-logo-img"
             draggable={false}

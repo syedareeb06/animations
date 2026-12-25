@@ -1,31 +1,35 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import sample3 from '../../assets/sample-3.jpeg';
+import sample4 from '../../assets/sample-4.jpeg';
+import sample5 from '../../assets/sample-5.jpeg';
+import sample6 from '../../assets/sample-6.jpeg';
 import './LiquidDrag.css';
 const DEFAULT_ITEMS = [
   {
-    title: 'iMac G3™',
-    image: 'https://reactbits.dev/assets/demo/liquid-drag/imac-g3.webp',
+    title: 'Glass One',
+    image: sample3,
     background: '#b7dfe7',
     color: '#0d2630',
     imageScale: 1.22
   },
   {
-    title: 'iBook G3™',
-    image: 'https://reactbits.dev/assets/demo/liquid-drag/ibook.webp',
+    title: 'Glass Two',
+    image: sample4,
     background: '#f4d0b1',
     color: '#301c15',
     imageScale: 1.16
   },
   {
-    title: 'iPod™',
-    image: 'https://reactbits.dev/assets/demo/liquid-drag/ipod.webp',
+    title: 'Glass Three',
+    image: sample5,
     background: '#c7cfee',
     color: '#171a2a',
     imageScale: 1.16
   },
   {
-    title: 'Macintosh™',
-    image: 'https://reactbits.dev/assets/demo/liquid-drag/macintosh.webp',
+    title: 'Glass Four',
+    image: sample6,
     background: '#e8decc',
     color: '#2a231c',
     imageScale: 1.2

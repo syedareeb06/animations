@@ -1,4 +1,5 @@
 "use client"
+import sample3 from '../../assets/sample-3.jpeg';
 
 import type React from "react"
 import { useEffect, useState } from "react"
@@ -92,7 +93,7 @@ interface BrowserProps {
 }
 
 export function Browser({
-  image = "/placeholder.svg",
+  image = sample3,
   initialUrl = "https://eldoraui.site",
   initialTabs,
   showWindowControls = false,

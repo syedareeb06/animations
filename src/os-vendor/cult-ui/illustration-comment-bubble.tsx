@@ -1,4 +1,5 @@
 "use client"
+import sample3 from '../../assets/sample-3.jpeg';
 
 type IconKey = "phone" | "compass" | "desktop" | "chrome"
 
@@ -76,7 +77,7 @@ function getPravatarUrl(name: string) {
     hash |= 0
   }
   const id = (Math.abs(hash) % 70) + 1
-  return `https://i.pravatar.cc/48?img=${id}`
+  return sample3
 }
 
 function Avatar({

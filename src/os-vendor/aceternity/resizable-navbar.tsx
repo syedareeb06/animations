@@ -236,12 +236,10 @@ export const NavbarLogo = () => {
       href="#"
       className="relative z-20 mr-4 flex items-center space-x-2 px-2 py-1 text-sm font-normal text-black"
     >
-      <img
-        src="https://assets.aceternity.com/logo-dark.png"
-        alt="logo"
-        width={30}
-        height={30}
-      />
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" className="shrink-0">
+        <rect width="28" height="28" rx="8" fill="#38bdf8" />
+        <path d="M9 18l5-8 5 8H9z" fill="#020617" />
+      </svg>
       <span className="font-medium text-black dark:text-white">Startup</span>
     </a>
   );

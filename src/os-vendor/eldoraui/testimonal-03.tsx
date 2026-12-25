@@ -1,3 +1,4 @@
+import sample4 from '../../assets/sample-4.jpeg';
 import Image from "next/image"
 
 const testimonials: TestimonialCardProps[] = [
@@ -140,7 +141,7 @@ const TestimonialCard = ({
       </div>
       <div className="relative z-10 flex items-center justify-start gap-3">
         <Image
-          src={avatar || "/placeholder.svg"}
+          src={avatar || sample4}
           alt={`${name} avatar`}
           width={avatarSize}
           height={avatarSize}

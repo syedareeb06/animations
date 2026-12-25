@@ -1,4 +1,5 @@
 "use client"
+import sample6 from '../../assets/sample-6.jpeg';
 
 import type { ReactNode } from "react"
 
@@ -193,7 +194,7 @@ function CollabToolbarAvatar({
   imageUrl?: string
 }) {
   const src =
-    imageUrl ?? `https://i.pravatar.cc/80?u=${encodeURIComponent(name)}`
+    imageUrl ?? sample6
 
   return (
     <div

@@ -1,3 +1,4 @@
+import sample5 from '../../assets/sample-5.jpeg';
 import Image from 'next/image';
 import { Heart, Search, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -150,7 +151,7 @@ export default function Productcard() {
                   </span>
                 )}
                 <Image
-                  src={product.image || '/placeholder.svg'}
+                  src={product.image || sample5}
                   alt={product.name}
                   fill
                   className="object-cover rounded-t-lg"
