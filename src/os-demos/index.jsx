@@ -1,8 +1,38 @@
 import { lazy, useEffect, useRef, useState } from 'react';
+import { useMotionValue } from 'motion/react';
 import sample3 from '../assets/sample-3.jpeg';
 import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
+
+function GeminiDemo({ Comp }) {
+  const p1 = useMotionValue(0.35);
+  const p2 = useMotionValue(0.42);
+  const p3 = useMotionValue(0.5);
+  const p4 = useMotionValue(0.58);
+  const p5 = useMotionValue(0.65);
+  return <Comp pathLengths={[p1, p2, p3, p4, p5]} title="Gemini Glow" description="Live animated SVG ribbons" className="!top-0" />;
+}
+
+function NavbarMenuDemo({ Menu, MenuItem, HoveredLink }) {
+  const [active, setActive] = useState(null);
+  return (
+    <Menu setActive={setActive}>
+      <MenuItem setActive={setActive} active={active} item="Motion">
+        <div className="flex flex-col space-y-1 text-xs">
+          <HoveredLink href="#">Text Effects</HoveredLink>
+          <HoveredLink href="#">Shaders</HoveredLink>
+        </div>
+      </MenuItem>
+      <MenuItem setActive={setActive} active={active} item="UI">
+        <div className="flex flex-col space-y-1 text-xs">
+          <HoveredLink href="#">Cards</HoveredLink>
+          <HoveredLink href="#">Charts</HoveredLink>
+        </div>
+      </MenuItem>
+    </Menu>
+  );
+}
 
 function KanbanColDemo({ Column }) {
   const [dragState, setDragState] = useState(null);
@@ -3239,6 +3269,253 @@ export const OS_LIVE_DEMOS = {
   'kokonutui:wheel-picker': makeLazy(() =>
     import('../os-vendor/kokonutui/wheel-picker.tsx').then(m => ({
       default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+
+  // === BATCH 11: 29 FINAL CLEAN UPSTREAM TSX DEMOS (376 TOTAL / 708 LIVE!) ===
+  'aceternity:animated-modal': makeLazy(() =>
+    import('../os-vendor/aceternity/animated-modal.tsx').then(m => ({
+      default: () => (
+        <m.Modal>
+          <m.ModalTrigger className="bg-sky-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg border-0 cursor-pointer">
+            Open Live Modal
+          </m.ModalTrigger>
+          <m.ModalBody>
+            <m.ModalContent>
+              <h4 className="text-lg font-bold text-slate-100 m-0 mb-2">Animated Modal</h4>
+              <p className="text-sm text-slate-300 m-0">Compiled and running right inside your website!</p>
+            </m.ModalContent>
+          </m.ModalBody>
+        </m.Modal>
+      )
+    }))
+  ),
+  'aceternity:cards-demo-1': makeLazy(() =>
+    import('../os-vendor/aceternity/cards-demo-1.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.5] origin-top-left w-[200%]"><m.default /></div></div>
+    }))
+  ),
+  'aceternity:cards-demo-2': makeLazy(() =>
+    import('../os-vendor/aceternity/cards-demo-2.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.5] origin-top-left w-[200%]"><m.default /></div></div>
+    }))
+  ),
+  'aceternity:draggable-card': makeLazy(() =>
+    import('../os-vendor/aceternity/draggable-card.tsx').then(m => ({
+      default: () => (
+        <m.DraggableCardContainer className="flex items-center justify-center">
+          <m.DraggableCardBody className="!min-h-0 !w-44 !p-3 rounded-xl bg-slate-900 border border-slate-700 text-center">
+            <span className="text-xs font-bold text-sky-300">Drag Me!</span>
+          </m.DraggableCardBody>
+        </m.DraggableCardContainer>
+      )
+    }))
+  ),
+  'aceternity:features-section-demo-1': makeLazy(() =>
+    import('../os-vendor/aceternity/features-section-demo-1.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.38] origin-top-left w-[263%]"><m.default /></div></div>
+    }))
+  ),
+  'aceternity:floating-navbar': makeLazy(() =>
+    import('../os-vendor/aceternity/floating-navbar.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-24 w-full flex items-center justify-center overflow-hidden">
+          <m.FloatingNav
+            className="!relative !top-auto !inset-x-auto !mx-auto"
+            navItems={[
+              { name: 'Home', link: '#' },
+              { name: 'UI', link: '#' },
+              { name: 'Docs', link: '#' }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:following-pointer': makeLazy(() =>
+    import('../os-vendor/aceternity/following-pointer.tsx').then(m => ({
+      default: () => (
+        <m.FollowerPointerCard title="Live Cursor" className="w-52 rounded-xl border border-slate-700 bg-slate-900 p-4 text-center">
+          <span className="text-xs font-bold text-sky-200">Move pointer inside</span>
+        </m.FollowerPointerCard>
+      )
+    }))
+  ),
+  'aceternity:grid': makeLazy(() =>
+    import('../os-vendor/aceternity/grid.tsx').then(m => ({
+      default: () => <div className="w-full h-32 overflow-hidden rounded-lg"><m.default /></div>
+    }))
+  ),
+  'aceternity:images-badge': makeLazy(() =>
+    import('../os-vendor/aceternity/images-badge.tsx').then(m => ({
+      default: () => <m.ImagesBadge text="Hover Gallery" images={[sample3, sample4, sample5]} />
+    }))
+  ),
+  'aceternity:layout-grid': makeLazy(() =>
+    import('../os-vendor/aceternity/layout-grid.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.45] origin-top-left w-[222%]">
+            <m.LayoutGrid
+              cards={[
+                { id: 1, content: <p className="text-white">Aurora</p>, className: 'md:col-span-2', thumbnail: sample3 },
+                { id: 2, content: <p className="text-white">Prism</p>, className: 'col-span-1', thumbnail: sample4 }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:lens': makeLazy(() =>
+    import('../os-vendor/aceternity/lens.tsx').then(m => ({
+      default: () => (
+        <m.Lens zoomFactor={1.6} lensSize={72}>
+          <img src={sample6} alt="Lens demo" className="h-24 w-44 rounded-lg object-cover" />
+        </m.Lens>
+      )
+    }))
+  ),
+  'aceternity:navbar-menu': makeLazy(() =>
+    import('../os-vendor/aceternity/navbar-menu.tsx').then(m => ({
+      default: () => <NavbarMenuDemo Menu={m.Menu} MenuItem={m.MenuItem} HoveredLink={m.HoveredLink} />
+    }))
+  ),
+  'aceternity:scales': makeLazy(() =>
+    import('../os-vendor/aceternity/scales.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-28 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-950 flex items-center justify-center">
+          <m.Scales size={10} />
+          <span className="relative z-10 text-xs font-bold text-sky-200">Scales Pattern</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:timeline': makeLazy(() =>
+    import('../os-vendor/aceternity/timeline.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <m.Timeline
+              data={[
+                { title: '2025', content: <p className="text-slate-300 text-sm">Built React Bits live hub.</p> },
+                { title: '2026', content: <p className="text-slate-300 text-sm">700+ live components running in-site.</p> }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:tracing-beam': makeLazy(() =>
+    import('../os-vendor/aceternity/tracing-beam.tsx').then(m => ({
+      default: () => (
+        <m.TracingBeam className="px-4 max-h-28 overflow-hidden">
+          <div className="text-xs text-slate-200 space-y-2 py-2">
+            <div className="font-bold text-sky-300">Step 1 · Select</div>
+            <div>Pick any animation by use case.</div>
+            <div className="font-bold text-sky-300">Step 2 · Download</div>
+          </div>
+        </m.TracingBeam>
+      )
+    }))
+  ),
+  'aceternity:google-gemini-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/google-gemini-effect.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-32 overflow-hidden rounded-lg bg-slate-950 relative">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <GeminiDemo Comp={m.GoogleGeminiEffect} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:sticky-scroll-reveal': makeLazy(() =>
+    import('../os-vendor/aceternity/sticky-scroll-reveal.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.55] origin-top-left w-[181%]">
+            <m.StickyScroll
+              content={[
+                { title: 'Live Motion', description: 'Zero redirects', content: <div className="h-full w-full bg-gradient-to-br from-sky-500 to-indigo-500" /> },
+                { title: 'ZIP Bundles', description: 'Single or bulk', content: <div className="h-full w-full bg-gradient-to-br from-emerald-500 to-cyan-500" /> }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:collab-toolbar': makeLazy(() =>
+    import('../os-vendor/cult-ui/collab-toolbar.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.CollabToolbar /></div>
+    }))
+  ),
+  'cult-ui:illustration-comment-bubble': makeLazy(() =>
+    import('../os-vendor/cult-ui/illustration-comment-bubble.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.CommentBubbleDemo /></div>
+    }))
+  ),
+  'cult-ui:illustration-cursor': makeLazy(() =>
+    import('../os-vendor/cult-ui/illustration-cursor.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.CursorDemo /></div>
+    }))
+  ),
+  'cult-ui:illustration-fluid-rendering': makeLazy(() =>
+    import('../os-vendor/cult-ui/illustration-fluid-rendering.tsx').then(m => ({
+      default: () => <div className="scale-[0.55] origin-center"><m.FluidRendering /></div>
+    }))
+  ),
+  'cult-ui:marketing-hero-analytics': makeLazy(() =>
+    import('../os-vendor/cult-ui/marketing-hero-analytics.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.38] origin-top-left w-[263%]"><m.AnalyticsHero /></div></div>
+    }))
+  ),
+  'cult-ui:merging-bubbles': makeLazy(() =>
+    import('../os-vendor/cult-ui/merging-bubbles.tsx').then(m => ({
+      default: () => <div className="scale-[0.65] origin-center"><m.MergingBubbles /></div>
+    }))
+  ),
+  'cult-ui:tabs-illustration-vercel': makeLazy(() =>
+    import('../os-vendor/cult-ui/tabs-illustration-vercel.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.52] origin-top-left w-[192%]"><m.default /></div></div>
+    }))
+  ),
+  'cult-ui:three-d-carousel': makeLazy(() =>
+    import('../os-vendor/cult-ui/three-d-carousel.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.55] origin-top-left w-[181%]"><m.default /></div></div>
+    }))
+  ),
+  'cult-ui:timer': makeLazy(() =>
+    import('../os-vendor/cult-ui/timer.tsx').then(m => ({
+      default: () => (
+        <m.TimerRoot>
+          <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sky-300">
+            <m.TimerIcon />
+            <m.TimerDisplay className="font-mono font-bold text-lg" />
+          </div>
+        </m.TimerRoot>
+      )
+    }))
+  ),
+  'cult-ui:gateway-svg-illustration': makeLazy(() =>
+    import('../os-vendor/cult-ui/gateway-svg-illustration.tsx').then(m => ({
+      default: () => <div className="scale-[0.42] origin-center"><m.default /></div>
+    }))
+  ),
+  'eldoraui:map': makeLazy(() =>
+    import('../os-vendor/eldoraui/map.tsx').then(m => ({
+      default: () => <div className="w-full h-32 overflow-hidden rounded-lg"><m.Map /></div>
+    }))
+  ),
+  'eldoraui:section': makeLazy(() =>
+    import('../os-vendor/eldoraui/section.tsx').then(m => ({
+      default: () => (
+        <m.default title="Live Section" subtitle="Compiled right inside your browser." className="!py-4">
+          <span className="text-xs text-sky-300 font-semibold">Reusable layout frame</span>
+        </m.default>
+      )
     }))
   )
 };
