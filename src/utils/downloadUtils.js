@@ -79,7 +79,7 @@ function buildReadme(records, deps) {
   };
 
   if (byKind.reactbits.length) {
-    lines.push('React Bits Components (components/):');
+    lines.push('React Uis Components (components/):');
     byKind.reactbits.forEach(r => lines.push(`  - ${r.name}`));
     lines.push('');
   }
@@ -104,7 +104,7 @@ function buildReadme(records, deps) {
   lines.push(deps.length ? `  npm install ${deps.join(' ')}` : '  (None required!)');
   lines.push('');
   lines.push('License Notes:');
-  lines.push('  - React Bits free items: MIT + Commons Clause (usable in personal/commercial projects; do not resell as a competing library).');
+  lines.push('  - React Uis free items: MIT + Commons Clause (usable in personal/commercial projects; do not resell as a competing library).');
   lines.push('  - Original templates: free to use and customize in your projects.');
   lines.push('  - Open-source items: retain original upstream licenses (Magic UI, Motion Primitives, Aceternity UI).');
   return lines.join('\n');

@@ -3509,7 +3509,7 @@
     {
       "name": "SoundEngine",
       "registryName": "SoundEngine-JS",
-      "description": "The tiny Web Audio engine that renders and plays React Bits sounds, with a useSound hook.",
+      "description": "The tiny Web Audio engine that renders and plays React Uis sounds, with a useSound hook.",
       "type": "registry:component",
       "dependencies": [],
       "files": [

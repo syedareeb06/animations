@@ -3461,7 +3461,7 @@ export const OS_LIVE_DEMOS = {
           <div className="scale-[0.42] origin-top-left w-[238%]">
             <m.Timeline
               data={[
-                { title: '2025', content: <p className="text-slate-300 text-sm">Built React Bits live hub.</p> },
+                { title: '2025', content: <p className="text-slate-300 text-sm">Built React Uis live hub.</p> },
                 { title: '2026', content: <p className="text-slate-300 text-sm">700+ live components running in-site.</p> }
               ]}
             />

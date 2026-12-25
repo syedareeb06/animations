@@ -30,7 +30,7 @@ export default function SocialFeedCard() {
       </div>
 
       <p className="tpl-social-text">
-        Just wrapped up 80 original live React + CSS components alongside 242 React Bits animations and 18 free open-source registries.
+        Just wrapped up 80 original live React + CSS components alongside 242 React Uis animations and 18 free open-source registries.
       </p>
 
       <div className="tpl-social-actions">

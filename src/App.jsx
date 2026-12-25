@@ -249,7 +249,7 @@ export default function App() {
   const sourceOptions = useMemo(() => {
     const map = new Map([
       ['all', 'All Sources'],
-      ['reactbits', 'React Bits'],
+      ['reactbits', 'React Uis'],
       ['template', 'Original Templates']
     ]);
     (osData?.sources || []).forEach(s => map.set(s.id, s.name));

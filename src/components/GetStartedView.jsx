@@ -137,7 +137,7 @@ export default function GetStartedView({ totalComponents, totalSounds, onCopy })
       <section className="gs-card">
         <h3>AI Agents — MCP Server &amp; Skill</h3>
         <p className="muted">
-          Connect coding agents directly to the official React Bits registry so they can search, inspect, and install components straight from prompts.
+          Connect coding agents directly to the official React Uis registry so they can search, inspect, and install components straight from prompts.
         </p>
         <div className="gs-grid-2">
           <CodeBlock

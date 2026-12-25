@@ -188,15 +188,15 @@ export function getPreviewProps(name, full = false) {
     case 'RotatingText':
       return { texts: ['Creative', 'Smooth', 'Interactive', 'Modern'], mainClassName: 'demo-pill-rotate', rotationInterval: 1800 };
     case 'CircularText':
-      return { text: 'REACT*BITS*LIVE*DEMO*', spinDuration: 16, onHover: 'speedUp' };
+      return { text: 'REACT*UIS*LIVE*DEMO*', spinDuration: 16, onHover: 'speedUp' };
     case 'ScrollVelocity':
-      return { texts: ['REACT BITS', 'LIVE PREVIEW'], velocity: 45, className: 'demo-heading-sm' };
+      return { texts: ['REACT UIS', 'LIVE PREVIEW'], velocity: 45, className: 'demo-heading-sm' };
     case 'ScrollFloat':
       return { children: 'Float Reveal', textClassName: 'demo-heading' };
     case 'ScrollReveal':
       return { children: 'Scroll reveal headline moves smoothly into sharp focus.' };
     case 'CurvedLoop':
-      return { marqueeText: 'REACT BITS ✦ INTERACTIVE ✦ ', speed: 2, curveAmount: 140 };
+      return { marqueeText: 'REACT UIS ✦ INTERACTIVE ✦ ', speed: 2, curveAmount: 140 };
     case 'FallingText':
       return { text: 'Hover or click these words to fall with physics', trigger: 'auto', fontSize: '1.1rem' };
     case 'VariableProximity':
@@ -212,7 +212,7 @@ export function getPreviewProps(name, full = false) {
     case 'TextCursor':
       return { text: '✦', spacing: 60 };
     case 'ASCIIText':
-      return { text: 'BITS', enableWaves: true, asciiFontSize: 6 };
+      return { text: 'RUIS', enableWaves: true, asciiFontSize: 6 };
     case 'TextPressure':
       return { text: 'PRESSURE', textColor: '#f8fafc', flex: true };
     case 'ParticleText':
@@ -221,7 +221,7 @@ export function getPreviewProps(name, full = false) {
     case 'StrokeText':
     case 'DepthText':
     case 'EchoText':
-      return { text: 'REACT BITS', children: 'REACT BITS', color: '#38bdf8' };
+      return { text: 'REACT UIS', children: 'REACT UIS', color: '#38bdf8' };
 
     // Media / Galleries / Carousels / Images
     case 'CircularCarousel':
@@ -302,7 +302,7 @@ export function getPreviewProps(name, full = false) {
           image: g.image,
           title: g.title,
           subtitle: g.subtitle,
-          handle: '@reactbits',
+          handle: '@reactuis',
           borderColor: '#38bdf8',
           gradient: 'linear-gradient(145deg, #0ea5e9, #050912)'
         }))
@@ -397,7 +397,7 @@ export function getPreviewProps(name, full = false) {
         radius: 18
       };
     case 'ProfileCard':
-      return { name: 'Alex Rivera', title: 'UI Engineer', handle: 'reactbits', status: 'Online', avatarUrl: sample3, showUserInfo: true };
+      return { name: 'Alex Rivera', title: 'UI Engineer', handle: 'reactuis', status: 'Online', avatarUrl: sample3, showUserInfo: true };
     case 'FlipCard':
       return {
         front: <div className="demo-wrap-box"><strong>Front Side</strong><span>Hover or click to flip</span></div>,
@@ -405,7 +405,7 @@ export function getPreviewProps(name, full = false) {
       };
     case 'NeonLogo':
     case 'ElectricLogo':
-      return { src: SVG_LOGO_URI, text: 'RB', color: '#38bdf8', glowColor: '#38bdf8' };
+      return { src: SVG_LOGO_URI, text: 'RU', color: '#38bdf8', glowColor: '#38bdf8' };
     case 'NeonText':
       return {
         text: 'Neon',

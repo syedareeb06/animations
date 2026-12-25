@@ -191,7 +191,7 @@ export default function LiveCard({ item, isBackground, paused = false, selected,
           <h3>{item.name}</h3>
           <span className="cat-badge">{item.category}</span>
         </div>
-        <p className="card-desc">{item.description || 'Interactive React Bits component.'}</p>
+        <p className="card-desc">{item.description || 'Interactive React Uis component.'}</p>
         <div className="dep-row">
           {(item.dependencies || []).length === 0 ? (
             <span className="dep-chip zero">0 deps</span>

@@ -4,7 +4,7 @@ import './templates.css';
 const DEFAULT_NOTIFS = [
   { id: 1, title: 'Deployment succeeded', desc: 'syedareeb06/animations is now live on Pages.', time: '2m ago', unread: true },
   { id: 2, title: 'New template ready', desc: 'Batch 4 App & Form components added.', time: '14m ago', unread: true },
-  { id: 3, title: 'Audit passed', desc: '242/242 React Bits items synced with registry.', time: '1h ago', unread: false }
+  { id: 3, title: 'Audit passed', desc: '242/242 React Uis items synced with registry.', time: '1h ago', unread: false }
 ];
 
 export default function NotificationCenter({ initialItems = DEFAULT_NOTIFS }) {

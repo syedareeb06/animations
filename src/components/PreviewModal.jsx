@@ -143,7 +143,7 @@ export default function PreviewModal({ item, selected, onToggleSelect, onClose, 
         <header className="modal-header">
           <div>
             <h2>{item.name}</h2>
-            <p>{item.description || 'React Bits live component preview'}</p>
+            <p>{item.description || 'React Uis live component preview'}</p>
           </div>
           <div className="modal-actions">
             {onDownload && (

@@ -17201,7 +17201,7 @@
     {
       "key": "text",
       "type": "string",
-      "def": "React Bits"
+      "def": "React Uis"
     },
     {
       "key": "color",
@@ -24530,7 +24530,7 @@
     {
       "key": "text",
       "type": "string",
-      "def": "React Bits"
+      "def": "React Uis"
     },
     {
       "key": "color",
