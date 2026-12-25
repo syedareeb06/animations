@@ -6932,6 +6932,167 @@ OS_LIVE_DEMOS['spectrumui:usage-meter'] = makeLazy(() =>
   }))
 );
 
+// --- Batch 60 (+30: 20 smoothui interactive widgets + 10 cult-ui cards/illustrations/tabs) ---
+const BATCH60_SMOOTHUI = {
+  'accordion': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.82] origin-center"><C /></div>,
+  'alert': (C) => <div className="w-60 scale-90 origin-center"><C title="Self-Hosted Live" variant="info">Zero external redirects.</C></div>,
+  'assembly-loader': (C) => <div className="w-56 scale-90 origin-center"><C messages={['Mirroring', 'Compiling', 'Live']} /></div>,
+  'avatar': (C) => <div className="flex gap-2 items-center"><C src={sample3} alt="Ava" fallback="AV" status="online" /><C fallback="RU" size="lg" /></div>,
+  'badge': (C) => <div className="flex gap-2"><C variant="default">Live</C><C variant="success">OK</C></div>,
+  'bow-slider': (C) => <div className="w-56 scale-90 origin-center"><C label="Tension" defaultValue={42} /></div>,
+  'breadcrumb': (C) => <div className="scale-90 origin-center"><C items={[{ label: 'Gallery', href: '#' }, { label: 'UI' }, { label: 'Live' }]} /></div>,
+  'certificate-stack': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center"><C /></div>,
+  'corner-tabs': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.65] origin-center"><C items={[{ id: 'a', label: 'Motion', content: <div className="p-2 text-xs text-sky-200">Spring physics</div> }, { id: 'b', label: 'Shaders', content: <div className="p-2 text-xs text-purple-200">WebGL GLSL</div> }]} /></div>,
+  'crystal-lettering': (C) => <C className="text-xl font-extrabold tracking-tight text-sky-200">Crystal FX</C>,
+  'detent-picker': (C) => <div className="w-56 scale-90 origin-center"><C options={['Low', 'Mid', 'High', 'Max']} defaultValue={1} /></div>,
+  'download-fold': (C) => <div className="scale-90 origin-center"><C preview /></div>,
+  'empty': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.8] origin-center"><C title="No matches" description="Try another filter." /></div>,
+  'fanned-prints': (C) => <div className="w-60 h-32 flex items-center justify-center"><C images={[{ src: sample3, alt: 'One' }, { src: sample4, alt: 'Two' }, { src: sample5, alt: 'Three' }]} /></div>,
+  'flex-reel': (C) => <div className="w-64 h-36 overflow-hidden scale-[0.78] origin-center"><C images={[{ src: sample3, alt: '1' }, { src: sample4, alt: '2' }, { src: sample5, alt: '3' }, { src: sample6, alt: '4' }]} /></div>,
+  'flow-hint': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.82] origin-center"><C items={[{ id: '1', label: 'Search', shortcut: 'K', icon: <span className="text-[10px]">⌘</span> }, { id: '2', label: 'Copy', shortcut: 'C', icon: <span className="text-[10px]">⎘</span> }]} /></div>,
+  'focus-image': (C) => <div className="w-48 h-28 overflow-hidden rounded-xl"><C src={sample4} alt="Focus preview" className="h-full w-full object-cover" /></div>,
+  'glow-hover-card': (C) => <div className="w-60 scale-90 origin-center"><C items={[{ id: '1', theme: { hue: 200, saturation: 90, lightness: 60 }, element: <div className="rounded-xl border border-slate-700 bg-slate-900 p-3 text-xs font-semibold text-sky-200">Glow Card Live</div> }]} /></div>,
+  'gooey-filter': (C) => <C><div className="flex gap-2"><span className="size-8 rounded-full bg-sky-400" /><span className="size-8 rounded-full bg-indigo-400" /></div></C>,
+  'halftone-upload': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.76] origin-center"><C preview={sample5} progress={68} /></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH60_SMOOTHUI)) {
+  const loader = BATCH58_SMOOTHUI_GLOB[`../os-vendor/smoothui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
+OS_LIVE_DEMOS['cult-ui:direction-aware-tabs'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/direction-aware-tabs.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.82] origin-center">
+        <m.DirectionAwareTabs
+          tabs={[
+            { id: 0, label: 'UI', content: <div className="p-2 text-xs text-sky-200">Live UI components</div> },
+            { id: 1, label: 'FX', content: <div className="p-2 text-xs text-purple-200">Smooth motion FX</div> },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:lightboard'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/lightboard.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-36 overflow-hidden rounded-xl bg-slate-950 p-2 flex items-center justify-center">
+        <m.LightBoard rows={7} lightSize={4} gap={1} text="LIVE FX" />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:halo-card'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/halo-card.tsx').then((m) => ({
+    default: () => (
+      <div className="w-60 scale-90 origin-center">
+        <m.HaloCard>
+          <m.HaloCardHeader>
+            <m.HaloCardTitle className="text-sm">Halo Card</m.HaloCardTitle>
+            <m.HaloCardDescription className="text-[11px]">Zero external deps.</m.HaloCardDescription>
+          </m.HaloCardHeader>
+        </m.HaloCard>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:organic-card'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/organic-card.tsx').then((m) => ({
+    default: () => (
+      <div className="w-56 max-h-40 overflow-hidden scale-[0.78] origin-center">
+        <m.OrganicCard>
+          <m.OrganicCardImage src={sample3} alt="Organic" className="h-24 w-full object-cover" />
+          <m.OrganicCardBody>
+            <m.OrganicCardTitle className="text-xs">Organic Card</m.OrganicCardTitle>
+          </m.OrganicCardBody>
+        </m.OrganicCard>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:shadow-card'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/shadow-card.tsx').then((m) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden scale-[0.82] origin-center flex items-center justify-center">
+        <m.ShadowCard className="w-full h-28 flex items-center justify-center">
+          <m.ShadowCardBackdrop />
+          <span className="relative z-10 text-xs font-bold text-white">Shadow Card</span>
+        </m.ShadowCard>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:speech-bubble'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/speech-bubble.tsx').then((m) => ({
+    default: () => (
+      <div className="w-56 scale-90 origin-center flex items-center justify-center">
+        <m.SpeechBubbleRoot>
+          <m.SpeechBubbleBody>
+            <m.SpeechBubbleText>Live self-hosted FX!</m.SpeechBubbleText>
+          </m.SpeechBubbleBody>
+          <m.SpeechBubbleTail />
+        </m.SpeechBubbleRoot>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:folded-card'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/folded-card.tsx').then((m) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.78] origin-center">
+        <m.FoldedCard>
+          <m.FoldedCardHeading>
+            <m.FoldedCardTitle className="text-xs">Folded Card</m.FoldedCardTitle>
+            <m.FoldedCardDescription className="text-[10px]">Paper corner fold FX</m.FoldedCardDescription>
+          </m.FoldedCardHeading>
+        </m.FoldedCard>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:gateway-endpoint-illustration'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/gateway-endpoint-illustration.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.62] origin-center flex items-center justify-center">
+        <m.GatewayEndpoint />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:gateway-route-illustration'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/gateway-route-illustration.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.62] origin-center flex items-center justify-center">
+        <m.GatewayRouting />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:illustration-graph'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/illustration-graph.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.62] origin-center flex items-center justify-center">
+        <m.IllustrationGraph />
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
