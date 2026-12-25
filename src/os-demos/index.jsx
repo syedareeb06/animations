@@ -2528,6 +2528,350 @@ export const OS_LIVE_DEMOS = {
         </div>
       )
     }))
+  ),
+
+  // === BATCH 8: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (277 TOTAL / 609 LIVE!) ===
+  'kokonutui:cradle-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/cradle-text.tsx').then(m => ({
+      default: () => <div className="scale-90 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:currency-transfer': makeLazy(() =>
+    import('../os-vendor/kokonutui/currency-transfer.tsx').then(m => ({
+      default: () => <div className="scale-[0.65] origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:detent-dial': makeLazy(() =>
+    import('../os-vendor/kokonutui/detent-dial.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:dot-field': makeLazy(() =>
+    import('../os-vendor/kokonutui/dot-field.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:drape-background': makeLazy(() =>
+    import('../os-vendor/kokonutui/drape-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:dynamic-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/dynamic-text.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:empty-state': makeLazy(() =>
+    import('../os-vendor/kokonutui/empty-state.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.62] origin-top-left w-[161%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:extruded-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/extruded-text.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:file-upload': makeLazy(() =>
+    import('../os-vendor/kokonutui/file-upload.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:flow-field': makeLazy(() =>
+    import('../os-vendor/kokonutui/flow-field.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:glitch-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/glitch-text.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:halftone-background': makeLazy(() =>
+    import('../os-vendor/kokonutui/halftone-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:helpful-rating': makeLazy(() =>
+    import('../os-vendor/kokonutui/helpful-rating.tsx').then(m => ({
+      default: () => <div className="scale-90 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:hold-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/hold-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:ink-background': makeLazy(() =>
+    import('../os-vendor/kokonutui/ink-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-inline-edit': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-inline-edit.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-message-queue': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-message-queue.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-music': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-music.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.68] origin-top-left w-[147%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-order-status': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-order-status.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.68] origin-top-left w-[147%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-redact': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-redact.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:text-reveal-card': makeLazy(() =>
+    import('../os-vendor/aceternity/text-reveal-card.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.65] origin-center">
+          <m.TextRevealCard text="Hover to reveal" revealText="Live compiled!" className="!w-full !p-4" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:typewriter-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/typewriter-effect.tsx').then(m => ({
+      default: () => (
+        <m.TypewriterEffect
+          className="!text-lg"
+          words={[
+            { text: 'Build' },
+            { text: 'live' },
+            { text: 'UI.', className: 'text-sky-400' }
+          ]}
+        />
+      )
+    }))
+  ),
+  'aceternity:wobble-card': makeLazy(() =>
+    import('../os-vendor/aceternity/wobble-card.tsx').then(m => ({
+      default: () => (
+        <div className="w-56">
+          <m.WobbleCard containerClassName="bg-indigo-900/90 !rounded-xl" className="!py-4 !px-4">
+            <div className="text-sm font-bold text-white">Wobble Card</div>
+            <div className="text-xs text-indigo-200">Move cursor over card</div>
+          </m.WobbleCard>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:sticky-banner': makeLazy(() =>
+    import('../os-vendor/aceternity/sticky-banner.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.StickyBanner className="!relative !min-h-0 bg-gradient-to-r from-sky-600 to-indigo-600 rounded-lg py-2 px-3">
+            <span className="text-xs font-semibold text-white">609 Live Components Ready!</span>
+          </m.StickyBanner>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:tooltip-card': makeLazy(() =>
+    import('../os-vendor/aceternity/tooltip-card.tsx').then(m => ({
+      default: () => (
+        <div className="text-sm text-slate-200">
+          Hover{' '}
+          <m.Tooltip content={<span className="text-xs font-semibold">Live cursor tooltip card!</span>}>
+            <span className="text-sky-300 font-bold underline cursor-pointer">this word</span>
+          </m.Tooltip>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:pixelated-canvas': makeLazy(() =>
+    import('../os-vendor/aceternity/pixelated-canvas.tsx').then(m => ({
+      default: () => (
+        <div className="h-28 w-44 overflow-hidden rounded-lg flex items-center justify-center bg-slate-950">
+          <m.PixelatedCanvas src={sample5} width={176} height={112} cellSize={4} dotScale={0.85} interactive />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:svg-mask-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/svg-mask-effect.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-28 overflow-hidden rounded-lg">
+          <m.MaskContainer
+            revealText={<span className="text-sm font-bold text-slate-100">Revealed Live!</span>}
+            className="!h-28 border border-slate-700"
+          >
+            <span className="text-sm font-bold text-sky-900">Hover mask area</span>
+          </m.MaskContainer>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:tabs': makeLazy(() =>
+    import('../os-vendor/aceternity/tabs.tsx').then(m => ({
+      default: () => (
+        <div className="w-full h-32 overflow-hidden">
+          <m.Tabs
+            containerClassName="!mb-2"
+            tabClassName="!px-2.5 !py-1 text-xs text-slate-200"
+            contentClassName="!mt-2"
+            tabs={[
+              { title: 'UI', value: 'ui', content: <div className="rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-sky-200">UI Stack</div> },
+              { title: 'FX', value: 'fx', content: <div className="rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-indigo-200">FX Stack</div> }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:terminal': makeLazy(() =>
+    import('../os-vendor/aceternity/terminal.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.Terminal
+              username="areeb-dev"
+              commands={['npm run build', 'git push origin main']}
+              outputs={{ 0: ['✓ Compiled cleanly'], 1: ['→ main updated'] }}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:family-button': makeLazy(() =>
+    import('../os-vendor/cult-ui/family-button.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.default>
+            <div className="p-2 text-xs text-white">Family Menu Item</div>
+          </m.default>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:typewriter': makeLazy(() =>
+    import('../os-vendor/cult-ui/typewriter.tsx').then(m => ({
+      default: () => (
+        <div className="text-lg font-bold text-sky-300">
+          <m.Typewriter delay={0.4} baseText="Live: " texts={['Motion', 'Shaders', 'Components']} />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:halo-dropzone': makeLazy(() =>
+    import('../os-vendor/cult-ui/halo-dropzone.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.7] origin-top-left w-[142%]">
+            <m.HaloDropzone />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:logo-carousel': makeLazy(() =>
+    import('../os-vendor/cult-ui/logo-carousel.tsx').then(m => ({
+      default: () => (
+        <m.default
+          columnCount={3}
+          logos={[
+            { name: 'React', id: 1, img: props => <svg viewBox="0 0 24 24" {...props}><circle cx="12" cy="12" r="9" fill="#38bdf8" /></svg> },
+            { name: 'Vite', id: 2, img: props => <svg viewBox="0 0 24 24" {...props}><rect x="4" y="4" width="16" height="16" rx="4" fill="#818cf8" /></svg> },
+            { name: 'Motion', id: 3, img: props => <svg viewBox="0 0 24 24" {...props}><polygon points="12,3 21,20 3,20" fill="#34d399" /></svg> }
+          ]}
+        />
+      )
+    }))
+  ),
+  'cult-ui:mac-screen': makeLazy(() =>
+    import('../os-vendor/cult-ui/mac-screen.tsx').then(m => ({
+      default: () => (
+        <div className="scale-[0.55] origin-center">
+          <m.MacScreen>
+            <div className="p-4 text-xs font-bold text-sky-300">Mac Display Live</div>
+          </m.MacScreen>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:security-checkpoint': makeLazy(() =>
+    import('../os-vendor/cult-ui/security-checkpoint.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.45] origin-top-left w-[222%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
   )
 };
 
