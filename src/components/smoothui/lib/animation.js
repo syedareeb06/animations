@@ -29,3 +29,7 @@ export const PRESS_TRANSITION = { type: 'spring', stiffness: 500, damping: 32 };
 export function useLoopInView() {
   return true;
 }
+export const OVERLAY_ENTER_INITIAL = { opacity: 0, scale: 0.96, y: 6 };
+export const OVERLAY_ENTER = { opacity: 1, scale: 1, y: 0 };
+export const OVERLAY_EXIT = { opacity: 0, scale: 0.97, y: 4 };
+export const OVERLAY_TRANSITION = { duration: 0.2, ease: EASE_OUT };

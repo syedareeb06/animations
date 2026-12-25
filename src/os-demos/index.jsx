@@ -7093,6 +7093,53 @@ OS_LIVE_DEMOS['cult-ui:illustration-graph'] = makeLazy(() =>
   }))
 );
 
+// --- Batch 61 (+35 smoothui interactive widgets & UI primitives) ---
+const BATCH61_SMOOTHUI = {
+  'cursor-follow': (C) => <div className="w-56 h-28 flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-xs text-sky-200"><C>Hover Area</C></div>,
+  'hinged-photo': (C) => <div className="w-60 h-36 overflow-hidden scale-[0.72] origin-center flex items-center justify-center"><C cover={{ label: 'Cover', image: <img src={sample3} alt="Cover" className="h-full w-full object-cover" /> }} photos={[{ label: 'Two', image: <img src={sample4} alt="Two" className="h-full w-full object-cover" /> }, { label: 'Three', image: <img src={sample5} alt="Three" className="h-full w-full object-cover" /> }]} /></div>,
+  'inline-testimonials': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.76] origin-center"><C /></div>,
+  'kbd': (C) => <div className="flex gap-1.5"><C>⌘</C><C>K</C></div>,
+  'kinetic-echo': (C) => <C className="text-xl font-extrabold text-sky-300">Echo Motion</C>,
+  'lens-line': (C) => <C className="text-lg font-bold text-slate-100">Lens Line FX</C>,
+  'liquid-cluster': (C) => <div className="scale-90 origin-center"><C expanded /></div>,
+  'measure-lens': (C) => <div className="w-52 p-2 rounded-lg border border-slate-700 bg-slate-900"><C><div className="text-xs text-sky-200 text-center">Inspect Box</div></C></div>,
+  'mixing-rail': (C) => <div className="w-56 flex items-center justify-center"><C aria-label="Mix" defaultValue={64} /></div>,
+  'morph-icon': (C) => <div className="scale-90 origin-center flex items-center justify-center"><C /></div>,
+  'orbital-prints': (C) => <div className="w-60 h-36 overflow-hidden scale-[0.75] origin-center flex items-center justify-center"><C images={[{ src: sample3, alt: '1' }, { src: sample4, alt: '2' }, { src: sample5, alt: '3' }]} /></div>,
+  'paper-fan': (C) => <div className="scale-90 origin-center"><C label="Gallery" images={[sample3, sample4, sample5]} /></div>,
+  'paper-toss': (C) => <div className="w-56 scale-90 origin-center"><C fileName="report.pdf" /></div>,
+  'photo-reflow': (C) => <div className="w-64 h-40 overflow-hidden scale-[0.62] origin-center"><C photos={[{ id: '1', label: 'One', image: <img src={sample3} alt="1" className="h-full w-full object-cover" /> }, { id: '2', label: 'Two', image: <img src={sample4} alt="2" className="h-full w-full object-cover" /> }, { id: '3', label: 'Three', image: <img src={sample5} alt="3" className="h-full w-full object-cover" /> }]} /></div>,
+  'photo-stack': (C) => <div className="w-56 h-36 overflow-hidden scale-[0.65] origin-center flex items-center justify-center"><C photos={[{ id: '1', src: sample3, alt: '1', name: 'Aurora' }, { id: '2', src: sample4, alt: '2', name: 'Prism' }, { id: '3', src: sample5, alt: '3', name: 'Nova' }]} /></div>,
+  'pinned-list': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.74] origin-center"><C /></div>,
+  'price-flow': (C) => <div className="text-2xl font-extrabold text-sky-300"><C value={49} /></div>,
+  'print-stack': (C) => <div className="w-60 h-32 flex items-center justify-center"><C images={[{ src: sample3, alt: '1' }, { src: sample4, alt: '2' }, { src: sample5, alt: '3' }]} /></div>,
+  'prism-reel': (C) => <div className="w-64 h-36 overflow-hidden scale-[0.72] origin-center"><C initialIndex={1} images={[{ src: sample3, alt: '1', caption: 'One' }, { src: sample4, alt: '2', caption: 'Two' }, { src: sample5, alt: '3', caption: 'Three' }]} /></div>,
+  'scroll-progress': (C) => <div className="relative w-56 h-12 rounded-lg border border-slate-700 bg-slate-900 overflow-hidden flex items-center justify-center text-[11px] text-slate-300"><C variant="bar" /><span>Scroll Progress</span></div>,
+  'separator': (C) => <div className="w-48 flex flex-col gap-2 text-xs text-slate-300"><span>Above</span><C /><span>Below</span></div>,
+  'shine-text': (C) => <C className="text-lg font-bold">Shine Text FX</C>,
+  'skeleton': (C) => <div className="w-48 flex flex-col gap-2"><C className="h-4 w-3/4 rounded" /><C className="h-3 w-full rounded" /></div>,
+  'spectrum-link': (C) => <C href="#spectrum" detail="Live" className="text-sm font-semibold text-sky-300">Spectrum Link</C>,
+  'spinner': (C) => <C size="lg" className="text-sky-400" />,
+  'studio-dial': (C) => <div className="w-56 flex items-center justify-center"><C aria-label="Dial" defaultValue={52} /></div>,
+  'velocity-prints': (C) => <div className="w-64 h-36 overflow-hidden scale-[0.72] origin-center"><C photos={[{ id: '1', src: sample3, alt: '1' }, { id: '2', src: sample4, alt: '2' }, { id: '3', src: sample5, alt: '3' }]} /></div>,
+  'wave-text': (C) => <C className="text-lg font-extrabold text-sky-300">Wave Text</C>,
+  'checkbox': (C) => <div className="w-56 scale-90 origin-center"><C /></div>,
+  'checkbox-group': (C) => <div className="w-56 max-h-40 overflow-hidden scale-[0.8] origin-center"><C /></div>,
+  'collapsible': (C) => <div className="w-56 max-h-40 overflow-hidden scale-[0.82] origin-center"><C /></div>,
+  'radio-group': (C) => <div className="w-56 max-h-40 overflow-hidden scale-[0.82] origin-center"><C /></div>,
+  'dialog': (C) => <C title="Live Dialog" description="Self-hosted modal." trigger={<button type="button" className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-slate-950 border-0 cursor-pointer">Open Dialog</button>}><p className="text-xs text-slate-300">Dialog body preview.</p></C>,
+  'drawer': (C) => <C title="Live Drawer" description="Slide panel preview." trigger={<button type="button" className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-100 cursor-pointer">Open Drawer</button>}><p className="text-xs text-slate-300">Drawer body preview.</p></C>,
+};
+for (const [name, renderFn] of Object.entries(BATCH61_SMOOTHUI)) {
+  const loader = BATCH58_SMOOTHUI_GLOB[`../os-vendor/smoothui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
