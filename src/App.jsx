@@ -63,6 +63,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [liveOnly, setLiveOnly] = useState(false);
+  const [sourceFilter, setSourceFilter] = useState('all');
   const [selected, setSelected] = useState(() => loadSaved('rb_selected', []));
   const [previewItem, setPreviewItem] = useState(null);
   const [codeModalItem, setCodeModalItem] = useState(null);
@@ -122,7 +123,7 @@ export default function App() {
 
   useEffect(() => {
     setPage(1);
-  }, [section, query, liveOnly]);
+  }, [section, query, liveOnly, sourceFilter]);
 
   useEffect(() => {
     const onKey = e => {
@@ -245,6 +246,23 @@ export default function App() {
 
   const isSearching = query.trim().length > 0;
 
+  const sourceOptions = useMemo(() => {
+    const map = new Map([
+      ['all', 'All Sources'],
+      ['reactbits', 'React Bits'],
+      ['template', 'Original Templates']
+    ]);
+    (osData?.sources || []).forEach(s => map.set(s.id, s.name));
+    return [...map.entries()];
+  }, [osData]);
+
+  const matchesSource = item => {
+    if (sourceFilter === 'all') return true;
+    if (sourceFilter === 'reactbits') return item.kind === 'reactbits';
+    if (sourceFilter === 'template') return item.kind === 'template';
+    return item.kind === 'opensource' && item.sourceId === sourceFilter;
+  };
+
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     let list;
@@ -258,18 +276,19 @@ export default function App() {
     } else {
       list = ALL_UNIFIED.filter(item => item.category === section);
     }
+    list = list.filter(matchesSource);
     if (liveOnly) list = list.filter(i => i.isLive);
     return list;
-  }, [ALL_UNIFIED, section, query, liveOnly]);
+  }, [ALL_UNIFIED, section, query, liveOnly, sourceFilter]);
 
   const categoryLiveCount = useMemo(() => {
     if (isSearching) {
       const q = query.trim().toLowerCase();
-      return ALL_UNIFIED.filter(i => i.isLive && `${i.name} ${i.title || ''} ${i.description || i.desc || ''} ${i.category}`.toLowerCase().includes(q)).length;
+      return ALL_UNIFIED.filter(i => i.isLive && matchesSource(i) && `${i.name} ${i.title || ''} ${i.description || i.desc || ''} ${i.category}`.toLowerCase().includes(q)).length;
     }
     if (section === 'Sounds' || section === 'Get Started') return 0;
-    return ALL_UNIFIED.filter(i => i.category === section && i.isLive).length;
-  }, [ALL_UNIFIED, section, query, isSearching]);
+    return ALL_UNIFIED.filter(i => i.category === section && i.isLive && matchesSource(i)).length;
+  }, [ALL_UNIFIED, section, query, isSearching, sourceFilter]);
 
   const filteredSounds = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -506,12 +525,33 @@ export default function App() {
               </button>
             )}
             {(isSearching || (section !== 'Get Started' && section !== 'Sounds')) && (
+              <>
+                <select
+                  className="source-select"
+                  aria-label="Filter by source"
+                  value={sourceFilter}
+                  onChange={e => setSourceFilter(e.target.value)}
+                >
+                  {sourceOptions.map(([id, label]) => (
+                    <option key={id} value={id}>{label}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className={liveOnly ? 'btn-selected' : 'btn-ghost'}
+                  onClick={() => setLiveOnly(v => !v)}
+                >
+                  {liveOnly ? `● Live Only (${categoryLiveCount})` : `Show Live Only (${categoryLiveCount})`}
+                </button>
+              </>
+            )}
+            {(isSearching || liveOnly || sourceFilter !== 'all') && (
               <button
                 type="button"
-                className={liveOnly ? 'btn-selected' : 'btn-ghost'}
-                onClick={() => setLiveOnly(v => !v)}
+                className="btn-ghost"
+                onClick={() => { setQuery(''); setLiveOnly(false); setSourceFilter('all'); }}
               >
-                {liveOnly ? `● Live Only (${categoryLiveCount})` : `Show Live Only (${categoryLiveCount})`}
+                Reset
               </button>
             )}
             {section !== 'Get Started' && (
