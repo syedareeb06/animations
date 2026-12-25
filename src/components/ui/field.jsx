@@ -61,3 +61,4 @@ export const FieldContent = ({ className, ...props }) => <div className={cn('fle
 export const FieldValidity = ({ children }) => (typeof children === 'function' ? children({ validity: {} }) : children ?? null);
 export const Label = FieldLabel;
 export const Description = FieldDescription;
+export const fieldStyles = ({ className } = {}) => cn('flex flex-col gap-1.5 text-left', className);
