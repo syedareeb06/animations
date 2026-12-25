@@ -46,3 +46,4 @@ export function RadioGroupItem({ value, id, disabled, className, ...props }) {
 
 export const Radio = RadioGroupItem;
 export const RadioPrimitive = { Root: RadioGroupItem, Indicator: ({ className }) => <span className={className} /> };
+export const RadioGroupPrimitive = RadioGroup;

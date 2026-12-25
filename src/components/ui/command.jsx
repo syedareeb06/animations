@@ -120,3 +120,33 @@ export function CommandShortcut({ className, ...props }) {
     />
   );
 }
+
+export function CommandDialogTrigger({ render, children, onClick, className, ...props }) {
+  if (render) return <span onClick={onClick} className={cn('inline-flex cursor-pointer', className)}>{render}</span>;
+  return <button type="button" onClick={onClick} className={cn('cursor-pointer', className)} {...props}>{children}</button>;
+}
+
+export function CommandDialogPopup({ className, children, ...props }) {
+  return (
+    <div data-slot="command-dialog-popup" className={cn('w-full max-w-md rounded-xl border border-border bg-popover p-2 shadow-xl', className)} {...props}>
+      {children}
+    </div>
+  );
+}
+
+export function CommandPanel({ className, children, ...props }) {
+  return <div data-slot="command-panel" className={cn('flex flex-col overflow-hidden rounded-lg', className)} {...props}>{children}</div>;
+}
+
+export function CommandFooter({ className, children, ...props }) {
+  return <div data-slot="command-footer" className={cn('flex items-center justify-between border-t border-border px-3 py-1.5 text-[10px] text-muted-foreground', className)} {...props}>{children}</div>;
+}
+
+export function CommandGroupLabel({ className, children, ...props }) {
+  return <div data-slot="command-group-label" className={cn('px-2 py-1 text-[10px] font-medium text-muted-foreground', className)} {...props}>{children}</div>;
+}
+
+export function CommandCollection({ children }) {
+  if (typeof children === 'function') return null;
+  return <>{children}</>;
+}

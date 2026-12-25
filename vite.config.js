@@ -24,6 +24,7 @@ export default defineConfig({
       '@/registry/bases/base/hooks/use-mobile': path.resolve(__dirname, 'src/hooks/use-mobile.js'),
       '@/registry/bases/base/components/visually-hidden-input': path.resolve(__dirname, 'src/os-shims/diceui/visually-hidden-input.jsx'),
       '@/registry/bases/base/ui': path.resolve(__dirname, 'src/components/ui'),
+      '@/registry/default/hooks/use-copy-to-clipboard': path.resolve(__dirname, 'src/hooks/use-copy-to-clipboard.js'),
       '@/registry/default/ui': path.resolve(__dirname, 'src/components/ui'),
       '@/registry/default/lib/utils': path.resolve(__dirname, 'src/lib/utils.js'),
       '@/lib/primitive': path.resolve(__dirname, 'src/lib/primitive.js'),
