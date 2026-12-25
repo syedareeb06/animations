@@ -8397,6 +8397,328 @@ OS_LIVE_DEMOS['cult-ui:prompt-library'] = makeLazy(() =>
   }))
 );
 
+// Batch 69: 13 coss + 16 hextaui (+29)
+const B69_COSS_PARTICLES = ['p-composer-13', 'p-group-2', 'p-input-group-8', 'p-toast-7', 'p-toolbar-1'];
+const B69_COSS_GLOB = import.meta.glob('../os-vendor/coss/p-*.tsx');
+for (const name of B69_COSS_PARTICLES) {
+  const loader = B69_COSS_GLOB[`../os-vendor/coss/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`coss:${name}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default || m.Particle;
+      return { default: () => <div className="scale-[0.82] origin-center"><C /></div> };
+    })
+  );
+}
+
+OS_LIVE_DEMOS['coss:autocomplete'] = makeLazy(() =>
+  import('../os-vendor/coss/autocomplete.tsx').then(({ Autocomplete, AutocompleteInput, AutocompletePopup, AutocompleteItem }) => ({
+    default: () => (
+      <div className="w-48">
+        <Autocomplete items={[{ value: 'react', label: 'React' }, { value: 'vite', label: 'Vite' }]}>
+          <AutocompleteInput placeholder="Search framework..." />
+          <AutocompletePopup>
+            {(item) => <AutocompleteItem key={item.value} value={item}>{item.label}</AutocompleteItem>}
+          </AutocompletePopup>
+        </Autocomplete>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:combobox'] = makeLazy(() =>
+  import('../os-vendor/coss/combobox.tsx').then(({ Combobox, ComboboxInput, ComboboxPopup, ComboboxItem }) => ({
+    default: () => (
+      <div className="w-48">
+        <Combobox items={[{ value: 'ui', label: 'UI Kit' }, { value: 'fx', label: 'Motion FX' }]}>
+          <ComboboxInput placeholder="Select kit..." />
+          <ComboboxPopup>
+            {(item) => <ComboboxItem key={item.value} value={item}>{item.label}</ComboboxItem>}
+          </ComboboxPopup>
+        </Combobox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:command'] = makeLazy(() =>
+  import('../os-vendor/coss/command.tsx').then(({ Command, CommandInput, CommandList, CommandGroup, CommandItem }) => ({
+    default: () => (
+      <div className="w-56 rounded-lg border border-slate-700 bg-slate-900 overflow-hidden scale-90 origin-center">
+        <Command>
+          <CommandInput placeholder="Type command..." />
+          <CommandList>
+            <CommandGroup>
+              <CommandItem value="preview">Live Preview</CommandItem>
+              <CommandItem value="zip">Download Zip</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:input-group'] = makeLazy(() =>
+  import('../os-vendor/coss/input-group.tsx').then(({ InputGroup, InputGroupAddon, InputGroupText, InputGroupInput }) => ({
+    default: () => (
+      <InputGroup className="w-52">
+        <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
+        <InputGroupInput placeholder="react-uis" />
+      </InputGroup>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:segmented-control'] = makeLazy(() =>
+  import('../os-vendor/coss/segmented-control.tsx').then(({ SegmentedControl, SegmentedControlItem }) => ({
+    default: () => (
+      <SegmentedControl defaultValue="live">
+        <SegmentedControlItem value="live">Live</SegmentedControlItem>
+        <SegmentedControlItem value="code">Code</SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:sidebar'] = makeLazy(() =>
+  import('../os-vendor/coss/sidebar.tsx').then(({ SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarMenu, SidebarMenuItem, SidebarMenuButton }) => ({
+    default: () => (
+      <div className="w-52 h-28 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center relative">
+        <SidebarProvider className="min-h-0 h-full">
+          <Sidebar className="static h-full w-full">
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarMenu>
+                  <SidebarMenuItem><SidebarMenuButton isActive>Overview</SidebarMenuButton></SidebarMenuItem>
+                  <SidebarMenuItem><SidebarMenuButton>Gallery</SidebarMenuButton></SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+        </SidebarProvider>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:tabs'] = makeLazy(() =>
+  import('../os-vendor/coss/tabs.tsx').then(({ Tabs, TabsList, TabsTab, TabsPanel }) => ({
+    default: () => (
+      <Tabs defaultValue="fx" className="w-52">
+        <TabsList>
+          <TabsTab value="fx">Motion</TabsTab>
+          <TabsTab value="ui">UI Kits</TabsTab>
+        </TabsList>
+        <TabsPanel value="fx" className="pt-2 text-xs text-slate-300">Live animations</TabsPanel>
+        <TabsPanel value="ui" className="pt-2 text-xs text-slate-300">Self-hosted blocks</TabsPanel>
+      </Tabs>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:toast'] = makeLazy(() =>
+  import('../os-vendor/coss/toast.tsx').then(({ ToastProvider }) => ({
+    default: () => (
+      <ToastProvider>
+        <span className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs text-emerald-200">
+          Toast Provider Ready ✓
+        </span>
+      </ToastProvider>
+    ),
+  }))
+);
+
+// Batch 69: hextaui 16 primitives
+OS_LIVE_DEMOS['hextaui:attachment'] = makeLazy(() =>
+  import('../os-vendor/hextaui/attachment.tsx').then(({ Attachment, AttachmentContent, AttachmentTitle, AttachmentDescription }) => ({
+    default: () => (
+      <Attachment className="w-52">
+        <AttachmentContent>
+          <AttachmentTitle>bundle.zip</AttachmentTitle>
+          <AttachmentDescription>24 KB · Local</AttachmentDescription>
+        </AttachmentContent>
+      </Attachment>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:button'] = makeLazy(() =>
+  import('../os-vendor/hextaui/button.tsx').then(({ Button }) => ({
+    default: () => <Button size="sm">HextaUI Button</Button>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:carousel'] = makeLazy(() =>
+  import('../os-vendor/hextaui/carousel.tsx').then(({ Carousel, CarouselContent, CarouselItem, CarouselDots }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center">
+        <Carousel>
+          <CarouselContent>
+            <CarouselItem><img src={sample3} alt="1" className="h-24 w-full rounded-lg object-cover" /></CarouselItem>
+            <CarouselItem><img src={sample4} alt="2" className="h-24 w-full rounded-lg object-cover" /></CarouselItem>
+          </CarouselContent>
+          <CarouselDots />
+        </Carousel>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:chart'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/hextaui/chart.tsx'), import('recharts')]).then(([{ ChartContainer }, { BarChart, Bar, XAxis }]) => ({
+    default: () => (
+      <div className="w-56 h-32">
+        <ChartContainer config={{ v: { label: 'Views', color: '#38bdf8' } }} className="h-full w-full">
+          <BarChart data={[{ m: 'J', v: 30 }, { m: 'F', v: 55 }, { m: 'M', v: 42 }, { m: 'A', v: 78 }]}>
+            <XAxis dataKey="m" tick={{ fill: '#94a3b8', fontSize: 10 }} />
+            <Bar dataKey="v" fill="#38bdf8" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </ChartContainer>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:combobox'] = makeLazy(() =>
+  import('../os-vendor/hextaui/combobox.tsx').then(({ Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem }) => ({
+    default: () => (
+      <div className="w-48">
+        <Combobox>
+          <ComboboxInput placeholder="Search kits..." />
+          <ComboboxContent>
+            <ComboboxList>
+              <ComboboxItem value="ui">UI Blocks</ComboboxItem>
+              <ComboboxItem value="fx">Motion FX</ComboboxItem>
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:dropdown-menu'] = makeLazy(() =>
+  import('../os-vendor/hextaui/dropdown-menu.tsx').then(({ DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem }) => ({
+    default: () => (
+      <DropdownMenu>
+        <DropdownMenuTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">
+          Open Menu
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Preview</DropdownMenuItem>
+          <DropdownMenuItem>Copy Code</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:input-otp'] = makeLazy(() =>
+  import('../os-vendor/hextaui/input-otp.tsx').then(({ InputOTP, InputOTPGroup, InputOTPSlot }) => ({
+    default: () => (
+      <InputOTP maxLength={4} defaultValue="2026">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:kbd'] = makeLazy(() =>
+  import('../os-vendor/hextaui/kbd.tsx').then(({ Kbd, KbdGroup }) => ({
+    default: () => <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:message'] = makeLazy(() =>
+  import('../os-vendor/hextaui/message.tsx').then(({ Message, MessageContent, MessageHeader }) => ({
+    default: () => (
+      <Message className="w-56">
+        <MessageHeader><span className="text-[11px] font-semibold text-sky-300">Assistant</span></MessageHeader>
+        <MessageContent className="text-xs text-slate-200">All previews run locally.</MessageContent>
+      </Message>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:navigation-menu'] = makeLazy(() =>
+  import('../os-vendor/hextaui/navigation-menu.tsx').then(({ NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink }) => ({
+    default: () => (
+      <NavigationMenu>
+        <NavigationMenuList className="flex gap-2">
+          <NavigationMenuItem><NavigationMenuLink href="#ui" className="text-xs text-sky-200">UI</NavigationMenuLink></NavigationMenuItem>
+          <NavigationMenuItem><NavigationMenuLink href="#fx" className="text-xs text-slate-300">FX</NavigationMenuLink></NavigationMenuItem>
+          <NavigationMenuItem><NavigationMenuLink href="#3d" className="text-xs text-slate-300">3D</NavigationMenuLink></NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:pagination'] = makeLazy(() =>
+  import('../os-vendor/hextaui/pagination.tsx').then(({ Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem><PaginationPrevious href="#prev" /></PaginationItem>
+            <PaginationItem><PaginationLink href="#1" isActive>1</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationLink href="#2">2</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationNext href="#next" /></PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:safe-area'] = makeLazy(() =>
+  import('../os-vendor/hextaui/safe-area.tsx').then(({ SafeAreaOverlay }) => ({
+    default: () => (
+      <div className="relative h-28 w-52 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-center">
+        <SafeAreaOverlay />
+        <span className="text-xs text-sky-200">Safe Area Overlay</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:sidebar'] = makeLazy(() =>
+  import('../os-vendor/hextaui/sidebar.tsx').then(({ Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent }) => ({
+    default: () => (
+      <div className="w-52 h-28 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center">
+        <Sidebar className="h-full w-full">
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupContent className="p-2 text-xs text-sky-200">HextaUI Sidebar</SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:spinner'] = makeLazy(() =>
+  import('../os-vendor/hextaui/spinner.tsx').then(({ Spinner }) => ({
+    default: () => <Spinner className="size-6 text-sky-300" />,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:toast'] = makeLazy(() =>
+  import('../os-vendor/hextaui/toast.tsx').then(({ Toaster, toast }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-2">
+        <button
+          type="button"
+          onClick={() => toast('Copied to clipboard ✓')}
+          className="rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 cursor-pointer"
+        >
+          Show Toast
+        </button>
+        <Toaster />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:video-player'] = makeLazy(() =>
+  import('../os-vendor/hextaui/video-player.tsx').then(({ VideoPlayer }) => ({
+    default: () => (
+      <div className="w-56 h-28 overflow-hidden rounded-lg border border-slate-700 bg-slate-900 flex items-center justify-center">
+        <VideoPlayer className="w-full h-full">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 text-xs text-sky-200">
+            Video Player Ready ▶
+          </div>
+        </VideoPlayer>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
