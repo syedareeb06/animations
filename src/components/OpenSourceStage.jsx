@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import ErrorBoundary from './ErrorBoundary.jsx';
-import { OS_LIVE_DEMOS } from '../os-demos/index.jsx';
+import { resolveLiveOsDemo } from '../os-demos/index.jsx';
 
 function detectKind(item) {
   const s = `${item.name} ${item.title || ''} ${item.description || ''}`.toLowerCase();
@@ -18,7 +18,7 @@ function detectKind(item) {
 }
 
 export default function OpenSourceStage({ item }) {
-  const DemoComp = OS_LIVE_DEMOS[`${item.sourceId}:${item.name}`];
+  const DemoComp = resolveLiveOsDemo(item.sourceId, item.name, item.files);
   if (DemoComp) {
     return (
       <div className="os-live-stage">

@@ -5790,8 +5790,27 @@ export const OS_LIVE_DEMOS = {
   'aceternity:container-text-flip': makeLazy(() => import('../os-vendor/aceternity/container-text-flip.tsx').then(m => ({ default: () => <m.ContainerTextFlip words={['better', 'modern', 'smooth', 'live']} className="text-2xl md:text-2xl px-4" /> })))
 };
 
-export function hasLiveOsDemo(sourceId, name) {
-  return Boolean(OS_LIVE_DEMOS[`${sourceId}:${name}`]);
+const GENERIC_DEMO_BASENAMES = new Set([
+  'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
+]);
+
+export function resolveLiveOsDemo(sourceId, name, files) {
+  const exact = OS_LIVE_DEMOS[`${sourceId}:${name}`];
+  if (exact) return exact;
+  if (Array.isArray(files) && files.length > 0) {
+    const f0 = files[0];
+    if (typeof f0 === 'string') {
+      const base = f0.split('/').pop().replace(/\.(tsx|jsx|ts|js)$/, '');
+      if (base && !GENERIC_DEMO_BASENAMES.has(base)) {
+        return OS_LIVE_DEMOS[`${sourceId}:${base}`] || null;
+      }
+    }
+  }
+  return null;
+}
+
+export function hasLiveOsDemo(sourceId, name, files) {
+  return Boolean(resolveLiveOsDemo(sourceId, name, files));
 }
 
 export const LIVE_OS_DEMO_COUNT = Object.keys(OS_LIVE_DEMOS).length;

@@ -99,7 +99,7 @@ export default function App() {
           kind: 'opensource',
           sourceId: source.id,
           sourceName: source.name,
-          isLive: hasLiveOsDemo(source.id, item.name),
+          isLive: hasLiveOsDemo(source.id, item.name, item.files),
           localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
         };
         enriched.category = categorizeOpenSource(enriched);

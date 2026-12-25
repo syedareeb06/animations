@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import ErrorBoundary from './ErrorBoundary.jsx';
-import { OS_LIVE_DEMOS } from '../os-demos/index.jsx';
+import { resolveLiveOsDemo } from '../os-demos/index.jsx';
 import { TEMPLATE_ITEMS } from './TemplatesView.jsx';
 
 const DEFAULT_CFG = {
@@ -16,7 +16,7 @@ const DEFAULT_CFG = {
 
 export default function CodeViewerModal({ record, selected, onToggleSelect, onCopy, onDownload, onClose }) {
   const isLiveTemplate = record.kind === 'template';
-  const liveOsDemo = record.kind === 'opensource' ? OS_LIVE_DEMOS[`${record.sourceId}:${record.name}`] : null;
+  const liveOsDemo = record.kind === 'opensource' ? resolveLiveOsDemo(record.sourceId, record.name, record.files) : null;
   const liveTemplate = isLiveTemplate ? TEMPLATE_ITEMS.find(t => t.name === record.name) : null;
   const hasLive = Boolean(liveTemplate?.Component || liveOsDemo);
 
