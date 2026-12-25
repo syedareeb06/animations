@@ -31,3 +31,7 @@ export const AlertTitle = React.forwardRef(function AlertTitle({ className, ...p
 export const AlertDescription = React.forwardRef(function AlertDescription({ className, ...props }, ref) {
   return <div ref={ref} className={cn('text-xs opacity-90', className)} {...props} />;
 });
+
+export const AlertAction = React.forwardRef(function AlertAction({ className, ...props }, ref) {
+  return <div ref={ref} className={cn('mt-2 flex items-center gap-2', className)} {...props} />;
+});

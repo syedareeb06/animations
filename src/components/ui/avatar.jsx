@@ -35,3 +35,17 @@ export const AvatarFallback = React.forwardRef(function AvatarFallback({ classNa
     />
   );
 });
+
+export const AvatarGroup = React.forwardRef(function AvatarGroup({ className, ...props }, ref) {
+  return <div ref={ref} className={cn('flex -space-x-2 items-center', className)} {...props} />;
+});
+
+export const AvatarGroupCount = React.forwardRef(function AvatarGroupCount({ className, ...props }, ref) {
+  return (
+    <span
+      ref={ref}
+      className={cn('relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-slate-950 bg-slate-800 text-[11px] font-semibold text-slate-200', className)}
+      {...props}
+    />
+  );
+});
