@@ -14,6 +14,8 @@ export default defineConfig({
     alias: {
       '@/registry/default/ui': path.resolve(__dirname, 'src/components/ui'),
       '@/registry/default/lib/utils': path.resolve(__dirname, 'src/lib/utils.js'),
+      '@/lib/primitive': path.resolve(__dirname, 'src/lib/primitive.js'),
+      'cn': path.resolve(__dirname, 'src/lib/utils.js'),
       '@': path.resolve(__dirname, 'src'),
       'next/link': path.resolve(__dirname, 'src/os-shims/next-link.jsx'),
       'next/image': path.resolve(__dirname, 'src/os-shims/next-image.jsx'),

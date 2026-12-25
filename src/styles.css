@@ -1907,3 +1907,37 @@ code {
   outline: none;
   border-color: var(--accent);
 }
+
+
+/* Floating Back-to-Top button */
+.scroll-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(10, 16, 30, 0.88);
+  color: #e0f2fe;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.14);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(14, 165, 233, 0.25);
+  border-color: rgba(56, 189, 248, 0.85);
+}
+
+.scroll-top-btn:active {
+  transform: translateY(-1px);
+}

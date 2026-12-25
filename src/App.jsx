@@ -71,10 +71,18 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [playing, setPlaying] = useState('');
   const [downloading, setDownloading] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   const [osData, setOsData] = useState(null);
   const [osLoading, setOsLoading] = useState(false);
   const [osError, setOsError] = useState('');
   const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 320);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (osData || osLoading) return;
@@ -791,6 +799,18 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {showTop && (
+        <button
+          type="button"
+          className="scroll-top-btn"
+          aria-label="Scroll back to top"
+          title="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          ↑ Top
+        </button>
       )}
 
       {toast && <div className="toast">{toast}</div>}
