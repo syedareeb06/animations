@@ -90,6 +90,11 @@ import ActivityHeatmapMini from '../templates/ActivityHeatmapMini.jsx';
 import KeyboardKeycapRow from '../templates/KeyboardKeycapRow.jsx';
 import ProgressPillTracker from '../templates/ProgressPillTracker.jsx';
 import GlassStatusCard from '../templates/GlassStatusCard.jsx';
+import InvoiceSummaryCard from '../templates/InvoiceSummaryCard.jsx';
+import FeatureMatrixCompact from '../templates/FeatureMatrixCompact.jsx';
+import CommandHotkeyBar from '../templates/CommandHotkeyBar.jsx';
+import TestimonialMasonry from '../templates/TestimonialMasonry.jsx';
+import AnalyticsSparkGrid from '../templates/AnalyticsSparkGrid.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -192,6 +197,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'KeyboardKeycapRow', group: 'Mouse & Motion', desc: 'Tactile 3D mechanical keycaps with press depth and trigger readout.', Component: KeyboardKeycapRow, compact: true },
   { name: 'ProgressPillTracker', group: 'Data & Charts', desc: 'Multi-stage Build → Test → Optimize → Deploy pill stepper.', Component: ProgressPillTracker, compact: true },
   { name: 'GlassStatusCard', group: 'Modern UI', desc: 'Frosted-glass live uptime/region status card with region switcher.', Component: GlassStatusCard, compact: true },
+  { name: 'InvoiceSummaryCard', group: 'E-Commerce', desc: 'Interactive invoice summary with discount/tax toggles and live total.', Component: InvoiceSummaryCard, compact: true },
+  { name: 'FeatureMatrixCompact', group: 'Marketing', desc: 'Free / Pro / Team feature comparison matrix with tier highlight.', Component: FeatureMatrixCompact },
+  { name: 'CommandHotkeyBar', group: 'Navigation', desc: 'Floating quick-action hotkey bar with <kbd> keycaps.', Component: CommandHotkeyBar, compact: true },
+  { name: 'TestimonialMasonry', group: 'Marketing', desc: 'Filterable customer review grid with role chips.', Component: TestimonialMasonry },
+  { name: 'AnalyticsSparkGrid', group: 'Data & Charts', desc: '4-card SVG sparkline grid with 7D / 30D / 90D range toggle.', Component: AnalyticsSparkGrid },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
