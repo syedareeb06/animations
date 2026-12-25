@@ -1,5 +1,59 @@
 import { lazy, useEffect, useState } from 'react';
 import sample3 from '../assets/sample-3.jpeg';
+import sample4 from '../assets/sample-4.jpeg';
+import sample5 from '../assets/sample-5.jpeg';
+import sample6 from '../assets/sample-6.jpeg';
+
+function TextMorphDemo({ Comp }) {
+  const [idx, setIdx] = useState(0);
+  const words = ['Create', 'Animate', 'Publish'];
+  useEffect(() => {
+    const id = setInterval(() => setIdx(i => (i + 1) % words.length), 1900);
+    return () => clearInterval(id);
+  }, []);
+  return <Comp className="text-2xl font-extrabold text-sky-300">{words[idx]}</Comp>;
+}
+
+function TransitionPanelDemo({ Comp }) {
+  const [idx, setIdx] = useState(0);
+  const tabs = ['Design', 'Motion', 'Ship'];
+  const copy = [
+    'Clean responsive layout tokens ready for any app.',
+    'Spring physics compiled directly inside your browser.',
+    'Zero external redirects — copy or download ZIP.'
+  ];
+  return (
+    <div className="w-56">
+      <div className="flex gap-1 mb-2">
+        {tabs.map((t, i) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setIdx(i)}
+            className={`px-2.5 py-1 rounded text-[11px] font-bold border-0 cursor-pointer ${idx === i ? 'bg-sky-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+      <Comp
+        activeIndex={idx}
+        transition={{ duration: 0.22, ease: 'easeInOut' }}
+        variants={{
+          enter: { opacity: 0, y: 10 },
+          center: { opacity: 1, y: 0 },
+          exit: { opacity: 0, y: -10 }
+        }}
+      >
+        {copy.map((c, i) => (
+          <p key={i} className="m-0 text-xs text-slate-200 bg-slate-900/90 border border-slate-700/60 rounded-lg p-2.5">
+            {c}
+          </p>
+        ))}
+      </Comp>
+    </div>
+  );
+}
 
 function AnimatedNumDemo({ Comp }) {
   const [val, setVal] = useState(1240);
@@ -710,6 +764,350 @@ export const OS_LIVE_DEMOS = {
             <span className="w-3 h-3 rounded-full bg-indigo-400" />
             <span className="w-3 h-3 rounded-full bg-emerald-400" />
           </m.OrbitingCircles>
+        </div>
+      )
+    }))
+  ),
+
+  // === BATCH 3: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (102 TOTAL) ===
+  'magicui:animated-list': makeLazy(() =>
+    import('../os-vendor/magicui/animated-list.tsx').then(m => ({
+      default: () => (
+        <div className="w-56 h-32 overflow-hidden flex items-start justify-center">
+          <m.AnimatedList delay={1200} className="w-full gap-1.5">
+            {['Build Passed', 'New Release', 'UI Synced'].map(label => (
+              <div key={label} className="rounded-lg border border-slate-700/70 bg-slate-900/90 px-3 py-1.5 text-xs font-semibold text-sky-200">
+                ● {label}
+              </div>
+            ))}
+          </m.AnimatedList>
+        </div>
+      )
+    }))
+  ),
+  'magicui:avatar-circles': makeLazy(() =>
+    import('../os-vendor/magicui/avatar-circles.tsx').then(m => ({
+      default: () => (
+        <m.AvatarCircles
+          numPeople={24}
+          avatarUrls={[
+            { imageUrl: sample3, profileUrl: '#' },
+            { imageUrl: sample4, profileUrl: '#' },
+            { imageUrl: sample5, profileUrl: '#' },
+            { imageUrl: sample6, profileUrl: '#' }
+          ]}
+        />
+      )
+    }))
+  ),
+  'magicui:dia-text-reveal': makeLazy(() =>
+    import('../os-vendor/magicui/dia-text-reveal.tsx').then(m => ({
+      default: () => (
+        <m.DiaTextReveal
+          text={['Live UI', 'Fast Motion', 'Zero Links']}
+          repeat
+          startOnView={false}
+          className="text-2xl font-extrabold"
+        />
+      )
+    }))
+  ),
+  'magicui:glyph-matrix': makeLazy(() =>
+    import('../os-vendor/magicui/glyph-matrix.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.GlyphMatrix className="absolute inset-0 opacity-75" />
+          <span className="relative z-10 text-xs font-mono font-bold text-sky-200 bg-slate-950/75 px-2 py-1 rounded">Glyph Matrix</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:kinetic-text': makeLazy(() =>
+    import('../os-vendor/magicui/kinetic-text.tsx').then(m => ({
+      default: () => (
+        <m.KineticText text="KINETIC LIVE" className="text-xl font-extrabold text-sky-300" />
+      )
+    }))
+  ),
+  'magicui:morphing-text': makeLazy(() =>
+    import('../os-vendor/magicui/morphing-text.tsx').then(m => ({
+      default: () => (
+        <m.MorphingText texts={['Craft', 'Animate', 'Deploy']} className="!h-12 !text-3xl text-sky-300" />
+      )
+    }))
+  ),
+  'magicui:neon-gradient-card': makeLazy(() =>
+    import('../os-vendor/magicui/neon-gradient-card.tsx').then(m => ({
+      default: () => (
+        <m.NeonGradientCard className="w-52 p-3 text-center">
+          <div className="text-sm font-extrabold text-sky-200">Neon Card</div>
+          <div className="text-xs text-slate-400">Live animated glow</div>
+        </m.NeonGradientCard>
+      )
+    }))
+  ),
+  'magicui:noise-texture': makeLazy(() =>
+    import('../os-vendor/magicui/noise-texture.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-slate-900 via-sky-950 to-indigo-950">
+          <m.NoiseTexture opacity={0.25} />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Noise Texture</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:orbiting-circles': makeLazy(() =>
+    import('../os-vendor/magicui/orbiting-circles.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden">
+          <span className="text-xs font-bold text-sky-300">HUB</span>
+          <m.OrbitingCircles radius={44} iconSize={20} duration={10}>
+            <span className="w-3 h-3 rounded-full bg-sky-400" />
+            <span className="w-3 h-3 rounded-full bg-indigo-400" />
+            <span className="w-3 h-3 rounded-full bg-emerald-400" />
+          </m.OrbitingCircles>
+        </div>
+      )
+    }))
+  ),
+  'magicui:particles': makeLazy(() =>
+    import('../os-vendor/magicui/particles.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Particles className="absolute inset-0" quantity={45} ease={80} color="#38bdf8" refresh />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Particles</span>
+        </div>
+      )
+    }))
+  ),
+  'magicui:pixel-image': makeLazy(() =>
+    import('../os-vendor/magicui/pixel-image.tsx').then(m => ({
+      default: () => (
+        <div className="w-28 h-28 overflow-hidden rounded-xl">
+          <m.PixelImage src={sample3} grid="6x4" />
+        </div>
+      )
+    }))
+  ),
+  'magicui:android': makeLazy(() =>
+    import('../os-vendor/magicui/android.tsx').then(m => ({
+      default: () => <m.Android className="h-32 w-auto" src={sample4} />
+    }))
+  ),
+  'aceternity:3d-pin': makeLazy(() =>
+    import('../os-vendor/aceternity/3d-pin.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.PinContainer title="Live Pin" href="#">
+            <div className="w-40 p-2 text-slate-100">
+              <div className="text-sm font-bold text-sky-300">3D Pin Card</div>
+              <div className="text-xs text-slate-400 mt-1">Hover to lift pin</div>
+            </div>
+          </m.PinContainer>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:animated-tooltip': makeLazy(() =>
+    import('../os-vendor/aceternity/animated-tooltip.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center justify-center pt-4">
+          <m.AnimatedTooltip
+            items={[
+              { id: 1, name: 'Areeb', designation: 'Builder', image: sample3 },
+              { id: 2, name: 'Maya', designation: 'Motion', image: sample4 },
+              { id: 3, name: 'Devon', designation: 'Design', image: sample5 }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:background-boxes': makeLazy(() =>
+    import('../os-vendor/aceternity/background-boxes.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Boxes />
+          <span className="pointer-events-none relative z-20 text-sm font-bold text-slate-100 bg-slate-950/60 px-2 py-0.5 rounded">Boxes Grid</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:background-gradient-animation': makeLazy(() =>
+    import('../os-vendor/aceternity/background-gradient-animation.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg">
+          <m.BackgroundGradientAnimation containerClassName="!h-32 !w-full">
+            <div className="absolute inset-0 z-10 flex items-center justify-center text-sm font-bold text-white">
+              Fluid Gradient
+            </div>
+          </m.BackgroundGradientAnimation>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:card-hover-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/card-hover-effect.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-90 origin-center">
+          <m.HoverEffect
+            className="!grid-cols-2 !py-0 !gap-2"
+            items={[
+              { title: 'Fast', description: 'Vite live build', link: '#' },
+              { title: 'Clean', description: 'No redirects', link: '#' }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:dotted-glow-background': makeLazy(() =>
+    import('../os-vendor/aceternity/dotted-glow-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.DottedGlowBackground className="pointer-events-none" opacity={0.9} color="#38bdf8" glowColor="#818cf8" />
+          <span className="relative z-10 text-sm font-bold text-slate-100">Dotted Glow</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:encrypted-text': makeLazy(() =>
+    import('../os-vendor/aceternity/encrypted-text.tsx').then(m => ({
+      default: () => (
+        <m.EncryptedText
+          text="ACCESS GRANTED"
+          className="text-lg font-mono font-bold text-emerald-300"
+        />
+      )
+    }))
+  ),
+  'motion-primitives:animated-background': makeLazy(() =>
+    import('../os-vendor/motion-primitives/animated-background.tsx').then(m => ({
+      default: () => (
+        <div className="flex rounded-lg bg-slate-900 p-1 border border-slate-700/60">
+          <m.AnimatedBackground defaultValue="Design" className="rounded-md bg-sky-500/25 border border-sky-400/40" transition={{ type: 'spring', bounce: 0.2, duration: 0.35 }}>
+            {['Design', 'Motion', 'Code'].map(tab => (
+              <button key={tab} data-id={tab} type="button" className="px-3 py-1 text-xs font-semibold text-slate-100 bg-transparent border-0 cursor-pointer">
+                {tab}
+              </button>
+            ))}
+          </m.AnimatedBackground>
+        </div>
+      )
+    }))
+  ),
+  'motion-primitives:progressive-blur': makeLazy(() =>
+    import('../os-vendor/motion-primitives/progressive-blur.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-28 w-56 overflow-hidden rounded-xl border border-slate-700">
+          <img src={sample6} alt="Progressive blur sample" className="h-full w-full object-cover" />
+          <m.ProgressiveBlur className="pointer-events-none absolute bottom-0 left-0 h-1/2 w-full" blurIntensity={1.6} />
+          <span className="absolute bottom-2 left-3 z-10 text-xs font-bold text-white">Progressive Blur</span>
+        </div>
+      )
+    }))
+  ),
+  'motion-primitives:text-morph': makeLazy(() =>
+    import('../os-vendor/motion-primitives/text-morph.tsx').then(m => ({
+      default: () => <TextMorphDemo Comp={m.TextMorph} />
+    }))
+  ),
+  'motion-primitives:transition-panel': makeLazy(() =>
+    import('../os-vendor/motion-primitives/transition-panel.tsx').then(m => ({
+      default: () => <TransitionPanelDemo Comp={m.TransitionPanel} />
+    }))
+  ),
+  'motion-primitives:scroll-progress': makeLazy(() =>
+    import('../os-vendor/motion-primitives/scroll-progress.tsx').then(m => ({
+      default: () => (
+        <div className="w-56 flex flex-col gap-2">
+          <span className="text-xs text-slate-400">Page Scroll Indicator</span>
+          <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-800">
+            <m.ScrollProgress className="relative h-full bg-gradient-to-r from-sky-400 to-indigo-400" />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:dock-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/dock-text.tsx').then(m => ({
+      default: () => <m.default text="DOCK TEXT" className="!text-2xl text-sky-300" />
+    }))
+  ),
+  'eldoraui:font-weight-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/font-weight-text.tsx').then(m => ({
+      default: () => <m.FontWeightText text="Hover Weight" className="!text-2xl text-slate-100" />
+    }))
+  ),
+  'eldoraui:gradual-spacing-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/gradual-spacing-text.tsx').then(m => ({
+      default: () => (
+        <m.GradualSpacingText text="Spacing Live" className="!text-2xl !md:text-2xl !lg:text-2xl !xl:text-2xl text-sky-300" />
+      )
+    }))
+  ),
+  'eldoraui:live-button': makeLazy(() =>
+    import('../os-vendor/eldoraui/live-button.tsx').then(m => ({
+      default: () => <m.default text="Live Now" url="#" />
+    }))
+  ),
+  'eldoraui:multi-direction-slide-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/multi-direction-slide-text.tsx').then(m => ({
+      default: () => (
+        <m.MultiDirectionSlideText
+          textLeft="Multi Slide"
+          textRight="Live Motion"
+          className="!text-xl !md:text-xl !lg:text-xl !xl:text-xl text-sky-300"
+        />
+      )
+    }))
+  ),
+  'eldoraui:ripple-bg': makeLazy(() =>
+    import('../os-vendor/eldoraui/ripple-bg.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Ripple mainCircleSize={64} mainCircleOpacity={0.28} numCircles={5} />
+          <span className="relative z-10 text-xs font-bold text-sky-200">Ripple Field</span>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:scale-letter-text': makeLazy(() =>
+    import('../os-vendor/eldoraui/scale-letter-text.tsx').then(m => ({
+      default: () => <m.default text="SCALE LIVE" className="!text-2xl text-sky-300" />
+    }))
+  ),
+  'cult-ui:cosmic-button': makeLazy(() =>
+    import('../os-vendor/cult-ui/cosmic-button.tsx').then(m => ({
+      default: () => <m.CosmicButton as="button">Cosmic Action</m.CosmicButton>
+    }))
+  ),
+  'cult-ui:bg-animated-fractal-dot-grid': makeLazy(() =>
+    import('../os-vendor/cult-ui/bg-animated-fractal-dot-grid.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.FractalDotGrid dotSize={3} dotSpacing={18} dotOpacity={0.45} waveIntensity={18} enableMouseGlow />
+          <span className="relative z-10 text-xs font-bold text-sky-200">Fractal Dot Grid</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:canvas-fractal-grid': makeLazy(() =>
+    import('../os-vendor/cult-ui/canvas-fractal-grid.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.CanvasFractalGrid dotSize={2} dotSpacing={16} dotOpacity={0.5} enableMouseGlow={false} />
+          <span className="relative z-10 text-xs font-bold text-sky-200">Canvas Fractal</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:distorted-glass': makeLazy(() =>
+    import('../os-vendor/cult-ui/distorted-glass.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-28 w-56 items-center justify-center overflow-hidden rounded-xl border border-slate-700/60 bg-gradient-to-br from-sky-500/25 via-indigo-500/20 to-emerald-500/20">
+          <m.DistortedGlass className="absolute inset-0" />
+          <span className="relative z-10 text-xs font-bold text-white">Distorted Glass</span>
         </div>
       )
     }))
