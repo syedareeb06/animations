@@ -44,6 +44,8 @@ export function PopoverContent({ className, side = 'bottom', align = 'center', c
 }
 
 export const PopoverPopup = PopoverContent;
+export const PopoverHeader = ({ className, ...props }) => <div className={cn('mb-2 flex flex-col gap-0.5', className)} {...props} />;
+export const PopoverFooter = ({ className, ...props }) => <div className={cn('mt-2 flex items-center justify-end gap-2', className)} {...props} />;
 export const PopoverTitle = ({ className, ...props }) => <h4 className={cn('m-0 mb-1 text-xs font-semibold text-slate-100', className)} {...props} />;
 export const PopoverDescription = ({ className, ...props }) => <p className={cn('m-0 text-[11px] text-slate-400', className)} {...props} />;
 export function PopoverClose({ render, children, ...props }) {

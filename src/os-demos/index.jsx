@@ -7816,6 +7816,408 @@ OS_LIVE_DEMOS['intentui:tree'] = makeLazy(() =>
   }))
 );
 
+// Batch 67: 21 cult-ui + 13 intentui + 1 eldoraui + 1 diceui (+36)
+OS_LIVE_DEMOS['cult-ui:agent-suggest-card-stack'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/agent-suggest-card-stack.tsx').then(({ AgentSuggestCardStack }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.56] origin-center"><AgentSuggestCardStack /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:apple-pro-display-xdr'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/apple-pro-display-xdr.tsx').then(({ AppleProDisplayXDR }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.42] origin-center"><AppleProDisplayXDR /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:base-select'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/base-select.tsx').then(({ Select, SelectTrigger, SelectValue, SelectContent, SelectItem }) => ({
+    default: () => (
+      <Select defaultValue="fx">
+        <SelectTrigger className="w-44 bg-slate-900 border-slate-700 text-slate-100"><SelectValue placeholder="Pick kit" /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="fx">Motion FX</SelectItem>
+          <SelectItem value="ui">UI Blocks</SelectItem>
+        </SelectContent>
+      </Select>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:base-tooltip'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/base-tooltip.tsx').then(({ TooltipProvider, Tooltip, TooltipTrigger, TooltipContent }) => ({
+    default: () => (
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200">Hover Tooltip</TooltipTrigger>
+          <TooltipContent>Base Tooltip Ready</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:choice-poll'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/choice-poll.tsx').then(({ ChoicePoll }) => ({
+    default: () => (
+      <ChoicePoll.Root defaultValue="ui" votes={{ ui: 62, fx: 38 }} showResults className="w-56 scale-[0.82] origin-center">
+        <ChoicePoll.Header><ChoicePoll.Title className="text-xs text-slate-100">Favorite kit?</ChoicePoll.Title></ChoicePoll.Header>
+        <ChoicePoll.Options>
+          <ChoicePoll.Option value="ui"><ChoicePoll.Label>UI</ChoicePoll.Label><ChoicePoll.Progress /><ChoicePoll.Percentage /></ChoicePoll.Option>
+          <ChoicePoll.Option value="fx"><ChoicePoll.Label>FX</ChoicePoll.Label><ChoicePoll.Progress /><ChoicePoll.Percentage /></ChoicePoll.Option>
+        </ChoicePoll.Options>
+      </ChoicePoll.Root>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:dither-image'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/dither-image.tsx').then(({ DitherImage, DitherImageFrame, DitherImageContent, DitherImageReveal }) => ({
+    default: () => (
+      <DitherImage className="w-48 h-28 rounded-lg overflow-hidden">
+        <DitherImageFrame size="md" className="w-full h-full">
+          <DitherImageReveal>
+            <DitherImageContent src={sample3} alt="Dither" className="w-full h-full object-cover" />
+          </DitherImageReveal>
+        </DitherImageFrame>
+      </DitherImage>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:expandable'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/expandable.tsx').then(({ Expandable, ExpandableCard, ExpandableCardHeader, ExpandableCardContent, ExpandableContent, ExpandableTrigger }) => ({
+    default: () => (
+      <Expandable>
+        <ExpandableTrigger>
+          <ExpandableCard collapsedSize={{ width: 190, height: 80 }} expandedSize={{ width: 230, height: 130 }} className="bg-slate-900 border border-slate-700/70">
+            <ExpandableCardHeader className="p-3"><span className="text-xs font-semibold text-sky-200">Click to Expand</span></ExpandableCardHeader>
+            <ExpandableCardContent className="px-3 pb-3">
+              <ExpandableContent preset="fade"><span className="text-[11px] text-slate-400">Smooth animated card content.</span></ExpandableContent>
+            </ExpandableCardContent>
+          </ExpandableCard>
+        </ExpandableTrigger>
+      </Expandable>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:feature-poll'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/feature-poll.tsx').then(({ FeaturePoll }) => ({
+    default: () => (
+      <FeaturePoll.Root defaultValue="a" votes={{ a: 45, b: 25 }} showResults className="w-56 scale-[0.82] origin-center">
+        <FeaturePoll.Header><FeaturePoll.Title className="text-xs text-slate-100">Next feature?</FeaturePoll.Title></FeaturePoll.Header>
+        <FeaturePoll.Options>
+          <FeaturePoll.Option value="a"><FeaturePoll.Label>Shaders</FeaturePoll.Label><FeaturePoll.Progress /><FeaturePoll.Percentage /></FeaturePoll.Option>
+          <FeaturePoll.Option value="b"><FeaturePoll.Label>Charts</FeaturePoll.Label><FeaturePoll.Progress /><FeaturePoll.Percentage /></FeaturePoll.Option>
+        </FeaturePoll.Options>
+      </FeaturePoll.Root>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:feature-sticky-section'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/feature-sticky-section.tsx').then(({ StickySection }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.5] origin-center">
+        <StickySection />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:feature-voting'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/feature-voting.tsx').then(({ FeatureVoting }) => ({
+    default: () => (
+      <FeatureVoting.Root defaultValue={{ a: 18, b: 12 }} className="w-56 scale-[0.82] origin-center">
+        <FeatureVoting.Group>
+          <FeatureVoting.Item value="a">
+            <FeatureVoting.Trigger><FeatureVoting.Count /></FeatureVoting.Trigger>
+            <FeatureVoting.Title>Dark Shaders</FeatureVoting.Title>
+          </FeatureVoting.Item>
+          <FeatureVoting.Item value="b">
+            <FeatureVoting.Trigger><FeatureVoting.Count /></FeatureVoting.Trigger>
+            <FeatureVoting.Title>Live Charts</FeatureVoting.Title>
+          </FeatureVoting.Item>
+        </FeatureVoting.Group>
+      </FeatureVoting.Root>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:file-icons'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/file-icons.tsx').then(({ Icons }) => ({
+    default: () => (
+      <div className="flex items-center gap-3 text-sky-300">
+        {Icons.ts ? <Icons.ts className="size-6" /> : null}
+        {Icons.react ? <Icons.react className="size-6" /> : null}
+        {Icons.css ? <Icons.css className="size-6" /> : null}
+        {Icons.json ? <Icons.json className="size-6" /> : null}
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:fluid-ai-workloads'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/fluid-ai-workloads.tsx').then(({ FluidAIWorkloads }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.55] origin-center"><FluidAIWorkloads /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:gradient-button-group'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/gradient-button-group.tsx').then(({ GradientButtonGroup }) => ({
+    default: () => <div className="scale-[0.82] origin-center"><GradientButtonGroup /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:halo-select'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/halo-select.tsx').then(({ HaloSelect, HaloSelectTrigger, HaloSelectValue, HaloSelectContent }) => ({
+    default: () => (
+      <HaloSelect defaultValue="fx" className="w-48">
+        <HaloSelectTrigger><HaloSelectValue placeholder="Choose..." /></HaloSelectTrigger>
+        <HaloSelectContent items={[{ value: 'fx', label: 'Motion FX' }, { value: 'ui', label: 'UI Kit' }]} />
+      </HaloSelect>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:illustration-card-grid'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/illustration-card-grid.tsx').then(({ IllustrationCardGrid }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.38] origin-center"><IllustrationCardGrid /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:marketing-feature-code'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/marketing-feature-code.tsx').then(({ NetworkPolicySection }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.38] origin-center"><NetworkPolicySection /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:onboarding'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/onboarding.tsx').then(({ Onboarding }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.78] origin-center rounded-xl border border-slate-700/70 bg-slate-900 p-3">
+        <Onboarding totalSteps={3} defaultValue={1}>
+          <Onboarding.StepIndicator />
+          <Onboarding.Step step={1}><p className="text-xs text-slate-200 py-2">Pick your stack</p></Onboarding.Step>
+          <Onboarding.Step step={2}><p className="text-xs text-slate-200 py-2">Copy components</p></Onboarding.Step>
+          <Onboarding.Step step={3}><p className="text-xs text-slate-200 py-2">Ship fast</p></Onboarding.Step>
+          <Onboarding.Navigation />
+        </Onboarding>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:poll-widget'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/poll-widget.tsx').then(({ PollWidgetRoot, PollWidgetContent }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.8] origin-center">
+        <PollWidgetRoot question="Best animation lib?" options={[{ id: 'm', label: 'Motion' }, { id: 'g', label: 'GSAP' }]} votes={{ m: 32, g: 18 }}>
+          <PollWidgetContent />
+        </PollWidgetRoot>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:terminal-animation'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/terminal-animation.tsx').then(({ TerminalAnimationRoot, TerminalAnimationContainer, TerminalAnimationWindow, defaultTerminalTabs }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.55] origin-center">
+        <TerminalAnimationRoot tabs={defaultTerminalTabs} alwaysDark>
+          <TerminalAnimationContainer>
+            <TerminalAnimationWindow />
+          </TerminalAnimationContainer>
+        </TerminalAnimationRoot>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:vote-tally'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/vote-tally.tsx').then(({ VoteTally }) => ({
+    default: () => (
+      <VoteTally.Root defaultValue={{ a: 24, b: 15 }} className="w-56 scale-[0.82] origin-center">
+        <VoteTally.Group>
+          <VoteTally.Item value="a">
+            <VoteTally.Trigger><VoteTally.Count /></VoteTally.Trigger>
+            <VoteTally.Title>React Uis</VoteTally.Title>
+          </VoteTally.Item>
+          <VoteTally.Item value="b">
+            <VoteTally.Trigger><VoteTally.Count /></VoteTally.Trigger>
+            <VoteTally.Title>Live Templates</VoteTally.Title>
+          </VoteTally.Item>
+        </VoteTally.Group>
+      </VoteTally.Root>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:wizard-expandable'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/wizard-expandable.tsx').then(({ default: WizardExpandable }) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center">
+        <WizardExpandable
+          badgeText="Setup"
+          steps={[
+            { id: '1', title: 'Install', description: 'Add deps', icon: () => <span>1</span>, content: <span className="text-xs">npm i motion</span> },
+            { id: '2', title: 'Ship', description: 'Deploy live', icon: () => <span>2</span>, content: <span className="text-xs">vite build</span> },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+// Batch 67: eldoraui + diceui
+OS_LIVE_DEMOS['eldoraui:animated-grid-pattern'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/animated-grid-pattern.tsx').then(({ AnimatedGridPattern }) => ({
+    default: () => (
+      <div className="relative h-32 w-56 overflow-hidden rounded-xl border border-slate-700/60 bg-slate-950">
+        <AnimatedGridPattern numSquares={18} maxOpacity={0.35} duration={2.5} className="inset-x-0 inset-y-[-20%] h-[160%] skew-y-6 text-sky-400" />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:mask-input'] = makeLazy(() =>
+  import('../os-vendor/diceui/mask-input.tsx').then(({ MaskInput }) => ({
+    default: () => (
+      <MaskInput
+        mask="phone"
+        placeholder="(555) 123-4567"
+        className="w-48 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100"
+      />
+    ),
+  }))
+);
+
+// Batch 67: intentui 13 primitives
+OS_LIVE_DEMOS['intentui:calendar'] = makeLazy(() =>
+  import('../os-vendor/intentui/calendar.tsx').then(({ Calendar }) => ({
+    default: () => <div className="scale-[0.68] origin-center"><Calendar aria-label="Event date" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['intentui:calendar2'] = makeLazy(() =>
+  import('../os-vendor/intentui/calendar2.tsx').then(({ Calendar }) => ({
+    default: () => <div className="scale-[0.68] origin-center"><Calendar aria-label="Date picker" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['intentui:combo-box'] = makeLazy(() =>
+  import('../os-vendor/intentui/combo-box.tsx').then(({ ComboBox, ComboBoxInput, ComboBoxContent, ComboBoxItem, ComboBoxLabel }) => ({
+    default: () => (
+      <ComboBox aria-label="Framework" className="w-48">
+        <ComboBoxInput placeholder="Pick stack..." />
+        <ComboBoxContent>
+          <ComboBoxItem id="react" textValue="React"><ComboBoxLabel>React</ComboBoxLabel></ComboBoxItem>
+          <ComboBoxItem id="vite" textValue="Vite"><ComboBoxLabel>Vite</ComboBoxLabel></ComboBoxItem>
+        </ComboBoxContent>
+      </ComboBox>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:command-menu'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/command-menu.tsx'), import('../os-vendor/intentui/button.tsx')]).then(([{ CommandMenu, CommandMenuSearch, CommandMenuList, CommandMenuItem }, { Button }]) => {
+    function Demo() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Button intent="outline" size="sm" onPress={() => setOpen(true)}>⌘K Command</Button>
+          <CommandMenu isOpen={open} onOpenChange={setOpen}>
+            <CommandMenuSearch placeholder="Search kits..." />
+            <CommandMenuList>
+              <CommandMenuItem textValue="React Uis">React Uis</CommandMenuItem>
+              <CommandMenuItem textValue="Templates">Templates</CommandMenuItem>
+            </CommandMenuList>
+          </CommandMenu>
+        </>
+      );
+    }
+    return { default: Demo };
+  })
+);
+OS_LIVE_DEMOS['intentui:date-picker'] = makeLazy(() =>
+  import('../os-vendor/intentui/date-picker.tsx').then(({ DatePicker, DatePickerTrigger }) => ({
+    default: () => (
+      <DatePicker aria-label="Launch date" className="w-48">
+        <DatePickerTrigger />
+      </DatePicker>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:date-range-picker'] = makeLazy(() =>
+  import('../os-vendor/intentui/date-range-picker.tsx').then(({ DateRangePicker, DateRangePickerTrigger }) => ({
+    default: () => (
+      <DateRangePicker aria-label="Sprint" className="w-56 scale-90 origin-center">
+        <DateRangePickerTrigger />
+      </DateRangePicker>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:multiple-select'] = makeLazy(() =>
+  import('../os-vendor/intentui/multiple-select.tsx').then(({ MultipleSelect, MultipleSelectContent, MultipleSelectItem }) => ({
+    default: () => (
+      <div className="w-48">
+        <MultipleSelect aria-label="Tags" placeholder="Add tags...">
+          <MultipleSelectContent items={[{ id: 'ui', name: 'UI' }, { id: 'fx', name: 'FX' }]}>
+            {(item) => <MultipleSelectItem id={item.id}>{item.name}</MultipleSelectItem>}
+          </MultipleSelectContent>
+        </MultipleSelect>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:navbar'] = makeLazy(() =>
+  import('../os-vendor/intentui/navbar.tsx').then(({ NavbarProvider, Navbar, NavbarStart, NavbarSection, NavbarItem }) => ({
+    default: () => (
+      <div className="w-60 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center">
+        <NavbarProvider>
+          <Navbar>
+            <NavbarStart><span className="text-xs font-bold text-sky-300">UIs</span></NavbarStart>
+            <NavbarSection>
+              <NavbarItem href="#home" isCurrent>Home</NavbarItem>
+              <NavbarItem href="#docs">Docs</NavbarItem>
+            </NavbarSection>
+          </Navbar>
+        </NavbarProvider>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:pagination'] = makeLazy(() =>
+  import('../os-vendor/intentui/pagination.tsx').then(({ Pagination, PaginationList, PaginationPrevious, PaginationItem, PaginationNext }) => ({
+    default: () => (
+      <div className="scale-[0.8] origin-center">
+        <Pagination aria-label="Pages">
+          <PaginationList>
+            <PaginationPrevious href="#prev" />
+            <PaginationItem href="#1" isCurrent>1</PaginationItem>
+            <PaginationItem href="#2">2</PaginationItem>
+            <PaginationNext href="#next" />
+          </PaginationList>
+        </Pagination>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:preview'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/preview.tsx'), import('../os-vendor/intentui/button.tsx')]).then(([{ PreviewTrigger, Preview }, { Button }]) => ({
+    default: () => (
+      <PreviewTrigger>
+        <Button intent="outline" size="sm">Hover Preview</Button>
+        <Preview className="p-3 text-xs">IntentUI Preview Card</Preview>
+      </PreviewTrigger>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:range-calendar'] = makeLazy(() =>
+  import('../os-vendor/intentui/range-calendar.tsx').then(({ RangeCalendar }) => ({
+    default: () => <div className="scale-[0.62] origin-center"><RangeCalendar aria-label="Trip dates" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['intentui:show-more'] = makeLazy(() =>
+  import('../os-vendor/intentui/show-more.tsx').then(({ ShowMore }) => ({
+    default: () => <div className="w-48"><ShowMore>Show more</ShowMore></div>,
+  }))
+);
+OS_LIVE_DEMOS['intentui:sidebar'] = makeLazy(() =>
+  import('../os-vendor/intentui/sidebar.tsx').then(({ SidebarProvider, Sidebar, SidebarContent, SidebarSection, SidebarItem }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.8] origin-center relative">
+        <SidebarProvider className="min-h-0 h-full">
+          <Sidebar className="static h-full">
+            <SidebarContent>
+              <SidebarSection>
+                <SidebarItem isCurrent>Overview</SidebarItem>
+                <SidebarItem>Components</SidebarItem>
+              </SidebarSection>
+            </SidebarContent>
+          </Sidebar>
+        </SidebarProvider>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
