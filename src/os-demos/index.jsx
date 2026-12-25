@@ -7308,6 +7308,41 @@ for (const [name, renderFn] of Object.entries(BATCH64_SMOOTHUI_MF)) {
   );
 }
 
+// --- Batch 65 (+22 multi-file smoothui widgets, AI core, WebGL element-flow & primitives) ---
+const BATCH65_SMOOTHUI_MF = {
+  'ai-core': (C) => <div className="flex items-center justify-center"><C size={96} /></div>,
+  'element-flow': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C className="h-full w-full" /></div>,
+  'caffeine-trace': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center"><C doses={[{ hour: 8, amount: 120, label: 'Espresso' }, { hour: 13, amount: 90, label: 'Matcha' }]} /></div>,
+  'contour-nav': (C) => <div className="w-56 scale-[0.82] origin-center"><C defaultCurrent="intro" items={[{ value: 'intro', label: 'Intro' }, { value: 'api', label: 'API' }, { value: 'fx', label: 'Shaders' }]} /></div>,
+  'detent-dial': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.6] origin-center"><C modes={[{ id: 'fast', label: 'Fast', description: '60fps snap' }, { id: 'smooth', label: 'Smooth', description: 'Spring settle' }]} defaultMode="fast" /></div>,
+  'gooey-popover': (C) => <C trigger={<button type="button" className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-slate-950 border-0 cursor-pointer">Gooey</button>}><p className="text-xs p-2 m-0">Gooey Popover</p></C>,
+  'invoice-pleat': (C) => <div className="w-60 max-h-44 overflow-hidden scale-[0.58] origin-center"><C invoiceNumber="INV-2026" total="$199" items={[{ label: 'UI Kit', value: '$149' }, { label: 'FX Pack', value: '$50' }]} /></div>,
+  'motion-switch': (C) => <div className="w-60 h-28 overflow-hidden rounded-xl bg-slate-900 flex items-center justify-center"><C scene={0}><span className="text-xs font-bold text-sky-200">Motion Switch</span></C></div>,
+  'pixel-cascade': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.78] origin-center"><C options={[{ value: 'a', label: 'Neon' }, { value: 'b', label: 'Ice' }, { value: 'c', label: 'Amber' }]} defaultValue="a" /></div>,
+  'print-drum': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center"><C items={[{ id: '1', src: sample3, alt: '1' }, { id: '2', src: sample4, alt: '2' }, { id: '3', src: sample5, alt: '3' }]} /></div>,
+  'prism-index': (C) => <div className="w-56 scale-[0.82] origin-center"><C current="ui" items={[{ value: 'ui', label: 'UI Kits' }, { value: 'fx', label: 'Motion' }, { value: '3d', label: 'Shaders' }]} /></div>,
+  'relay-code': (C) => <div className="w-60 scale-[0.82] origin-center"><C defaultValue="482910" /></div>,
+  'seat-sightline': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center"><C /></div>,
+  'sector-scan': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.62] origin-center"><C capacity={128} items={[{ id: '1', label: 'Shaders', size: 42 }, { id: '2', label: 'Icons', size: 28 }, { id: '3', label: 'Charts', size: 31 }]} /></div>,
+  'select': (C) => <div className="w-52 scale-90 origin-center"><C /></div>,
+  'spectral-pass': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center"><C collection="Creators" members={[{ id: '1', name: 'Syed Areeb', number: '001', title: 'Founder', portrait: sample3 }, { id: '2', name: 'Ava Lin', number: '002', title: 'Design', portrait: sample4 }]} /></div>,
+  'stream-funnel': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center"><C stages={['Visit', 'Preview', 'Copy', 'Ship']} groups={[{ id: 'g1', label: 'Live FX', counts: [100, 78, 54, 38] }]} /></div>,
+  'tabs': (C) => <div className="w-56 scale-90 origin-center"><C /></div>,
+  'toast': (C) => <div className="w-56 scale-[0.85] origin-center"><C><span className="text-xs text-sky-300">Toast Provider Ready ✓</span></C></div>,
+  'toggle-group': (C) => <div className="scale-90 origin-center"><C /></div>,
+  'wave-shift': (C) => <div className="w-56 h-24 rounded-xl bg-slate-900 flex items-center justify-center"><C scene={0}><span className="text-xs font-bold text-sky-200">Wave Shift</span></C></div>,
+  'word-relay': (C) => <C before="Build" word="Live" after="Faster" destination="Smooth" className="text-lg font-bold text-sky-200" />,
+};
+for (const [name, renderFn] of Object.entries(BATCH65_SMOOTHUI_MF)) {
+  const loader = SMOOTHUI_MF_GLOB[`../os-vendor/smoothui-mf/${name}/index.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
