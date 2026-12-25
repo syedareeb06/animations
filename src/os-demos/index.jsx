@@ -5,6 +5,15 @@ import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
 
+function SwapDemo({ Swap }) {
+  const [on, setOn] = useState(true);
+  return (
+    <button type="button" onClick={() => setOn(v => !v)} className="bg-sky-500 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg border-0 cursor-pointer">
+      <Swap state={on}>{s => <span>{s ? 'State A · Click' : 'State B · Click'}</span>}</Swap>
+    </button>
+  );
+}
+
 function GeminiDemo({ Comp }) {
   const p1 = useMotionValue(0.35);
   const p2 = useMotionValue(0.42);
@@ -3707,6 +3716,203 @@ export const OS_LIVE_DEMOS = {
   'tailark:text-shimmer': makeLazy(() =>
     import('../os-vendor/tailark/text-shimmer.tsx').then(m => ({
       default: () => <m.TextShimmer className="text-lg font-extrabold [--base-color:#64748b] [--base-gradient-color:#e0f2fe]">Shimmer Live</m.TextShimmer>
+    }))
+  ),
+
+  // === BATCH 13: 35 SMOOTHUI + PACEUI + SPECTRUMUI TSX DEMOS (438 LIVE OPEN-SOURCE / 775 LIVE TOTAL!) ===
+  'smoothui:animated-text': makeLazy(() =>
+    import('../os-vendor/smoothui/animated-text.tsx').then(m => ({
+      default: () => <m.AnimatedText className="text-xl font-extrabold text-sky-300">SmoothUI Live</m.AnimatedText>
+    }))
+  ),
+  'smoothui:particle-field': makeLazy(() =>
+    import('../os-vendor/smoothui/particle-field.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.ParticleField /></div>
+    }))
+  ),
+  'smoothui:press-glow': makeLazy(() =>
+    import('../os-vendor/smoothui/press-glow.tsx').then(m => ({
+      default: () => <m.PressGlow><button type="button" className="rounded-xl bg-slate-900 border border-slate-700 px-5 py-2.5 text-xs font-bold text-sky-200 cursor-pointer">Press Glow</button></m.PressGlow>
+    }))
+  ),
+  'smoothui:route': makeLazy(() =>
+    import('../os-vendor/smoothui/route.tsx').then(m => ({
+      default: () => <div className="relative h-28 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center"><m.RelayRoute /></div>
+    }))
+  ),
+  'smoothui:signal-pipe': makeLazy(() =>
+    import('../os-vendor/smoothui/signal-pipe.tsx').then(m => ({
+      default: () => <div className="relative h-28 w-full overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center"><m.SignalPipe /></div>
+    }))
+  ),
+  'smoothui:ticket': makeLazy(() =>
+    import('../os-vendor/smoothui/ticket.tsx').then(m => ({
+      default: () => <div className="scale-[0.72] origin-center"><m.Ticket ticket={{ id: 'RB-775', from: 'NYC', to: 'TYO', gate: 'A4', seat: '12A', date: '2026-12-25', passenger: 'Areeb' }} /></div>
+    }))
+  ),
+  'paceui:ai-token-counter': makeLazy(() =>
+    import('../os-vendor/paceui/ai-token-counter.tsx').then(m => ({
+      default: () => <m.AiTokenCounter className="text-lg font-mono font-bold text-sky-300" />
+    }))
+  ),
+  'paceui:bouncing-text': makeLazy(() =>
+    import('../os-vendor/paceui/bouncing-text.tsx').then(m => ({
+      default: () => <m.BouncingText className="text-xl font-extrabold text-sky-300">BOUNCE LIVE</m.BouncingText>
+    }))
+  ),
+  'paceui:dot-loader': makeLazy(() =>
+    import('../os-vendor/paceui/dot-loader.tsx').then(m => ({
+      default: () => <m.DotLoader className="text-sky-300" />
+    }))
+  ),
+  'paceui:draw-line-text': makeLazy(() =>
+    import('../os-vendor/paceui/draw-line-text.tsx').then(m => ({
+      default: () => <m.DrawLineText text="DRAW LIVE" fontSize={36} color="#38bdf8" />
+    }))
+  ),
+  'paceui:gradient-shadow': makeLazy(() =>
+    import('../os-vendor/paceui/gradient-shadow.tsx').then(m => ({
+      default: () => <m.GradientShadow><div className="rounded-xl bg-slate-950 px-5 py-2.5 text-xs font-bold text-slate-100 border border-slate-700">Gradient Shadow</div></m.GradientShadow>
+    }))
+  ),
+  'paceui:infinite-scroller': makeLazy(() =>
+    import('../os-vendor/paceui/infinite-scroller.tsx').then(m => ({
+      default: () => (
+        <div className="w-full overflow-hidden">
+          <m.InfiniteScroller>
+            {['React', 'Motion', 'Tailwind', 'Vite'].map(t => (
+              <span key={t} className="mx-2 rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-sky-200">{t}</span>
+            ))}
+          </m.InfiniteScroller>
+        </div>
+      )
+    }))
+  ),
+  'paceui:layered-stack': makeLazy(() =>
+    import('../os-vendor/paceui/layered-stack.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.LayeredStack>
+            <div className="h-16 w-40 rounded-lg bg-sky-500/25 border border-sky-400/40 flex items-center justify-center text-xs font-bold text-white">Layer 1</div>
+            <div className="h-16 w-40 rounded-lg bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center text-xs font-bold text-white">Layer 2</div>
+          </m.LayeredStack>
+        </div>
+      )
+    }))
+  ),
+  'paceui:mouse-wave-text': makeLazy(() =>
+    import('../os-vendor/paceui/mouse-wave-text.tsx').then(m => ({
+      default: () => <m.MouseWaveText className="text-xl font-extrabold text-sky-300">Hover Wave</m.MouseWaveText>
+    }))
+  ),
+  'paceui:scramble-text': makeLazy(() =>
+    import('../os-vendor/paceui/scramble-text.tsx').then(m => ({
+      default: () => <m.ScrambleText className="text-lg font-mono font-bold text-emerald-300">SCRAMBLE_UI</m.ScrambleText>
+    }))
+  ),
+  'paceui:spring-button': makeLazy(() =>
+    import('../os-vendor/paceui/spring-button.tsx').then(m => ({
+      default: () => <m.SpringButton className="rounded-lg bg-sky-500 px-5 py-2 text-xs font-bold text-slate-950 border-0 cursor-pointer">Spring Click</m.SpringButton>
+    }))
+  ),
+  'paceui:squash-text': makeLazy(() =>
+    import('../os-vendor/paceui/squash-text.tsx').then(m => ({
+      default: () => <m.SquashText className="text-xl font-extrabold text-sky-300">SQUASH</m.SquashText>
+    }))
+  ),
+  'paceui:text-fall-button': makeLazy(() =>
+    import('../os-vendor/paceui/text-fall-button.tsx').then(m => ({
+      default: () => <m.TextFallButton className="rounded-lg bg-indigo-500 px-5 py-2 text-xs font-bold text-white border-0 cursor-pointer">Hover Fall</m.TextFallButton>
+    }))
+  ),
+  'paceui:swap': makeLazy(() =>
+    import('../os-vendor/paceui/swap.tsx').then(m => ({
+      default: () => <SwapDemo Swap={m.Swap} />
+    }))
+  ),
+  'spectrumui:animated-switch': makeLazy(() =>
+    import('../os-vendor/spectrumui/animated-switch.tsx').then(m => ({
+      default: () => <m.AnimatedSwitch />
+    }))
+  ),
+  'spectrumui:animatedcard': makeLazy(() =>
+    import('../os-vendor/spectrumui/animatedcard.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.72] origin-center"><m.default /></div>
+    }))
+  ),
+  'spectrumui:border-beam': makeLazy(() =>
+    import('../os-vendor/spectrumui/border-beam.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-24 w-52 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-center">
+          <m.BorderBeam />
+          <span className="text-xs font-bold text-sky-200">Border Beam</span>
+        </div>
+      )
+    }))
+  ),
+  'spectrumui:face-rating': makeLazy(() =>
+    import('../os-vendor/spectrumui/face-rating.tsx').then(m => ({
+      default: () => <div className="scale-90 origin-center"><m.FaceRating /></div>
+    }))
+  ),
+  'spectrumui:faq-tabs-card': makeLazy(() =>
+    import('../os-vendor/spectrumui/faq-tabs-card.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.58] origin-top-left w-[172%]"><m.FAQTabsCard /></div></div>
+    }))
+  ),
+  'spectrumui:follow-button': makeLazy(() =>
+    import('../os-vendor/spectrumui/follow-button.tsx').then(m => ({
+      default: () => <m.FollowButton />
+    }))
+  ),
+  'spectrumui:hold-to-confirm': makeLazy(() =>
+    import('../os-vendor/spectrumui/hold-to-confirm.tsx').then(m => ({
+      default: () => <m.HoldToConfirmButton />
+    }))
+  ),
+  'spectrumui:hologram-text': makeLazy(() =>
+    import('../os-vendor/spectrumui/hologram-text.tsx').then(m => ({
+      default: () => <m.HologramText text="HOLOGRAM" />
+    }))
+  ),
+  'spectrumui:ink-morph': makeLazy(() =>
+    import('../os-vendor/spectrumui/ink-morph.tsx').then(m => ({
+      default: () => <m.InkMorphText text="INK MORPH" />
+    }))
+  ),
+  'spectrumui:like-button': makeLazy(() =>
+    import('../os-vendor/spectrumui/like-button.tsx').then(m => ({
+      default: () => <m.LikeButton />
+    }))
+  ),
+  'spectrumui:morph-button': makeLazy(() =>
+    import('../os-vendor/spectrumui/morph-button.tsx').then(m => ({
+      default: () => <m.MorphButton />
+    }))
+  ),
+  'spectrumui:notification-bell': makeLazy(() =>
+    import('../os-vendor/spectrumui/notification-bell.tsx').then(m => ({
+      default: () => <m.NotificationBell />
+    }))
+  ),
+  'spectrumui:orbital-char': makeLazy(() =>
+    import('../os-vendor/spectrumui/orbital-char.tsx').then(m => ({
+      default: () => <m.OrbitalChar />
+    }))
+  ),
+  'spectrumui:password-strength': makeLazy(() =>
+    import('../os-vendor/spectrumui/password-strength.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.PasswordStrengthInput /></div></div>
+    }))
+  ),
+  'spectrumui:quantity-stepper': makeLazy(() =>
+    import('../os-vendor/spectrumui/quantity-stepper.tsx').then(m => ({
+      default: () => <m.QuantityStepper />
+    }))
+  ),
+  'spectrumui:reaction-bar': makeLazy(() =>
+    import('../os-vendor/spectrumui/reaction-bar.tsx').then(m => ({
+      default: () => <m.ReactionBar />
     }))
   )
 };
