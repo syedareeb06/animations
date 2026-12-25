@@ -2194,6 +2194,340 @@ export const OS_LIVE_DEMOS = {
     import('../os-vendor/cult-ui/squiggle-arrow.tsx').then(m => ({
       default: () => <m.default width={120} height={60} />
     }))
+  ),
+
+  // === BATCH 7: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (242 TOTAL / 574 LIVE!) ===
+  'aceternity:shooting-stars': makeLazy(() =>
+    import('../os-vendor/aceternity/shooting-stars.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.ShootingStars />
+          <span className="relative z-10 text-sm font-bold text-sky-100">Shooting Stars</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:stars-background': makeLazy(() =>
+    import('../os-vendor/aceternity/stars-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.StarsBackground />
+          <span className="relative z-10 text-sm font-bold text-sky-100">Stars Field</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:spotlight-new': makeLazy(() =>
+    import('../os-vendor/aceternity/spotlight-new.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Spotlight />
+          <span className="relative z-10 text-sm font-bold text-sky-100">Spotlight Beams</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:squiggly-text': makeLazy(() =>
+    import('../os-vendor/aceternity/squiggly-text.tsx').then(m => ({
+      default: () => (
+        <m.SquigglyText className="text-2xl font-extrabold text-sky-300">
+          Squiggly Live
+        </m.SquigglyText>
+      )
+    }))
+  ),
+  'aceternity:stateful-button': makeLazy(() =>
+    import('../os-vendor/aceternity/stateful-button.tsx').then(m => ({
+      default: () => (
+        <m.Button onClick={() => new Promise(r => setTimeout(r, 900))} className="text-xs">
+          Click to Save
+        </m.Button>
+      )
+    }))
+  ),
+  'aceternity:text-flipping-board': makeLazy(() =>
+    import('../os-vendor/aceternity/text-flipping-board.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.TextFlippingBoard text="LIVE UI" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:text-hover-effect': makeLazy(() =>
+    import('../os-vendor/aceternity/text-hover-effect.tsx').then(m => ({
+      default: () => (
+        <div className="h-28 w-full flex items-center justify-center">
+          <m.TextHoverEffect text="LIVE" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:moving-line': makeLazy(() =>
+    import('../os-vendor/aceternity/moving-line.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.55] origin-top-left w-[181%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:ascii-art': makeLazy(() =>
+    import('../os-vendor/aceternity/ascii-art.tsx').then(m => ({
+      default: () => (
+        <div className="h-28 w-44 overflow-hidden rounded-lg flex items-center justify-center bg-slate-950">
+          <m.AsciiArt src={sample3} resolution={42} color="#38bdf8" animated={false} className="w-full h-full" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:images-slider': makeLazy(() =>
+    import('../os-vendor/aceternity/images-slider.tsx').then(m => ({
+      default: () => (
+        <m.ImagesSlider className="!h-32 w-full rounded-lg" images={[sample3, sample4, sample5]}>
+          <span className="relative z-50 text-xs font-bold text-white bg-slate-950/60 px-2.5 py-1 rounded-full">Live Slider</span>
+        </m.ImagesSlider>
+      )
+    }))
+  ),
+  'kokonutui:apple-activity-card': makeLazy(() =>
+    import('../os-vendor/kokonutui/apple-activity-card.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:attract-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/attract-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:avatar-picker': makeLazy(() =>
+    import('../os-vendor/kokonutui/avatar-picker.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:background-paths': makeLazy(() =>
+    import('../os-vendor/kokonutui/background-paths.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <div className="scale-[0.42] origin-top-left w-[238%] h-[238%]">
+            <m.default title="Paths Live" />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:balloon-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/balloon-text.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.BalloonText text="BALLOON" />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:bell-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/bell-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:boarding-pass': makeLazy(() =>
+    import('../os-vendor/kokonutui/boarding-pass.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.55] origin-top-left w-[181%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:break-glass-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/break-glass-button.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:card-flip': makeLazy(() =>
+    import('../os-vendor/kokonutui/card-flip.tsx').then(m => ({
+      default: () => (
+        <div className="scale-[0.65] origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:cart-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/cart-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:caustics-background': makeLazy(() =>
+    import('../os-vendor/kokonutui/caustics-background.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:command-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/command-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:amount-pad': makeLazy(() =>
+    import('../os-vendor/kokonutui/amount-pad.tsx').then(m => ({
+      default: () => (
+        <div className="scale-[0.55] origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-translate': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-translate.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-todo': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-todo.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-send': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-send.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-tool-approval': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-tool-approval.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:stripe-bg-guides': makeLazy(() =>
+    import('../os-vendor/cult-ui/stripe-bg-guides.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.StripeBgGuides />
+          <span className="relative z-10 text-xs font-bold text-sky-200">Stripe Guides</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:text-animate': makeLazy(() =>
+    import('../os-vendor/cult-ui/text-animate.tsx').then(m => ({
+      default: () => (
+        <m.default text="Animate Live" type="popIn" className="text-xl font-extrabold text-sky-300" />
+      )
+    }))
+  ),
+  'cult-ui:texture-card': makeLazy(() =>
+    import('../os-vendor/cult-ui/texture-card.tsx').then(m => ({
+      default: () => (
+        <m.default className="w-52 p-4 text-center">
+          <div className="text-sm font-bold text-sky-200">Texture Card</div>
+          <div className="text-xs text-slate-400">Layered border depth</div>
+        </m.default>
+      )
+    }))
+  ),
+  'cult-ui:texture-overlay': makeLazy(() =>
+    import('../os-vendor/cult-ui/texture-overlay.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-28 w-56 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-sky-900 to-slate-950">
+          <m.TextureOverlay texture="halftone" opacity={0.45} />
+          <span className="relative z-10 text-xs font-bold text-white">Halftone Overlay</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:mock-browser-window': makeLazy(() =>
+    import('../os-vendor/cult-ui/mock-browser-window.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.BrowserWindow headerStyle="minimal" url="syedareeb06.github.io">
+              <div className="p-4 text-xs text-slate-200 bg-slate-950">Live Browser Frame</div>
+            </m.BrowserWindow>
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:organic-card-small': makeLazy(() =>
+    import('../os-vendor/cult-ui/organic-card-small.tsx').then(m => ({
+      default: () => (
+        <div className="scale-[0.5] origin-center">
+          <m.OrganicCardSmall
+            image={sample6}
+            category="Motion"
+            date="2026"
+            title="Organic Live Card"
+          />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:logo-cloud': makeLazy(() =>
+    import('../os-vendor/eldoraui/logo-cloud.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.52] origin-top-left w-[192%]">
+            <m.CompanyShowcase />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:marquee': makeLazy(() =>
+    import('../os-vendor/eldoraui/marquee.tsx').then(m => ({
+      default: () => (
+        <div className="w-full overflow-hidden">
+          <m.Marquee pauseOnHover>
+            {['React', 'Motion', 'Tailwind', 'Vite'].map(t => (
+              <span key={t} className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-semibold text-sky-200">
+                {t}
+              </span>
+            ))}
+          </m.Marquee>
+        </div>
+      )
+    }))
   )
 };
 
