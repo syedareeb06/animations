@@ -6653,6 +6653,64 @@ for (const [filePath, loader] of Object.entries(PACEUI_CHART_MODULES)) {
   );
 }
 
+// --- Batch 57: 27 pure zero-dep tailark brand SVG logos + core-response-stream + coss:p-autocomplete-16 + spectrumui:sidebar-navbar ---
+const TAILARK_LOGO_MODULES = import.meta.glob('../os-vendor/tailark-logos/*.tsx');
+for (const [filePath, loader] of Object.entries(TAILARK_LOGO_MODULES)) {
+  const logoName = filePath.split('/').pop().replace(/\.tsx$/, '');
+  const label = logoName.replace(/^core-/, '').replace(/-/g, ' ');
+  OS_LIVE_DEMOS[`tailark:${logoName}`] = makeLazy(() =>
+    loader().then((m) => {
+      const entries = Object.entries(m).filter(([, v]) => typeof v === 'function');
+      const Pick =
+        m.default ||
+        entries.find(([k]) => /Dark$/i.test(k))?.[1] ||
+        entries[0]?.[1];
+      return {
+        default: () => (
+          <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-slate-700/60 bg-slate-900/70 px-5 py-4 text-slate-100">
+            {Pick ? <Pick className="h-9 w-auto max-w-[140px]" /> : null}
+            <span className="text-[11px] font-medium capitalize text-slate-400">{label}</span>
+          </div>
+        ),
+      };
+    })
+  );
+}
+
+OS_LIVE_DEMOS['tailark:core-response-stream'] = makeLazy(() =>
+  import('../os-vendor/tailark/response-stream.tsx').then((m) => ({
+    default: () => (
+      <div className="w-60 rounded-lg border border-slate-700 bg-slate-900 p-3 text-xs leading-relaxed text-sky-200">
+        <m.ResponseStream
+          textStream="Streaming live self-hosted UI responses right inside your browser with zero external APIs."
+          mode="typewriter"
+          speed={28}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['coss:p-autocomplete-16'] = makeLazy(() =>
+  import('../os-vendor/coss/p-autocomplete-16.tsx').then((m) => ({
+    default: () => (
+      <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center">
+        <m.default />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:sidebar-navbar'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/sidenav.tsx').then((m) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.72] origin-center rounded-lg border border-slate-700 bg-slate-950">
+        <m.default />
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
