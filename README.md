@@ -2,7 +2,7 @@
 
 **Live Website:** [https://syedareeb06.github.io/animations/](https://syedareeb06.github.io/animations/)
 
-Interactive live browser, customizer, downloader, and selector hub organized by **use case** (NOT by website) — with **2,480 live running components** (**242** React Uis + **110** original templates + **2,128** compiled upstream `.tsx` components including **773** animated icons!), **3,605 genuinely mirrored free open-source items** (`5,066` unique files in per-item folders, zero overwrites!), **200 playable UI sound effects**, and a separate **External / Auth-Gated** tab (`2,055` un-mirrorable items, mostly `reui` HTTP `401`).
+Interactive live browser, customizer, downloader, and selector hub organized by **use case** (NOT by website) — with **2,501 live running components** (**242** React Uis + **110** original templates + **2,149** compiled upstream `.tsx` components including **773** animated icons & **21** WebGL GLSL shaders!), **3,605 genuinely mirrored free open-source items** (`5,066` unique files in per-item folders, zero overwrites!), **200 playable UI sound effects**, and a separate **External / Auth-Gated** tab (`2,055` un-mirrorable items, mostly `reui` HTTP `401`).
 
 ## Live Links
 - **Website (GitHub Pages):** https://syedareeb06.github.io/animations/
