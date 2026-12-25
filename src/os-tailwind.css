@@ -5,6 +5,7 @@
 
 @source "./os-vendor";
 @source "./os-demos";
+@source not "./public";
 
 @theme inline {
   --color-background: var(--background);
