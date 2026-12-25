@@ -9074,6 +9074,311 @@ for (const [name, renderFn] of Object.entries(BATCH71_SMOOTHUI_MF)) {
   );
 }
 
+// Batch 72: 24 paceui motion-* primitives + 2 smoothui-mf helpers (+26 -> under 500 remaining!)
+OS_LIVE_DEMOS['paceui:motion-accordion'] = makeLazy(() =>
+  import('../os-vendor/paceui/accordion.tsx').then(({ Accordion, AccordionItem, AccordionTrigger, AccordionContent }) => ({
+    default: () => (
+      <Accordion type="single" collapsible defaultValue="a" className="w-52 text-xs text-slate-200">
+        <AccordionItem value="a">
+          <AccordionTrigger>Motion Accordion</AccordionTrigger>
+          <AccordionContent>Smooth spring reveal.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-ai-model-selector'] = makeLazy(() =>
+  import('../os-vendor/paceui/ai-model-selector.tsx').then(({ AiModelSelector }) => ({
+    default: () => <div className="w-60 scale-[0.82] origin-center"><AiModelSelector /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-alert'] = makeLazy(() =>
+  import('../os-vendor/paceui/alert.tsx').then(({ Alert, AlertTitle, AlertDescription }) => ({
+    default: () => (
+      <Alert className="w-56 scale-90 origin-center">
+        <AlertTitle className="text-xs">Live Ready</AlertTitle>
+        <AlertDescription className="text-[11px]">Zero external deps.</AlertDescription>
+      </Alert>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-checkbox'] = makeLazy(() =>
+  import('../os-vendor/paceui/checkbox.tsx').then(({ Checkbox }) => ({
+    default: () => (
+      <label className="flex items-center gap-2 text-xs text-slate-200">
+        <Checkbox defaultChecked />
+        <span>Enable motion</span>
+      </label>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-collapsible'] = makeLazy(() =>
+  import('../os-vendor/paceui/collapsible.tsx').then(({ Collapsible, CollapsibleTrigger, CollapsibleContent }) => ({
+    default: () => (
+      <Collapsible defaultOpen className="w-52 text-xs text-slate-200">
+        <CollapsibleTrigger className="rounded border border-slate-700 bg-slate-900 px-3 py-1 cursor-pointer">Toggle Details</CollapsibleTrigger>
+        <CollapsibleContent className="pt-2 text-slate-400">Smooth animated panel.</CollapsibleContent>
+      </Collapsible>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-combobox'] = makeLazy(() =>
+  import('../os-vendor/paceui/combobox.tsx').then(({ Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem }) => ({
+    default: () => (
+      <div className="w-48">
+        <Combobox>
+          <ComboboxInput placeholder="Pick kit..." />
+          <ComboboxContent>
+            <ComboboxList>
+              <ComboboxItem value="ui">UI Kit</ComboboxItem>
+              <ComboboxItem value="fx">Motion FX</ComboboxItem>
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-context-menu'] = makeLazy(() =>
+  import('../os-vendor/paceui/context-menu.tsx').then(({ ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem }) => ({
+    default: () => (
+      <ContextMenu>
+        <ContextMenuTrigger className="flex h-20 w-48 items-center justify-center rounded-lg border border-dashed border-slate-600 text-xs text-slate-300">
+          Right click here
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Preview</ContextMenuItem>
+          <ContextMenuItem>Copy Code</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-dropdown-menu'] = makeLazy(() =>
+  import('../os-vendor/paceui/dropdown-menu.tsx').then(({ DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem }) => ({
+    default: () => (
+      <DropdownMenu>
+        <DropdownMenuTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">Open Menu</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Live View</DropdownMenuItem>
+          <DropdownMenuItem>Download Zip</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-empty'] = makeLazy(() =>
+  import('../os-vendor/paceui/empty.tsx').then(({ Empty, EmptyHeader, EmptyTitle, EmptyDescription }) => ({
+    default: () => (
+      <Empty className="w-56 scale-[0.82] origin-center p-3">
+        <EmptyHeader>
+          <EmptyTitle className="text-xs">No items</EmptyTitle>
+          <EmptyDescription className="text-[11px]">Add your first block.</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-fillable-button'] = makeLazy(() =>
+  import('../os-vendor/paceui/fillable-button.tsx').then(({ FillableButton }) => ({
+    default: () => <FillableButton size="sm">Fill Button</FillableButton>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-hover-card'] = makeLazy(() =>
+  import('../os-vendor/paceui/hover-card.tsx').then(({ HoverCard, HoverCardTrigger, HoverCardContent }) => ({
+    default: () => (
+      <HoverCard>
+        <HoverCardTrigger className="text-xs font-medium text-sky-300 underline cursor-pointer">Hover card</HoverCardTrigger>
+        <HoverCardContent className="text-xs">Motion hover card preview.</HoverCardContent>
+      </HoverCard>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-menubar'] = makeLazy(() =>
+  import('../os-vendor/paceui/menubar.tsx').then(({ Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem }) => ({
+    default: () => (
+      <Menubar>
+        <MenubarMenu>
+          <MenubarTrigger className="text-xs">File</MenubarTrigger>
+          <MenubarContent><MenubarItem>New</MenubarItem></MenubarContent>
+        </MenubarMenu>
+        <MenubarMenu>
+          <MenubarTrigger className="text-xs">Edit</MenubarTrigger>
+          <MenubarContent><MenubarItem>Copy</MenubarItem></MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-navigation-menu'] = makeLazy(() =>
+  import('../os-vendor/paceui/navigation-menu.tsx').then(({ NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink }) => ({
+    default: () => (
+      <NavigationMenu>
+        <NavigationMenuList className="flex gap-3 text-xs text-slate-200">
+          <NavigationMenuItem><NavigationMenuLink href="#ui">UI</NavigationMenuLink></NavigationMenuItem>
+          <NavigationMenuItem><NavigationMenuLink href="#fx">FX</NavigationMenuLink></NavigationMenuItem>
+          <NavigationMenuItem><NavigationMenuLink href="#3d">3D</NavigationMenuLink></NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-pagination'] = makeLazy(() =>
+  import('../os-vendor/paceui/pagination.tsx').then(({ Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem><PaginationPrevious href="#prev" /></PaginationItem>
+            <PaginationItem><PaginationLink href="#1" isActive>1</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationLink href="#2">2</PaginationLink></PaginationItem>
+            <PaginationItem><PaginationNext href="#next" /></PaginationItem>
+          </PaginationContent>
+        </Pagination>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-progress'] = makeLazy(() =>
+  import('../os-vendor/paceui/progress.tsx').then(({ Progress, ProgressTrack, ProgressIndicator }) => ({
+    default: () => (
+      <Progress value={68} className="w-48">
+        <ProgressTrack><ProgressIndicator /></ProgressTrack>
+      </Progress>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-radio-group'] = makeLazy(() =>
+  import('../os-vendor/paceui/radio-group.tsx').then(({ RadioGroup, RadioGroupItem }) => ({
+    default: () => (
+      <RadioGroup defaultValue="fx" className="flex gap-4 text-xs text-slate-200">
+        <label className="flex items-center gap-1.5"><RadioGroupItem value="fx" />FX</label>
+        <label className="flex items-center gap-1.5"><RadioGroupItem value="ui" />UI</label>
+      </RadioGroup>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-scroll-area'] = makeLazy(() =>
+  import('../os-vendor/paceui/scroll-area.tsx').then(({ ScrollArea, ScrollAreaViewport, ScrollBar }) => ({
+    default: () => (
+      <ScrollArea className="h-24 w-48 rounded-lg border border-slate-700 bg-slate-900">
+        <ScrollAreaViewport className="p-2 text-xs text-slate-300">
+          {['Motion', 'Shaders', 'Charts', 'Forms', 'Modals'].map((x) => <div key={x} className="py-1">{x}</div>)}
+        </ScrollAreaViewport>
+        <ScrollBar />
+      </ScrollArea>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-select'] = makeLazy(() =>
+  import('../os-vendor/paceui/select.tsx').then(({ Select, SelectTrigger, SelectValue, SelectContent, SelectItem }) => ({
+    default: () => (
+      <Select defaultValue="fx">
+        <SelectTrigger className="w-44 bg-slate-900 border-slate-700 text-xs text-slate-100"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="fx">Motion FX</SelectItem>
+          <SelectItem value="ui">UI Kit</SelectItem>
+        </SelectContent>
+      </Select>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-sidebar'] = makeLazy(() =>
+  import('../os-vendor/paceui/sidebar.tsx').then(({ Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent }) => ({
+    default: () => (
+      <div className="w-52 h-28 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center">
+        <Sidebar className="h-full w-full">
+          <SidebarContent>
+            <SidebarGroup><SidebarGroupContent className="p-2 text-xs text-sky-200">Motion Sidebar</SidebarGroupContent></SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-slider'] = makeLazy(() =>
+  import('../os-vendor/paceui/slider.tsx').then(({ Slider, SliderControl, SliderTrack, SliderIndicator, SliderThumb }) => ({
+    default: () => (
+      <Slider defaultValue={[62]} className="w-48">
+        <SliderControl>
+          <SliderTrack><SliderIndicator /><SliderThumb /></SliderTrack>
+        </SliderControl>
+      </Slider>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-swap'] = makeLazy(() =>
+  import('../os-vendor/paceui/swap.tsx').then(({ Swap }) => {
+    function Demo() {
+      const [on, setOn] = useState(false);
+      return (
+        <button type="button" onClick={() => setOn((v) => !v)} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-sky-200 cursor-pointer">
+          <Swap state={on ? 'b' : 'a'} effects={['fade', 'scale']}>{on ? 'State B ✓' : 'Swap State'}</Swap>
+        </button>
+      );
+    }
+    return { default: Demo };
+  })
+);
+OS_LIVE_DEMOS['paceui:motion-switch'] = makeLazy(() =>
+  import('../os-vendor/paceui/switch.tsx').then(({ Switch }) => ({
+    default: () => (
+      <label className="flex items-center gap-2 text-xs text-slate-200">
+        <Switch defaultChecked />
+        <span>Auto-play</span>
+      </label>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-tabs'] = makeLazy(() =>
+  import('../os-vendor/paceui/tabs.tsx').then(({ Tabs, TabsList, TabsTrigger, TabsContent }) => ({
+    default: () => (
+      <Tabs defaultValue="live" className="w-52">
+        <TabsList>
+          <TabsTrigger value="live">Live</TabsTrigger>
+          <TabsTrigger value="code">Code</TabsTrigger>
+        </TabsList>
+        <TabsContent value="live" className="pt-2 text-xs text-slate-300">Running locally</TabsContent>
+        <TabsContent value="code" className="pt-2 text-xs text-slate-300">Copy JSX/TSX</TabsContent>
+      </Tabs>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-tooltip'] = makeLazy(() =>
+  import('../os-vendor/paceui/tooltip.tsx').then(({ TooltipProvider, Tooltip, TooltipTrigger, TooltipContent }) => ({
+    default: () => (
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200">Hover Tip</TooltipTrigger>
+          <TooltipContent>Motion Tooltip</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    ),
+  }))
+);
+
+// Batch 72: 2 smoothui-mf helpers already copied in Batch 71
+OS_LIVE_DEMOS['smoothui:ai-prompt-input'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/ai-prompt-input/index.tsx').then(({ default: AIPromptInput }) => ({
+    default: () => <div className="w-60 scale-[0.78] origin-center"><AIPromptInput placeholder="Ask React Uis..." /></div>,
+  }))
+);
+OS_LIVE_DEMOS['smoothui:flow-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/flow-chart/index.tsx').then(({ FlowChartFrame }) => ({
+    default: () => (
+      <div className="w-60 h-28 scale-[0.82] origin-center">
+        <FlowChartFrame height={100} label="Flow">
+          <div className="flex h-full items-center justify-center gap-2 text-xs text-sky-200">
+            <span className="rounded border border-sky-500/40 bg-sky-500/10 px-2 py-1">Source</span>
+            <span>→</span>
+            <span className="rounded border border-emerald-500/40 bg-emerald-500/10 px-2 py-1">Live</span>
+          </div>
+        </FlowChartFrame>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
