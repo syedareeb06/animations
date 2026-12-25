@@ -47,6 +47,15 @@ function SmoothuiTransitionDemo({ Comp, label = 'Transition' }) {
   );
 }
 
+const SUI_DATA = [
+  { label: 'Jan', v: 42, o: 38, h: 48, l: 34, c: 45, min: 20, q1: 32, med: 42, q3: 54, max: 66 },
+  { label: 'Feb', v: 64, o: 45, h: 68, l: 42, c: 62, min: 28, q1: 42, med: 58, q3: 70, max: 82 },
+  { label: 'Mar', v: 53, o: 62, h: 65, l: 48, c: 53, min: 24, q1: 38, med: 50, q3: 62, max: 74 },
+  { label: 'Apr', v: 81, o: 53, h: 85, l: 50, c: 81, min: 34, q1: 50, med: 68, q3: 82, max: 94 },
+  { label: 'May', v: 74, o: 81, h: 84, l: 68, c: 74, min: 30, q1: 48, med: 64, q3: 76, max: 88 },
+  { label: 'Jun', v: 92, o: 74, h: 96, l: 72, c: 92, min: 40, q1: 58, med: 76, q3: 90, max: 98 },
+];
+
 function RelayRouteDemo({ RelayRoute }) {
   const layoutRef = useRef(null);
   const srcRef = useRef(null);
@@ -6544,6 +6553,18 @@ export const OS_LIVE_DEMOS = {
   'spectrumui:loading-button-usage': makeLazy(() => import('../os-vendor/spectrumui/loading-button-usage.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'cult-ui:halo-field': makeLazy(() => import('../os-vendor/cult-ui/halo-field.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center"><m.HaloField><m.HaloFieldContent><m.HaloFieldTitle>Halo Field</m.HaloFieldTitle><m.HaloFieldDescription>Interactive container field.</m.HaloFieldDescription></m.HaloFieldContent></m.HaloField></div> }))),
   'cult-ui:cutout-card': makeLazy(() => import('../os-vendor/cult-ui/cutout-card.tsx').then(m => ({ default: () => <div className="w-56 max-h-44 overflow-hidden scale-90 origin-center"><m.CutoutCard><m.CutoutCardMedia><m.CutoutCardImage src={sample3} alt="Cutout" className="h-28 w-full object-cover" /></m.CutoutCardMedia></m.CutoutCard></div> }))),
+  'smoothui:area-chart': makeLazy(() => import('../components/smoothui/area-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.AreaChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><m.Area dataKey="v" /></m.AreaChart></div> }))),
+  'smoothui:bar-chart': makeLazy(() => Promise.all([import('../components/smoothui/bar-chart/index.tsx'), import('../components/smoothui/bar-chart/bar.tsx')]).then(([m, b]) => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.BarChart data={SUI_DATA} height={120} className="w-full"><b.Bar dataKey="v" /></m.BarChart></div> }))),
+  'smoothui:line-chart': makeLazy(() => import('../components/smoothui/line-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.LineChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><m.Line dataKey="v" /></m.LineChart></div> }))),
+  'smoothui:scatter-chart': makeLazy(() => import('../components/smoothui/scatter-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.ScatterChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><m.Scatter dataKey="v" /></m.ScatterChart></div> }))),
+  'smoothui:sparkline': makeLazy(() => import('../components/smoothui/sparkline/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.LineSparkline data={[24,42,35,64,58,82,76,94]} height={64} className="w-full" /></div> }))),
+  'smoothui:candlestick-chart': makeLazy(() => import('../components/smoothui/candlestick-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.CandlestickChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><m.Candlestick openKey="o" highKey="h" lowKey="l" closeKey="c" /></m.CandlestickChart></div> }))),
+  'smoothui:box-plot-chart': makeLazy(() => import('../components/smoothui/box-plot-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.BoxPlotChart data={SUI_DATA} height={120} className="w-full" /></div> }))),
+  'smoothui:waterfall-chart': makeLazy(() => import('../components/smoothui/waterfall-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.WaterfallChart data={[{ label: "Start", value: 40 }, { label: "Rev", value: 30 }, { label: "Cost", value: -15 }, { label: "Net", value: 55 }]} height={120} className="w-full" /></div> }))),
+  'smoothui:composed-chart': makeLazy(() => Promise.all([import('../components/smoothui/composed-chart/index.tsx'), import('../components/smoothui/line-chart/index.tsx'), import('../components/smoothui/area-chart/index.tsx')]).then(([m, l, a]) => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.ComposedChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><a.Area dataKey="v" /><l.Line dataKey="c" /></m.ComposedChart></div> }))),
+  'smoothui:particle-line': makeLazy(() => Promise.all([import('../components/smoothui/line-chart/index.tsx'), import('../components/smoothui/particle-line/index.tsx')]).then(([l, p]) => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><l.LineChart data={SUI_DATA} xDataKey="label" height={120} className="w-full"><p.ParticleLine dataKey="v" /></l.LineChart></div> }))),
+  'smoothui:profit-loss-line': makeLazy(() => Promise.all([import('../components/smoothui/line-chart/index.tsx'), import('../components/smoothui/profit-loss-line/index.tsx')]).then(([l, p]) => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><l.LineChart data={[{ label: "Q1", v: -12 }, { label: "Q2", v: 18 }, { label: "Q3", v: -5 }, { label: "Q4", v: 34 }]} xDataKey="label" height={120} className="w-full"><p.ProfitLossLine dataKey="v" /></l.LineChart></div> }))),
+  'smoothui:live-line-chart': makeLazy(() => import('../components/smoothui/live-line-chart/index.tsx').then(m => ({ default: () => <div className="w-60 h-36 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.LiveLineChart data={SUI_DATA.map((d, i) => ({ x: i, y: d.v }))} height={120} className="w-full" /></div> }))),
 };
 
 const ANIMATE_ICON_MODULES = import.meta.glob('../os-vendor/animate-ui-icons/*.tsx');
