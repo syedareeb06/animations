@@ -1,32 +1,6 @@
-const REGISTRY_HOMES = {
-  magicui: 'https://magicui.design/docs/components',
-  'motion-primitives': 'https://motion-primitives.com/docs',
-  aceternity: 'https://ui.aceternity.com/components',
-  eldoraui: 'https://eldoraui.site/docs/components',
-  kokonutui: 'https://kokonutui.com/docs',
-  'kibo-ui': 'https://www.kibo-ui.com/components',
-  'cult-ui': 'https://www.cult-ui.com/docs/components',
-  bundui: 'https://bundui.io/components',
-  tailark: 'https://tailark.com',
-  smoothui: 'https://smoothui.dev/docs',
-  spectrumui: 'https://ui.spectrumhq.in/docs',
-  'animate-ui': 'https://animate-ui.com/docs',
-  diceui: 'https://diceui.com/docs/components',
-  paceui: 'https://paceui.com',
-  coss: 'https://coss.com/ui/docs',
-  intentui: 'https://intentui.com/docs',
-  hextaui: 'https://hextaui.com/docs',
-  reui: 'https://reui.io/docs'
-};
-
-export function getUpstreamDocsUrl(item) {
-  const base = REGISTRY_HOMES[item.sourceId];
-  if (!base) return null;
-  if (['magicui', 'eldoraui', 'cult-ui', 'kibo-ui', 'diceui'].includes(item.sourceId)) {
-    return `${base}/${item.name}`;
-  }
-  return base;
-}
+import { Suspense } from 'react';
+import ErrorBoundary from './ErrorBoundary.jsx';
+import { OS_LIVE_DEMOS } from '../os-demos/index.jsx';
 
 function detectKind(item) {
   const s = `${item.name} ${item.title || ''} ${item.description || ''}`.toLowerCase();
@@ -44,9 +18,22 @@ function detectKind(item) {
 }
 
 export default function OpenSourceStage({ item }) {
+  const DemoComp = OS_LIVE_DEMOS[`${item.sourceId}:${item.name}`];
+  if (DemoComp) {
+    return (
+      <div className="os-live-stage">
+        <span className="os-live-stage-badge">Live Source</span>
+        <ErrorBoundary>
+          <Suspense fallback={<span className="muted" style={{ fontSize: '0.8rem' }}>Loading live component…</span>}>
+            <DemoComp />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+    );
+  }
+
   const kind = detectKind(item);
   const label = (item.title || item.name).replace(/-/g, ' ');
-  const docsUrl = getUpstreamDocsUrl(item);
 
   return (
     <div className={`os-stage os-kind-${kind}`}>
@@ -125,18 +112,6 @@ export default function OpenSourceStage({ item }) {
           <strong>{label.slice(0, 16)}</strong>
           <small>{item.sourceName}</small>
         </div>
-      )}
-
-      {docsUrl && (
-        <a
-          href={docsUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="os-live-link"
-          title={`Open official ${item.sourceName} live demo`}
-        >
-          Live Demo ↗
-        </a>
       )}
     </div>
   );

@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import catalog from './data/catalog.json';
 import officialCategories from './data/officialCategories.json';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import LiveCard from './components/LiveCard.jsx';
 import PreviewModal from './components/PreviewModal.jsx';
 import CodeViewerModal from './components/CodeViewerModal.jsx';
 import GetStartedView from './components/GetStartedView.jsx';
-import TemplatesView, { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
-import OpenSourceView from './components/OpenSourceView.jsx';
+import { TEMPLATE_ITEMS } from './components/TemplatesView.jsx';
 import OpenSourceStage from './components/OpenSourceStage.jsx';
+import { hasLiveOsDemo, LIVE_OS_DEMO_COUNT } from './os-demos/index.jsx';
+import { USE_CATEGORIES, categorizeOpenSource, categorizeTemplate } from './utils/useCategories.js';
 import { playSound } from './sounds/react-bits-sound.js';
 import { downloadBundle, downloadSingleItem } from './utils/downloadUtils.js';
 
@@ -18,42 +20,34 @@ const EXTRA_CATEGORY_OVERRIDES = {
   FlyingButton: 'Micro Interactions'
 };
 
-function categorize(item) {
+function categorizeRb(item) {
   return officialCategories[item.name] || EXTRA_CATEGORY_OVERRIDES[item.name] || 'Animations';
 }
 
 const ALL_COMPONENTS = catalog.components.map(c => ({
   ...c,
-  category: categorize(c)
+  kind: 'reactbits',
+  category: categorizeRb(c),
+  isLive: true
+}));
+
+const ALL_TEMPLATES = TEMPLATE_ITEMS.map(t => ({
+  ...t,
+  kind: 'template',
+  category: categorizeTemplate(t),
+  isLive: true
 }));
 
 const ALL_SOUNDS = catalog.extra
   .filter(s => !(s.files || []).includes('react-bits-sound.js'))
   .map(s => ({
     ...s,
+    kind: 'sound',
     fileName: (s.files || [])[0] || ''
   }));
 
-const SECTIONS = [
-  { key: 'Text Animations', label: 'Text Animations', desc: 'Kinetic typography, reveal effects, shimmers, and counters.' },
-  { key: 'Animations', label: 'Animations', desc: 'Interactive motion effects, trails, transitions, and 3D accents.' },
-  { key: 'Micro Interactions', label: 'Micro Interactions', desc: 'Tactile dials, gauges, toggles, buttons, and feedback chips.' },
-  { key: 'UI Components', label: 'UI Components', desc: 'Carousels, galleries, cards, navigation bars, and inputs.' },
-  { key: 'Backgrounds', label: 'Backgrounds & Shaders', desc: 'Live animated WebGL and canvas backdrops (paged to keep 60fps).' },
-  { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' },
-  { key: 'Templates', label: 'Templates & Charts', desc: 'Original zero-dependency React + CSS data charts, KPI cards, mouse effects, and full section templates.' },
-  { key: 'Open-Source', label: 'Open-Source Catalog', desc: 'Free open-source registries saved locally (Magic UI, Motion Primitives, Aceternity UI Free).' },
-  { key: 'Get Started', label: 'Get Started & Tools', desc: 'CLI installation (shadcn / jsrepo), MCP server, AI skill, and official free React Bits browser tools.' }
-];
-
-const PAGE_SIZES = {
-  'Backgrounds': 6,
-  'Animations': 6,
-  'UI Components': 6,
-  'Micro Interactions': 9,
-  'Text Animations': 12,
-  'Sounds': 40
-};
+const PAGE_SIZE = 12;
+const SOUND_PAGE_SIZE = 40;
 
 function loadSaved(key, fallback) {
   try {
@@ -67,7 +61,8 @@ function loadSaved(key, fallback) {
 export default function App() {
   const [section, setSection] = useState('Text Animations');
   const [query, setQuery] = useState('');
-  const [bgPage, setBgPage] = useState(1);
+  const [page, setPage] = useState(1);
+  const [liveOnly, setLiveOnly] = useState(false);
   const [selected, setSelected] = useState(() => loadSaved('rb_selected', []));
   const [previewItem, setPreviewItem] = useState(null);
   const [codeModalItem, setCodeModalItem] = useState(null);
@@ -75,27 +70,13 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [playing, setPlaying] = useState('');
   const [downloading, setDownloading] = useState(false);
-  const [showAllOsSearch, setShowAllOsSearch] = useState(false);
   const [osData, setOsData] = useState(null);
   const [osLoading, setOsLoading] = useState(false);
   const [osError, setOsError] = useState('');
   const searchInputRef = useRef(null);
 
-  const openSourceItems = useMemo(() => {
-    if (!osData?.sources) return [];
-    return osData.sources.flatMap(source =>
-      (source.items || []).map(item => ({
-        ...item,
-        sourceId: source.id,
-        sourceName: source.name,
-        localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
-      }))
-    );
-  }, [osData]);
-
   useEffect(() => {
-    const needOs = section === 'Open-Source' || query.trim().length > 0;
-    if (!needOs || osData || osLoading) return;
+    if (osData || osLoading) return;
     setOsLoading(true);
     setOsError('');
     fetch('./data/opensource.json')
@@ -104,18 +85,44 @@ export default function App() {
         return res.json();
       })
       .then(json => setOsData(json))
-      .catch(err => setOsError(err?.message || 'Failed to load open-source catalog'))
+      .catch(err => setOsError(err?.message || 'Failed to load catalog'))
       .finally(() => setOsLoading(false));
-  }, [section, query, osData, osLoading]);
+  }, [osData, osLoading]);
+
+  const openSourceItems = useMemo(() => {
+    if (!osData?.sources) return [];
+    return osData.sources.flatMap(source =>
+      (source.items || []).map(item => {
+        const enriched = {
+          ...item,
+          kind: 'opensource',
+          sourceId: source.id,
+          sourceName: source.name,
+          isLive: hasLiveOsDemo(source.id, item.name),
+          localPath: `C:\\Users\\Syed Areeb Affan\\animation\\opensource\\${source.id}\\components\\`
+        };
+        enriched.category = categorizeOpenSource(enriched);
+        return enriched;
+      })
+    );
+  }, [osData]);
+
+  // Unified items sorted LIVE FIRST: React Bits -> Templates -> Live Compiled Open-Source -> Other Catalog
+  const ALL_UNIFIED = useMemo(() => {
+    const liveOs = openSourceItems.filter(i => i.isLive);
+    const catalogOs = openSourceItems.filter(i => !i.isLive);
+    return [...ALL_COMPONENTS, ...ALL_TEMPLATES, ...liveOs, ...catalogOs];
+  }, [openSourceItems]);
+
+  const totalLiveCount = ALL_COMPONENTS.length + ALL_TEMPLATES.length + LIVE_OS_DEMO_COUNT;
 
   useEffect(() => {
     localStorage.setItem('rb_selected', JSON.stringify(selected));
   }, [selected]);
 
   useEffect(() => {
-    setBgPage(1);
-    setShowAllOsSearch(false);
-  }, [section, query]);
+    setPage(1);
+  }, [section, query, liveOnly]);
 
   useEffect(() => {
     const onKey = e => {
@@ -158,7 +165,7 @@ export default function App() {
     if (rb) return { kind: 'reactbits', name: rb.name, files: rb.files, dependencies: rb.dependencies };
     const snd = ALL_SOUNDS.find(s => s.name === key);
     if (snd) return { kind: 'sound', name: snd.name, files: snd.files, dependencies: snd.dependencies };
-    const tpl = TEMPLATE_ITEMS.find(t => t.name === key);
+    const tpl = ALL_TEMPLATES.find(t => t.name === key);
     if (tpl) return { kind: 'template', name: tpl.name, dependencies: [] };
     return null;
   };
@@ -219,7 +226,7 @@ export default function App() {
     try {
       const mod = await loader();
       await playSound(mod.default || mod);
-    } catch (err) {
+    } catch {
       notify(`Could not play ${item.name}`);
     } finally {
       window.setTimeout(() => setPlaying(prev => (prev === item.name ? '' : prev)), 350);
@@ -227,55 +234,42 @@ export default function App() {
   };
 
   const sectionCounts = useMemo(() => {
-    const counts = {
-      Sounds: ALL_SOUNDS.length,
-      Templates: TEMPLATE_ITEMS.length,
-      'Open-Source': openSourceItems.length || 5660,
-      'Get Started': 5
-    };
-    SECTIONS.forEach(s => {
-      if (s.key !== 'Sounds' && s.key !== 'Templates' && s.key !== 'Open-Source' && s.key !== 'Get Started') {
-        counts[s.key] = ALL_COMPONENTS.filter(c => c.category === s.key).length;
+    const counts = { Sounds: ALL_SOUNDS.length, 'Get Started': 5 };
+    USE_CATEGORIES.forEach(s => {
+      if (s.key !== 'Sounds' && s.key !== 'Get Started') {
+        counts[s.key] = ALL_UNIFIED.filter(item => item.category === s.key).length;
       }
     });
     return counts;
-  }, [openSourceItems.length]);
+  }, [ALL_UNIFIED]);
 
   const isSearching = query.trim().length > 0;
 
-  const filteredComponents = useMemo(() => {
+  const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
+    let list;
     if (q) {
-      return ALL_COMPONENTS.filter(item =>
-        item.name.toLowerCase().includes(q) ||
-        (item.description || '').toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q)
-      );
+      list = ALL_UNIFIED.filter(item => {
+        const hay = `${item.name} ${item.title || ''} ${item.description || item.desc || ''} ${item.category} ${item.group || ''} ${item.sourceName || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+    } else if (section === 'Sounds' || section === 'Get Started') {
+      return [];
+    } else {
+      list = ALL_UNIFIED.filter(item => item.category === section);
     }
-    if (section === 'Sounds' || section === 'Templates' || section === 'Open-Source' || section === 'Get Started') return [];
-    return ALL_COMPONENTS.filter(item => item.category === section);
-  }, [section, query]);
+    if (liveOnly) list = list.filter(i => i.isLive);
+    return list;
+  }, [ALL_UNIFIED, section, query, liveOnly]);
 
-  const filteredTemplates = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return TEMPLATE_ITEMS.filter(item =>
-      item.name.toLowerCase().includes(q) ||
-      (item.desc || '').toLowerCase().includes(q) ||
-      item.group.toLowerCase().includes(q)
-    );
-  }, [query]);
-
-  const filteredOpenSource = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return openSourceItems.filter(item =>
-      item.name.toLowerCase().includes(q) ||
-      (item.title || '').toLowerCase().includes(q) ||
-      (item.description || '').toLowerCase().includes(q) ||
-      item.sourceName.toLowerCase().includes(q)
-    );
-  }, [query, openSourceItems]);
+  const categoryLiveCount = useMemo(() => {
+    if (isSearching) {
+      const q = query.trim().toLowerCase();
+      return ALL_UNIFIED.filter(i => i.isLive && `${i.name} ${i.title || ''} ${i.description || i.desc || ''} ${i.category}`.toLowerCase().includes(q)).length;
+    }
+    if (section === 'Sounds' || section === 'Get Started') return 0;
+    return ALL_UNIFIED.filter(i => i.category === section && i.isLive).length;
+  }, [ALL_UNIFIED, section, query, isSearching]);
 
   const filteredSounds = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -289,30 +283,30 @@ export default function App() {
     return ALL_SOUNDS;
   }, [section, query]);
 
-  const isBgSection = !isSearching && section === 'Backgrounds';
-  const pageSize = isSearching ? 6 : (PAGE_SIZES[section] || 6);
-  const activeTotal = isSearching
-    ? filteredComponents.length + filteredSounds.length + filteredTemplates.length + filteredOpenSource.length
-    : section === 'Sounds'
-    ? filteredSounds.length
-    : filteredComponents.length;
-  const totalPages = Math.max(1, Math.ceil((isSearching ? filteredComponents.length : activeTotal) / pageSize));
-  const visibleComponents = useMemo(() => {
-    const start = (bgPage - 1) * pageSize;
-    return filteredComponents.slice(start, start + pageSize);
-  }, [filteredComponents, bgPage, pageSize]);
+  const activePageSize = !isSearching && section === 'Sounds' ? SOUND_PAGE_SIZE : PAGE_SIZE;
+  const activeTotal = section === 'Sounds' && !isSearching ? filteredSounds.length : filteredItems.length;
+  const totalPages = Math.max(1, Math.ceil(activeTotal / activePageSize));
+
+  const visibleItems = useMemo(() => {
+    const start = (page - 1) * activePageSize;
+    return filteredItems.slice(start, start + activePageSize);
+  }, [filteredItems, page, activePageSize]);
 
   const visibleSounds = useMemo(() => {
     if (isSearching) return filteredSounds.slice(0, 40);
-    const start = (bgPage - 1) * pageSize;
-    return filteredSounds.slice(start, start + pageSize);
-  }, [filteredSounds, bgPage, pageSize, isSearching]);
+    const start = (page - 1) * SOUND_PAGE_SIZE;
+    return filteredSounds.slice(start, start + SOUND_PAGE_SIZE);
+  }, [filteredSounds, page, isSearching]);
 
-  const activeMeta = SECTIONS.find(s => s.key === section);
+  const activeMeta = USE_CATEGORIES.find(s => s.key === section);
 
   const selectedDeps = useMemo(() => {
     const set = new Set();
-    const lookup = [...ALL_COMPONENTS, ...ALL_SOUNDS, ...openSourceItems.map(i => ({ ...i, name: `${i.sourceId}:${i.name}` }))];
+    const lookup = [
+      ...ALL_COMPONENTS,
+      ...ALL_SOUNDS,
+      ...openSourceItems.map(i => ({ ...i, name: `${i.sourceId}:${i.name}` }))
+    ];
     selected.forEach(name => {
       const found = lookup.find(x => x.name === name);
       (found?.dependencies || []).forEach(d => {
@@ -323,9 +317,9 @@ export default function App() {
   }, [selected, openSourceItems]);
 
   const selectAllVisible = () => {
-    const names = section === 'Sounds'
+    const names = section === 'Sounds' && !isSearching
       ? visibleSounds.map(s => s.name)
-      : visibleComponents.map(c => c.name);
+      : visibleItems.map(i => (i.kind === 'opensource' ? `${i.sourceId}:${i.name}` : i.name));
     if (names.length === 0) return;
     setSelected(prev => {
       const merged = new Set([...prev, ...names]);
@@ -343,6 +337,116 @@ export default function App() {
     ].join('\n');
   }, [selected, selectedDeps]);
 
+  const renderUnifiedCard = item => {
+    if (item.kind === 'reactbits') {
+      return (
+        <LiveCard
+          key={`rb:${item.name}`}
+          item={item}
+          isBackground={item.category === 'Backgrounds'}
+          paused={Boolean(previewItem)}
+          selected={selected.includes(item.name)}
+          onToggleSelect={toggleSelect}
+          onExpand={setPreviewItem}
+          onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
+          onDownload={handleDownloadOne}
+        />
+      );
+    }
+
+    if (item.kind === 'template') {
+      const isSel = selected.includes(item.name);
+      const { Component, compact } = item;
+      return (
+        <article key={`tpl:${item.name}`} className={`item-card tpl-inline-card ${compact ? '' : 'tpl-span-2'} ${isSel ? 'is-selected' : ''}`}>
+          <div className="card-head">
+            <div>
+              <h3>{item.name}</h3>
+              <p className="card-desc">{item.desc}</p>
+            </div>
+            <span className="cat-badge is-live-pill">● Live · {item.group}</span>
+          </div>
+
+          <div className={`tpl-preview-frame ${compact ? 'is-compact' : 'is-wide'}`}>
+            <ErrorBoundary>
+              <Component />
+            </ErrorBoundary>
+          </div>
+
+          <div className="card-actions">
+            <button type="button" className="btn-ghost" onClick={() => copyText(item.name, `Copied "${item.name}"`)}>
+              Copy Name
+            </button>
+            <button type="button" className="btn-ghost" onClick={() => copyText(`import ${item.name} from './templates/${item.name}.jsx';`, `Copied import for ${item.name}!`)}>
+              Copy Import
+            </button>
+            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'template', name: item.name, dependencies: [] })}>
+              View Code
+            </button>
+            <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(item.name)}>
+              {isSel ? '✓ Selected' : '+ Select'}
+            </button>
+          </div>
+          <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'template', name: item.name, dependencies: [] })}>
+            ⬇ Download Files (.zip)
+          </button>
+        </article>
+      );
+    }
+
+    const selKey = `${item.sourceId}:${item.name}`;
+    const isSel = selected.includes(selKey);
+    const dlRecord = {
+      kind: 'opensource',
+      name: item.name,
+      title: item.title,
+      sourceId: item.sourceId,
+      sourceName: item.sourceName,
+      files: item.files,
+      dependencies: item.dependencies,
+      cliUrl: item.cliUrl,
+      remoteOnly: Boolean(item.remoteOnly)
+    };
+    return (
+      <article key={selKey} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
+        <OpenSourceStage item={item} />
+        <div className="card-head">
+          <div>
+            <h3>{item.title || item.name}</h3>
+            <p className="card-desc">{item.description || item.name}</p>
+          </div>
+          <span className={`cat-badge ${item.isLive ? 'is-live-pill' : ''}`}>
+            {item.isLive ? '● Live' : 'Catalog'}
+          </span>
+        </div>
+
+        <div className="card-actions">
+          <button type="button" className="btn-ghost" onClick={() => copyText(item.name, `Copied "${item.name}"`)}>
+            Copy Name
+          </button>
+          {item.cliUrl ? (
+            <button type="button" className="btn-ghost" onClick={() => copyText(`npx shadcn@latest add ${item.cliUrl}`, `Copied CLI install for ${item.name}!`)}>
+              Copy CLI
+            </button>
+          ) : (
+            <button type="button" className="btn-ghost" onClick={() => copyText(`${item.localPath}${item.files?.[0] || item.name}`, 'Copied local path!')}>
+              Copy Path
+            </button>
+          )}
+          <button type="button" className="btn-ghost" onClick={() => setCodeModalItem(dlRecord)}>
+            View Code
+          </button>
+          <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(selKey)}>
+            {isSel ? '✓ Selected' : '+ Select'}
+          </button>
+        </div>
+        <button type="button" className="btn-download-row" onClick={() => handleDownloadOne(dlRecord)}>
+          ⬇ Download Files (.zip)
+        </button>
+      </article>
+    );
+  };
+
   return (
     <div>
       <header className="hero">
@@ -351,30 +455,30 @@ export default function App() {
             <div>
               <h1>Animations and Live Gallery &amp; Selector</h1>
               <p>
-                Browse, customize, copy names, or download clean <code>.zip</code> bundles for any component, UI sound, original template, or free open-source block — single or multiple at once.
+                Organized by <strong>use case</strong> across every source — live interactive components run right here in your browser with zero external demo redirects.
               </p>
             </div>
             <div className="hero-stats">
-              <div className="stat-pill"><strong>{ALL_COMPONENTS.length}</strong> Components</div>
-              <div className="stat-pill"><strong>{TEMPLATE_ITEMS.length}</strong> Templates</div>
+              <div className="stat-pill"><strong>{totalLiveCount}</strong> Live Now</div>
+              <div className="stat-pill"><strong>{ALL_UNIFIED.length}</strong> Total Items</div>
               <div className="stat-pill"><strong>{ALL_SOUNDS.length}</strong> Sounds</div>
-              <div className="stat-pill"><strong>{openSourceItems.length || 5660}</strong> Open-Source</div>
               <div className="stat-pill"><strong>{selected.length}</strong> Selected</div>
             </div>
           </div>
 
-          <nav className="section-tabs" aria-label="Animation categories">
-            {SECTIONS.map(sec => (
+          <nav className="section-tabs" aria-label="Use-case categories">
+            {USE_CATEGORIES.map(sec => (
               <button
                 key={sec.key}
                 type="button"
-                className={`cat-pill ${section === sec.key ? 'active' : ''}`}
+                className={`cat-pill ${section === sec.key && !isSearching ? 'active' : ''}`}
                 onClick={() => {
                   setSection(sec.key);
+                  setQuery('');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               >
-                {sec.label} <span className="pill-count">{sectionCounts[sec.key]}</span>
+                {sec.label} <span className="pill-count">{sectionCounts[sec.key] ?? 0}</span>
               </button>
             ))}
           </nav>
@@ -384,7 +488,7 @@ export default function App() {
               ref={searchInputRef}
               type="search"
               className="search-box"
-              placeholder={`Search ALL ${ALL_COMPONENTS.length} components, ${ALL_SOUNDS.length} sounds, ${TEMPLATE_ITEMS.length} templates & ${openSourceItems.length || 5660} open-source… (press /)`}
+              placeholder={`Search all ${ALL_UNIFIED.length} components, templates & ${ALL_SOUNDS.length} sounds by name or use… (press /)`}
               value={query}
               onChange={e => setQuery(e.target.value)}
             />
@@ -393,7 +497,16 @@ export default function App() {
                 Clear Search
               </button>
             )}
-            {!isSearching && section !== 'Get Started' && section !== 'Templates' && section !== 'Open-Source' && (
+            {(isSearching || (section !== 'Get Started' && section !== 'Sounds')) && (
+              <button
+                type="button"
+                className={liveOnly ? 'btn-selected' : 'btn-ghost'}
+                onClick={() => setLiveOnly(v => !v)}
+              >
+                {liveOnly ? `● Live Only (${categoryLiveCount})` : `Show Live Only (${categoryLiveCount})`}
+              </button>
+            )}
+            {section !== 'Get Started' && (
               <button type="button" className="btn-ghost" onClick={selectAllVisible}>
                 + Select Page
               </button>
@@ -411,253 +524,31 @@ export default function App() {
             <h2>{isSearching ? `Search Results for "${query.trim()}"` : activeMeta?.label}</h2>
             <p>
               {isSearching
-                ? `Found ${filteredComponents.length} React Bits, ${filteredTemplates.length} template${filteredTemplates.length === 1 ? '' : 's'}, ${filteredOpenSource.length} open-source, and ${filteredSounds.length} sound${filteredSounds.length === 1 ? '' : 's'}.`
+                ? `Found ${filteredItems.length} item${filteredItems.length === 1 ? '' : 's'} (${categoryLiveCount} running live here) and ${filteredSounds.length} sound${filteredSounds.length === 1 ? '' : 's'}.`
                 : activeMeta?.desc}
             </p>
+            {osError && <p className="muted" style={{ fontSize: '0.82rem', color: '#fca5a5' }}>Catalog note: {osError}</p>}
           </div>
-          {!isSearching && section !== 'Get Started' && section !== 'Templates' && section !== 'Open-Source' && totalPages > 1 && (
+          {section !== 'Get Started' && totalPages > 1 && (
             <div className="pager">
-              <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => setBgPage(p => Math.max(1, p - 1))}>
+              <button type="button" className="btn-ghost" disabled={page === 1} onClick={() => setPage(p => Math.max(1, p - 1))}>
                 ← Prev
               </button>
-              <span>Page {bgPage} of {totalPages} ({activeTotal} items)</span>
-              <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => setBgPage(p => Math.min(totalPages, p + 1))}>
+              <span>Page {page} of {totalPages} ({activeTotal} items)</span>
+              <button type="button" className="btn-ghost" disabled={page === totalPages} onClick={() => setPage(p => Math.min(totalPages, p + 1))}>
                 Next →
               </button>
             </div>
           )}
         </div>
 
-        {isSearching ? (
-          activeTotal === 0 ? (
-            <div className="preview-fallback" style={{ margin: '48px auto' }}>
-              <h4>No matches found</h4>
-              <p>Nothing matched &ldquo;{query.trim()}&rdquo; in any section.</p>
-              <button type="button" className="btn-primary" onClick={() => setQuery('')}>
-                Clear Search
-              </button>
-            </div>
-          ) : (
-            <>
-              {filteredComponents.length > 0 && (
-                <div style={{ marginBottom: 36 }}>
-                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
-                    Components ({filteredComponents.length})
-                  </h3>
-                  <div className="live-grid">
-                    {visibleComponents.map(item => (
-                      <LiveCard
-                        key={item.name}
-                        item={item}
-                        isBackground={item.category === 'Backgrounds'}
-                        paused={Boolean(previewItem)}
-                        selected={selected.includes(item.name)}
-                        onToggleSelect={toggleSelect}
-                        onExpand={setPreviewItem}
-                        onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
-                        onDownload={handleDownloadOne}
-                      />
-                    ))}
-                  </div>
-                  {totalPages > 1 && (
-                    <div className="pager pager-bottom">
-                      <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                        ← Prev Page
-                      </button>
-                      <span>Page {bgPage} of {totalPages} ({filteredComponents.length} matching components)</span>
-                      <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => { setBgPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                        Next Page →
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {filteredTemplates.length > 0 && (
-                <div style={{ marginBottom: 36 }}>
-                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
-                    Original Templates &amp; Effects ({filteredTemplates.length})
-                  </h3>
-                  <div className="os-grid">
-                    {filteredTemplates.map(item => {
-                      const isSel = selected.includes(item.name);
-                      return (
-                        <article key={item.name} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
-                          <div className="card-head">
-                            <div>
-                              <h3>{item.name}</h3>
-                              <p className="card-desc">{item.desc}</p>
-                            </div>
-                            <span className="cat-badge">{item.group}</span>
-                          </div>
-                          <div className="card-actions">
-                            <button type="button" className="btn-ghost" onClick={() => copyText(`import ${item.name} from './templates/${item.name}.jsx';`, `Copied import for ${item.name}!`)}>
-                              Copy Import
-                            </button>
-                            <button type="button" className="btn-ghost" onClick={() => { setSection('Templates'); setQuery(''); }}>
-                              Open Live
-                            </button>
-                            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'template', name: item.name, dependencies: [] })}>
-                              View Code
-                            </button>
-                            <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(item.name)}>
-                              {isSel ? '✓ Selected' : '+ Select'}
-                            </button>
-                          </div>
-                          <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'template', name: item.name, dependencies: [] })}>
-                            ⬇ Download Files (.zip)
-                          </button>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {filteredOpenSource.length > 0 && (
-                <div style={{ marginBottom: 36 }}>
-                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
-                    Open-Source Catalog ({filteredOpenSource.length})
-                  </h3>
-                  <div className="os-grid">
-                    {(showAllOsSearch ? filteredOpenSource : filteredOpenSource.slice(0, 24)).map(item => {
-                      const selKey = `${item.sourceId}:${item.name}`;
-                      const isSel = selected.includes(selKey);
-                      return (
-                        <article key={selKey} className={`item-card os-card ${isSel ? 'is-selected' : ''}`}>
-                          <OpenSourceStage item={item} />
-                          <div className="card-head">
-                            <div>
-                              <h3>{item.title || item.name}</h3>
-                              <p className="card-desc">{item.description || item.name}</p>
-                            </div>
-                            <span className="cat-badge">{item.sourceName}</span>
-                          </div>
-                          <div className="card-actions">
-                            <button type="button" className="btn-ghost" onClick={() => copyText(item.name, `Copied "${item.name}"`)}>
-                              Copy Name
-                            </button>
-                            <button type="button" className="btn-ghost" onClick={() => copyText(`${item.localPath}${item.files?.[0] || item.name}`, 'Copied local path!')}>
-                              Copy Path
-                            </button>
-                            <button type="button" className="btn-ghost" onClick={() => setCodeModalItem({ kind: 'opensource', name: item.name, title: item.title, sourceId: item.sourceId, sourceName: item.sourceName, files: item.files, dependencies: item.dependencies, cliUrl: item.cliUrl, remoteOnly: Boolean(item.remoteOnly) })}>
-                              View Code
-                            </button>
-                            <button type="button" className={isSel ? 'btn-selected flex-1' : 'btn-primary flex-1'} onClick={() => toggleSelect(selKey)}>
-                              {isSel ? '✓ Selected' : '+ Select'}
-                            </button>
-                          </div>
-                          <button
-                            type="button"
-                            className="btn-download-row"
-                            onClick={() => handleDownloadOne({ kind: 'opensource', name: item.name, title: item.title, sourceId: item.sourceId, sourceName: item.sourceName, files: item.files, dependencies: item.dependencies, cliUrl: item.cliUrl, remoteOnly: Boolean(item.remoteOnly) })}
-                          >
-                            ⬇ Download Files (.zip)
-                          </button>
-                        </article>
-                      );
-                    })}
-                  </div>
-                  {!showAllOsSearch && filteredOpenSource.length > 24 && (
-                    <div style={{ marginTop: 14, textAlign: 'center' }}>
-                      <button type="button" className="btn-ghost" onClick={() => setShowAllOsSearch(true)}>
-                        Show all {filteredOpenSource.length} matching open-source items
-                      </button>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {filteredSounds.length > 0 && (
-                <div>
-                  <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
-                    UI Sounds ({filteredSounds.length})
-                  </h3>
-                  <div className="sound-grid">
-                    {visibleSounds.map(item => {
-                      const isSel = selected.includes(item.name);
-                      return (
-                        <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
-                          <div className="card-head">
-                            <h3>{item.name.replace(/^Sound/, '')}</h3>
-                            <span className="cat-badge">Sound</span>
-                          </div>
-                          <p className="card-desc">{item.description || item.fileName}</p>
-                          <div className="card-actions">
-                            <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
-                              {playing === item.name ? 'Playing…' : '▶ Play'}
-                            </button>
-                            <button type="button" className={isSel ? 'btn-selected' : 'btn-ghost'} onClick={() => toggleSelect(item.name)}>
-                              {isSel ? '✓' : '+'}
-                            </button>
-                          </div>
-                          <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'sound', name: item.name, files: item.files, dependencies: item.dependencies })}>
-                            ⬇ Download (.zip)
-                          </button>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </>
-          )
-        ) : section === 'Templates' ? (
-          <TemplatesView
-            selected={selected}
-            onToggleSelect={toggleSelect}
-            onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
-            onDownload={handleDownloadOne}
-            onViewCode={setCodeModalItem}
-          />
-        ) : section === 'Open-Source' ? (
-          <OpenSourceView
-            data={osData}
-            loading={osLoading}
-            error={osError}
-            selected={selected}
-            onToggleSelect={toggleSelect}
-            onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
-            onDownload={handleDownloadOne}
-            onViewCode={setCodeModalItem}
-          />
-        ) : section === 'Get Started' ? (
+        {section === 'Get Started' && !isSearching ? (
           <GetStartedView
             totalComponents={ALL_COMPONENTS.length}
             totalSounds={ALL_SOUNDS.length}
             onCopy={(text, msg) => copyText(text, msg || 'Copied!')}
           />
-        ) : section !== 'Sounds' ? (
-          <>
-            <div className={`live-grid ${isBgSection ? 'live-grid-bg' : ''}`}>
-              {visibleComponents.map(item => (
-                <LiveCard
-                  key={item.name}
-                  item={item}
-                  isBackground={isBgSection}
-                  paused={Boolean(previewItem)}
-                  selected={selected.includes(item.name)}
-                  onToggleSelect={toggleSelect}
-                  onExpand={setPreviewItem}
-                  onCopy={(text, msg) => copyText(text, msg || `Copied "${text}"`)}
-                  onDownload={handleDownloadOne}
-                />
-              ))}
-            </div>
-
-            {totalPages > 1 && (
-              <div className="pager pager-bottom">
-                <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                  ← Prev Page
-                </button>
-                <span>Page {bgPage} of {totalPages} ({activeTotal} live {isBgSection ? 'shaders' : 'items'})</span>
-                <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => { setBgPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                  Next Page →
-                </button>
-              </div>
-            )}
-          </>
-        ) : (
+        ) : section === 'Sounds' && !isSearching ? (
           <>
             <div className="sound-grid">
               {visibleSounds.map(item => {
@@ -686,13 +577,82 @@ export default function App() {
             </div>
             {totalPages > 1 && (
               <div className="pager pager-bottom">
-                <button type="button" className="btn-ghost" disabled={bgPage === 1} onClick={() => { setBgPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                <button type="button" className="btn-ghost" disabled={page === 1} onClick={() => { setPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                   ← Prev Page
                 </button>
-                <span>Page {bgPage} of {totalPages} ({activeTotal} sounds)</span>
-                <button type="button" className="btn-ghost" disabled={bgPage === totalPages} onClick={() => { setBgPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                <span>Page {page} of {totalPages} ({activeTotal} sounds)</span>
+                <button type="button" className="btn-ghost" disabled={page === totalPages} onClick={() => { setPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                   Next Page →
                 </button>
+              </div>
+            )}
+          </>
+        ) : visibleItems.length === 0 && (!isSearching || filteredSounds.length === 0) ? (
+          <div className="preview-fallback" style={{ margin: '48px auto' }}>
+            <h4>{osLoading ? 'Loading catalog…' : 'No matching items'}</h4>
+            <p>
+              {osLoading
+                ? 'Loading additional components into this category…'
+                : liveOnly
+                ? 'Try turning off "Live Only" or clearing your search.'
+                : 'Nothing matched your filter.'}
+            </p>
+            {(isSearching || liveOnly) && (
+              <button type="button" className="btn-primary" onClick={() => { setQuery(''); setLiveOnly(false); }}>
+                Reset Filters
+              </button>
+            )}
+          </div>
+        ) : (
+          <>
+            {visibleItems.length > 0 && (
+              <div className={`unified-grid ${section === 'Backgrounds' && !isSearching ? 'is-bg' : ''}`}>
+                {visibleItems.map(renderUnifiedCard)}
+              </div>
+            )}
+
+            {totalPages > 1 && (
+              <div className="pager pager-bottom">
+                <button type="button" className="btn-ghost" disabled={page === 1} onClick={() => { setPage(p => Math.max(1, p - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  ← Prev Page
+                </button>
+                <span>Page {page} of {totalPages} ({activeTotal} items)</span>
+                <button type="button" className="btn-ghost" disabled={page === totalPages} onClick={() => { setPage(p => Math.min(totalPages, p + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                  Next Page →
+                </button>
+              </div>
+            )}
+
+            {isSearching && filteredSounds.length > 0 && (
+              <div style={{ marginTop: 36 }}>
+                <h3 style={{ margin: '0 0 14px', fontSize: '1.15rem' }}>
+                  UI Sounds ({filteredSounds.length})
+                </h3>
+                <div className="sound-grid">
+                  {visibleSounds.map(item => {
+                    const isSel = selected.includes(item.name);
+                    return (
+                      <article key={item.name} className={`item-card ${isSel ? 'is-selected' : ''}`}>
+                        <div className="card-head">
+                          <h3>{item.name.replace(/^Sound/, '')}</h3>
+                          <span className="cat-badge">Sound</span>
+                        </div>
+                        <p className="card-desc">{item.description || item.fileName}</p>
+                        <div className="card-actions">
+                          <button type="button" className="btn-primary flex-1" onClick={() => handlePlaySound(item)}>
+                            {playing === item.name ? 'Playing…' : '▶ Play'}
+                          </button>
+                          <button type="button" className={isSel ? 'btn-selected' : 'btn-ghost'} onClick={() => toggleSelect(item.name)}>
+                            {isSel ? '✓' : '+'}
+                          </button>
+                        </div>
+                        <button type="button" className="btn-download-row" onClick={() => handleDownloadOne({ kind: 'sound', name: item.name, files: item.files, dependencies: item.dependencies })}>
+                          ⬇ Download (.zip)
+                        </button>
+                      </article>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </>

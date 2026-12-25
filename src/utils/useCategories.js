@@ -1,0 +1,119 @@
+export const USE_CATEGORIES = [
+  { key: 'Text Animations', label: 'Text Animations', desc: 'Kinetic typography, typewriters, sparkles, scrambles, and gradient headlines from every source.' },
+  { key: 'Animations', label: 'Animations & Motion', desc: 'Reveal effects, trails, beams, 3D tilts, magnetic pulls, and cursor interactions.' },
+  { key: 'Micro Interactions', label: 'Micro Interactions', desc: 'Tactile buttons, toggles, dials, badges, gauges, tooltips, and status pills.' },
+  { key: 'UI Components', label: 'UI Components', desc: 'Cards, dialogs, drawers, accordions, tabs, avatars, alerts, toasts, and carousels.' },
+  { key: 'Templates & Sections', label: 'Templates & Sections', desc: 'Full landing sections, heroes, pricing, bento grids, testimonials, auth, footers, and split panes.' },
+  { key: 'Backgrounds', label: 'Backgrounds & Shaders', desc: 'Live animated WebGL shaders, aurora, beams, grids, dots, meteors, and particles.' },
+  { key: 'Data & Charts', label: 'Data & Charts', desc: 'Bar charts, sparklines, KPI grids, progress rings, heatmaps, tickers, and sortable tables.' },
+  { key: 'Navigation', label: 'Navigation', desc: 'Command palettes, docks, sidebars, breadcrumbs, mega-dropdowns, menus, and filter bars.' },
+  { key: 'Forms & Inputs', label: 'Forms & Inputs', desc: 'Inputs, OTP codes, selects, dropzones, calendars, passwords, range sliders, and editors.' },
+  { key: 'AI & Agents', label: 'AI & Agents', desc: 'Chat windows, model switchers, thinking traces, prompt composers, and citations.' },
+  { key: 'E-Commerce', label: 'E-Commerce', desc: 'Product grids, shopping bags, lightboxes, reviews, shipping trackers, and store UI.' },
+  { key: 'Sounds', label: 'UI Sounds', desc: 'All 200 synthesized Web Audio UI sound effects — click Play to hear.' },
+  { key: 'Get Started', label: 'Get Started & Tools', desc: 'CLI installation (shadcn / jsrepo), MCP server, AI skill, and browser tools.' }
+];
+
+const TEMPLATE_GROUP_TO_USE = {
+  'Live FX': 'Animations',
+  'Mouse & Motion': 'Animations',
+  'Data & Charts': 'Data & Charts',
+  'Navigation': 'Navigation',
+  'App & Forms': 'Forms & Inputs',
+  'AI & Agents': 'AI & Agents',
+  'E-Commerce': 'E-Commerce',
+  'Marketing': 'Templates & Sections',
+  'Sections': 'Templates & Sections',
+  'Modern UI': 'UI Components'
+};
+
+const TEMPLATE_OVERRIDES = {
+  TypewriterLoop: 'Text Animations',
+  ScrambleHoverText: 'Text Animations',
+  WordRotateHero: 'Text Animations',
+  AuroraTextEffect: 'Text Animations',
+  RetroGridBg: 'Backgrounds',
+  GlobeDotCanvas: 'Backgrounds',
+  ShimmerCtaButton: 'Micro Interactions',
+  PulseStatusPills: 'Micro Interactions',
+  MagneticButton: 'Micro Interactions',
+  AnimatedBeamFlow: 'Animations'
+};
+
+export function categorizeTemplate(tpl) {
+  return TEMPLATE_OVERRIDES[tpl.name] || TEMPLATE_GROUP_TO_USE[tpl.group] || 'Templates & Sections';
+}
+
+const OS_EXACT_OVERRIDES = {
+  'magicui:aurora-text': 'Text Animations',
+  'magicui:animated-shiny-text': 'Text Animations',
+  'magicui:animated-gradient-text': 'Text Animations',
+  'magicui:typing-animation': 'Text Animations',
+  'magicui:word-rotate': 'Text Animations',
+  'magicui:sparkles-text': 'Text Animations',
+  'magicui:number-ticker': 'Data & Charts',
+  'magicui:animated-circular-progress-bar': 'Data & Charts',
+  'magicui:shiny-button': 'Micro Interactions',
+  'magicui:shimmer-button': 'Micro Interactions',
+  'magicui:pulsating-button': 'Micro Interactions',
+  'magicui:border-beam': 'Animations',
+  'magicui:marquee': 'Animations',
+  'magicui:retro-grid': 'Backgrounds',
+  'magicui:dot-pattern': 'Backgrounds',
+  'magicui:grid-pattern': 'Backgrounds',
+  'magicui:meteors': 'Backgrounds',
+  'aceternity:3d-card': 'UI Components',
+  'aceternity:spotlight': 'Backgrounds',
+  'aceternity:flip-words': 'Text Animations',
+  'aceternity:text-generate-effect': 'Text Animations',
+  'aceternity:background-beams': 'Backgrounds',
+  'aceternity:hover-border-gradient': 'Micro Interactions',
+  'motion-primitives:text-effect': 'Text Animations',
+  'motion-primitives:text-scramble': 'Text Animations',
+  'motion-primitives:border-trail': 'Animations',
+  'motion-primitives:spotlight': 'Animations',
+  'motion-primitives:magnetic': 'Micro Interactions',
+  'motion-primitives:glow-effect': 'Animations',
+  'eldoraui:animated-badge': 'Micro Interactions',
+  'eldoraui:fade-text': 'Text Animations',
+  'eldoraui:wavy-text': 'Text Animations'
+};
+
+export function categorizeOpenSource(item) {
+  const exact = OS_EXACT_OVERRIDES[`${item.sourceId}:${item.name}`];
+  if (exact) return exact;
+
+  const s = `${item.name} ${item.title || ''} ${item.description || ''}`.toLowerCase();
+
+  if (/\b(ai|llm|agent|chat|chatbot|prompt|gpt|reasoning|thinking|model-switch|transcript|citation|assistant|voice-input|message)\b/.test(s)) {
+    return 'AI & Agents';
+  }
+  if (/\b(cart|checkout|product|shop|store|order|shipping|wishlist|ecommerce|invoice|receipt|payment|billing|price|pricing-)\b/.test(s)) {
+    return 'E-Commerce';
+  }
+  if (/\b(hero|footer|bento|pricing|testimonial|faq|landing|feature|cta|team|blog|portfolio|auth|login|signup|sign-in|sign-up|register|contact|waitlist|logo-cloud|section|page|layout|dashboard|shell|block|template|stats-section|newsletter|changelog|comparison|roadmap)\b/.test(s)) {
+    return 'Templates & Sections';
+  }
+  if (/\b(background|bg-|aurora|shader|beam|beams|particles|stars|meteor|meteors|noise|warp|dots|dot-pattern|grid-pattern|retro-grid|ripple|wave|waves|snow|rain|firework|spotlight|prism|plasma|vortex|nebula|cloud|matrix|mesh|gradient-bg|glitter|lamp|globe)\b/.test(s)) {
+    return 'Backgrounds';
+  }
+  if (/\b(text|typewriter|typing|scramble|shimmer-text|morph|blur-in|flip-word|word-rotate|headline|letter|character|font|caption|marquee-text|glitch|fuzzy|gradient-text|aurora-text|sparkle|wavy|kinetic|fade-text|highlight)\b/.test(s)) {
+    return 'Text Animations';
+  }
+  if (/\b(chart|graph|spark|sparkline|metric|metrics|kpi|gauge|ring|progress|stat|stats|uptime|analytics|bar-chart|area-chart|line-chart|pie|radar|donut|heatmap|table|data-table|datatable|ticker|counter|number|kanban|calendar-heatmap|timeline)\b/.test(s)) {
+    return 'Data & Charts';
+  }
+  if (/\b(nav|navbar|dock|menu|sidebar|breadcrumb|toolbar|header|command|palette|dropdown|tabs|tab|pagination|stepper|step|link|topbar|megamenu|mega-menu|filter-bar|switcher)\b/.test(s)) {
+    return 'Navigation';
+  }
+  if (/\b(input|form|select|multiselect|picker|calendar|date|time|otp|pin|upload|dropzone|file|textarea|search|chip|tag|signature|combobox|autocomplete|checkbox|radio|password|email|phone|credit-card|field|editor|rich-text)\b/.test(s)) {
+    return 'Forms & Inputs';
+  }
+  if (/\b(button|btn|toggle|switch|slider|dial|knob|pill|badge|tooltip|hold|fuse|fling|magnetic|rating|like|heart|copy-button|share-button|floating-action)\b/.test(s)) {
+    return 'Micro Interactions';
+  }
+  if (/\b(motion|cursor|pointer|mouse|trail|lens|magnif|hover|tilt|parallax|reveal|scroll|marquee|carousel|orbit|beam|border-beam|border-trail|glow|glare|blur|fade|bounce|flip|morph|transition|animate|animated|ripple|confetti|explosion|physics)\b/.test(s)) {
+    return 'Animations';
+  }
+  return 'UI Components';
+}

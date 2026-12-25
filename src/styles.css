@@ -1721,3 +1721,42 @@ code {
   color: var(--muted);
   font-size: 0.72rem;
 }
+
+
+/* Unified Use-Based Grid & Live Badges */
+.unified-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.unified-grid.is-bg {
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+}
+
+.unified-grid .tpl-span-2 {
+  grid-column: span 2;
+}
+
+.tpl-inline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cat-badge.is-live-pill {
+  background: rgba(6, 78, 59, 0.72);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+
+@media (max-width: 900px) {
+  .unified-grid,
+  .unified-grid.is-bg {
+    grid-template-columns: 1fr;
+  }
+
+  .unified-grid .tpl-span-2 {
+    grid-column: span 1;
+  }
+}
