@@ -2,7 +2,7 @@
 
 **Live Website:** [https://syedareeb06.github.io/animations/](https://syedareeb06.github.io/animations/)
 
-Interactive live browser, customizer, downloader, and selector hub organized by **use case** (NOT by website) — with **644 live running components** (**242** React Bits + **90** original templates + **312** compiled upstream open-source `.tsx` components), **200 playable UI sound effects**, and **5,348 additional catalog items** (**6,192 total items**).
+Interactive live browser, customizer, downloader, and selector hub organized by **use case** (NOT by website) — with **679 live running components** (**242** React Bits + **90** original templates + **347** compiled upstream open-source `.tsx` components), **200 playable UI sound effects**, and **5,313 additional catalog items** (**6,192 total items**).
 
 ## Live Links
 - **Website (GitHub Pages):** https://syedareeb06.github.io/animations/
