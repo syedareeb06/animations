@@ -7140,6 +7140,52 @@ for (const [name, renderFn] of Object.entries(BATCH61_SMOOTHUI)) {
   );
 }
 
+// --- Batch 62 (+33 final single-file zero-dep smoothui widgets & primitives) ---
+const BATCH62_SMOOTHUI = {
+  'action-lift': (C) => <div className="scale-90 origin-center"><C actions={[{ value: 'copy', label: 'Copy' }, { value: 'save', label: 'Save' }]}><span className="text-xs font-semibold text-sky-200 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900">Action Lift</span></C></div>,
+  'anatomy-deck': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.7] origin-center"><C parts={[{ id: '1', label: 'Header', content: <div className="p-2 text-xs">Top bar</div> }, { id: '2', label: 'Canvas', content: <div className="p-2 text-xs">Live FX</div> }]} /></div>,
+  'attachment-fill': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.82] origin-center"><C attachments={[{ id: '1', name: 'shader.glsl', progress: 72, status: 'uploading' }, { id: '2', name: 'card.tsx', progress: 100, status: 'ready' }]} /></div>,
+  'dock-ledger': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C shortcuts={[{ id: 's1', icon: '✦', label: 'Home' }, { id: 's2', icon: '◈', label: 'UI' }]} menu={[{ id: 'm1', icon: '⚙', label: 'Settings' }]} /></div>,
+  'dropdown-menu': (C) => <C items={[{ id: '1', label: 'Copy Name' }, { id: '2', label: 'Download Zip' }]}><button type="button" className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 cursor-pointer">Open Menu</button></C>,
+  'field': (C) => <div className="w-56 scale-90 origin-center"><C /></div>,
+  'field-trace': (C) => <div className="w-56 scale-90 origin-center"><C targets={['email']}><input data-trace-target="email" defaultValue="live@ui.dev" readOnly className="w-full rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-100" /></C></div>,
+  'folder-cascade': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center"><C file="Hero.tsx" folder={{ name: 'src', files: ['App.jsx'], children: [{ name: 'components', files: ['Card.tsx'] }] }} /></div>,
+  'form': (C) => <div className="w-56 scale-90 origin-center"><C><input placeholder="Name" className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-100" /></C></div>,
+  'ink-filters': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.76] origin-center"><C count={24} options={[{ value: 'all', label: 'All' }, { value: 'ui', label: 'UI' }, { value: 'fx', label: 'FX' }]} /></div>,
+  'input-group': (C) => <div className="w-56 scale-90 origin-center"><C><input placeholder="Search..." className="w-full bg-transparent text-xs text-slate-100 outline-none border-0 px-2 py-1" /></C></div>,
+  'lens-archive': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.65] origin-center"><C items={[{ id: '1', src: sample3, title: 'Aurora' }, { id: '2', src: sample4, title: 'Prism' }, { id: '3', src: sample5, title: 'Nova' }]} /></div>,
+  'linked-columns': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.6] origin-center"><C columns={[{ id: 'a', title: 'Source', description: 'Mirrored', content: <div className="p-2 text-xs">3,605 files</div> }, { id: 'b', title: 'Live', description: 'Compiled', content: <div className="p-2 text-xs">2,800+ FX</div> }]} /></div>,
+  'menubar': (C) => <div className="w-60 scale-[0.82] origin-center"><C><span className="px-2 py-1 text-xs text-slate-200">File</span><span className="px-2 py-1 text-xs text-slate-200">Edit</span><span className="px-2 py-1 text-xs text-slate-200">View</span></C></div>,
+  'navigation-menu': (C) => <div className="w-60 scale-[0.82] origin-center"><C><span className="px-2 py-1 text-xs text-sky-300">Gallery</span><span className="px-2 py-1 text-xs text-slate-300">Code</span></C></div>,
+  'phase-ledger': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center"><C ranges={[{ id: 'w', label: '7d', period: 'Dec 19–26', score: 86, nights: [{ date: 'Dec 25', minutes: [90, 110, 210, 20] }, { date: 'Dec 26', minutes: [95, 105, 220, 15] }] }]} /></div>,
+  'pin-gallery': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.62] origin-center"><C items={[{ id: '1', src: sample3, caption: 'Arch', style: 'arch' }, { id: '2', src: sample4, caption: 'Oval', style: 'oval' }, { id: '3', src: sample5, caption: 'Coin', style: 'coin' }]} /></div>,
+  'pocket-cards': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.66] origin-center"><C cards={[{ id: 'c1', title: 'Studio', balance: '$1,240', digits: '4242', color: '#0ea5e9', ink: '#ffffff' }, { id: 'c2', title: 'Vault', balance: '$8,900', digits: '9010', color: '#6366f1', ink: '#ffffff' }]} /></div>,
+  'popover': (C) => <C trigger={<button type="button" className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 cursor-pointer">Open Popover</button>}><p className="text-xs text-slate-300 p-2 m-0">Popover content</p></C>,
+  'preview-card': (C) => <C trigger={<span className="text-xs text-sky-400 underline cursor-pointer">Hover preview</span>}><p className="text-xs text-slate-300 p-2 m-0">Preview card live</p></C>,
+  'rail-drawer': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center"><C items={[{ icon: '◈', label: 'UI', pages: ['Cards', 'Modals'] }, { icon: '✦', label: 'FX', pages: ['Shaders', 'Motion'] }]} /></div>,
+  'ripple-mark': (C) => <div className="scale-90 origin-center"><C path="M12 2 L20 20 L12 16 L4 20 Z" label="Ripple Mark" /></div>,
+  'route-matrix': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center"><C models={['Fast', 'Balanced', 'Pro']} profiles={[{ id: 'p1', label: 'Speed', price: '$0.10', shares: [70, 20, 10] }, { id: 'p2', label: 'Quality', price: '$0.40', shares: [20, 30, 50] }]} /></div>,
+  'scroll-area': (C) => <div className="w-56 h-24 rounded-lg border border-slate-700 bg-slate-900"><C className="h-full p-2 text-xs text-slate-300">{Array.from({ length: 6 }, (_, i) => <div key={i} className="py-1 border-b border-slate-800">Row {i + 1}</div>)}</C></div>,
+  'soft-dock': (C) => <div className="scale-[0.82] origin-center"><C items={[{ id: '1', icon: '✦', text: 'UI' }, { id: '2', icon: '◈', text: 'FX' }, { id: '3', icon: '⚡', text: '3D' }]} /></div>,
+  'step-layers': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center"><C activeIndex={1} steps={[{ id: '1', label: 'Mirror', mark: '1', content: <div className="text-xs p-2">Local files</div> }, { id: '2', label: 'Compile', mark: '2', content: <div className="text-xs p-2">Zero redirects</div> }, { id: '3', label: 'Deploy', mark: '3', content: <div className="text-xs p-2">GitHub Pages</div> }]} /></div>,
+  'tab-folders': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C tabs={[{ id: 'a', title: 'Components' }, { id: 'b', title: 'Shaders' }]}><div className="p-2 text-xs text-sky-200">Folder content</div></C></div>,
+  'ticker-drop': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.6] origin-center"><C initial={['s1']} series={[{ id: 's1', label: 'Live FX', mark: 'FX', ink: '#38bdf8', values: [20, 35, 32, 48, 56, 74] }, { id: 's2', label: 'UI Kits', mark: 'UI', ink: '#a855f7', values: [15, 22, 30, 42, 50, 62] }]} /></div>,
+  'toolbar': (C) => <div className="scale-90 origin-center"><C><span className="px-2 py-1 text-xs text-slate-200">Bold</span><span className="px-2 py-1 text-xs text-slate-200">Italic</span></C></div>,
+  'undo-row': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.76] origin-center"><C files={[{ id: 'f1', label: 'Aurora.tsx', description: 'Shader' }, { id: 'f2', label: 'Card.tsx', description: 'Layout' }]} /></div>,
+  'vector-editor-toolbar': (C) => <div className="scale-[0.82] origin-center"><C activeTool="select" /></div>,
+  'voucher-drift': (C) => <div className="w-64 max-h-44 overflow-hidden scale-[0.68] origin-center"><C total={120} currency="USD" vouchers={[{ code: 'LIVE20', saving: 20 }, { code: 'OPEN15', saving: 15 }]} /></div>,
+  'week-rail': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center"><C weeks={[{ days: [{ date: '2026-12-20', progress: 0.8 }, { date: '2026-12-21', progress: 0.6 }, { date: '2026-12-22', progress: 1.0 }, { date: '2026-12-23', progress: 0.7 }, { date: '2026-12-24', progress: 0.9 }, { date: '2026-12-25', progress: 0.5 }, { date: '2026-12-26', progress: 0.95 }] }]} /></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH62_SMOOTHUI)) {
+  const loader = BATCH58_SMOOTHUI_GLOB[`../os-vendor/smoothui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
