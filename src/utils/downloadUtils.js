@@ -52,11 +52,16 @@ function buildEntriesForRecord(rec) {
       zipPath: 'templates/templates.css'
     });
   } else if (rec.kind === 'opensource') {
+    const PER_ITEM_SOURCES = new Set(['animate-ui', 'smoothui', 'bundui', 'kibo-ui']);
+    const useSubdir = PER_ITEM_SOURCES.has(rec.sourceId);
     for (const f of rec.files || []) {
       const base = f.split('/').pop();
       out.push({
-        url: `./downloads/opensource/${rec.sourceId}/${base}`,
-        zipPath: `opensource/${rec.sourceId}/${base}`
+        url: useSubdir
+          ? `./downloads/opensource/${rec.sourceId}/${rec.name}/${base}`
+          : `./downloads/opensource/${rec.sourceId}/${base}`,
+        fallbackUrl: useSubdir ? `./downloads/opensource/${rec.sourceId}/${base}` : undefined,
+        zipPath: `opensource/${rec.sourceId}/${rec.name}/${base}`
       });
     }
   }
@@ -152,7 +157,13 @@ export async function downloadBundle(records, zipName = 'animations-bundle.zip')
   let fileCount = 0;
   await Promise.all([
     ...tasks.map(async entry => {
-      const text = await fetchText(entry.url);
+      let text;
+      try {
+        text = await fetchText(entry.url);
+      } catch (err) {
+        if (entry.fallbackUrl) text = await fetchText(entry.fallbackUrl);
+        else throw err;
+      }
       zip.file(entry.zipPath, text);
       fileCount += 1;
     }),

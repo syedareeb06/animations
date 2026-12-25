@@ -71,11 +71,17 @@ export default function CodeViewerModal({ record, selected, onToggleSelect, onCo
             if (!loaded.length) throw new Error('No source files returned.');
             if (active) setFiles(loaded);
           } else {
+            const PER_ITEM_SOURCES = new Set(['animate-ui', 'smoothui', 'bundui', 'kibo-ui']);
             const list = record.files || [];
             const loaded = await Promise.all(
               list.map(async f => {
                 const base = f.split('/').pop();
-                const res = await fetch(`./downloads/opensource/${record.sourceId}/${base}`);
+                let res = null;
+                if (PER_ITEM_SOURCES.has(record.sourceId)) {
+                  const perItem = await fetch(`./downloads/opensource/${record.sourceId}/${record.name}/${base}`);
+                  if (perItem.ok) res = perItem;
+                }
+                if (!res) res = await fetch(`./downloads/opensource/${record.sourceId}/${base}`);
                 const content = res.ok ? await res.text() : `// Unable to load ${base}`;
                 return { name: base, content };
               })
