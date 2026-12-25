@@ -13,7 +13,7 @@ import { USE_CATEGORIES, categorizeOpenSource, categorizeTemplate } from './util
 import { playSound } from './sounds/react-bits-sound.js';
 import { downloadBundle, downloadSingleItem } from './utils/downloadUtils.js';
 
-const soundModules = import.meta.glob('./sounds/*.js');
+const soundModules = import.meta.glob(['./sounds/*.js', '!./sounds/react-bits-sound.js']);
 
 const EXTRA_CATEGORY_OVERRIDES = {
   EvilEye: 'Backgrounds',
