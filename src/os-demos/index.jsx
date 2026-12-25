@@ -6423,6 +6423,17 @@ export const OS_LIVE_DEMOS = {
   'coss:p-toast-8': makeLazy(() => import('../os-vendor/coss/p-toast-8.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'coss:p-toast-9': makeLazy(() => import('../os-vendor/coss/p-toast-9.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'coss:p-toggle-8': makeLazy(() => import('../os-vendor/coss/p-toggle-8.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-1': makeLazy(() => import('../os-vendor/coss/p-composer-1.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-10': makeLazy(() => import('../os-vendor/coss/p-composer-10.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-11': makeLazy(() => import('../os-vendor/coss/p-composer-11.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-2': makeLazy(() => import('../os-vendor/coss/p-composer-2.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-3': makeLazy(() => import('../os-vendor/coss/p-composer-3.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-4': makeLazy(() => import('../os-vendor/coss/p-composer-4.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-5': makeLazy(() => import('../os-vendor/coss/p-composer-5.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-6': makeLazy(() => import('../os-vendor/coss/p-composer-6.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-7': makeLazy(() => import('../os-vendor/coss/p-composer-7.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-8': makeLazy(() => import('../os-vendor/coss/p-composer-8.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'coss:p-composer-9': makeLazy(() => import('../os-vendor/coss/p-composer-9.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
 };
 
 const ANIMATE_ICON_MODULES = import.meta.glob('../os-vendor/animate-ui-icons/*.tsx');
