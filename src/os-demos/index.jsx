@@ -8719,6 +8719,320 @@ OS_LIVE_DEMOS['hextaui:video-player'] = makeLazy(() =>
   }))
 );
 
+// Batch 70: 16 tailark + 6 spectrumui + 4 smoothui-mf + 11 paceui (+37)
+OS_LIVE_DEMOS['tailark:accordion'] = makeLazy(() =>
+  import('../os-vendor/tailark/accordion.tsx').then(({ Accordion, AccordionItem, AccordionTrigger, AccordionContent }) => ({
+    default: () => (
+      <Accordion type="single" collapsible defaultValue="a" className="w-52 text-xs text-slate-200">
+        <AccordionItem value="a">
+          <AccordionTrigger>Tailark UI</AccordionTrigger>
+          <AccordionContent>Self-hosted accordion.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:aspect-ratio'] = makeLazy(() =>
+  import('../os-vendor/tailark/aspect-ratio.tsx').then(({ AspectRatio }) => ({
+    default: () => (
+      <div className="w-48 overflow-hidden rounded-lg border border-slate-700">
+        <AspectRatio ratio={16 / 9}><img src={sample3} alt="Ratio" className="h-full w-full object-cover" /></AspectRatio>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:avatar'] = makeLazy(() =>
+  import('../os-vendor/tailark/avatar.tsx').then(({ Avatar, AvatarImage, AvatarFallback }) => ({
+    default: () => (
+      <Avatar className="size-12">
+        <AvatarImage src={sample4} alt="Avatar" />
+        <AvatarFallback>UI</AvatarFallback>
+      </Avatar>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:button'] = makeLazy(() =>
+  import('../os-vendor/tailark/button.tsx').then(({ Button }) => ({
+    default: () => <Button size="sm">Tailark Button</Button>,
+  }))
+);
+OS_LIVE_DEMOS['tailark:card'] = makeLazy(() =>
+  import('../os-vendor/tailark/card.tsx').then(({ Card, CardHeader, CardTitle, CardDescription, CardContent }) => ({
+    default: () => (
+      <Card className="w-52 bg-slate-900 border-slate-700/70 text-slate-100 scale-90 origin-center">
+        <CardHeader className="p-3 pb-1"><CardTitle className="text-xs">Tailark Card</CardTitle><CardDescription className="text-[11px]">Clean surface.</CardDescription></CardHeader>
+        <CardContent className="p-3 pt-1 text-[11px] text-slate-300">Ready to copy.</CardContent>
+      </Card>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:dialog'] = makeLazy(() =>
+  import('../os-vendor/tailark/dialog.tsx').then(({ Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription }) => ({
+    default: () => (
+      <Dialog>
+        <DialogTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">Open Dialog</DialogTrigger>
+        <DialogContent>
+          <DialogHeader><DialogTitle>Tailark Dialog</DialogTitle><DialogDescription>Local preview dialog.</DialogDescription></DialogHeader>
+        </DialogContent>
+      </Dialog>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:hover-card'] = makeLazy(() =>
+  import('../os-vendor/tailark/hover-card.tsx').then(({ HoverCard, HoverCardTrigger, HoverCardContent }) => ({
+    default: () => (
+      <HoverCard>
+        <HoverCardTrigger className="text-xs font-medium text-sky-300 underline cursor-pointer">Hover me</HoverCardTrigger>
+        <HoverCardContent className="text-xs">Tailark HoverCard preview.</HoverCardContent>
+      </HoverCard>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:input'] = makeLazy(() =>
+  import('../os-vendor/tailark/input.tsx').then(({ Input }) => ({
+    default: () => <Input placeholder="Tailark input..." className="w-48 bg-slate-900 border-slate-700 text-xs text-slate-100" />,
+  }))
+);
+OS_LIVE_DEMOS['tailark:motion-primitives-animated-group'] = makeLazy(() =>
+  import('../os-vendor/tailark/animated-group.tsx').then(({ AnimatedGroup }) => ({
+    default: () => (
+      <AnimatedGroup preset="scale" className="flex gap-2">
+        {['A', 'B', 'C'].map((k) => (
+          <div key={k} className="flex size-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-sky-300">{k}</div>
+        ))}
+      </AnimatedGroup>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:navigation-menu'] = makeLazy(() =>
+  import('../os-vendor/tailark/navigation-menu.tsx').then(({ NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink }) => ({
+    default: () => (
+      <NavigationMenu>
+        <NavigationMenuList className="flex gap-3 text-xs text-slate-200">
+          <NavigationMenuItem><NavigationMenuLink href="#home">Home</NavigationMenuLink></NavigationMenuItem>
+          <NavigationMenuItem><NavigationMenuLink href="#ui">UI</NavigationMenuLink></NavigationMenuItem>
+          <NavigationMenuItem><NavigationMenuLink href="#fx">FX</NavigationMenuLink></NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:scroll-area'] = makeLazy(() =>
+  import('../os-vendor/tailark/scroll-area.tsx').then(({ ScrollArea }) => ({
+    default: () => (
+      <ScrollArea className="h-24 w-48 rounded-lg border border-slate-700 bg-slate-900 p-2 text-xs text-slate-300">
+        {['Motion', 'Shaders', 'Charts', 'Forms', 'Modals', 'Cards'].map((t) => (
+          <div key={t} className="py-1 border-b border-slate-800 last:border-0">{t}</div>
+        ))}
+      </ScrollArea>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:select'] = makeLazy(() =>
+  import('../os-vendor/tailark/select.tsx').then(({ Select, SelectTrigger, SelectValue, SelectContent, SelectItem }) => ({
+    default: () => (
+      <Select defaultValue="ui">
+        <SelectTrigger className="w-44 bg-slate-900 border-slate-700 text-xs text-slate-100"><SelectValue /></SelectTrigger>
+        <SelectContent>
+          <SelectItem value="ui">UI Blocks</SelectItem>
+          <SelectItem value="fx">Animations</SelectItem>
+        </SelectContent>
+      </Select>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:textarea'] = makeLazy(() =>
+  import('../os-vendor/tailark/textarea.tsx').then(({ Textarea }) => ({
+    default: () => <Textarea placeholder="Write notes..." className="w-48 h-20 bg-slate-900 border-slate-700 text-xs text-slate-100" />,
+  }))
+);
+OS_LIVE_DEMOS['tailark:toggle'] = makeLazy(() =>
+  import('../os-vendor/tailark/toggle.tsx').then(({ Toggle }) => ({
+    default: () => <Toggle variant="outline" size="sm" className="text-xs">Bold</Toggle>,
+  }))
+);
+OS_LIVE_DEMOS['tailark:toggle-group'] = makeLazy(() =>
+  import('../os-vendor/tailark/toggle-group.tsx').then(({ ToggleGroup, ToggleGroupItem }) => ({
+    default: () => (
+      <ToggleGroup type="single" defaultValue="live" variant="outline" size="sm">
+        <ToggleGroupItem value="live">Live</ToggleGroupItem>
+        <ToggleGroupItem value="code">Code</ToggleGroupItem>
+      </ToggleGroup>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:tooltip'] = makeLazy(() =>
+  import('../os-vendor/tailark/tooltip.tsx').then(({ TooltipProvider, Tooltip, TooltipTrigger, TooltipContent }) => ({
+    default: () => (
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200">Hover Tip</TooltipTrigger>
+          <TooltipContent>Tailark Tooltip</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    ),
+  }))
+);
+
+// Batch 70: spectrumui 6 items
+OS_LIVE_DEMOS['spectrumui:banner-tiers'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/banner-tiers.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:blueprint-tiers'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/blueprint-tiers.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:dark-matrix'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/dark-matrix.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:account-access-card'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/account-access-card.tsx').then(({ AccountAccessCard }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.6] origin-center"><AccountAccessCard /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:ai-chat-card'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/ai-chat-card.tsx').then(({ AIChatCard }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center"><AIChatCard /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:command-search'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/command-search.tsx').then(({ CommandSearch }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.65] origin-center"><CommandSearch /></div>,
+  }))
+);
+
+// Batch 70: 4 smoothui-mf components already copied on disk
+OS_LIVE_DEMOS['smoothui:field-passport'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/field-passport/index.tsx').then(({ default: FieldPassport }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.48] origin-center">
+        <FieldPassport
+          brand="React Uis"
+          stamps={[{ label: 'FX', details: 'Verified' }, { label: 'UI', details: 'Live' }]}
+          ticket={{ airline: 'UI Air', boardTime: '10:00', departureTime: '10:30', flight: 'RU-070', from: 'SRC', gate: 'A1', passenger: 'Builder', seat: '1A', to: 'DST' }}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:shader-tint'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/shader-tint/index.tsx').then(({ default: ShaderTint }) => ({
+    default: () => (
+      <div className="w-60 scale-[0.78] origin-center">
+        <ShaderTint
+          dark
+          items={[
+            { id: 'sky', label: 'Sky', mark: 'S', palette: ['#0ea5e9', '#6366f1', '#22d3ee'] },
+            { id: 'mint', label: 'Mint', mark: 'M', palette: ['#10b981', '#06b6d4', '#a3e635'] },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:signal-wires'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/signal-wires/index.tsx').then(({ default: SignalWires }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.55] origin-center">
+        <SignalWires
+          nodes={[
+            { id: 'a', label: 'Input', x: 40, y: 80, active: true },
+            { id: 'b', label: 'FX', x: 240, y: 80, energy: 0.8 },
+          ]}
+          edges={[{ from: 'a', to: 'b', active: true, pulse: 0.5 }]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:tracking-stub'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/tracking-stub/index.tsx').then(({ default: TrackingStub }) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.62] origin-center">
+        <TrackingStub brand="React Uis" destination={['Live Gallery', 'Self-Hosted']} message="Delivered ✓" />
+      </div>
+    ),
+  }))
+);
+
+// Batch 70: 11 paceui flat items
+OS_LIVE_DEMOS['paceui:dot-display-dot-flow'] = makeLazy(() =>
+  import('../os-vendor/paceui/dot-flow.tsx').then(({ DotFlow }) => ({
+    default: () => (
+      <DotFlow
+        items={[
+          { title: 'LIVE', frames: [[0, 6, 12, 18, 24, 30, 36]] },
+          { title: 'FLOW', frames: [[1, 7, 13, 19, 25, 31, 37]] },
+        ]}
+      />
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:gsap-ai-model-selector'] = makeLazy(() =>
+  import('../os-vendor/paceui/ai-model-selector.tsx').then(({ AiModelSelector }) => ({
+    default: () => <div className="w-60 scale-[0.82] origin-center"><AiModelSelector /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:gsap-fillable-button'] = makeLazy(() =>
+  import('../os-vendor/paceui/fillable-button.tsx').then(({ FillableButton }) => ({
+    default: () => <FillableButton size="sm">Hover Fill</FillableButton>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:gsap-github-star-counter'] = makeLazy(() =>
+  import('../os-vendor/paceui/github-star-counter.tsx').then(({ GithubStarCounter }) => ({
+    default: () => <GithubStarCounter repo="syedareeb06/animations" defaultStar="1.2k" />,
+  }))
+);
+OS_LIVE_DEMOS['paceui:gsap-swap'] = makeLazy(() =>
+  import('../os-vendor/paceui/swap.tsx').then(({ Swap }) => {
+    function Demo() {
+      const [on, setOn] = useState(false);
+      return (
+        <button
+          type="button"
+          onClick={() => setOn((v) => !v)}
+          className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-sky-200 cursor-pointer"
+        >
+          <Swap state={on ? 'on' : 'off'} effects={['fade', 'slideUp']}>
+            {on ? 'Active ✓' : 'Click to Swap'}
+          </Swap>
+        </button>
+      );
+    }
+    return { default: Demo };
+  })
+);
+const B70_PACEUI_GLOB = import.meta.glob('../os-vendor/paceui/*.tsx');
+const B70_PACEUI_BLOCKS = [
+  ['marketing-footer-1', 'footer-1.tsx', 'Footer1', 'scale-[0.3]'],
+  ['marketing-footer-2', 'footer-2.tsx', 'Footer2', 'scale-[0.3]'],
+  ['marketing-footer-3', 'footer-3.tsx', 'Footer3', 'scale-[0.3]'],
+  ['marketing-footer-4', 'footer-4.tsx', 'Footer4', 'scale-[0.3]'],
+  ['marketing-hero-1', 'hero-1.tsx', 'MarketingHero1', 'scale-[0.26]'],
+  ['marketing-topbar-2', 'topbar-2.tsx', 'Topbar2', 'scale-[0.42]'],
+];
+for (const [key, fn, exp, sc] of B70_PACEUI_BLOCKS) {
+  const loader = B70_PACEUI_GLOB[`../os-vendor/paceui/${fn}`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`paceui:${key}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m[exp] || m.default;
+      return {
+        default: () => (
+          <div className={`w-64 max-h-40 overflow-hidden ${sc} origin-center`}>
+            <div className="w-[900px]"><C /></div>
+          </div>
+        ),
+      };
+    })
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
