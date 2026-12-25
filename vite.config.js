@@ -12,6 +12,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      '@animate-ui/react/icons': path.resolve(__dirname, 'src/os-shims/animate-ui/icons.jsx'),
       '@animate-ui/react/utils/motion': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/motion.js'),
       '@animate-ui/react/utils/use-page-visible': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/use-page-visible.js'),
       '@animate-ui/react/utils/strict-context': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/strict-context.jsx'),
@@ -36,6 +37,8 @@ export default defineConfig({
           if (id.includes('node_modules/three')) return 'vendor-three';
           if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) return 'vendor-motion';
           if (id.includes('node_modules/lucide-react')) return 'vendor-icons';
+          if (id.includes('os-vendor/animate-ui-icons/icons-lucide-')) return 'vendor-animate-lucide';
+          if (id.includes('os-vendor/animate-ui-icons/icons-hugeicons-')) return 'vendor-animate-hugeicons';
         }
       }
     }

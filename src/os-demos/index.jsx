@@ -6101,6 +6101,25 @@ export const OS_LIVE_DEMOS = {
   'smoothui:text-morph': makeLazy(() => import('../os-vendor/smoothui/text-morph.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTextMorphDemo Comp={m.default} /></div> }))),
 };
 
+const ANIMATE_ICON_MODULES = import.meta.glob('../os-vendor/animate-ui-icons/*.tsx');
+for (const [filePath, loader] of Object.entries(ANIMATE_ICON_MODULES)) {
+  const iconName = filePath.split('/').pop().replace(/\.tsx$/, '');
+  OS_LIVE_DEMOS[`animate-ui:${iconName}`] = makeLazy(() =>
+    loader().then((m) => {
+      const Comp = Object.entries(m).find(([k, v]) => typeof v === 'function' && k !== 'default')?.[1] || m.default;
+      const label = iconName.replace(/^icons-(?:lucide|hugeicons)-/, '');
+      return {
+        default: () => (
+          <div className="flex flex-col items-center justify-center gap-2 text-sky-300">
+            {Comp ? <Comp size={44} /> : null}
+            <span className="text-[11px] font-medium text-slate-400">{label}</span>
+          </div>
+        ),
+      };
+    })
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
