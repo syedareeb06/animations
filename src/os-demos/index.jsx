@@ -4407,6 +4407,260 @@ export const OS_LIVE_DEMOS = {
         </div>
       )
     }))
+  ),
+
+  // === BATCH 16: 35 NEWLY UNLOCKED SHADCN/TABLER TSX DEMOS (519 LIVE OPEN-SOURCE / 861 LIVE TOTAL!) ===
+  'aceternity:animated-testimonials': makeLazy(() =>
+    import('../os-vendor/aceternity/animated-testimonials.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <m.AnimatedTestimonials
+              autoplay
+              testimonials={[
+                { quote: 'Zero external redirects — everything runs right here.', name: 'Areeb', designation: 'Creator', src: sample3 },
+                { quote: 'Super clean self-hosted zip exports.', name: 'Maya', designation: 'Designer', src: sample4 }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:carousel': makeLazy(() =>
+    import('../os-vendor/aceternity/carousel.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.38] origin-top-left w-[263%]">
+            <m.default
+              slides={[
+                { title: 'Aurora Live', button: 'Explore', src: sample3 },
+                { title: 'Motion UI', button: 'Select', src: sample4 },
+                { title: 'Shaders', button: 'Preview', src: sample5 }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:floating-dock': makeLazy(() =>
+    import('../os-vendor/aceternity/floating-dock.tsx').then(m => ({
+      default: () => (
+        <m.FloatingDock
+          items={[
+            { title: 'Home', icon: <span>🏠</span>, href: '#' },
+            { title: 'FX', icon: <span>✨</span>, href: '#' },
+            { title: 'UI', icon: <span>🧩</span>, href: '#' },
+            { title: 'Zip', icon: <span>📦</span>, href: '#' }
+          ]}
+        />
+      )
+    }))
+  ),
+  'aceternity:keyboard': makeLazy(() =>
+    import('../os-vendor/aceternity/keyboard.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden flex items-center justify-center">
+          <div className="scale-[0.42] origin-center"><m.Keyboard enableSound={false} /></div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:features-section-demo-2': makeLazy(() =>
+    import('../os-vendor/aceternity/features-section-demo-2.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.38] origin-top-left w-[263%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:gradient-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/gradient-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:now-playing': makeLazy(() =>
+    import('../os-vendor/kokonutui/now-playing.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.72] origin-center"><m.NowPlaying /></div>
+    }))
+  ),
+  'kokonutui:particle-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/particle-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:v0-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/v0-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'cult-ui:apple-keyboard': makeLazy(() =>
+    import('../os-vendor/cult-ui/apple-keyboard.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden flex items-center justify-center"><div className="scale-[0.42] origin-center"><m.AppleKeyboard /></div></div>
+    }))
+  ),
+  'cult-ui:bg-animate-button': makeLazy(() =>
+    import('../os-vendor/cult-ui/bg-animate-button.tsx').then(m => ({
+      default: () => <m.default>Animate Live</m.default>
+    }))
+  ),
+  'cult-ui:copy-button': makeLazy(() =>
+    import('../os-vendor/cult-ui/copy-button.tsx').then(m => ({
+      default: () => <m.CopyButton content="npm run build" />
+    }))
+  ),
+  'cult-ui:halo-badge': makeLazy(() =>
+    import('../os-vendor/cult-ui/halo-badge.tsx').then(m => ({
+      default: () => <m.HaloBadge>Live Self-Hosted</m.HaloBadge>
+    }))
+  ),
+  'bundui:delivery-card': makeLazy(() =>
+    import('../os-vendor/bundui/delivery-card.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.75] origin-center">
+          <m.default address={{ name: 'Areeb Studio', street: '42 Motion Ave', apt: 'Suite 9', city: 'Hyderabad', state: 'TS', zip: '500001' }} />
+        </div>
+      )
+    }))
+  ),
+  'bundui:order-item': makeLazy(() =>
+    import('../os-vendor/bundui/order-item.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.78] origin-center">
+          <m.OrderItem id="o1" name="UI Kit Pro Pack" price={49} variant="Full License" quantity={1} image={sample3} />
+        </div>
+      )
+    }))
+  ),
+  'bundui:order-summary': makeLazy(() =>
+    import('../os-vendor/bundui/order-summary.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.OrderSummary subtotal={120} discount={20} shipping={0} total={100} paidAmount={100} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'bundui:payment-method-card': makeLazy(() =>
+    import('../os-vendor/bundui/payment-method-card.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.78] origin-center">
+          <m.default icon={<span className="text-lg">💳</span>} title="Credit Card" description="Visa ending in 4242" />
+        </div>
+      )
+    }))
+  ),
+  'bundui:property-card': makeLazy(() =>
+    import('../os-vendor/bundui/property-card.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.58] origin-top-left w-[172%]">
+            <m.PropertyCard property={{ id: 'p1', image: sample5, price: 420000, type: 'Modern Loft', address: '88 Design Blvd', beds: 3, baths: 2, sqft: 1850 }} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'paceui:about': makeLazy(() =>
+    import('../os-vendor/paceui/about.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.38] origin-top-left w-[263%]"><m.About /></div></div>
+    }))
+  ),
+  'paceui:cookie-consent-1': makeLazy(() =>
+    import('../os-vendor/paceui/cookie-consent-1.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.65] origin-center"><m.CookieConsent1 /></div>
+    }))
+  ),
+  'paceui:cookie-consent-2': makeLazy(() =>
+    import('../os-vendor/paceui/cookie-consent-2.tsx').then(m => ({
+      default: () => <div className="w-full scale-[0.65] origin-center"><m.CookieConsent2 /></div>
+    }))
+  ),
+  'paceui:features-4': makeLazy(() =>
+    import('../os-vendor/paceui/features-4.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.38] origin-top-left w-[263%]"><m.Features4 /></div></div>
+    }))
+  ),
+  'paceui:hero': makeLazy(() =>
+    import('../os-vendor/paceui/hero.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.35] origin-top-left w-[285%]"><m.Hero /></div></div>
+    }))
+  ),
+  'coss:alert': makeLazy(() =>
+    import('../os-vendor/coss/alert.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.85] origin-center">
+          <m.Alert>
+            <m.AlertTitle>Self-hosted &amp; verified</m.AlertTitle>
+            <m.AlertDescription>861 live components running locally.</m.AlertDescription>
+          </m.Alert>
+        </div>
+      )
+    }))
+  ),
+  'coss:chat-date-pill': makeLazy(() =>
+    import('../os-vendor/coss/chat-date-pill.tsx').then(m => ({
+      default: () => <m.ChatDatePill>Today · Dec 25</m.ChatDatePill>
+    }))
+  ),
+  'coss:chat-delivery-indicator': makeLazy(() =>
+    import('../os-vendor/coss/chat-delivery-indicator.tsx').then(m => ({
+      default: () => <m.ChatDeliveryIndicator status="read" label="Read" />
+    }))
+  ),
+  'coss:chat-jump-to-latest-button': makeLazy(() =>
+    import('../os-vendor/coss/chat-jump-to-latest-button.tsx').then(m => ({
+      default: () => <m.ChatJumpToLatestButton onClick={() => {}} />
+    }))
+  ),
+  'coss:chat-members': makeLazy(() =>
+    import('../os-vendor/coss/chat-members.tsx').then(m => ({
+      default: () => (
+        <div className="w-56 scale-[0.85] origin-center">
+          <m.ChatMemberList
+            members={[
+              { id: '1', name: 'Areeb' },
+              { id: '2', name: 'Studio Bot' }
+            ]}
+          />
+        </div>
+      )
+    }))
+  ),
+  'coss:chat-message-text': makeLazy(() =>
+    import('../os-vendor/coss/chat-message-text.tsx').then(m => ({
+      default: () => <m.ChatMessageText text="Hey @team, all 861 live demos are green!" mentions={['@team']} />
+    }))
+  ),
+  'coss:chat-reply-reference': makeLazy(() =>
+    import('../os-vendor/coss/chat-reply-reference.tsx').then(m => ({
+      default: () => <m.ChatReplyReference author="Areeb" preview="Ship Batch 16 with shadcn shims!" />
+    }))
+  ),
+  'coss:chat-typing-indicator': makeLazy(() =>
+    import('../os-vendor/coss/chat-typing-indicator.tsx').then(m => ({
+      default: () => <m.ChatTypingIndicator label="Assistant is typing…" visible />
+    }))
+  ),
+  'spectrumui:animatefooter': makeLazy(() =>
+    import('../os-vendor/spectrumui/animatefooter.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
+    }))
+  ),
+  'spectrumui:demostatus': makeLazy(() =>
+    import('../os-vendor/spectrumui/demostatus.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.65] origin-top-left w-[153%]"><m.default /></div></div>
+    }))
+  ),
+  'spectrumui:demousages': makeLazy(() =>
+    import('../os-vendor/spectrumui/demousages.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
+    }))
+  ),
+  'spectrumui:footer': makeLazy(() =>
+    import('../os-vendor/spectrumui/footer.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.42] origin-top-left w-[238%]"><m.default /></div></div>
+    }))
   )
 };
 
