@@ -6455,6 +6455,20 @@ for (const [filePath, loader] of Object.entries(ANIMATE_ICON_MODULES)) {
   );
 }
 
+const PACEUI_CHART_MODULES = import.meta.glob('../os-vendor/paceui-charts/*.tsx');
+for (const [filePath, loader] of Object.entries(PACEUI_CHART_MODULES)) {
+  const chartName = filePath.split('/').pop().replace(/\.tsx$/, '');
+  OS_LIVE_DEMOS[`paceui:${chartName}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => (
+        <div className="w-64 max-h-44 overflow-hidden scale-[0.72] origin-center flex items-center justify-center">
+          <m.default />
+        </div>
+      ),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);

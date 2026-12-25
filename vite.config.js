@@ -44,6 +44,7 @@ export default defineConfig({
           if (id.includes('node_modules/three')) return 'vendor-three';
           if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) return 'vendor-motion';
           if (id.includes('node_modules/lucide-react')) return 'vendor-icons';
+          if (id.includes('node_modules/@tanstack/charts') || id.includes('node_modules/@tanstack/react-charts')) return 'vendor-tanstack-charts';
           if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-') || id.includes('node_modules/react-is')) return 'vendor-recharts';
           if (id.includes('node_modules/@base-ui/')) return 'vendor-base-ui';
           if (id.includes('node_modules/react-aria') || id.includes('node_modules/@react-aria') || id.includes('node_modules/@react-stately')) return 'vendor-aria';
