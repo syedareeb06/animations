@@ -4,6 +4,20 @@ import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
 
+function KanbanColDemo({ Column }) {
+  const [dragState, setDragState] = useState(null);
+  const [column] = useState({
+    id: 'todo',
+    title: 'In Progress',
+    status: 'todo',
+    cards: [
+      { id: 'c1', title: 'Compile live UI', tags: [{ label: 'Vite', variant: 'blue' }] },
+      { id: 'c2', title: 'Zero redirects', tags: [{ label: 'Live', variant: 'green' }] }
+    ]
+  });
+  return <Column column={column} onDrop={() => {}} dragState={dragState} setDragState={setDragState} />;
+}
+
 function MultiStepLoaderDemo({ Loader }) {
   const [open, setOpen] = useState(false);
   return (
@@ -2871,6 +2885,183 @@ export const OS_LIVE_DEMOS = {
           </div>
         </div>
       )
+    }))
+  ),
+
+  // === BATCH 9: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (312 TOTAL / 644 LIVE!) ===
+  'kokonutui:ai-connect': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-connect.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-post': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-post.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.7] origin-top-left w-[142%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-schedule': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-schedule.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-stack-trace': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-stack-trace.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.7] origin-top-left w-[142%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-test-results': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-test-results.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-token-alternatives': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-token-alternatives.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-upload': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-upload.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:ai-vision': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-vision.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.68] origin-top-left w-[147%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:liquid-gauge': makeLazy(() =>
+    import('../os-vendor/kokonutui/liquid-gauge.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:liquid-glass-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/liquid-glass-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:liquid-slider': makeLazy(() =>
+    import('../os-vendor/kokonutui/liquid-slider.tsx').then(m => ({
+      default: () => <div className="w-full scale-85 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:loader': makeLazy(() =>
+    import('../os-vendor/kokonutui/loader.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:metric-card': makeLazy(() =>
+    import('../os-vendor/kokonutui/metric-card.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.78] origin-top-left w-[128%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:notification-stack': makeLazy(() =>
+    import('../os-vendor/kokonutui/notification-stack.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.75] origin-top-left w-[133%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:pull-cord': makeLazy(() =>
+    import('../os-vendor/kokonutui/pull-cord.tsx').then(m => ({
+      default: () => <div className="scale-[0.65] origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:rain-glass-background': makeLazy(() =>
+    import('../os-vendor/kokonutui/rain-glass-background.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+    }))
+  ),
+  'kokonutui:receipt-printer': makeLazy(() =>
+    import('../os-vendor/kokonutui/receipt-printer.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.6] origin-top-left w-[166%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:save-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/save-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:save-status': makeLazy(() =>
+    import('../os-vendor/kokonutui/save-status.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:shadow-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/shadow-text.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:shape-hero': makeLazy(() =>
+    import('../os-vendor/kokonutui/shape-hero.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg"><div className="scale-[0.38] origin-top-left w-[263%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:signature-pad': makeLazy(() =>
+    import('../os-vendor/kokonutui/signature-pad.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.62] origin-top-left w-[161%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:slide-text-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/slide-text-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:slide-to-confirm': makeLazy(() =>
+    import('../os-vendor/kokonutui/slide-to-confirm.tsx').then(m => ({
+      default: () => <div className="w-full scale-85 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:smooth-tab': makeLazy(() =>
+    import('../os-vendor/kokonutui/smooth-tab.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden rounded-lg"><div className="scale-[0.72] origin-top-left w-[138%]"><m.default /></div></div>
+    }))
+  ),
+  'kokonutui:spending-ring': makeLazy(() =>
+    import('../os-vendor/kokonutui/spending-ring.tsx').then(m => ({
+      default: () => <div className="scale-[0.65] origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:split-flap-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/split-flap-text.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:spoiler-text': makeLazy(() =>
+    import('../os-vendor/kokonutui/spoiler-text.tsx').then(m => ({
+      default: () => <div className="scale-90 origin-center"><m.default /></div>
+    }))
+  ),
+  'kokonutui:tear-button': makeLazy(() =>
+    import('../os-vendor/kokonutui/tear-button.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:topo-background': makeLazy(() =>
+    import('../os-vendor/kokonutui/topo-background.tsx').then(m => ({
+      default: () => <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950"><m.default /></div>
+    }))
+  ),
+  'eldoraui:grid': makeLazy(() =>
+    import('../os-vendor/eldoraui/grid.tsx').then(m => ({
+      default: () => <div className="w-full h-32 overflow-hidden rounded-lg"><m.Grid columns={6} rows={4} height="h-32" /></div>
+    }))
+  ),
+  'eldoraui:theme-toggler': makeLazy(() =>
+    import('../os-vendor/eldoraui/theme-toggler.tsx').then(m => ({
+      default: () => <m.ThemeSwitcher />
+    }))
+  ),
+  'cult-ui:illustration-globe-vercel': makeLazy(() =>
+    import('../os-vendor/cult-ui/illustration-globe-vercel.tsx').then(m => ({
+      default: () => <div className="scale-[0.55] origin-center"><m.default /></div>
+    }))
+  ),
+  'cult-ui:kanban-board': makeLazy(() =>
+    import('../os-vendor/cult-ui/kanban-board.tsx').then(m => ({
+      default: () => <div className="w-full max-h-36 overflow-hidden"><div className="scale-[0.7] origin-top-left w-[142%]"><KanbanColDemo Column={m.Column} /></div></div>
+    }))
+  ),
+  'cult-ui:morph-surface': makeLazy(() =>
+    import('../os-vendor/cult-ui/morph-surface.tsx').then(m => ({
+      default: () => <div className="scale-75 origin-center"><m.MorphSurface /></div>
     }))
   )
 };
