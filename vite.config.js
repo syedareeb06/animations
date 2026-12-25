@@ -12,6 +12,11 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      '@animate-ui/react/utils/motion': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/motion.js'),
+      '@animate-ui/react/utils/use-page-visible': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/use-page-visible.js'),
+      '@animate-ui/react/utils/strict-context': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/strict-context.jsx'),
+      '@animate-ui/react/primitives/slot': path.resolve(__dirname, 'src/os-shims/animate-ui/primitives/slot.jsx'),
+      '@animate-ui/react/primitives/buttons/button': path.resolve(__dirname, 'src/os-shims/animate-ui/primitives/button.jsx'),
       '@/registry/default/ui': path.resolve(__dirname, 'src/components/ui'),
       '@/registry/default/lib/utils': path.resolve(__dirname, 'src/lib/utils.js'),
       '@/lib/primitive': path.resolve(__dirname, 'src/lib/primitive.js'),

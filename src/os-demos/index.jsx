@@ -5,6 +5,22 @@ import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
 
+function AnimateUiThemeDemo({ ThemeTogglerButton }) {
+  const [theme, setTheme] = useState('dark');
+  const resolved = theme === 'system' ? 'dark' : theme;
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <ThemeTogglerButton
+        theme={theme}
+        resolvedTheme={resolved}
+        setTheme={setTheme}
+        modes={['light', 'dark', 'system']}
+      />
+      <span className="text-[11px] text-slate-400">Theme: {theme}</span>
+    </div>
+  );
+}
+
 function RelayRouteDemo({ RelayRoute }) {
   const layoutRef = useRef(null);
   const srcRef = useRef(null);
@@ -6033,6 +6049,18 @@ export const OS_LIVE_DEMOS = {
   'smoothui:theme-toggle': makeLazy(() => import('../os-vendor/smoothui/theme-toggle.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
   'smoothui:typewriter-text': makeLazy(() => import('../os-vendor/smoothui/typewriter-text.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default loop className="text-sm font-semibold text-sky-300">Smooth animated text…</m.default></div> }))),
   'smoothui:unlock-face-id': makeLazy(() => import('../os-vendor/smoothui/unlock-face-id.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'animate-ui:backgrounds-bubble': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-bubble.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl"><m.BubbleBackground interactive className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white drop-shadow">Bubble Background</span></div> }))),
+  'animate-ui:backgrounds-fireworks': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-fireworks.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.FireworksBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white/90 pointer-events-none">Fireworks</span></div> }))),
+  'animate-ui:backgrounds-glyph': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-glyph.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.GlyphBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-sky-200 pointer-events-none">Glyph Field</span></div> }))),
+  'animate-ui:backgrounds-gradient': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-gradient.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl"><m.GradientBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white drop-shadow">Gradient</span></div> }))),
+  'animate-ui:backgrounds-gravity-stars': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-gravity-stars.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.GravityStarsBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-sky-200 pointer-events-none">Gravity Stars</span></div> }))),
+  'animate-ui:backgrounds-hexagon': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-hexagon.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.HexagonBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white/90 pointer-events-none">Hexagon Grid</span></div> }))),
+  'animate-ui:backgrounds-hole': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-hole.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.HoleBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white/90 pointer-events-none">Hole Vortex</span></div> }))),
+  'animate-ui:backgrounds-stars': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-stars.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.StarsBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white/90 pointer-events-none">Starfield</span></div> }))),
+  'animate-ui:backgrounds-topography': makeLazy(() => import('../os-vendor/animate-ui/backgrounds-topography.tsx').then(m => ({ default: () => <div className="relative h-36 w-60 overflow-hidden rounded-xl bg-slate-950"><m.TopographyBackground className="absolute inset-0" /><span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-sky-200 pointer-events-none">Topography</span></div> }))),
+  'animate-ui:buttons-flip': makeLazy(() => import('../os-vendor/animate-ui/buttons-flip.tsx').then(m => ({ default: () => <m.FlipButton from="top"><m.FlipButtonFront className="bg-sky-500 text-slate-950 font-semibold px-4 text-xs">Hover to Flip</m.FlipButtonFront><m.FlipButtonBack className="bg-indigo-500 text-white font-semibold px-4 text-xs">Flipped!</m.FlipButtonBack></m.FlipButton> }))),
+  'animate-ui:buttons-liquid': makeLazy(() => import('../os-vendor/animate-ui/buttons-liquid.tsx').then(m => ({ default: () => <m.LiquidButton className="px-5 py-2.5 rounded-lg border border-sky-400/50 text-xs font-bold text-sky-200">Liquid Hover</m.LiquidButton> }))),
+  'animate-ui:buttons-theme-toggler': makeLazy(() => import('../os-vendor/animate-ui/buttons-theme-toggler.tsx').then(m => ({ default: () => <AnimateUiThemeDemo ThemeTogglerButton={m.ThemeTogglerButton} /> }))),
 };
 
 const GENERIC_DEMO_BASENAMES = new Set([
