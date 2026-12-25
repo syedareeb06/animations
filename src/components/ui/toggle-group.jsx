@@ -3,6 +3,14 @@ import { cn } from '@/lib/utils';
 
 const TgCtx = React.createContext({ value: [], toggle: () => {} });
 
+export const toggleVariants = ({ variant, size, className } = {}) =>
+  cn(
+    'inline-flex items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors border border-slate-700 cursor-pointer',
+    variant === 'outline' ? 'bg-transparent text-slate-200 hover:bg-slate-800' : 'bg-slate-900 text-slate-200 hover:bg-slate-800',
+    size === 'sm' && 'px-2 py-1 text-[11px]',
+    className
+  );
+
 export function Toggle({ pressed, defaultPressed = false, onPressedChange, className, variant, size, disabled, children, ...props }) {
   const [inner, setInner] = React.useState(defaultPressed);
   const active = pressed !== undefined ? pressed : inner;
