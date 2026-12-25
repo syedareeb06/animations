@@ -7186,6 +7186,81 @@ for (const [name, renderFn] of Object.entries(BATCH62_SMOOTHUI)) {
   );
 }
 
+// --- Batch 63 (+25: 22 spectrumui charts/states + 3 paceui payment/dashboard tables) ---
+const BATCH63_SPEC_CHARTS = {
+  'area-chart': (m) => <m.DefaultAreaChart />,
+  'bar-chart': (m) => <m.DefaultBarChart />,
+  'calendar-heatmap': (m) => <m.DefaultCalendarHeatmap />,
+  'candlestick-chart': (m) => <m.DefaultCandlestickChart />,
+  'cohort-chart': (m) => <m.DefaultCohortChart />,
+  'composed-chart': (m) => <m.DefaultComposedChart />,
+  'depth-chart': (m) => <m.DepthChart bids={m.SOL_BOOK?.bids ?? []} asks={m.SOL_BOOK?.asks ?? []} />,
+  'histogram-chart': (m) => <m.HistogramChart values={m.LATENCY_MS ?? []} />,
+  'indicator-chart': (m) => <m.DefaultIndicatorChart />,
+  'line-chart': (m) => <m.DefaultLineChart />,
+  'market-chart': (m) => <m.DefaultMarketChart />,
+  'market-heatmap': (m) => <m.MarketHeatmap items={m.SECTOR_MAP ?? []} />,
+  'order-book': (m) => <m.OrderBookLadder bids={m.SOL_LADDER?.bids ?? []} asks={m.SOL_LADDER?.asks ?? []} />,
+  'pie-chart': (m) => <m.DonutPieChart />,
+  'portfolio-chart': (m) => <m.DefaultPortfolioChart />,
+  'price-chart': (m) => <m.DefaultPriceChart />,
+  'radar-chart': (m) => <m.DefaultRadarChart />,
+  'radial-chart': (m) => <m.DefaultRadialChart />,
+  'sparkline-chart': (m) => <m.DefaultSparkline />,
+  'stat-cards': (m) => <m.StatCards items={m.STAT_CARDS ?? []} />,
+  'chart-data': (m) => {
+    const D = Object.entries(m).find(([k, v]) => /^Default/.test(k) && typeof v === 'function')?.[1];
+    return D ? <D /> : null;
+  },
+  'chart-states': (m) => {
+    const D = Object.entries(m).find(([k, v]) => /^Default/.test(k) && typeof v === 'function')?.[1];
+    return D ? <D /> : null;
+  },
+};
+for (const [name, renderFn] of Object.entries(BATCH63_SPEC_CHARTS)) {
+  const loader = BATCH58_SPEC_GLOB[`../os-vendor/spectrumui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => (
+        <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
+          {renderFn(m)}
+        </div>
+      ),
+    }))
+  );
+}
+
+OS_LIVE_DEMOS['paceui:app-payment-3'] = makeLazy(() =>
+  import('../os-vendor/paceui/payment-3.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.68] origin-center">
+        <m.PaymentMethods groups={m.DEFAULT_PAYMENT_GROUPS} />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['paceui:dashboard-table-1'] = makeLazy(() =>
+  import('../os-vendor/paceui/table-1.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center">
+        <m.Table1 />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['paceui:dashboard-table-3'] = makeLazy(() =>
+  import('../os-vendor/paceui/table-3.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center">
+        <m.Table3 />
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
