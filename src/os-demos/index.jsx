@@ -6711,7 +6711,8 @@ OS_LIVE_DEMOS['spectrumui:sidebar-navbar'] = makeLazy(() =>
   }))
 );
 
-// --- Batch 58 (+45: 17 smoothui interactive widgets + 23 spectrumui empty states + 5 spectrumui AI/footer cards) ---
+// --- Batch 58 + Batch 59 (+67: 17 smoothui widgets + 23 spectrumui empty states + 17 spectrumui footers + 10 spectrumui AI widgets) ---
+const BATCH58_SMOOTHUI_GLOB = import.meta.glob('../os-vendor/smoothui/*.tsx');
 const BATCH58_SMOOTHUI = {
   'alloy-surface': (C) => <C className="rounded-xl px-4 py-3 text-xs font-semibold text-slate-900">Alloy Surface</C>,
   'ascii-wake': (C) => <C className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-xs text-sky-300">ASCII Wake FX</C>,
@@ -6732,13 +6733,16 @@ const BATCH58_SMOOTHUI = {
   'width-switch': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C><div className="rounded-lg bg-slate-800 p-3 text-xs text-sky-200">Responsive Preview</div></C></div>,
 };
 for (const [name, renderFn] of Object.entries(BATCH58_SMOOTHUI)) {
+  const loader = BATCH58_SMOOTHUI_GLOB[`../os-vendor/smoothui/${name}.tsx`];
+  if (!loader) continue;
   OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
-    import(`../os-vendor/smoothui/${name}.tsx`).then((m) => ({
+    loader().then((m) => ({
       default: () => renderFn(m.default),
     }))
   );
 }
 
+const BATCH58_SPEC_GLOB = import.meta.glob('../os-vendor/spectrumui/*.tsx');
 const BATCH58_SPEC_EMPTY = [
   'access-empty', 'activity-empty', 'api-key-empty', 'board-empty', 'cart-empty',
   'chart-empty', 'error-empty', 'filter-empty', 'inbox-empty', 'integration-empty',
@@ -6747,12 +6751,38 @@ const BATCH58_SPEC_EMPTY = [
   'search-empty', 'table-empty', 'trash-empty', 'upload-empty'
 ];
 for (const name of BATCH58_SPEC_EMPTY) {
+  const loader = BATCH58_SPEC_GLOB[`../os-vendor/spectrumui/${name}.tsx`];
+  if (!loader) continue;
   OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
-    import(`../os-vendor/spectrumui/${name}.tsx`).then((m) => {
+    loader().then((m) => {
       const Comp = m.default || Object.values(m).find((v) => typeof v === 'function');
       return {
         default: () => (
           <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center flex items-center justify-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+            {Comp ? <Comp /> : null}
+          </div>
+        ),
+      };
+    })
+  );
+}
+
+const BATCH59_SPEC_FOOTERS = [
+  'ask-docs-footer', 'careers-footer', 'link-search-footer', 'mega-sitemap-footer',
+  'minimal-footer', 'neural-grid-footer', 'policy-footer',
+  'region-picker-footer', 'release-feed-footer', 'sales-cta-footer',
+  'service-status-footer', 'social-proof-footer', 'token-stream-footer',
+  'trust-center-footer', 'waitlist-footer', 'wordmark-spotlight-footer'
+];
+for (const name of BATCH59_SPEC_FOOTERS) {
+  const loader = BATCH58_SPEC_GLOB[`../os-vendor/spectrumui/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
+    loader().then((m) => {
+      const Comp = m.default || Object.values(m).find((v) => typeof v === 'function' && /Footer$/.test(v.name || ''));
+      return {
+        default: () => (
+          <div className="w-64 max-h-44 overflow-hidden scale-[0.52] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
             {Comp ? <Comp /> : null}
           </div>
         ),
@@ -6808,33 +6838,121 @@ OS_LIVE_DEMOS['spectrumui:citation-sources'] = makeLazy(() =>
   }))
 );
 
-OS_LIVE_DEMOS['spectrumui:ask-docs-footer'] = makeLazy(() =>
-  import('../os-vendor/spectrumui/ask-docs-footer.tsx').then((m) => ({
+OS_LIVE_DEMOS['spectrumui:message-actions'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/message-actions.tsx').then((m) => ({
     default: () => (
-      <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
-        <m.AskDocsFooter />
+      <div className="w-60 rounded-xl border border-slate-700/60 bg-slate-950 p-3 flex items-center justify-center">
+        <m.MessageActions content="Live self-hosted UI response." />
       </div>
     ),
   }))
 );
 
-OS_LIVE_DEMOS['spectrumui:careers-footer'] = makeLazy(() =>
-  import('../os-vendor/spectrumui/careers-footer.tsx').then((m) => ({
+OS_LIVE_DEMOS['spectrumui:model-selector'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/model-selector.tsx').then((m) => ({
     default: () => (
-      <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
-        <m.CareersFooter />
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.82] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.ModelSelector
+          models={[
+            { id: 'fast', name: 'Motion Fast', description: '60fps spring UI', badge: 'Live' },
+            { id: 'shader', name: 'Shader Pro', description: 'WebGL GLSL FX' },
+          ]}
+          value="fast"
+        />
       </div>
     ),
   }))
 );
 
-// --- Batch 58 (+45: 17 smoothui interactive widgets + 23 spectrumui empty states + 5 spectrumui AI/footer cards) ---
-const BATCH58_SMOOTHUI = {
-  'alloy-surface': (C) => <C className="rounded-xl px-4 py-3 text-xs font-semibold text-slate-900">Alloy Surface</C>,
-  'ascii-wake': (C) => <C className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-xs text-sky-300">ASCII Wake FX</C>,
-  'contact-proof': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C articleTitle="Motion Sheet" samples={[sample3, sample4, sample5]} /></div>,
-  'content-skeleton': (C) => <div className="w-56"><C loading><div className="p-2 text-xs">Loaded content</div></C></div>,
-  'dimension-frame': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.75] origin-center flex items-center justify-center"><C initialWidth={180} initialHeight={100} /></div>,
-  'drift-pool': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C count={18} className="h-full w-full" /></div>,
-  'filament-timer': (C) => <div className="scale-90 origin-center"><C running /></div>,
-... [truncated for diff preview]
+OS_LIVE_DEMOS['spectrumui:prompt-composer'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/prompt-composer.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.78] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
+        <m.PromptComposer />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:reasoning-trace'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/reasoning-trace.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.82] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.ReasoningTrace
+          defaultOpen
+          status="complete"
+          durationMs={840}
+          steps={[
+            { id: 'r1', content: 'Scanned mirrored local registry files.' },
+            { id: 'r2', content: 'Compiled cleanly with zero external links.' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:streaming-text'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/streaming-text.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.82] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.StreamingText
+          text="Zero external demo redirects — every live preview compiles straight into this bundle."
+          streaming
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:tool-chips'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/tool-chips.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.85] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.ToolChips
+          calls={[
+            { id: 't1', name: 'vite_build', status: 'success' },
+            { id: 't2', name: 'cdp_audit', status: 'running' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:usage-meter'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/usage-meter.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.85] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.UsageMeter
+          usage={{ promptTokens: 48200, completionTokens: 16400, contextWindow: 128000, estimatedCostUsd: 0.14 }}
+        />
+      </div>
+    ),
+  }))
+);
+
+const GENERIC_DEMO_BASENAMES = new Set([
+  'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
+]);
+
+export function resolveLiveOsDemo(sourceId, name, files) {
+  const exact = OS_LIVE_DEMOS[`${sourceId}:${name}`];
+  if (exact) return exact;
+  if (Array.isArray(files) && files.length > 0) {
+    const f0 = files[0];
+    if (typeof f0 === 'string') {
+      const base = f0.split('/').pop().replace(/\.(tsx|jsx|ts|js)$/, '');
+      if (base && !GENERIC_DEMO_BASENAMES.has(base)) {
+        return OS_LIVE_DEMOS[`${sourceId}:${base}`] || null;
+      }
+    }
+  }
+  return null;
+}
+
+export function hasLiveOsDemo(sourceId, name, files) {
+  return Boolean(resolveLiveOsDemo(sourceId, name, files));
+}
+
+export const LIVE_OS_DEMO_COUNT = Object.keys(OS_LIVE_DEMOS).length;
