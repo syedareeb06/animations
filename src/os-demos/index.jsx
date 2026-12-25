@@ -31,6 +31,22 @@ function SmoothuiTextMorphDemo({ Comp }) {
   return <Comp text={words[i]} className="text-2xl font-extrabold text-sky-300" />;
 }
 
+function SmoothuiTransitionDemo({ Comp, label = 'Transition' }) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setStep(s => s + 1), 2200);
+    return () => clearInterval(id);
+  }, []);
+  const bg = step % 2 === 0 ? 'from-sky-500/30 to-indigo-500/30' : 'from-emerald-500/30 to-cyan-500/30';
+  return (
+    <Comp transitionKey={step} className="rounded-xl overflow-hidden">
+      <div className={`h-24 w-48 rounded-xl bg-gradient-to-br ${bg} border border-white/15 flex items-center justify-center text-xs font-bold text-white`}>
+        {label} #{(step % 2) + 1}
+      </div>
+    </Comp>
+  );
+}
+
 function RelayRouteDemo({ RelayRoute }) {
   const layoutRef = useRef(null);
   const srcRef = useRef(null);
@@ -6099,6 +6115,38 @@ export const OS_LIVE_DEMOS = {
   'smoothui:lenticular-print': makeLazy(() => import('../os-vendor/smoothui/lenticular-print.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="w-52"><m.default first={sample3} second={sample4} label="Shift view" /></div></div> }))),
   'smoothui:switchboard-card': makeLazy(() => import('../os-vendor/smoothui/switchboard-card.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default title="Live Status" subtitle="All nodes online" randomLights columns={12} rows={4} /></div> }))),
   'smoothui:text-morph': makeLazy(() => import('../os-vendor/smoothui/text-morph.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTextMorphDemo Comp={m.default} /></div> }))),
+  'smoothui:animated-file-upload': makeLazy(() => import('../os-vendor/smoothui/animated-file-upload.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default onFilesSelected={() => {}} /></div> }))),
+  'smoothui:aperture-blur-transition': makeLazy(() => import('../os-vendor/smoothui/aperture-blur-transition.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={m.default} label="Aperture" /></div> }))),
+  'smoothui:auth-form': makeLazy(() => import('../os-vendor/smoothui/auth-form.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default mode="signin" /></div> }))),
+  'smoothui:chroma-blur-transition': makeLazy(() => import('../os-vendor/smoothui/chroma-blur-transition.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={m.default} label="Chroma" /></div> }))),
+  'smoothui:cursor-image-trail': makeLazy(() => import('../os-vendor/smoothui/cursor-image-trail.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default images={[{ src: sample3, alt: "One" }, { src: sample4, alt: "Two" }, { src: sample5, alt: "Three" }]} className="relative h-28 w-52 rounded-xl border border-slate-700/60 bg-slate-900/70 flex items-center justify-center"><span className="text-xs font-semibold text-slate-300">Move Cursor</span></m.default></div> }))),
+  'smoothui:faq-1': makeLazy(() => import('../os-vendor/smoothui/faq-1.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'smoothui:floating-navbar': makeLazy(() => import('../os-vendor/smoothui/floating-navbar.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default blur position="top" items={[{ id: "home", label: "Home", href: "#home" }, { id: "work", label: "UI", href: "#ui" }, { id: "docs", label: "Docs", href: "#docs" }]} /></div> }))),
+  'smoothui:hover-image-list': makeLazy(() => import('../os-vendor/smoothui/hover-image-list.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default items={[{ id: "1", title: "Motion", image: sample3, alt: "Motion" }, { id: "2", title: "Shaders", image: sample4, alt: "Shaders" }]} /></div> }))),
+  'smoothui:liquid-grip': makeLazy(() => import('../os-vendor/smoothui/liquid-grip.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default label="Notes" placeholder="Drag bottom edge..." /></div> }))),
+  'smoothui:mac-terminal': makeLazy(() => import('../os-vendor/smoothui/mac-terminal.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default title="zsh" autoPlay loop lines={[{ id: "1", type: "command", text: "npm run build" }, { id: "2", type: "output", text: "✓ 2,400+ live components" }]} /></div> }))),
+  'smoothui:magnetic-button': makeLazy(() => import('../os-vendor/smoothui/magnetic-button.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default>Magnetic</m.default></div> }))),
+  'smoothui:mail-pocket': makeLazy(() => import('../os-vendor/smoothui/mail-pocket.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default src={sample3} aria-label="Mail Pocket" /></div> }))),
+  'smoothui:meter': makeLazy(() => import('../os-vendor/smoothui/meter.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default value={72} label="Storage" /></div> }))),
+  'smoothui:notched-option': makeLazy(() => import('../os-vendor/smoothui/notched-option.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default label="Pro Plan" description="All modules" price="$19" defaultChecked /></div> }))),
+  'smoothui:orbital-image-wheel': makeLazy(() => import('../os-vendor/smoothui/orbital-image-wheel.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="h-36 w-52 flex items-center justify-center"><m.default autoRotate radius={52} items={[{ id: "1", src: sample3, alt: "1" }, { id: "2", src: sample4, alt: "2" }, { id: "3", src: sample5, alt: "3" }, { id: "4", src: sample6, alt: "4" }]} /></div></div> }))),
+  'smoothui:perforated-pass': makeLazy(() => import('../os-vendor/smoothui/perforated-pass.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default title="Design Conf" date="Dec 25" seat="A12" venue="Main Hall" code="UI-2026" /></div> }))),
+  'smoothui:product-card': makeLazy(() => import('../os-vendor/smoothui/product-card.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default title="Studio Pack" price={49} image={sample3} /></div> }))),
+  'smoothui:progress': makeLazy(() => import('../os-vendor/smoothui/progress.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default value={68} label="Build" /></div> }))),
+  'smoothui:rolling-text': makeLazy(() => import('../os-vendor/smoothui/rolling-text.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default text="ANIMATED" className="text-xl font-extrabold text-sky-300" /></div> }))),
+  'smoothui:scroll-image-reveal': makeLazy(() => import('../os-vendor/smoothui/scroll-image-reveal.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default src={sample4} alt="Reveal demo" /></div> }))),
+  'smoothui:scrub-value': makeLazy(() => import('../os-vendor/smoothui/scrub-value.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default label="Opacity" defaultValue={64} min={0} max={100} /></div> }))),
+  'smoothui:sdf-blob-transition': makeLazy(() => import('../os-vendor/smoothui/sdf-blob-transition.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={m.default} label="SDF Blob" /></div> }))),
+  'smoothui:shader-reveal-transition': makeLazy(() => import('../os-vendor/smoothui/shader-reveal-transition.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><SmoothuiTransitionDemo Comp={m.default} label="Shader" /></div> }))),
+  'smoothui:shutter-print': makeLazy(() => import('../os-vendor/smoothui/shutter-print.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default src={sample3} back="Captured" aria-label="Shutter Print" /></div> }))),
+  'smoothui:slide-vault': makeLazy(() => import('../os-vendor/smoothui/slide-vault.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default src={sample4} back="Unlocked" aria-label="Slide Vault" /></div> }))),
+  'smoothui:social-hover-card': makeLazy(() => import('../os-vendor/smoothui/social-hover-card.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default profile={{ id: "u1", name: "Alex Rivera", handle: "@arivera", avatar: sample3, bio: "Building smooth UIs.", verified: true }} /></div> }))),
+  'smoothui:stats-1': makeLazy(() => import('../os-vendor/smoothui/stats-1.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'smoothui:stats-2': makeLazy(() => import('../os-vendor/smoothui/stats-2.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default /></div> }))),
+  'smoothui:switch': makeLazy(() => import('../os-vendor/smoothui/switch.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default aria-label="Enable motion" defaultChecked /></div> }))),
+  'smoothui:toggle': makeLazy(() => import('../os-vendor/smoothui/toggle.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default aria-label="Pin item">Pin</m.default></div> }))),
+  'smoothui:tooltip': makeLazy(() => import('../os-vendor/smoothui/tooltip.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default content="Self-hosted live tooltip!"><span className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-xs font-semibold text-slate-100 cursor-pointer">Hover Me</span></m.default></div> }))),
+  'smoothui:transfer-dial': makeLazy(() => import('../os-vendor/smoothui/transfer-dial.tsx').then(m => ({ default: () => <div className="w-60 max-h-44 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.default label="Syncing" progress={74} transferred="18.4 MB" speed="4.2 MB/s" /></div> }))),
 };
 
 const ANIMATE_ICON_MODULES = import.meta.glob('../os-vendor/animate-ui-icons/*.tsx');

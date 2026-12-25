@@ -14,3 +14,18 @@ export const spring = {
   moderate: { type: 'spring', duration: 0.34, bounce: 0.12, exit: { duration: 0.2, ease: EASE_OUT } },
   slow: { type: 'spring', duration: 0.48, bounce: 0.14, exit: { duration: 0.28, ease: EASE_OUT } },
 };
+export const LOOP_REPEAT_DELAY = {
+  progress: 0.35,
+  pulse: 0.2,
+  shimmer: 0.4,
+  default: 0.3,
+};
+export function loopTransition(base, repeatDelay = 0.3) {
+  return { ...base, repeat: Infinity, repeatDelay };
+}
+export const LOOP_CLASS = 'motion-safe:animate-pulse';
+export const PRESS_SCALE = 0.96;
+export const PRESS_TRANSITION = { type: 'spring', stiffness: 500, damping: 32 };
+export function useLoopInView() {
+  return true;
+}
