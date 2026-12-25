@@ -6711,27 +6711,130 @@ OS_LIVE_DEMOS['spectrumui:sidebar-navbar'] = makeLazy(() =>
   }))
 );
 
-const GENERIC_DEMO_BASENAMES = new Set([
-  'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
-]);
-
-export function resolveLiveOsDemo(sourceId, name, files) {
-  const exact = OS_LIVE_DEMOS[`${sourceId}:${name}`];
-  if (exact) return exact;
-  if (Array.isArray(files) && files.length > 0) {
-    const f0 = files[0];
-    if (typeof f0 === 'string') {
-      const base = f0.split('/').pop().replace(/\.(tsx|jsx|ts|js)$/, '');
-      if (base && !GENERIC_DEMO_BASENAMES.has(base)) {
-        return OS_LIVE_DEMOS[`${sourceId}:${base}`] || null;
-      }
-    }
-  }
-  return null;
+// --- Batch 58 (+45: 17 smoothui interactive widgets + 23 spectrumui empty states + 5 spectrumui AI/footer cards) ---
+const BATCH58_SMOOTHUI = {
+  'alloy-surface': (C) => <C className="rounded-xl px-4 py-3 text-xs font-semibold text-slate-900">Alloy Surface</C>,
+  'ascii-wake': (C) => <C className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-xs text-sky-300">ASCII Wake FX</C>,
+  'contact-proof': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C articleTitle="Motion Sheet" samples={[sample3, sample4, sample5]} /></div>,
+  'content-skeleton': (C) => <div className="w-56"><C loading><div className="p-2 text-xs">Loaded content</div></C></div>,
+  'dimension-frame': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.75] origin-center flex items-center justify-center"><C initialWidth={180} initialHeight={100} /></div>,
+  'drift-pool': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C count={18} className="h-full w-full" /></div>,
+  'filament-timer': (C) => <div className="scale-90 origin-center"><C running /></div>,
+  'helpful-pulse': (C) => <div className="scale-90 origin-center"><C /></div>,
+  'ink-studio': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.78] origin-center"><C /></div>,
+  'marker-swipe': (C) => <C active preview={sample3} alt="Marker">Hover Marker</C>,
+  'orb': (C) => <div className="flex items-center justify-center"><C size={112} /></div>,
+  'pearl-press': (C) => <C>Pearl Press</C>,
+  'ratio-frame': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.75] origin-center flex items-center justify-center"><C initial={{ width: 800, height: 600 }} /></div>,
+  'reaction-picker': (C) => <div className="scale-90 origin-center"><C /></div>,
+  'ripple-mesh': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C className="h-full w-full" /></div>,
+  'stretch-stepper': (C) => <div className="scale-90 origin-center"><C defaultValue={4} /></div>,
+  'width-switch': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C><div className="rounded-lg bg-slate-800 p-3 text-xs text-sky-200">Responsive Preview</div></C></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH58_SMOOTHUI)) {
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    import(`../os-vendor/smoothui/${name}.tsx`).then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
 }
 
-export function hasLiveOsDemo(sourceId, name, files) {
-  return Boolean(resolveLiveOsDemo(sourceId, name, files));
+const BATCH58_SPEC_EMPTY = [
+  'access-empty', 'activity-empty', 'api-key-empty', 'board-empty', 'cart-empty',
+  'chart-empty', 'error-empty', 'filter-empty', 'inbox-empty', 'integration-empty',
+  'locked-empty', 'maintenance-empty', 'not-found-empty', 'notification-empty',
+  'offline-empty', 'project-empty', 'quota-empty', 'saved-empty', 'schedule-empty',
+  'search-empty', 'table-empty', 'trash-empty', 'upload-empty'
+];
+for (const name of BATCH58_SPEC_EMPTY) {
+  OS_LIVE_DEMOS[`spectrumui:${name}`] = makeLazy(() =>
+    import(`../os-vendor/spectrumui/${name}.tsx`).then((m) => {
+      const Comp = m.default || Object.values(m).find((v) => typeof v === 'function');
+      return {
+        default: () => (
+          <div className="w-64 max-h-44 overflow-hidden scale-[0.58] origin-center flex items-center justify-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+            {Comp ? <Comp /> : null}
+          </div>
+        ),
+      };
+    })
+  );
 }
 
-export const LIVE_OS_DEMO_COUNT = Object.keys(OS_LIVE_DEMOS).length;
+OS_LIVE_DEMOS['spectrumui:agent-steps'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/agent-steps.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.76] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.AgentSteps
+          steps={[
+            { id: '1', name: 'scan_registry', status: 'success', input: {}, output: '3,605 items', startedAt: 1000, completedAt: 1400 },
+            { id: '2', name: 'compile_tsx', status: 'running', input: {}, startedAt: 1400 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:chat-empty-state'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/chat-empty-state.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.72] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.ChatEmptyState
+          variant="Centered"
+          prompts={[
+            { id: 'p1', label: 'Build a shader hero', prompt: 'Create a WebGL aurora background' },
+            { id: 'p2', label: 'Compare chart kits', prompt: 'Show D3 sparklines' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:citation-sources'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/citation-sources.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.78] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-3">
+        <m.CitationSources
+          text="All live components run locally [1] with zero external demo redirects [2]."
+          citations={[
+            { id: 'c1', index: 1, title: 'Local Bundle', url: 'https://example.com/bundle', snippet: 'Self-hosted Vite build.' },
+            { id: 'c2', index: 2, title: 'Clean Assets', url: 'https://example.com/assets', snippet: 'No CDN hotlinks.' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:ask-docs-footer'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/ask-docs-footer.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
+        <m.AskDocsFooter />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:careers-footer'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/careers-footer.tsx').then((m) => ({
+    default: () => (
+      <div className="w-64 max-h-44 overflow-hidden scale-[0.55] origin-center rounded-xl border border-slate-700/60 bg-slate-950 p-2">
+        <m.CareersFooter />
+      </div>
+    ),
+  }))
+);
+
+// --- Batch 58 (+45: 17 smoothui interactive widgets + 23 spectrumui empty states + 5 spectrumui AI/footer cards) ---
+const BATCH58_SMOOTHUI = {
+  'alloy-surface': (C) => <C className="rounded-xl px-4 py-3 text-xs font-semibold text-slate-900">Alloy Surface</C>,
+  'ascii-wake': (C) => <C className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-xs text-sky-300">ASCII Wake FX</C>,
+  'contact-proof': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C articleTitle="Motion Sheet" samples={[sample3, sample4, sample5]} /></div>,
+  'content-skeleton': (C) => <div className="w-56"><C loading><div className="p-2 text-xs">Loaded content</div></C></div>,
+  'dimension-frame': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.75] origin-center flex items-center justify-center"><C initialWidth={180} initialHeight={100} /></div>,
+  'drift-pool': (C) => <div className="relative h-32 w-60 overflow-hidden rounded-xl bg-slate-950"><C count={18} className="h-full w-full" /></div>,
+  'filament-timer': (C) => <div className="scale-90 origin-center"><C running /></div>,
+... [truncated for diff preview]
