@@ -9033,6 +9033,47 @@ for (const [key, fn, exp, sc] of B70_PACEUI_BLOCKS) {
   );
 }
 
+// Batch 71: 28 zero-stub smoothui-mf subfolders (incl. real upstream helpers)
+const BATCH71_SMOOTHUI_MF = {
+  'ai-approval-flow': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center"><C /></div>,
+  'app-download-stack': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.65] origin-center"><C /></div>,
+  'chart-dither-pattern': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.65] origin-center"><C /></div>,
+  'cinder-card': (C) => <div className="w-48 max-h-40 overflow-hidden scale-[0.62] origin-center"><C src={sample3} alt="Cinder" /></div>,
+  'dock': (C) => <div className="scale-[0.78] origin-center"><C /></div>,
+  'emoji-reaction': (C) => <div className="scale-[0.88] origin-center"><C /></div>,
+  'faq-2': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'faq-3': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'faq-4': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'favicon-search': (C) => <div className="w-60 max-h-40 overflow-hidden scale-[0.72] origin-center"><C /></div>,
+  'footer-1': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'footer-2': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'footer-3': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'footer-4': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'funnel-chart': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center"><C /></div>,
+  'github-stars-animation': (C) => <div className="scale-[0.82] origin-center"><C /></div>,
+  'logo-cloud-1': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  'logo-cloud-2': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  'logo-cloud-3': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  'logo-cloud-4': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.3] origin-center"><div className="w-[820px]"><C /></div></div>,
+  'power-off-slide': (C) => <div className="w-56 scale-[0.82] origin-center"><C /></div>,
+  'pricing-1': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'pricing-2': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'pricing-3': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div>,
+  'social-selector': (C) => <div className="scale-[0.85] origin-center"><C /></div>,
+  'svg-clip-mask': (C) => <div className="w-48 h-28 overflow-hidden flex items-center justify-center"><C><img src={sample6} alt="Clip" className="h-28 w-44 object-cover" /></C></div>,
+  'tilt-card': (C) => <div className="w-56 max-h-40 overflow-hidden scale-[0.72] origin-center"><C /></div>,
+  'video-modal': (C) => <div className="scale-[0.82] origin-center"><C /></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH71_SMOOTHUI_MF)) {
+  const loader = SMOOTHUI_MF_GLOB[`../os-vendor/smoothui-mf/${name}/index.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
