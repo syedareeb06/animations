@@ -45,6 +45,29 @@ function SpectrumSpotlightDemo({ Spotlight }) {
   );
 }
 
+function PopoverFormDemo({ PopoverForm, PopoverFormButton, PopoverFormSuccess }) {
+  const [open, setOpen] = useState(false);
+  const [done, setDone] = useState(false);
+  return (
+    <PopoverForm
+      title="Feedback"
+      open={open}
+      setOpen={setOpen}
+      width="240px"
+      height="130px"
+      showCloseButton
+      showSuccess={done}
+      openChild={
+        <div className="p-3 text-xs text-slate-200 flex flex-col gap-2">
+          <span>Quick message?</span>
+          <PopoverFormButton loading={false} text="Send" onClick={() => setDone(true)} />
+        </div>
+      }
+      successChild={<PopoverFormSuccess title="Sent!" description="Thanks for testing live." />}
+    />
+  );
+}
+
 function GeminiDemo({ Comp }) {
   const p1 = useMotionValue(0.35);
   const p2 = useMotionValue(0.42);
@@ -4792,7 +4815,70 @@ export const OS_LIVE_DEMOS = {
   'coss:p-badge-14': makeLazy(() => import('../os-vendor/coss/p-badge-14.tsx').then(m => ({ default: () => <m.default /> }))),
   'coss:p-badge-15': makeLazy(() => import('../os-vendor/coss/p-badge-15.tsx').then(m => ({ default: () => <m.default /> }))),
   'coss:p-badge-16': makeLazy(() => import('../os-vendor/coss/p-badge-16.tsx').then(m => ({ default: () => <m.default /> }))),
-  'coss:p-badge-17': makeLazy(() => import('../os-vendor/coss/p-badge-17.tsx').then(m => ({ default: () => <m.default /> })))
+  'coss:p-badge-17': makeLazy(() => import('../os-vendor/coss/p-badge-17.tsx').then(m => ({ default: () => <m.default /> }))),
+
+  // === BATCH 18: 35 MORE UNLOCKED TSX DEMOS (588 LIVE OPEN-SOURCE / 930 LIVE TOTAL!) ===
+  'aceternity:tailwindcss-buttons': makeLazy(() =>
+    import('../os-vendor/aceternity/tailwindcss-buttons.tsx').then(m => ({
+      default: () => (
+        <m.ButtonsCard className="!h-24 !w-52 !bg-slate-900 !border-slate-700">
+          <button type="button" className="px-4 py-2 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs border-0 cursor-pointer">Styled Button</button>
+        </m.ButtonsCard>
+      )
+    }))
+  ),
+  'cult-ui:expandable-screen': makeLazy(() =>
+    import('../os-vendor/cult-ui/expandable-screen.tsx').then(m => ({
+      default: () => (
+        <m.ExpandableScreen layoutId="os-exp-screen">
+          <m.ExpandableScreenTrigger>
+            <button type="button" className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 border-0 cursor-pointer">Expand Screen</button>
+          </m.ExpandableScreenTrigger>
+          <m.ExpandableScreenContent className="bg-slate-900 p-6 text-slate-100 rounded-xl">
+            <h4 className="m-0 mb-2">Expanded Live!</h4>
+            <p className="text-xs text-slate-300 m-0">Smooth shared-element screen expansion.</p>
+          </m.ExpandableScreenContent>
+        </m.ExpandableScreen>
+      )
+    }))
+  ),
+  'cult-ui:popover-form': makeLazy(() =>
+    import('../os-vendor/cult-ui/popover-form.tsx').then(m => ({
+      default: () => <PopoverFormDemo PopoverForm={m.PopoverForm} PopoverFormButton={m.PopoverFormButton} PopoverFormSuccess={m.PopoverFormSuccess} />
+    }))
+  ),
+  'coss:p-badge-18': makeLazy(() => import('../os-vendor/coss/p-badge-18.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-badge-20': makeLazy(() => import('../os-vendor/coss/p-badge-20.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-1': makeLazy(() => import('../os-vendor/coss/p-button-1.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-2': makeLazy(() => import('../os-vendor/coss/p-button-2.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-3': makeLazy(() => import('../os-vendor/coss/p-button-3.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-4': makeLazy(() => import('../os-vendor/coss/p-button-4.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-5': makeLazy(() => import('../os-vendor/coss/p-button-5.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-6': makeLazy(() => import('../os-vendor/coss/p-button-6.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-7': makeLazy(() => import('../os-vendor/coss/p-button-7.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-8': makeLazy(() => import('../os-vendor/coss/p-button-8.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-9': makeLazy(() => import('../os-vendor/coss/p-button-9.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-10': makeLazy(() => import('../os-vendor/coss/p-button-10.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-11': makeLazy(() => import('../os-vendor/coss/p-button-11.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-12': makeLazy(() => import('../os-vendor/coss/p-button-12.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-13': makeLazy(() => import('../os-vendor/coss/p-button-13.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-14': makeLazy(() => import('../os-vendor/coss/p-button-14.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-15': makeLazy(() => import('../os-vendor/coss/p-button-15.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-16': makeLazy(() => import('../os-vendor/coss/p-button-16.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-17': makeLazy(() => import('../os-vendor/coss/p-button-17.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-19': makeLazy(() => import('../os-vendor/coss/p-button-19.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-20': makeLazy(() => import('../os-vendor/coss/p-button-20.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-21': makeLazy(() => import('../os-vendor/coss/p-button-21.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-22': makeLazy(() => import('../os-vendor/coss/p-button-22.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-23': makeLazy(() => import('../os-vendor/coss/p-button-23.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-26': makeLazy(() => import('../os-vendor/coss/p-button-26.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-29': makeLazy(() => import('../os-vendor/coss/p-button-29.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-30': makeLazy(() => import('../os-vendor/coss/p-button-30.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-32': makeLazy(() => import('../os-vendor/coss/p-button-32.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-33': makeLazy(() => import('../os-vendor/coss/p-button-33.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-34': makeLazy(() => import('../os-vendor/coss/p-button-34.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-37': makeLazy(() => import('../os-vendor/coss/p-button-37.tsx').then(m => ({ default: () => <m.default /> }))),
+  'coss:p-button-39': makeLazy(() => import('../os-vendor/coss/p-button-39.tsx').then(m => ({ default: () => <m.default /> })))
 };
 
 export function hasLiveOsDemo(sourceId, name) {
