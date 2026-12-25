@@ -5027,7 +5027,150 @@ export const OS_LIVE_DEMOS = {
   'coss:p-textarea-10': makeLazy(() => import('../os-vendor/coss/p-textarea-10.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
   'coss:p-textarea-13': makeLazy(() => import('../os-vendor/coss/p-textarea-13.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
   'coss:p-textarea-14': makeLazy(() => import('../os-vendor/coss/p-textarea-14.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
-  'coss:p-textarea-15': makeLazy(() => import('../os-vendor/coss/p-textarea-15.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> })))
+  'coss:p-textarea-15': makeLazy(() => import('../os-vendor/coss/p-textarea-15.tsx').then(m => ({ default: () => <div className="w-52"><m.default /></div> }))),
+
+  // === BATCH 20 (1,000 LIVE MILESTONE!): 35 FINAL UPSTREAM TSX DEMOS (658 LIVE OPEN-SOURCE / 1,000 LIVE TOTAL!) ===
+  'magicui:smooth-cursor': makeLazy(() =>
+    import('../os-vendor/magicui/smooth-cursor.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-24 w-52 flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900">
+          <span className="text-xs font-bold text-sky-300">Spring Cursor Ready</span>
+          <m.SmoothCursor />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:hero-parallax': makeLazy(() =>
+    import('../os-vendor/aceternity/hero-parallax.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.26] origin-top-left w-[384%]">
+            <m.HeroParallax
+              products={[
+                { title: 'Aurora', link: '#', thumbnail: sample3 },
+                { title: 'Prism', link: '#', thumbnail: sample4 },
+                { title: 'Wave', link: '#', thumbnail: sample5 },
+                { title: 'Glow', link: '#', thumbnail: sample6 },
+                { title: 'Grid', link: '#', thumbnail: sample3 },
+                { title: 'Beam', link: '#', thumbnail: sample4 }
+              ]}
+            />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:parallax-hero-images': makeLazy(() =>
+    import('../os-vendor/aceternity/parallax-hero-images.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.35] origin-top-left w-[285%]">
+            <m.ParallaxHeroImages images={[sample3, sample4, sample5, sample6]} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:parallax-scroll-2': makeLazy(() =>
+    import('../os-vendor/aceternity/parallax-scroll-2.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <m.ParallaxScrollSecond images={[sample3, sample4, sample5, sample6, sample3, sample4]} />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:resizable-navbar': makeLazy(() =>
+    import('../os-vendor/aceternity/resizable-navbar.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-[0.72] origin-center">
+          <m.Navbar className="!relative !top-auto">
+            <m.NavBody>
+              <span className="text-xs font-extrabold text-sky-300">STUDIO</span>
+              <m.NavItems items={[{ name: 'UI', link: '#' }, { name: 'Motion', link: '#' }, { name: 'Docs', link: '#' }]} />
+            </m.NavBody>
+          </m.Navbar>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:popover': makeLazy(() =>
+    import('../os-vendor/cult-ui/popover.tsx').then(m => ({
+      default: () => (
+        <m.PopoverRoot>
+          <m.PopoverTrigger>Quick Action</m.PopoverTrigger>
+          <m.PopoverContent>
+            <div className="p-3 text-xs text-slate-200">Popover live content!</div>
+          </m.PopoverContent>
+        </m.PopoverRoot>
+      )
+    }))
+  ),
+  'cult-ui:bg-media': makeLazy(() =>
+    import('../os-vendor/cult-ui/bg-media.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-28 w-56 overflow-hidden rounded-xl">
+          <m.BackgroundMedia type="image" src={sample4} alt="BG Media" variant="dark" />
+          <span className="relative z-10 flex h-full items-center justify-center text-xs font-bold text-white">BG Media</span>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:svg-shapes-animated': makeLazy(() =>
+    import('../os-vendor/cult-ui/svg-shapes-animated.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center gap-3 text-sky-300">
+          <m.FlowerOfLifeSvg className="size-14" />
+          <m.MetatronsCubeSvg className="size-14" />
+          <m.GoldenSpiralSvg className="size-14" />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:theme-toggle': makeLazy(() =>
+    import('../os-vendor/eldoraui/theme-toggle.tsx').then(m => ({
+      default: () => <m.ThemeToggle />
+    }))
+  ),
+  'motion-primitives:cursor': makeLazy(() =>
+    import('../os-vendor/motion-primitives/cursor.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-24 w-52 rounded-xl border border-slate-700 bg-slate-900 flex items-center justify-center">
+          <m.Cursor attachToParent>
+            <span className="rounded-full bg-sky-400 px-2 py-0.5 text-[10px] font-bold text-slate-950">Follow</span>
+          </m.Cursor>
+          <span className="text-xs text-slate-300">Move cursor here</span>
+        </div>
+      )
+    }))
+  ),
+  'tailark:accel': makeLazy(() => import('../os-vendor/tailark/accel.tsx').then(m => ({ default: () => <m.Accel className="h-8 w-auto text-slate-100" /> }))),
+  'tailark:beacon': makeLazy(() => import('../os-vendor/tailark/beacon.tsx').then(m => ({ default: () => <m.Beacon className="h-8 w-auto text-slate-100" /> }))),
+  'tailark:bolt': makeLazy(() => import('../os-vendor/tailark/bolt.tsx').then(m => ({ default: () => <m.Bolt className="h-8 w-auto text-slate-100" /> }))),
+  'tailark:cisco': makeLazy(() => import('../os-vendor/tailark/cisco.tsx').then(m => ({ default: () => <m.Cisco className="h-8 w-auto text-slate-100" /> }))),
+  'tailark:cloudflare': makeLazy(() => import('../os-vendor/tailark/cloudflare.tsx').then(m => ({ default: () => <m.Cloudflare className="h-8 w-auto" /> }))),
+  'tailark:gemini': makeLazy(() => import('../os-vendor/tailark/gemini.tsx').then(m => ({ default: () => <m.Gemini className="h-10 w-auto" /> }))),
+  'tailark:google-palm': makeLazy(() => import('../os-vendor/tailark/google-palm.tsx').then(m => ({ default: () => <m.GooglePaLM className="h-10 w-auto" /> }))),
+  'tailark:hulu': makeLazy(() => import('../os-vendor/tailark/hulu.tsx').then(m => ({ default: () => <m.Hulu className="h-7 w-auto text-emerald-400" /> }))),
+  'tailark:intellij': makeLazy(() => import('../os-vendor/tailark/intellij.tsx').then(m => ({ default: () => <m.IntelliJIDEA className="h-10 w-auto" /> }))),
+  'tailark:leap-wallet': makeLazy(() => import('../os-vendor/tailark/leap-wallet.tsx').then(m => ({ default: () => <m.LeapWallet className="h-10 w-auto" /> }))),
+  'tailark:logo': makeLazy(() => import('../os-vendor/tailark/logo.tsx').then(m => ({ default: () => <m.Logo className="h-8 w-auto text-slate-100" /> }))),
+  'tailark:magicui': makeLazy(() => import('../os-vendor/tailark/magicui.tsx').then(m => ({ default: () => <m.default className="h-10 w-auto" /> }))),
+  'tailark:media-wiki': makeLazy(() => import('../os-vendor/tailark/media-wiki.tsx').then(m => ({ default: () => <m.MediaWiki className="h-10 w-auto text-slate-100" /> }))),
+  'tailark:mediawiki': makeLazy(() => import('../os-vendor/tailark/mediawiki.tsx').then(m => ({ default: () => <m.default className="h-10 w-auto text-slate-100" /> }))),
+  'tailark:open-ai': makeLazy(() => import('../os-vendor/tailark/open-ai.tsx').then(m => ({ default: () => <m.OpenAI className="h-10 w-auto text-slate-100" /> }))),
+  'tailark:paypal': makeLazy(() => import('../os-vendor/tailark/paypal.tsx').then(m => ({ default: () => <m.PayPal className="h-9 w-auto" /> }))),
+  'tailark:polars': makeLazy(() => import('../os-vendor/tailark/polars.tsx').then(m => ({ default: () => <m.Polars className="h-10 w-auto" /> }))),
+  'tailark:prime': makeLazy(() => import('../os-vendor/tailark/prime.tsx').then(m => ({ default: () => <m.Primevideo className="h-8 w-auto text-sky-400" /> }))),
+  'tailark:sequoia': makeLazy(() => import('../os-vendor/tailark/sequoia.tsx').then(m => ({ default: () => <m.Sequoia className="h-7 w-auto text-emerald-400" /> }))),
+  'tailark:spotify': makeLazy(() => import('../os-vendor/tailark/spotify.tsx').then(m => ({ default: () => <m.Spotify className="h-10 w-auto" /> }))),
+  'tailark:stripe': makeLazy(() => import('../os-vendor/tailark/stripe.tsx').then(m => ({ default: () => <m.Stripe className="h-8 w-auto text-indigo-400" /> }))),
+  'tailark:sva': makeLazy(() => import('../os-vendor/tailark/sva.tsx').then(m => ({ default: () => <m.SVA className="h-9 w-auto text-slate-100" /> }))),
+  'tailark:tailwindcss': makeLazy(() => import('../os-vendor/tailark/tailwindcss.tsx').then(m => ({ default: () => <m.TailwindCSS className="h-8 w-auto" /> }))),
+  'tailark:vercel': makeLazy(() => import('../os-vendor/tailark/vercel.tsx').then(m => ({ default: () => <m.Vercel className="h-8 w-auto text-slate-100" /> }))),
+  'tailark:vs-code': makeLazy(() => import('../os-vendor/tailark/vs-code.tsx').then(m => ({ default: () => <m.VisualStudioCode className="h-10 w-auto" /> })))
 };
 
 export function hasLiveOsDemo(sourceId, name) {
