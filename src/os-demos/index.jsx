@@ -9379,6 +9379,169 @@ OS_LIVE_DEMOS['smoothui:flow-chart'] = makeLazy(() =>
   }))
 );
 
+// Batch 73: motion-primitives (6 -> 100%!), kokonutui (3), magicui (1), aceternity (1), spectrumui (6), smoothui-mf (4) (+21)
+OS_LIVE_DEMOS['motion-primitives:carousel'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/carousel.tsx').then(({ Carousel, CarouselContent, CarouselItem, CarouselNavigation, CarouselIndicator }) => ({
+    default: () => (
+      <div className="relative w-52 scale-[0.86] origin-center">
+        <Carousel>
+          <CarouselContent>
+            {['UI', 'FX', '3D'].map((t) => (
+              <CarouselItem key={t} className="p-2">
+                <div className="flex h-20 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-sm font-bold text-sky-300">{t}</div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselNavigation />
+          <CarouselIndicator />
+        </Carousel>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:dialog'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/dialog.tsx').then(({ Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose }) => ({
+    default: () => (
+      <Dialog>
+        <DialogTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">Open Dialog</DialogTrigger>
+        <DialogContent className="max-w-xs p-4">
+          <DialogHeader><DialogTitle>Motion Dialog</DialogTitle><DialogDescription>Spring animated modal.</DialogDescription></DialogHeader>
+          <DialogClose />
+        </DialogContent>
+      </Dialog>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:morphing-dialog'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/morphing-dialog.tsx').then(({ MorphingDialog, MorphingDialogTrigger, MorphingDialogContainer, MorphingDialogContent, MorphingDialogTitle, MorphingDialogDescription, MorphingDialogClose }) => ({
+    default: () => (
+      <MorphingDialog>
+        <MorphingDialogTrigger className="rounded-xl border border-slate-700 bg-slate-900 p-3 text-left cursor-pointer">
+          <MorphingDialogTitle className="text-xs font-semibold text-sky-200">Morphing Card</MorphingDialogTitle>
+          <MorphingDialogDescription className="text-[11px] text-slate-400">Click to morph</MorphingDialogDescription>
+        </MorphingDialogTrigger>
+        <MorphingDialogContainer>
+          <MorphingDialogContent className="max-w-xs rounded-xl border border-slate-700 bg-slate-900 p-4">
+            <MorphingDialogTitle className="text-sm font-semibold text-sky-200">Morphing Card</MorphingDialogTitle>
+            <MorphingDialogDescription className="text-xs text-slate-300 mt-1">Smooth layoutId transition.</MorphingDialogDescription>
+            <MorphingDialogClose className="text-slate-300" />
+          </MorphingDialogContent>
+        </MorphingDialogContainer>
+      </MorphingDialog>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:morphing-popover'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/morphing-popover.tsx').then(({ MorphingPopover, MorphingPopoverTrigger, MorphingPopoverContent }) => ({
+    default: () => (
+      <MorphingPopover>
+        <MorphingPopoverTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">
+          Open Popover
+        </MorphingPopoverTrigger>
+        <MorphingPopoverContent className="p-3 text-xs text-slate-200 bg-slate-900 border border-slate-700 rounded-lg">
+          Morphing popover ready!
+        </MorphingPopoverContent>
+      </MorphingPopover>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:toolbar-expandable'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/toolbar-expandable.tsx').then(({ default: ToolbarExpandable }) => ({
+    default: () => <div className="scale-[0.72] origin-center"><ToolbarExpandable /></div>,
+  }))
+);
+OS_LIVE_DEMOS['motion-primitives:toolbar-dynamic'] = makeLazy(() =>
+  import('../os-vendor/motion-primitives/toolbar-dynamic.tsx').then(({ default: ToolbarDynamic }) => ({
+    default: () => <div className="scale-[0.78] origin-center"><ToolbarDynamic /></div>,
+  }))
+);
+
+OS_LIVE_DEMOS['kokonutui:ai-input-search'] = makeLazy(() =>
+  import('../os-vendor/kokonutui/ai-input-search.tsx').then(({ default: AIInputSearch }) => ({
+    default: () => <div className="w-60 scale-[0.76] origin-center"><AIInputSearch /></div>,
+  }))
+);
+OS_LIVE_DEMOS['kokonutui:ai-prompt'] = makeLazy(() =>
+  import('../os-vendor/kokonutui/ai-prompt.tsx').then(({ default: AIPrompt }) => ({
+    default: () => <div className="w-60 scale-[0.76] origin-center"><AIPrompt /></div>,
+  }))
+);
+OS_LIVE_DEMOS['kokonutui:morphic-navbar'] = makeLazy(() =>
+  import('../os-vendor/kokonutui/morphic-navbar.tsx').then(({ default: MorphicNavbar }) => ({
+    default: () => <div className="scale-[0.78] origin-center"><MorphicNavbar /></div>,
+  }))
+);
+
+OS_LIVE_DEMOS['magicui:ripple-button-shader'] = makeLazy(() =>
+  import('../os-vendor/magicui/ripple-button-shader.tsx').then(({ RippleButtonShader }) => ({
+    default: () => <RippleButtonShader>Ripple Shader</RippleButtonShader>,
+  }))
+);
+
+OS_LIVE_DEMOS['aceternity:apple-cards-carousel'] = makeLazy(() =>
+  import('../os-vendor/aceternity/apple-cards-carousel.tsx').then(({ Carousel, Card }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.42] origin-center">
+        <div className="w-[620px]">
+          <Carousel
+            items={[
+              <Card key="1" index={0} card={{ category: 'FX', title: 'Live Shaders', src: sample3, content: <p>Self-hosted preview</p> }} />,
+              <Card key="2" index={1} card={{ category: 'UI', title: 'Motion Kits', src: sample4, content: <p>Zero external URLs</p> }} />,
+            ]}
+          />
+        </div>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:floating-label-customize'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/floating-label-customize.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-48 scale-[0.85] origin-center"><C /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:gradient-tiers'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/gradient-tiers.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center"><div className="w-[880px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:offset-tiers'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/offset-tiers.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center"><div className="w-[880px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:receipt-tiers'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/receipt-tiers.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center"><div className="w-[880px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:serif-tiers'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/serif-tiers.tsx').then(({ default: C }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center"><div className="w-[880px]"><C /></div></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:tree-nav'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/tree-nav.tsx').then(({ TreeNav }) => ({
+    default: () => <div className="w-56 max-h-40 overflow-hidden scale-[0.75] origin-center"><TreeNav /></div>,
+  }))
+);
+
+const BATCH73_SMOOTHUI_MF = {
+  'ai-orb-face': (C) => <div className="scale-[0.82] origin-center"><C state="thinking" /></div>,
+  'breakable-vinyl': (C) => <div className="w-48 max-h-40 overflow-hidden scale-[0.55] origin-center"><C cover={sample3} alt="Vinyl" spinning /></div>,
+  'coverflow-carousel': (C) => <div className="w-64 max-h-40 overflow-hidden scale-[0.52] origin-center"><C items={[{ id: '1', image: sample3, title: 'One' }, { id: '2', image: sample4, title: 'Two' }, { id: '3', image: sample5, title: 'Three' }]} /></div>,
+  'morph-surface': (C) => <div className="scale-[0.82] origin-center"><C /></div>,
+};
+for (const [name, renderFn] of Object.entries(BATCH73_SMOOTHUI_MF)) {
+  const loader = SMOOTHUI_MF_GLOB[`../os-vendor/smoothui-mf/${name}/index.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`smoothui:${name}`] = makeLazy(() =>
+    loader().then((m) => ({
+      default: () => renderFn(m.default),
+    }))
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
