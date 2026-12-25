@@ -59,6 +59,8 @@ export const SelectTrigger = React.forwardRef(function SelectTrigger({ className
   );
 });
 
+export const SelectButton = SelectTrigger;
+
 export function SelectValue({ placeholder = 'Select...', children, className }) {
   const { value, labelMap } = React.useContext(SelectCtx);
   if (typeof children === 'function') return <span className={cn('truncate', className)}>{children(value)}</span>;
