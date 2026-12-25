@@ -4,6 +4,56 @@ import sample4 from '../assets/sample-4.jpeg';
 import sample5 from '../assets/sample-5.jpeg';
 import sample6 from '../assets/sample-6.jpeg';
 
+function MultiStepLoaderDemo({ Loader }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <button
+        type="button"
+        onClick={() => setOpen(v => !v)}
+        className="rounded-lg bg-sky-500 px-4 py-2 text-xs font-bold text-slate-950 border-0 cursor-pointer"
+      >
+        {open ? 'Stop Loader' : 'Launch Multi-Step Loader'}
+      </button>
+      <span className="text-[11px] text-slate-400">Opens fullscreen step sequence</span>
+      <Loader
+        loading={open}
+        duration={1100}
+        loop
+        loadingStates={[
+          { text: 'Gathering assets' },
+          { text: 'Compiling shaders' },
+          { text: 'Bundling live UI' },
+          { text: 'Ready to ship!' }
+        ]}
+      />
+      {open && (
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="fixed top-4 right-4 z-[200] rounded-lg bg-slate-900 border border-slate-600 px-3 py-1.5 text-xs font-bold text-white cursor-pointer"
+        >
+          Close ×
+        </button>
+      )}
+    </div>
+  );
+}
+
+function RollingNumDemo({ Comp }) {
+  const [val, setVal] = useState(1420);
+  useEffect(() => {
+    const id = setInterval(() => setVal(v => (v >= 9200 ? 1420 : v + 680)), 1800);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="flex flex-col items-center">
+      <Comp value={val} className="text-3xl font-extrabold font-mono text-sky-300" />
+      <span className="text-xs text-slate-400 mt-1">Rolling Digits</span>
+    </div>
+  );
+}
+
 function AnimatedBeamDemo({ Beam }) {
   const containerRef = useRef(null);
   const fromRef = useRef(null);
@@ -1800,6 +1850,349 @@ export const OS_LIVE_DEMOS = {
   'cult-ui:neumorph-button': makeLazy(() =>
     import('../os-vendor/cult-ui/neumorph-button.tsx').then(m => ({
       default: () => <m.default intent="primary" size="small">Neumorph</m.default>
+    }))
+  ),
+
+  // === BATCH 6: 35 MORE REAL COMPILED UPSTREAM .TSX DEMOS (207 TOTAL / 539 LIVE!) ===
+  'aceternity:chromatic-image': makeLazy(() =>
+    import('../os-vendor/aceternity/chromatic-image.tsx').then(m => ({
+      default: () => (
+        <div className="w-44 h-28 overflow-hidden rounded-xl">
+          <m.ChromaticImage src={sample3} alt="Chromatic sample" className="w-full h-full object-cover" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:noise-background': makeLazy(() =>
+    import('../os-vendor/aceternity/noise-background.tsx').then(m => ({
+      default: () => (
+        <m.NoiseBackground containerClassName="w-56 p-3 rounded-xl">
+          <span className="text-xs font-bold text-slate-100 block text-center">Noise Background</span>
+        </m.NoiseBackground>
+      )
+    }))
+  ),
+  'aceternity:raindrop-shader': makeLazy(() =>
+    import('../os-vendor/aceternity/raindrop-shader.tsx').then(m => ({
+      default: () => (
+        <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-950">
+          <m.RaindropShader className="h-full w-full" />
+          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-bold text-sky-100">Raindrop Shader</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:pointer-highlight': makeLazy(() =>
+    import('../os-vendor/aceternity/pointer-highlight.tsx').then(m => ({
+      default: () => (
+        <div className="text-base font-bold text-slate-100">
+          Make it <m.PointerHighlight><span className="px-1 text-sky-300">stand out</span></m.PointerHighlight>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:placeholders-and-vanish-input': makeLazy(() =>
+    import('../os-vendor/aceternity/placeholders-and-vanish-input.tsx').then(m => ({
+      default: () => (
+        <div className="w-56 scale-90 origin-center">
+          <m.PlaceholdersAndVanishInput
+            placeholders={['Search animations...', 'Try Aurora Text...', 'Ask anything...']}
+            onChange={() => {}}
+            onSubmit={e => e.preventDefault()}
+          />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:multi-step-loader': makeLazy(() =>
+    import('../os-vendor/aceternity/multi-step-loader.tsx').then(m => ({
+      default: () => <MultiStepLoaderDemo Loader={m.MultiStepLoader} />
+    }))
+  ),
+  'aceternity:dither-shader': makeLazy(() =>
+    import('../os-vendor/aceternity/dither-shader.tsx').then(m => ({
+      default: () => (
+        <div className="h-28 w-44 overflow-hidden rounded-xl">
+          <m.DitherShader src={sample4} gridSize={3} ditherMode="bayer" className="w-full h-full" />
+        </div>
+      )
+    }))
+  ),
+  'aceternity:meteors': makeLazy(() =>
+    import('../os-vendor/aceternity/meteors.tsx').then(m => ({
+      default: () => (
+        <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-lg bg-slate-950">
+          <m.Meteors number={14} />
+          <span className="relative z-10 text-sm font-bold text-sky-100">Meteors</span>
+        </div>
+      )
+    }))
+  ),
+  'aceternity:notch': makeLazy(() =>
+    import('../os-vendor/aceternity/notch.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.Notch value="Live Status · OK" />
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:animated-list': makeLazy(() =>
+    import('../os-vendor/eldoraui/animated-list.tsx').then(m => ({
+      default: () => (
+        <div className="w-56 h-32 overflow-hidden">
+          <m.AnimatedList delay={1400}>
+            {['UI Compiled', 'Motion Ready', 'Zip Bundled'].map(label => (
+              <div key={label} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
+                ✓ {label}
+              </div>
+            ))}
+          </m.AnimatedList>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:logo-cloud-02': makeLazy(() =>
+    import('../os-vendor/eldoraui/logo-cloud-02.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.52] origin-top-left w-[192%]">
+            <m.LogoCloud02 />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'eldoraui:testimonal-03': makeLazy(() =>
+    import('../os-vendor/eldoraui/testimonal-03.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.42] origin-top-left w-[238%]">
+            <m.TestimonialGridSection />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:activity-terrain': makeLazy(() =>
+    import('../os-vendor/kokonutui/activity-terrain.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-agent-lanes': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-agent-lanes.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.65] origin-top-left w-[153%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-attachment': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-attachment.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-85 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-autocomplete': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-autocomplete.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-85 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-branches': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-branches.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-checkout': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-checkout.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.7] origin-top-left w-[142%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-checkpoint': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-checkpoint.tsx').then(m => ({
+      default: () => (
+        <div className="w-full scale-85 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-code-run': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-code-run.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.72] origin-top-left w-[138%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-diff-review': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-diff-review.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.68] origin-top-left w-[147%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-file-tree': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-file-tree.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.78] origin-top-left w-[128%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-handoff': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-handoff.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.75] origin-top-left w-[133%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-plan': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-plan.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.75] origin-top-left w-[133%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-text-loading': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-text-loading.tsx').then(m => ({
+      default: () => <m.default />
+    }))
+  ),
+  'kokonutui:ai-tool-calls': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-tool-calls.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.78] origin-top-left w-[128%]">
+            <m.default />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'kokonutui:ai-voice': makeLazy(() =>
+    import('../os-vendor/kokonutui/ai-voice.tsx').then(m => ({
+      default: () => (
+        <div className="scale-90 origin-center">
+          <m.default />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:analytics-chart': makeLazy(() =>
+    import('../os-vendor/cult-ui/analytics-chart.tsx').then(m => ({
+      default: () => (
+        <div className="w-full max-h-36 overflow-hidden rounded-lg">
+          <div className="scale-[0.65] origin-top-left w-[153%]">
+            <m.AnalyticsLineChart />
+          </div>
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:apple-iphone-17-pro': makeLazy(() =>
+    import('../os-vendor/cult-ui/apple-iphone-17-pro.tsx').then(m => ({
+      default: () => (
+        <div className="scale-[0.38] origin-center">
+          <m.IPhone17ProMax />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:collab-avatar': makeLazy(() =>
+    import('../os-vendor/cult-ui/collab-avatar.tsx').then(m => ({
+      default: () => (
+        <div className="flex items-center gap-3">
+          <m.CollabAvatar name="Areeb Affan" color="#38bdf8" />
+          <m.CollabAvatar name="Studio Lead" color="#818cf8" />
+          <m.CollabAvatar name="UI Core" color="#34d399" />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:dynamic-island': makeLazy(() =>
+    import('../os-vendor/cult-ui/dynamic-island.tsx').then(m => ({
+      default: () => (
+        <m.DynamicIslandProvider initialSize="default">
+          <m.DynamicIsland id="os-di-demo">
+            <m.DynamicTitle className="text-white text-xs px-3">Live Island</m.DynamicTitle>
+          </m.DynamicIsland>
+        </m.DynamicIslandProvider>
+      )
+    }))
+  ),
+  'cult-ui:neumorph-eyebrow': makeLazy(() =>
+    import('../os-vendor/cult-ui/neumorph-eyebrow.tsx').then(m => ({
+      default: () => <m.NeumorphEyebrow intent="primary">LIVE PREVIEW</m.NeumorphEyebrow>
+    }))
+  ),
+  'cult-ui:rolling-number': makeLazy(() =>
+    import('../os-vendor/cult-ui/rolling-number.tsx').then(m => ({
+      default: () => <RollingNumDemo Comp={m.RollingNumber} />
+    }))
+  ),
+  'cult-ui:shift-card': makeLazy(() =>
+    import('../os-vendor/cult-ui/shift-card.tsx').then(m => ({
+      default: () => (
+        <div className="scale-75 origin-center">
+          <m.default
+            topContent={<div className="text-xs font-bold text-sky-300">Shift Card</div>}
+            middleContent={<div className="text-[11px] text-slate-300">Hover to reveal</div>}
+            bottomContent={<div className="text-[11px] text-slate-400">Smooth live motion</div>}
+          />
+        </div>
+      )
+    }))
+  ),
+  'cult-ui:squiggle-arrow': makeLazy(() =>
+    import('../os-vendor/cult-ui/squiggle-arrow.tsx').then(m => ({
+      default: () => <m.default width={120} height={60} />
     }))
   )
 };
