@@ -12,6 +12,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      '@radix-ui/react-use-controllable-state': path.resolve(__dirname, 'src/os-shims/radix-controllable-state.js'),
       '@animate-ui/react/icons': path.resolve(__dirname, 'src/os-shims/animate-ui/icons.jsx'),
       '@animate-ui/react/utils/motion': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/motion.js'),
       '@animate-ui/react/utils/use-page-visible': path.resolve(__dirname, 'src/os-shims/animate-ui/utils/use-page-visible.js'),

@@ -1,0 +1,122 @@
+import { createContext, useContext, useState } from 'react';
+import { cn } from '@/lib/utils';
+
+const CommandContext = createContext({ query: '', setQuery: () => {} });
+
+export function Command({ className, children, ...props }) {
+  const [query, setQuery] = useState('');
+  return (
+    <CommandContext.Provider value={{ query, setQuery }}>
+      <div
+        data-slot="command"
+        className={cn(
+          'flex w-full flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground',
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </CommandContext.Provider>
+  );
+}
+
+export function CommandDialog({ open, onOpenChange, children }) {
+  if (!open) return null;
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      onClick={() => onOpenChange?.(false)}
+    >
+      <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
+        <Command>{children}</Command>
+      </div>
+    </div>
+  );
+}
+
+export function CommandInput({ className, onValueChange, value, onChange, ...props }) {
+  const { query, setQuery } = useContext(CommandContext);
+  const current = value !== undefined ? value : query;
+  return (
+    <div className="flex items-center border-b border-border px-3 py-1.5" data-slot="command-input-wrapper">
+      <input
+        type="text"
+        value={current}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          onValueChange?.(e.target.value);
+          onChange?.(e);
+        }}
+        className={cn(
+          'flex h-8 w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground',
+          className
+        )}
+        {...props}
+      />
+    </div>
+  );
+}
+
+export function CommandList({ className, ...props }) {
+  return (
+    <div
+      data-slot="command-list"
+      className={cn('max-h-60 overflow-y-auto overflow-x-hidden p-1', className)}
+      {...props}
+    />
+  );
+}
+
+export function CommandEmpty({ className, ...props }) {
+  return (
+    <div
+      data-slot="command-empty"
+      className={cn('py-4 text-center text-xs text-muted-foreground', className)}
+      {...props}
+    />
+  );
+}
+
+export function CommandGroup({ heading, className, children, ...props }) {
+  return (
+    <div data-slot="command-group" className={cn('overflow-hidden p-1', className)} {...props}>
+      {heading ? (
+        <div className="px-2 py-1 text-[10px] font-medium text-muted-foreground">{heading}</div>
+      ) : null}
+      {children}
+    </div>
+  );
+}
+
+export function CommandItem({ className, onSelect, value, onClick, ...props }) {
+  return (
+    <button
+      type="button"
+      data-slot="command-item"
+      onClick={(e) => {
+        onClick?.(e);
+        onSelect?.(value ?? '');
+      }}
+      className={cn(
+        'flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-xs hover:bg-accent hover:text-accent-foreground',
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export function CommandSeparator({ className, ...props }) {
+  return <div data-slot="command-separator" className={cn('-mx-1 my-1 h-px bg-border', className)} {...props} />;
+}
+
+export function CommandShortcut({ className, ...props }) {
+  return (
+    <span
+      data-slot="command-shortcut"
+      className={cn('ml-auto text-[10px] tracking-widest text-muted-foreground', className)}
+      {...props}
+    />
+  );
+}
