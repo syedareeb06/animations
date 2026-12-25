@@ -34,3 +34,10 @@ export const CardFooter = React.forwardRef(function CardFooter({ className, ...p
 export const CardAction = React.forwardRef(function CardAction({ className, ...props }, ref) {
   return <div ref={ref} className={cn('ml-auto flex items-center gap-1', className)} {...props} />;
 });
+
+export const CardPanel = CardContent;
+export const CardFrame = Card;
+export const CardFrameHeader = CardHeader;
+export const CardFrameTitle = CardTitle;
+export const CardFrameDescription = CardDescription;
+export const CardFrameFooter = CardFooter;

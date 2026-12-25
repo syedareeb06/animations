@@ -95,6 +95,11 @@ import FeatureMatrixCompact from '../templates/FeatureMatrixCompact.jsx';
 import CommandHotkeyBar from '../templates/CommandHotkeyBar.jsx';
 import TestimonialMasonry from '../templates/TestimonialMasonry.jsx';
 import AnalyticsSparkGrid from '../templates/AnalyticsSparkGrid.jsx';
+import MetricsGaugeBoard from '../templates/MetricsGaugeBoard.jsx';
+import BillingPlanDrawer from '../templates/BillingPlanDrawer.jsx';
+import RolePermissionMatrix from '../templates/RolePermissionMatrix.jsx';
+import ReleaseNotesFeed from '../templates/ReleaseNotesFeed.jsx';
+import QuickLinksBento from '../templates/QuickLinksBento.jsx';
 import HeroSplit from '../templates/HeroSplit.jsx';
 import BentoFeatures from '../templates/BentoFeatures.jsx';
 import PricingTable from '../templates/PricingTable.jsx';
@@ -202,6 +207,11 @@ export const TEMPLATE_ITEMS = [
   { name: 'CommandHotkeyBar', group: 'Navigation', desc: 'Floating quick-action hotkey bar with <kbd> keycaps.', Component: CommandHotkeyBar, compact: true },
   { name: 'TestimonialMasonry', group: 'Marketing', desc: 'Filterable customer review grid with role chips.', Component: TestimonialMasonry },
   { name: 'AnalyticsSparkGrid', group: 'Data & Charts', desc: '4-card SVG sparkline grid with 7D / 30D / 90D range toggle.', Component: AnalyticsSparkGrid },
+  { name: 'MetricsGaugeBoard', group: 'Data & Charts', desc: 'Animated semicircular SVG gauge trio with Idle / Normal / Peak load switcher.', Component: MetricsGaugeBoard, compact: true },
+  { name: 'BillingPlanDrawer', group: 'E-Commerce', desc: 'Interactive plan upgrade & seat calculator with annual -20% toggle and confirm state.', Component: BillingPlanDrawer, compact: true },
+  { name: 'RolePermissionMatrix', group: 'App & Forms', desc: 'Interactive RBAC permissions toggle grid with live granted-count badges and reset.', Component: RolePermissionMatrix, compact: true },
+  { name: 'ReleaseNotesFeed', group: 'Marketing', desc: 'Filterable product release changelog feed with expandable notes and version tags.', Component: ReleaseNotesFeed, compact: true },
+  { name: 'QuickLinksBento', group: 'Navigation', desc: 'Category-filtered quick-launch bento hub with pin/star toggles.', Component: QuickLinksBento, compact: true },
   { name: 'HeroSplit', group: 'Sections', desc: 'Split hero with badge, headline, dual CTA, and visual slot.', Component: HeroSplit },
   { name: 'BentoFeatures', group: 'Sections', desc: '6-card Bento grid with cursor-tracking spotlight glow.', Component: BentoFeatures },
   { name: 'PricingTable', group: 'Sections', desc: 'Monthly / Annual toggle pricing table with featured tier.', Component: PricingTable },
