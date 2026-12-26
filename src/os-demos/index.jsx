@@ -11469,6 +11469,193 @@ OS_LIVE_DEMOS['kibo-ui:code-block'] = makeLazy(() =>
   })
 );
 
+// Batch 84: +21 (13 hextaui ui-sdk-*, 3 paceui ui-sdk-*, 4 diceui, kibo-ui:sandbox)
+OS_LIVE_DEMOS['hextaui:ui-sdk-rating'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-rating.tsx').then(({ Rating, RatingItem }) => ({
+    default: () => (
+      <Rating defaultValue={4} count={5} className="gap-1">
+        {[1, 2, 3, 4, 5].map((v) => <RatingItem key={v} value={v} />)}
+      </Rating>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-number-input'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-number-input.tsx').then(({ NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement, NumberInputDecrement }) => ({
+    default: () => (
+      <div className="w-40"><NumberInput defaultValue={42}><NumberInputGroup><NumberInputDecrement /><NumberInputControl /><NumberInputIncrement /></NumberInputGroup></NumberInput></div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-password-input'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-password-input.tsx').then(({ PasswordInput, PasswordInputGroup, PasswordInputControl, PasswordInputToggle }) => ({
+    default: () => (
+      <div className="w-48"><PasswordInput defaultValue="ReactUis!23"><PasswordInputGroup><PasswordInputControl /><PasswordInputToggle /></PasswordInputGroup></PasswordInput></div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-segmented-control'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-segmented-control.tsx').then(({ SegmentedControl, SegmentedControlItem }) => ({
+    default: () => (
+      <SegmentedControl defaultValue="day">
+        <SegmentedControlItem value="day">Day</SegmentedControlItem>
+        <SegmentedControlItem value="week">Week</SegmentedControlItem>
+        <SegmentedControlItem value="month">Month</SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-date-input'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-date-input.tsx').then(({ DateInput, DateInputSegments }) => ({
+    default: () => <div className="w-44"><DateInput><DateInputSegments /></DateInput></div>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-time-input'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-time-input.tsx').then(({ TimeInput, TimeInputSegments }) => ({
+    default: () => <div className="w-40"><TimeInput><TimeInputSegments /></TimeInput></div>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-date-picker'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-date-picker.tsx').then(({ DatePicker, DatePickerControl, DatePickerInput, DatePickerTrigger }) => ({
+    default: () => <div className="w-48"><DatePicker><DatePickerControl><DatePickerInput /><DatePickerTrigger /></DatePickerControl></DatePicker></div>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-color-picker'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-color-picker.tsx').then(({ ColorPicker, ColorPickerArea, ColorPickerAreaCanvas, ColorPickerAreaThumb }) => ({
+    default: () => (
+      <div className="w-44 scale-[0.82] origin-center">
+        <ColorPicker defaultValue="#38bdf8">
+          <ColorPickerArea className="h-20 rounded-md overflow-hidden"><ColorPickerAreaCanvas /><ColorPickerAreaThumb /></ColorPickerArea>
+        </ColorPicker>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-file-input'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-file-input.tsx').then(({ FileInput, FileInputDropzone, FileInputDropzoneIcon, FileInputDropzoneTitle }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.82] origin-center">
+        <FileInput><FileInputDropzone className="p-3"><FileInputDropzoneIcon /><FileInputDropzoneTitle>Drop files</FileInputDropzoneTitle></FileInputDropzone></FileInput>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-image-cropper'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-image-cropper.tsx').then(({ ImageCropper, ImageCropperViewport, ImageCropperImage, ImageCropperSelection }) => ({
+    default: () => (
+      <div className="w-44 h-28 overflow-hidden rounded-lg">
+        <ImageCropper><ImageCropperViewport className="w-full h-full"><ImageCropperImage src={sample3} alt="Crop" /><ImageCropperSelection /></ImageCropperViewport></ImageCropper>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-timeline'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-timeline.tsx').then(({ Timeline, TimelineItem, TimelineMarker, TimelineConnector, TimelineTitle, TimelineTime }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.82] origin-center">
+        <Timeline>
+          <TimelineItem><TimelineMarker /><TimelineConnector /><TimelineTitle>Batch 84</TimelineTitle><TimelineTime>Now</TimelineTime></TimelineItem>
+          <TimelineItem><TimelineMarker /><TimelineTitle>3,357 Live</TimelineTitle><TimelineTime>Next</TimelineTime></TimelineItem>
+        </Timeline>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-token-input'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-token-input.tsx').then(({ TokenInput, TokenInputEditor }) => ({
+    default: () => <div className="w-52 scale-[0.86] origin-center"><TokenInput><TokenInputEditor placeholder="Type @tag..." /></TokenInput></div>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:ui-sdk-tree'] = makeLazy(() =>
+  import('../os-vendor/hextaui/ui-sdk-tree.tsx').then(({ Tree, TreeItem, TreeItemLabel, TreeItemIndicator, TreeGroup }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.84] origin-center text-xs text-slate-200">
+        <Tree>
+          <TreeItem id="src"><TreeItemIndicator /><TreeItemLabel>src</TreeItemLabel>
+            <TreeGroup><TreeItem id="app"><TreeItemLabel>App.tsx</TreeItemLabel></TreeItem></TreeGroup>
+          </TreeItem>
+        </Tree>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:ui-sdk-roving-toolbar'] = makeLazy(() =>
+  import('../os-vendor/paceui/roving-toolbar.tsx').then(({ RovingToolbar, RovingToolbarItem }) => ({
+    default: () => (
+      <RovingToolbar className="flex gap-1 rounded-lg border border-white/15 bg-white/5 p-1">
+        <RovingToolbarItem className="rounded px-2 py-1 text-xs text-slate-200">Bold</RovingToolbarItem>
+        <RovingToolbarItem className="rounded px-2 py-1 text-xs text-slate-200">Italic</RovingToolbarItem>
+        <RovingToolbarItem className="rounded px-2 py-1 text-xs text-slate-200">Link</RovingToolbarItem>
+      </RovingToolbar>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:ui-sdk-sortable-list'] = makeLazy(() =>
+  import('../os-vendor/paceui/sortable-list.tsx').then(({ SortableList, SortableListItem }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.86] origin-center">
+        <SortableList items={['Motion', 'Shaders', 'Charts']}>
+          {['Motion', 'Shaders', 'Charts'].map((t) => (
+            <SortableListItem key={t} id={t} className="rounded border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-slate-100">{t}</SortableListItem>
+          ))}
+        </SortableList>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:ui-sdk-token-input'] = makeLazy(() =>
+  import('../os-vendor/paceui/token-input.tsx').then(({ TokenInput, TokenInputEditor }) => ({
+    default: () => <div className="w-52 scale-[0.86] origin-center"><TokenInput><TokenInputEditor placeholder="Add token..." /></TokenInput></div>,
+  }))
+);
+OS_LIVE_DEMOS['diceui:kbd-shortcut'] = makeLazy(() =>
+  import('../os-vendor/diceui/kbd-shortcut.tsx').then(({ KbdShortcut }) => ({
+    default: () => <KbdShortcut keys={['mod', 'k']} />,
+  }))
+);
+OS_LIVE_DEMOS['diceui:shortcut-recorder'] = makeLazy(() =>
+  import('../os-vendor/diceui/shortcut-recorder.tsx').then(({ ShortcutRecorder, ShortcutRecorderTrigger, ShortcutRecorderValue }) => ({
+    default: () => (
+      <ShortcutRecorder defaultValue={['mod', 'shift', 'p']}>
+        <ShortcutRecorderTrigger className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-100">
+          <ShortcutRecorderValue />
+        </ShortcutRecorderTrigger>
+      </ShortcutRecorder>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:shortcuts-dialog'] = makeLazy(() =>
+  import('../os-vendor/diceui/shortcuts-dialog.tsx').then(({ ShortcutsDialog, ShortcutsDialogTrigger, ShortcutsDialogContent, ShortcutsDialogTitle }) => ({
+    default: () => (
+      <ShortcutsDialog>
+        <ShortcutsDialogTrigger className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs text-sky-200">Shortcuts</ShortcutsDialogTrigger>
+        <ShortcutsDialogContent><ShortcutsDialogTitle>Keyboard Shortcuts</ShortcutsDialogTitle></ShortcutsDialogContent>
+      </ShortcutsDialog>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:query-builder'] = makeLazy(() =>
+  import('../os-vendor/diceui/query-builder.tsx').then(({ QueryBuilder, QueryBuilderGroup, QueryBuilderGroupHeader, QueryBuilderCombinator }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.8] origin-center rounded-lg border border-white/10 bg-slate-950 p-2 text-xs text-slate-100">
+        <QueryBuilder fields={[{ name: 'status', label: 'Status' }]} defaultValue={{ combinator: 'and', rules: [] }}>
+          <QueryBuilderGroup><QueryBuilderGroupHeader><QueryBuilderCombinator /></QueryBuilderGroupHeader></QueryBuilderGroup>
+        </QueryBuilder>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:sandbox'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/sandbox.tsx').then(({ SandboxProvider, SandboxLayout, SandboxCodeEditor }) => ({
+    default: () => (
+      <div className="w-[340px] h-40 overflow-hidden scale-[0.68] origin-center rounded-lg border border-white/10">
+        <SandboxProvider template="react" files={{ '/App.js': 'export default function App() { return <h1>React Uis</h1>; }' }}>
+          <SandboxLayout><SandboxCodeEditor showLineNumbers={false} /></SandboxLayout>
+        </SandboxProvider>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
