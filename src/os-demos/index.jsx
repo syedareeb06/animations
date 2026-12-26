@@ -11222,7 +11222,7 @@ OS_LIVE_DEMOS['cult-ui:metal-button'] = makeLazy(() =>
 );
 OS_LIVE_DEMOS['spectrumui:beam-card'] = makeLazy(() =>
   import('../os-vendor/spectrumui/beam-card.tsx').then(({ BeamCard }) => ({
-    default: () => <div className="w-52 scale-[0.76] origin-center"><BeamCard /></div>,
+    default: () => <div className="w-52 scale-[0.76] origin-center"><BeamCard eyebrow="Pro" title="Border Beam" description="Animated edge glow." /></div>,
   }))
 );
 OS_LIVE_DEMOS['spectrumui:beam-search'] = makeLazy(() =>
@@ -11246,7 +11246,7 @@ OS_LIVE_DEMOS['eldoraui:cobe-globe'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['eldoraui:testimonal-slider'] = makeLazy(() =>
-  import('../os-vendor/eldoraui/testimonal-slider.tsx').then(({ FancyTestimonialsSlider }) => ({
+  import('../os-vendor/eldoraui/testimonal-slider.tsx').then(({ default: FancyTestimonialsSlider }) => ({
     default: () => (
       <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center">
         <FancyTestimonialsSlider
