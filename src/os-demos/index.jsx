@@ -10256,6 +10256,191 @@ OS_LIVE_DEMOS['spectrumui:newsletter-footer'] = makeLazy(() =>
   }))
 );
 
+// Batch 78: +25 unlocked by MIT pack (vaul, react-day-picker, @tanstack/react-form, @radix-ui/*, react-resizable-panels, jotai, sonner)
+OS_LIVE_DEMOS['paceui:motion-calendar'] = makeLazy(() =>
+  import('../os-vendor/paceui/calendar.tsx').then(({ Calendar }) => ({
+    default: () => <div className="scale-[0.68] origin-center"><Calendar mode="single" /></div>,
+  }))
+);
+const B78_FORM_ITEMS = [
+  ['form-checkbox', 'form-checkbox.tsx', 'FormCheckbox', { label: 'Enable FX' }, true],
+  ['form-input', 'form-input.tsx', 'FormInput', { label: 'Project', placeholder: 'React Uis' }, ''],
+  ['form-password', 'form-password.tsx', 'FormPassword', { label: 'Password', placeholder: '••••••' }, ''],
+  ['form-select', 'form-select.tsx', 'FormSelect', { label: 'Stack', options: [{ label: 'React', value: 'react' }, { label: 'Vite', value: 'vite' }] }, 'react'],
+  ['form-switch', 'form-switch.tsx', 'FormSwitch', { label: 'Auto-play' }, true],
+  ['form-textarea', 'form-textarea.tsx', 'FormTextarea', { label: 'Notes', placeholder: 'Zero deps...' }, ''],
+];
+const B78_PACE_FORM_GLOB = import.meta.glob('../os-vendor/paceui/form-*.tsx');
+for (const [key, fn, exp, extra, defVal] of B78_FORM_ITEMS) {
+  const loader = B78_PACE_FORM_GLOB[`../os-vendor/paceui/${fn}`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`paceui:${key}`] = makeLazy(() =>
+    Promise.all([loader(), import('@tanstack/react-form')]).then(([m, { useForm }]) => {
+      const C = m[exp];
+      function Demo() {
+        const form = useForm({ defaultValues: { val: defVal } });
+        return (
+          <div className="w-52 scale-[0.84] origin-center">
+            <form.Field name="val">{(field) => <C field={field} {...extra} />}</form.Field>
+          </div>
+        );
+      }
+      return { default: Demo };
+    })
+  );
+}
+OS_LIVE_DEMOS['paceui:form-error'] = makeLazy(() =>
+  import('../os-vendor/paceui/form-error.tsx').then(({ FormError }) => ({
+    default: () => <FormError errors={['This field is required']} />,
+  }))
+);
+
+OS_LIVE_DEMOS['hextaui:calendar'] = makeLazy(() =>
+  import('../os-vendor/hextaui/calendar.tsx').then(({ Calendar }) => ({
+    default: () => <div className="scale-[0.68] origin-center"><Calendar mode="single" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:date-picker'] = makeLazy(() =>
+  import('../os-vendor/hextaui/date-picker.tsx').then(({ DatePicker }) => ({
+    default: () => <div className="w-48 scale-[0.88] origin-center"><DatePicker /></div>,
+  }))
+);
+OS_LIVE_DEMOS['hextaui:resizable'] = makeLazy(() =>
+  import('../os-vendor/hextaui/resizable.tsx').then(({ ResizablePanelGroup, ResizablePanel, ResizableHandle }) => ({
+    default: () => (
+      <div className="h-24 w-56 overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
+        <ResizablePanelGroup orientation="horizontal">
+          <ResizablePanel defaultSize={50}><div className="flex h-full items-center justify-center text-xs text-sky-200">Left</div></ResizablePanel>
+          <ResizableHandle withHandle />
+          <ResizablePanel defaultSize={50}><div className="flex h-full items-center justify-center text-xs text-emerald-200">Right</div></ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['cult-ui:family-drawer'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/family-drawer.tsx').then(({ FamilyDrawerRoot, FamilyDrawerTrigger, FamilyDrawerPortal, FamilyDrawerOverlay, FamilyDrawerContent, FamilyDrawerAnimatedWrapper }) => ({
+    default: () => (
+      <FamilyDrawerRoot>
+        <FamilyDrawerTrigger className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">Open Family Drawer</FamilyDrawerTrigger>
+        <FamilyDrawerPortal>
+          <FamilyDrawerOverlay />
+          <FamilyDrawerContent>
+            <FamilyDrawerAnimatedWrapper><p className="p-4 text-xs text-slate-200">Animated Family Drawer</p></FamilyDrawerAnimatedWrapper>
+          </FamilyDrawerContent>
+        </FamilyDrawerPortal>
+      </FamilyDrawerRoot>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:shader-lens-blur'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/shader-lens-blur.tsx').then(({ default: ShaderLensBlur }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-xl border border-slate-700/60 scale-[0.82] origin-center">
+        <ShaderLensBlur />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:halo-toast'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/halo-toast.tsx').then(({ PolishedToastSurface }) => ({
+    default: () => (
+      <div className="scale-[0.85] origin-center">
+        <PolishedToastSurface title="Saved locally" description="Zero external CDNs." variant="success" />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['kokonutui:smooth-drawer'] = makeLazy(() =>
+  import('../os-vendor/kokonutui/smooth-drawer.tsx').then(({ default: SmoothDrawer }) => ({
+    default: () => <div className="scale-[0.82] origin-center"><SmoothDrawer /></div>,
+  }))
+);
+
+OS_LIVE_DEMOS['magicui:bento-grid'] = makeLazy(() =>
+  import('../os-vendor/magicui/bento-grid.tsx').then(({ BentoGrid, BentoCard }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.44] origin-center">
+        <div className="w-[560px]">
+          <BentoGrid className="grid-cols-2 auto-rows-[8rem]">
+            <BentoCard name="Live FX" description="Self-hosted" href="#fx" cta="View" className="col-span-1" background={<div className="h-full w-full bg-slate-900" />} Icon={() => <span>✦</span>} />
+            <BentoCard name="UI Kits" description="Zero CDNs" href="#ui" cta="View" className="col-span-1" background={<div className="h-full w-full bg-slate-900" />} Icon={() => <span>◆</span>} />
+          </BentoGrid>
+        </div>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['magicui:file-tree'] = makeLazy(() =>
+  import('../os-vendor/magicui/file-tree.tsx').then(({ Tree, Folder, File }) => ({
+    default: () => (
+      <div className="w-48 h-28 overflow-hidden rounded-lg border border-slate-700 bg-slate-900 p-2 text-xs text-slate-200">
+        <Tree initialExpandedItems={['1']}>
+          <Folder element="src" value="1">
+            <File value="2">App.jsx</File>
+            <File value="3">main.jsx</File>
+          </Folder>
+        </Tree>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['aceternity:label'] = makeLazy(() =>
+  import('../os-vendor/aceternity/label.tsx').then(({ Label }) => ({
+    default: () => <Label className="text-sm text-sky-200">Aceternity Label</Label>,
+  }))
+);
+OS_LIVE_DEMOS['tailark:label'] = makeLazy(() =>
+  import('../os-vendor/tailark/label.tsx').then(({ Label }) => ({
+    default: () => <Label className="text-sm text-sky-200">Tailark Label</Label>,
+  }))
+);
+
+OS_LIVE_DEMOS['intentui:toast'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/toast.tsx'), import('sonner')]).then(([{ Toast }, { toast }]) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-2">
+        <button type="button" onClick={() => toast.success('IntentUI Toast ✓')} className="rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs text-sky-200 cursor-pointer">
+          Trigger Toast
+        </button>
+        <Toast />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:accordion-dependencies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/accordion.tsx').then(({ Accordion, AccordionItem, AccordionTrigger, AccordionContent }) => ({
+    default: () => (
+      <Accordion type="single" collapsible defaultValue="a" className="w-52 text-xs text-slate-200">
+        <AccordionItem value="a">
+          <AccordionTrigger>SpectrumUI</AccordionTrigger>
+          <AccordionContent>Radix accordion live.</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  }))
+);
+const B78_SPEC_FORM_GLOB = import.meta.glob(['../os-vendor/spectrumui/autosize-textarea-customize.tsx','../os-vendor/spectrumui/autosize-textarea-form.tsx','../os-vendor/spectrumui/floating-label-input-form.tsx','../os-vendor/spectrumui/multiple-selector-with-form.tsx']);
+for (const [k, fn] of [
+  ['autosize-textarea-customize', 'autosize-textarea-customize.tsx'],
+  ['autosize-textarea-form', 'autosize-textarea-form.tsx'],
+  ['floating-label-form', 'floating-label-input-form.tsx'],
+  ['multiple-selector-with-form', 'multiple-selector-with-form.tsx'],
+]) {
+  const loader = B78_SPEC_FORM_GLOB[`../os-vendor/spectrumui/${fn}`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${k}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return { default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.72] origin-center"><C /></div> };
+    })
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
