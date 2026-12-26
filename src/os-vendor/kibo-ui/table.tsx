@@ -25,6 +25,13 @@ import {
 const kiboFeatures = tableFeatures({
   columnVisibilityFeature,
   rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    basic: sortFn_basic,
+    datetime: sortFn_datetime,
+    text: sortFn_text,
+  },
   rowSelectionFeature,
 });
 import { atom, useAtom } from "jotai";
@@ -77,15 +84,9 @@ export function TableProvider<TData, TValue>({
 }: TableProviderProps<TData, TValue>) {
   const [sorting, setSorting] = useAtom(sortingAtom);
   const table = useTable({
-    _features: kiboFeatures,
+    features: kiboFeatures,
     data,
     columns,
-    sortedRowModel: createSortedRowModel({
-      alphanumeric: sortFn_alphanumeric,
-      basic: sortFn_basic,
-      datetime: sortFn_datetime,
-      text: sortFn_text,
-    }),
     onSortingChange: (updater) => {
       const newSorting = typeof updater === "function" ? updater(sorting) : updater;
       setSorting(newSorting);

@@ -15,6 +15,7 @@ import {
   Zap,
   Box,
   Cloud,
+  Laptop,
 } from 'lucide-react';
 
 const wrap = (Icon) => (props) => <Icon {...props} />;
@@ -36,5 +37,6 @@ export const Icons = {
   docker: wrap(Box),
   node: wrap(Globe),
   rocket: wrap(Rocket),
+  apple: wrap(Laptop),
   compass: wrap(Compass),
 };
