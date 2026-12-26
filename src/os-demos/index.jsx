@@ -9888,6 +9888,172 @@ OS_LIVE_DEMOS['smoothui:emoji-reaction'] = makeLazy(() =>
   }))
 );
 
+// Batch 76: 12 bundui + 3 intentui + 3 spectrumui + 1 hextaui + 1 eldoraui (+20)
+const B76_PROPERTY = {
+  id: 'p1', image: sample3, price: 685000, type: 'Modern Loft',
+  address: '42 Harbor View', city: 'San Francisco', postcode: '94107',
+  bedrooms: 3, bathrooms: 2, sqft: 1840,
+};
+const B76_CART_ITEM = {
+  id: 1, title: 'Studio Desk Lamp', price: '$129.00',
+  variant: 'Matte Black', size: 'Standard', quantity: 1,
+  image: sample4, in_stock: true,
+};
+
+OS_LIVE_DEMOS['bundui:animated-gradient-border'] = makeLazy(() =>
+  import('../os-vendor/bundui/gradient-border.tsx').then(({ default: GradientBorder }) => ({
+    default: () => (
+      <GradientBorder className="p-4 text-xs font-semibold text-sky-200 bg-slate-950 rounded-xl">
+        Animated Border
+      </GradientBorder>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:image-comparison'] = makeLazy(() =>
+  import('../os-vendor/bundui/image-comparison.tsx').then(({ ImageComparison, ImageComparisonImage, ImageComparisonSlider }) => ({
+    default: () => (
+      <ImageComparison className="w-56 h-32 rounded-xl border border-slate-700/60" enableHover>
+        <ImageComparisonImage src={sample3} alt="Before" position="left" />
+        <ImageComparisonImage src={sample4} alt="After" position="right" />
+        <ImageComparisonSlider className="w-0.5 bg-sky-300" />
+      </ImageComparison>
+    ),
+  }))
+);
+for (const k of ['magnetic-hover-effect-01', 'magnetic-hover-effect-02']) {
+  OS_LIVE_DEMOS[`bundui:${k}`] = makeLazy(() =>
+    import('../os-vendor/bundui/magnetic-effect.tsx').then(({ default: MagneticEffect }) => ({
+      default: () => (
+        <MagneticEffect>
+          <button type="button" className="rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2 text-xs font-semibold text-sky-200 cursor-pointer">
+            Magnetic Hover
+          </button>
+        </MagneticEffect>
+      ),
+    }))
+  );
+}
+OS_LIVE_DEMOS['bundui:meteor-shower-animation'] = makeLazy(() =>
+  import('../os-vendor/bundui/meteor-shower.tsx').then(({ default: MeteorShower }) => ({
+    default: () => (
+      <div className="relative w-60 h-32 overflow-hidden rounded-xl border border-slate-700/60 bg-slate-950">
+        <MeteorShower />
+      </div>
+    ),
+  }))
+);
+for (const k of ['property-cards-01', 'property-cards-02', 'property-cards-03', 'property-cards-04']) {
+  OS_LIVE_DEMOS[`bundui:${k}`] = makeLazy(() =>
+    import('../os-vendor/bundui/property-card.tsx').then(({ PropertyCard }) => ({
+      default: () => (
+        <div className="w-60 max-h-40 overflow-hidden scale-[0.46] origin-center">
+          <div className="w-[340px]"><PropertyCard property={B76_PROPERTY} /></div>
+        </div>
+      ),
+    }))
+  );
+}
+for (const k of ['shopping-carts-01', 'shopping-carts-02']) {
+  OS_LIVE_DEMOS[`bundui:${k}`] = makeLazy(() =>
+    import('../os-vendor/bundui/cart-item.tsx').then(({ CartListItem }) => ({
+      default: () => (
+        <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center">
+          <div className="w-[420px]"><CartListItem item={B76_CART_ITEM} /></div>
+        </div>
+      ),
+    }))
+  );
+}
+OS_LIVE_DEMOS['bundui:integrations'] = makeLazy(() =>
+  import('../os-vendor/bundui/logos.tsx').then(({ Lovable, ChatGPT, Gemini }) => ({
+    default: () => (
+      <div className="flex items-center gap-4 text-sky-200">
+        {Lovable ? <Lovable className="size-7" /> : null}
+        {ChatGPT ? <ChatGPT className="size-7" /> : null}
+        {Gemini ? <Gemini className="size-7" /> : null}
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['intentui:snippet'] = makeLazy(() =>
+  import('../os-vendor/intentui/snippet.tsx').then(({ Snippet, SnippetTabsList, SnippetTab, SnippetTabPanels, SnippetTabPanel }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center">
+        <Snippet defaultSelectedKey="npm">
+          <SnippetTabsList>
+            <SnippetTab id="npm">npm</SnippetTab>
+            <SnippetTab id="pnpm">pnpm</SnippetTab>
+          </SnippetTabsList>
+          <SnippetTabPanels>
+            <SnippetTabPanel id="npm">npm i motion</SnippetTabPanel>
+            <SnippetTabPanel id="pnpm">pnpm add motion</SnippetTabPanel>
+          </SnippetTabPanels>
+        </Snippet>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:tag-field'] = makeLazy(() =>
+  import('../os-vendor/intentui/tag-field.tsx').then(({ TagField }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.86] origin-center">
+        <TagField aria-label="Tags" defaultValue={['React', 'Motion']} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:time-field'] = makeLazy(() =>
+  Promise.all([import('../os-vendor/intentui/time-field.tsx'), import('../os-vendor/intentui/field.tsx')]).then(([{ TimeField, TimeInput }, { Label }]) => ({
+    default: () => (
+      <TimeField className="w-44">
+        <Label className="text-xs text-slate-300">Start time</Label>
+        <TimeInput />
+      </TimeField>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['hextaui:command'] = makeLazy(() =>
+  import('../os-vendor/hextaui/command.tsx').then(({ Command, CommandInput, CommandList, CommandGroup, CommandItem }) => ({
+    default: () => (
+      <div className="w-56 rounded-lg border border-slate-700 bg-slate-900 overflow-hidden scale-90 origin-center">
+        <Command>
+          <CommandInput placeholder="Type a command..." />
+          <CommandList>
+            <CommandGroup heading="Actions">
+              <CommandItem value="preview">Live Preview</CommandItem>
+              <CommandItem value="copy">Copy Source</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:holographic'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/hologram-text.tsx').then(({ HologramText }) => ({
+    default: () => <div className="scale-[0.72] origin-center"><HologramText text="REACT UIS" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:profile-dropdown'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/profiledemo.tsx').then(({ default: WalletProfile }) => ({
+    default: () => <div className="scale-[0.78] origin-center"><WalletProfile /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:loading-button-as-child'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/loading-button-as-child.tsx').then(({ default: C }) => ({
+    default: () => <div className="scale-[0.9] origin-center"><C /></div>,
+  }))
+);
+
+OS_LIVE_DEMOS['eldoraui:integrations'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/integrations.tsx').then(({ default: Integrations }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.42] origin-center"><div className="w-[620px]"><Integrations /></div></div>,
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);

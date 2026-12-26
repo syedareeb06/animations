@@ -51,6 +51,10 @@ export function parseHotkey(hotkey: string): string[] {
     .filter(Boolean);
 }
 
+export function formatHotkey(hotkey: string, isApple = true): string {
+  return parseHotkey(hotkey).map((k) => keyLabel(k, isApple)).join(isApple ? '' : '+');
+}
+
 export function matchesHotkey(event: KeyboardEvent, hotkey: string): boolean {
   const parts = parseHotkey(hotkey).map((p) => p.toLowerCase());
   const key = parts[parts.length - 1];
