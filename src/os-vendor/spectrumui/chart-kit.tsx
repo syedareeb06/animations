@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from 'motion/react';
 import { Rectangle } from 'recharts';
 import type { TooltipProps } from 'recharts';
 import { CartesianGrid, XAxis, YAxis } from 'recharts';

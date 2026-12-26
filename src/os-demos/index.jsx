@@ -10929,6 +10929,178 @@ OS_LIVE_DEMOS['paceui:motion-reveal-text'] = makeLazy(() =>
   }))
 );
 
+// Batch 80: +13 real client demos (aceternity, cult-ui, diceui, tailark, spectrumui, paceui)
+OS_LIVE_DEMOS['aceternity:card-spotlight'] = makeLazy(() =>
+  import('../os-vendor/aceternity/card-spotlight.tsx').then(({ CardSpotlight }) => ({
+    default: () => (
+      <CardSpotlight className="h-32 w-56 rounded-xl p-4">
+        <p className="relative z-20 text-xs font-semibold text-white">Card Spotlight</p>
+        <p className="relative z-20 mt-1 text-[11px] text-neutral-300">Hover to reveal canvas shader.</p>
+      </CardSpotlight>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['aceternity:webcam-pixel-grid'] = makeLazy(() =>
+  import('../os-vendor/aceternity/webcam-pixel-grid.tsx').then((m) => {
+    const C = m.default || m.WebcamPixelGrid;
+    return {
+      default: () => (
+        <div className="relative w-56 h-32 overflow-hidden rounded-lg bg-slate-950 flex items-center justify-center">
+          <C gridCols={32} gridRows={18} maxElevation={20} colorMode="monochrome" monochromeColor="#38bdf8" />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:feature-carousel'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/feature-carousel.tsx').then((m) => {
+    const C = m.default || m.FeatureCarousel;
+    return {
+      default: () => (
+        <div className="w-[460px] max-h-40 overflow-hidden scale-[0.48] origin-center">
+          <C
+            title="React Uis"
+            description="3,290+ live demos"
+            image={{
+              step1light1: sample3, step1light2: sample3,
+              step2light1: sample3, step2light2: sample3,
+              step3light: sample3, step4light: sample3,
+              alt: 'Preview',
+            }}
+          />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:loading-carousel'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/loading-carousel.tsx').then((m) => {
+    const C = m.default || m.LoadingCarousel;
+    return {
+      default: () => (
+        <div className="w-[380px] max-h-40 overflow-hidden scale-[0.58] origin-center">
+          <C
+            tips={[
+              { text: 'Self-hosted previews', image: sample3, url: '#' },
+              { text: 'MIT open-source stack', image: sample3, url: '#' },
+            ]}
+          />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:hover-video-player'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/hover-video-player.tsx').then((m) => {
+    const C = m.default || m.HoverVideoPlayer;
+    return {
+      default: () => (
+        <div className="w-56 h-32 overflow-hidden rounded-lg">
+          <C thumbnailSrc={sample3} videoSrc="" className="w-full h-full" />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:text-gif'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/text-gif.tsx').then((m) => {
+    const C = m.default || m.TextGif;
+    return { default: () => <C gifUrl={sample3} text="React Uis" size="lg" weight="bold" /> };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:youtube-video-player'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/youtube-video-player.tsx').then(({ YouTubePlayer }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-lg scale-[0.82] origin-center">
+        <YouTubePlayer videoId="dQw4w9WgXcQ" title="Preview" customThumbnail={sample3} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:kanban'] = makeLazy(() =>
+  import('../os-vendor/diceui/kanban.tsx').then(({ Kanban, KanbanBoard, KanbanColumn, KanbanItem }) => {
+    function Demo() {
+      const cols = { todo: [{ id: '1', title: 'Design' }], done: [{ id: '2', title: 'Live' }] };
+      return (
+        <div className="w-60 max-h-36 overflow-hidden scale-[0.72] origin-center">
+          <Kanban value={cols} onValueChange={() => {}} getItemValue={(i) => i.id}>
+            <KanbanBoard className="grid grid-cols-2 gap-2">
+              {Object.entries(cols).map(([colId, list]) => (
+                <KanbanColumn key={colId} value={colId} className="rounded border border-white/10 bg-slate-900 p-2">
+                  <div className="text-[10px] font-semibold uppercase text-slate-400 mb-1">{colId}</div>
+                  {list.map((it) => (
+                    <KanbanItem key={it.id} value={it.id} className="rounded bg-white/10 px-2 py-1 text-xs text-white">{it.title}</KanbanItem>
+                  ))}
+                </KanbanColumn>
+              ))}
+            </KanbanBoard>
+          </Kanban>
+        </div>
+      );
+    }
+    return { default: Demo };
+  })
+);
+OS_LIVE_DEMOS['diceui:sortable'] = makeLazy(() =>
+  import('../os-vendor/diceui/sortable.tsx').then(({ Sortable, SortableContent, SortableItem }) => {
+    const items = [{ id: 'a', label: 'Motion' }, { id: 'b', label: 'Shaders' }, { id: 'c', label: 'Charts' }];
+    return {
+      default: () => (
+        <div className="w-52 scale-[0.82] origin-center">
+          <Sortable value={items} onValueChange={() => {}} getItemValue={(i) => i.id}>
+            <SortableContent className="flex flex-col gap-1.5">
+              {items.map((it) => (
+                <SortableItem key={it.id} value={it.id} className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-100">{it.label}</SortableItem>
+              ))}
+            </SortableContent>
+          </Sortable>
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['tailark:gantt'] = makeLazy(() =>
+  import('../os-vendor/tailark/gantt.tsx').then(({ GanttProvider, GanttSidebar, GanttSidebarGroup, GanttSidebarItem, GanttTimeline, GanttHeader, GanttFeatureList, GanttFeatureListGroup, GanttFeatureItem }) => {
+    const start = new Date();
+    const end = new Date(Date.now() + 7 * 86400000);
+    const feat = { id: 't1', name: 'Batch 80', startAt: start, endAt: end, status: { id: 's1', name: 'Live', color: '#38bdf8' } };
+    return {
+      default: () => (
+        <div className="w-[380px] h-40 overflow-hidden scale-[0.58] origin-center rounded-lg border border-white/10 bg-slate-950">
+          <GanttProvider range="monthly" zoom={80}>
+            <GanttSidebar><GanttSidebarGroup name="Releases"><GanttSidebarItem feature={feat} /></GanttSidebarGroup></GanttSidebar>
+            <GanttTimeline><GanttHeader /><GanttFeatureList><GanttFeatureListGroup><GanttFeatureItem {...feat} /></GanttFeatureListGroup></GanttFeatureList></GanttTimeline>
+          </GanttProvider>
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['tailark:sources'] = makeLazy(() =>
+  import('../os-vendor/tailark/sources.tsx').then(({ Source, SourceTrigger, SourceContent }) => ({
+    default: () => (
+      <Source href="https://syedareeb06.github.io/animations/">
+        <SourceTrigger label="react-uis.dev" showFavicon={false} />
+        <SourceContent title="React Uis" description="3,290+ self-hosted live demos." />
+      </Source>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:chart-kit'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/chart-kit.tsx').then(({ ChartFrame, ChartLoadingBars }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center">
+        <ChartFrame title="Traffic" subtitle="Monthly"><ChartLoadingBars /></ChartFrame>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:gsap-rolling-number'] = makeLazy(() =>
+  import('../os-vendor/paceui/rolling-number.tsx').then(({ RollingNumber }) => ({
+    default: () => <div className="text-2xl font-bold text-white"><RollingNumber value={3296} /></div>,
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
