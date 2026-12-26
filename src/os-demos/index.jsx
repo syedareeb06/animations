@@ -11192,6 +11192,135 @@ OS_LIVE_DEMOS['aceternity:features-section-demo-3'] = makeLazy(() =>
   })
 );
 
+// Batch 82: +16 (aceternity 100%!, cult-ui, spectrumui, eldoraui, diceui, kibo-ui, intentui, coss)
+OS_LIVE_DEMOS['cult-ui:border-beam-button'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/border-beam-button.tsx').then(({ BorderBeamButton }) => ({
+    default: () => <BorderBeamButton>Border Beam</BorderBeamButton>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:border-beam-card'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/border-beam-card.tsx').then(({ BorderBeamCard, BorderBeamCardHeader, BorderBeamCardTitle, BorderBeamCardDescription }) => ({
+    default: () => (
+      <BorderBeamCard className="w-52 p-3">
+        <BorderBeamCardHeader className="p-0">
+          <BorderBeamCardTitle className="text-xs">Beam Card</BorderBeamCardTitle>
+          <BorderBeamCardDescription className="text-[11px]">Animated border FX.</BorderBeamCardDescription>
+        </BorderBeamCardHeader>
+      </BorderBeamCard>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:border-beam-input'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/border-beam-input.tsx').then(({ BorderBeamInput }) => ({
+    default: () => <div className="w-48"><BorderBeamInput placeholder="Ask React Uis..." /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:metal-button'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/metal-button.tsx').then(({ MetalButton }) => ({
+    default: () => <MetalButton>Metal Button</MetalButton>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:beam-card'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/beam-card.tsx').then(({ BeamCard }) => ({
+    default: () => <div className="w-52 scale-[0.76] origin-center"><BeamCard /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:beam-search'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/beam-search.tsx').then(({ BeamSearch }) => ({
+    default: () => <div className="w-56 scale-[0.76] origin-center"><BeamSearch /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:metal-button'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/metal-button.tsx').then(({ MetalButton }) => ({
+    default: () => <div className="scale-[0.86] origin-center"><MetalButton /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:metal-prompt-bar'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/metal-prompt-bar.tsx').then(({ MetalPromptBar }) => ({
+    default: () => <div className="w-60 scale-[0.7] origin-center"><MetalPromptBar /></div>,
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:cobe-globe'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/cobe-globe.tsx').then(({ Cobe }) => ({
+    default: () => <div className="w-36 h-36 overflow-hidden"><Cobe /></div>,
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:testimonal-slider'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/testimonal-slider.tsx').then(({ FancyTestimonialsSlider }) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center">
+        <FancyTestimonialsSlider
+          testimonials={[
+            { img: sample3, quote: '3,300+ live demos running locally with zero lag.', name: 'Areeb A.', role: 'Builder' },
+            { img: sample3, quote: 'Every single preview verified with zero runtime errors.', name: 'Dev Team', role: 'React Uis' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:selection-toolbar'] = makeLazy(() =>
+  import('../os-vendor/diceui/selection-toolbar.tsx').then(({ SelectionToolbar, SelectionToolbarItem }) => ({
+    default: () => (
+      <div className="relative rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
+        <SelectionToolbar>
+          <SelectionToolbarItem>Bold</SelectionToolbarItem>
+          <SelectionToolbarItem>Italic</SelectionToolbarItem>
+        </SelectionToolbar>
+        Select text to format
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:tour'] = makeLazy(() =>
+  import('../os-vendor/diceui/tour.tsx').then(({ Tour }) => ({
+    default: () => (
+      <Tour open={false} onOpenChange={() => {}}>
+        <div className="rounded-lg border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-200">Guided Tour Ready</div>
+      </Tour>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:video-player'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/video-player.tsx').then(({ VideoPlayer, VideoPlayerControlBar, VideoPlayerPlayButton, VideoPlayerTimeRange, VideoPlayerTimeDisplay, VideoPlayerMuteButton }) => ({
+    default: () => (
+      <div className="w-60 rounded-lg overflow-hidden border border-white/10 bg-slate-950">
+        <VideoPlayer className="w-full">
+          <div slot="media" className="h-24 w-full bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center text-[11px] text-slate-400">Video Player</div>
+          <VideoPlayerControlBar>
+            <VideoPlayerPlayButton />
+            <VideoPlayerTimeRange />
+            <VideoPlayerTimeDisplay showDuration />
+            <VideoPlayerMuteButton />
+          </VideoPlayerControlBar>
+        </VideoPlayer>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-picker'] = makeLazy(() =>
+  import('../os-vendor/intentui/color-picker.tsx').then(({ ColorPicker }) => ({
+    default: () => <div className="scale-[0.86] origin-center"><ColorPicker defaultValue="#38bdf8" label="Accent" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['aceternity:globe'] = makeLazy(() =>
+  import('../os-vendor/aceternity/globe.tsx').then(({ World }) => ({
+    default: () => (
+      <div className="w-44 h-40 overflow-hidden">
+        <World
+          globeConfig={{ pointSize: 3, globeColor: '#062056', showAtmosphere: true, atmosphereColor: '#38bdf8', atmosphereAltitude: 0.12, emissive: '#062056', emissiveIntensity: 0.1, shininess: 0.9, polygonColor: 'rgba(255,255,255,0.6)', ambientLight: '#38bdf8', directionalLeftLight: '#ffffff', directionalTopLight: '#ffffff', pointLight: '#ffffff', arcTime: 1000, arcLength: 0.9, rings: 1, maxRings: 3, autoRotate: true, autoRotateSpeed: 0.8 }}
+          data={[{ order: 1, startLat: 28.6, startLng: 77.2, endLat: 51.5, endLng: -0.1, arcAlt: 0.2, color: '#38bdf8' }]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['coss:calendar'] = makeLazy(() =>
+  import('../os-vendor/coss/calendar.tsx').then(({ Calendar }) => ({
+    default: () => <div className="scale-[0.66] origin-center"><Calendar mode="single" /></div>,
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
