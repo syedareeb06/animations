@@ -10054,6 +10054,208 @@ OS_LIVE_DEMOS['eldoraui:integrations'] = makeLazy(() =>
   }))
 );
 
+// Batch 77: +29 unlocked by MIT package pack (@paper-design/shaders-react, cobe, simplex-noise, rough-notation, @tanstack/react-table, @number-flow/react, embla-carousel-react, input-otp, zod, react-hook-form)
+OS_LIVE_DEMOS['cult-ui:ai-blob-warp'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/ai-blob-warp.tsx').then(({ AiBlobWarpAvatar }) => ({
+    default: () => <div className="scale-[0.82] origin-center"><AiBlobWarpAvatar /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:globe'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/globe.tsx').then(({ DefaultShowcaseGlobe }) => ({
+    default: () => <div className="w-60 h-36 overflow-hidden flex items-center justify-center scale-[0.6] origin-center"><DefaultShowcaseGlobe /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:halo-search'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/halo-search.tsx').then(({ HaloSearchInput }) => ({
+    default: () => <div className="w-56 scale-[0.82] origin-center"><HaloSearchInput placeholder="Search React Uis..." /></div>,
+  }))
+);
+const B77_CULT_HERO_GLOB = import.meta.glob('../os-vendor/cult-ui/hero-*.tsx');
+for (const k of ['hero-color-panel', 'hero-dithering', 'hero-heatmap', 'hero-liquid-metal', 'hero-static-radial-gradient']) {
+  const loader = B77_CULT_HERO_GLOB[`../os-vendor/cult-ui/${k}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`cult-ui:${k}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.26] origin-center"><div className="w-[960px]"><C /></div></div> };
+    })
+  );
+}
+
+OS_LIVE_DEMOS['magicui:globe'] = makeLazy(() =>
+  import('../os-vendor/magicui/globe.tsx').then(({ Globe }) => ({
+    default: () => <div className="relative h-36 w-52 overflow-hidden flex items-center justify-center"><Globe className="top-0" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['magicui:highlighter'] = makeLazy(() =>
+  import('../os-vendor/magicui/highlighter.tsx').then(({ Highlighter }) => ({
+    default: () => (
+      <p className="text-sm font-medium text-slate-200 max-w-[200px] text-center leading-relaxed">
+        Ship <Highlighter action="highlight" color="#0ea5e9">live demos</Highlighter> with zero external CDNs.
+      </p>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['aceternity:wavy-background'] = makeLazy(() =>
+  import('../os-vendor/aceternity/wavy-background.tsx').then(({ WavyBackground }) => ({
+    default: () => (
+      <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-slate-700/60">
+        <WavyBackground containerClassName="h-full w-full" className="text-xs font-bold text-white">
+          Wavy Canvas
+        </WavyBackground>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['aceternity:vortex'] = makeLazy(() =>
+  import('../os-vendor/aceternity/vortex.tsx').then(({ Vortex }) => ({
+    default: () => (
+      <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-slate-700/60 bg-black">
+        <Vortex containerClassName="h-full w-full" particleCount={120} className="flex items-center justify-center">
+          <span className="text-xs font-bold text-sky-200">Vortex Particles</span>
+        </Vortex>
+      </div>
+    ),
+  }))
+);
+
+const B77_COSS_ITEMS = ['p-form-2', 'p-number-field-10', 'p-table-3', 'p-table-4', 'p-table-6', 'p-table-8'];
+for (const name of B77_COSS_ITEMS) {
+  const loader = B69_COSS_GLOB[`../os-vendor/coss/${name}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`coss:${name}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default || m.Particle;
+      const isTbl = name.includes('table');
+      return {
+        default: () => (
+          <div className={`w-64 max-h-40 overflow-hidden ${isTbl ? 'scale-[0.42] origin-top-left' : 'scale-[0.76] origin-center'}`}>
+            <div className={isTbl ? 'w-[580px]' : ''}><C /></div>
+          </div>
+        ),
+      };
+    })
+  );
+}
+
+OS_LIVE_DEMOS['paceui:app-payment-1'] = makeLazy(() =>
+  import('../os-vendor/paceui/payment-1.tsx').then(({ TransferPayment }) => ({
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.58] origin-center"><TransferPayment /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:app-payment-2'] = makeLazy(() =>
+  import('../os-vendor/paceui/payment-2.tsx').then(({ PaymentWallet }) => ({
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.58] origin-center"><PaymentWallet /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:app-payment-4'] = makeLazy(() =>
+  import('../os-vendor/paceui/payment-4.tsx').then(({ PaymentStatus }) => ({
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.58] origin-center"><PaymentStatus /></div>,
+  }))
+);
+for (const k of ['gsap-ai-model-ability-selector', 'motion-ai-model-ability-selector']) {
+  OS_LIVE_DEMOS[`paceui:${k}`] = makeLazy(() =>
+    import('../os-vendor/paceui/ai-model-ability-selector.tsx').then(({ AiModelAbilitySelector }) => ({
+      default: () => <div className="w-60 scale-[0.8] origin-center"><AiModelAbilitySelector /></div>,
+    }))
+  );
+}
+OS_LIVE_DEMOS['paceui:motion-input-otp'] = makeLazy(() =>
+  import('../os-vendor/paceui/input-otp.tsx').then(({ InputOTP, InputOTPGroup, InputOTPSlot }) => ({
+    default: () => (
+      <InputOTP maxLength={4} defaultValue="2026">
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
+          <InputOTPSlot index={3} />
+        </InputOTPGroup>
+      </InputOTP>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['intentui:carousel'] = makeLazy(() =>
+  import('../os-vendor/intentui/carousel.tsx').then(({ Carousel, CarouselContent, CarouselItem, CarouselHandler }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.82] origin-center">
+        <Carousel>
+          <CarouselContent>
+            {['UI', 'FX', '3D'].map((t) => (
+              <CarouselItem key={t}><div className="flex h-20 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-sm font-bold text-sky-300">{t}</div></CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselHandler />
+        </Carousel>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:input-otp'] = makeLazy(() =>
+  import('../os-vendor/intentui/input-otp.tsx').then(({ InputOTP, InputOTPControl, InputOTPGroup, InputOTPSlot }) => ({
+    default: () => (
+      <InputOTP maxLength={4} defaultValue="7700">
+        <InputOTPControl>
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+            <InputOTPSlot index={2} />
+            <InputOTPSlot index={3} />
+          </InputOTPGroup>
+        </InputOTPControl>
+      </InputOTP>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['tailark:carousel'] = makeLazy(() =>
+  import('../os-vendor/tailark/carousel.tsx').then(({ Carousel, CarouselContent, CarouselItem }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.82] origin-center">
+        <Carousel>
+          <CarouselContent>
+            {['One', 'Two', 'Three'].map((t) => (
+              <CarouselItem key={t}><div className="flex h-20 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-sky-300">{t}</div></CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['hextaui:data-table'] = makeLazy(() =>
+  import('../os-vendor/hextaui/data-table.tsx').then(({ DataTable }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center">
+        <DataTable
+          data={[
+            { id: '1', kit: 'React Uis', status: 'Live' },
+            { id: '2', kit: 'SmoothUI', status: 'Live' },
+          ]}
+          columns={[
+            { accessorKey: 'kit', header: 'Kit' },
+            { accessorKey: 'status', header: 'Status' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+OS_LIVE_DEMOS['spectrumui:newsletter-footer'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/newsletter-footer.tsx').then(({ NewsletterFooter }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center">
+        <div className="w-[880px]">
+          <NewsletterFooter brand="React Uis" groups={B75_COL_GROUPS} />
+        </div>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
