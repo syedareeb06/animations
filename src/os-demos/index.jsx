@@ -11321,6 +11321,154 @@ OS_LIVE_DEMOS['coss:calendar'] = makeLazy(() =>
   }))
 );
 
+// Batch 83: +18 (10 spectrumui datetime-picker-*, 6 diceui, magicui:code-comparison, kibo-ui:code-block)
+const B83_SPEC_DT_GLOB = import.meta.glob('../os-vendor/spectrumui/datetime-picker-*.tsx');
+for (const [key, fn] of [
+  ['datetime-picker-calendar-settings', 'datetime-picker-calendar-settings.tsx'],
+  ['datetime-picker-disabled', 'datetime-picker-disabled.tsx'],
+  ['datetime-picker-display-format', 'datetime-picker-display-format.tsx'],
+  ['datetime-picker-form', 'datetime-picker-form.tsx'],
+  ['datetime-picker-granularity', 'datetime-picker-granularity.tsx'],
+  ['datetime-picker-hour-cycle', 'datetime-picker-hour-cycle.tsx'],
+  ['datetime-picker-locale', 'datetime-picker-locale.tsx'],
+  ['datetime-picker-placeholder', 'datetime-picker-placeholder.tsx'],
+  ['datetime-picker-ref', 'datetime-picker-ref.tsx'],
+  ['datetime-picker-year-range', 'datetime-picker-year-range.tsx'],
+]) {
+  const loader = B83_SPEC_DT_GLOB[`../os-vendor/spectrumui/${fn}`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${key}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center"><C /></div> };
+    })
+  );
+}
+OS_LIVE_DEMOS['diceui:checkbox-group'] = makeLazy(() =>
+  import('../os-vendor/diceui/checkbox-group.tsx').then(({ CheckboxGroup, CheckboxGroupLabel, CheckboxGroupList, CheckboxGroupItem }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.86] origin-center text-slate-100">
+        <CheckboxGroup defaultValue={['motion']}>
+          <CheckboxGroupLabel className="text-xs font-medium">Features</CheckboxGroupLabel>
+          <CheckboxGroupList>
+            <CheckboxGroupItem value="motion">Motion</CheckboxGroupItem>
+            <CheckboxGroupItem value="shaders">Shaders</CheckboxGroupItem>
+          </CheckboxGroupList>
+        </CheckboxGroup>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:combobox'] = makeLazy(() =>
+  import('../os-vendor/diceui/combobox.tsx').then(({ Combobox, ComboboxAnchor, ComboboxInput, ComboboxTrigger, ComboboxContent, ComboboxItem }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.86] origin-center">
+        <Combobox defaultValue="react">
+          <ComboboxAnchor><ComboboxInput placeholder="Framework..." /><ComboboxTrigger /></ComboboxAnchor>
+          <ComboboxContent>
+            <ComboboxItem value="react">React</ComboboxItem>
+            <ComboboxItem value="vite">Vite</ComboboxItem>
+          </ComboboxContent>
+        </Combobox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:listbox'] = makeLazy(() =>
+  import('../os-vendor/diceui/listbox.tsx').then(({ Listbox, ListboxGroup, ListboxGroupLabel, ListboxItem, ListboxItemIndicator }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.86] origin-center rounded-lg border border-white/10 bg-slate-950 p-1">
+        <Listbox defaultValue="a" className="text-xs text-slate-100">
+          <ListboxGroup>
+            <ListboxGroupLabel className="px-2 py-1 text-[10px] text-slate-400">Options</ListboxGroupLabel>
+            <ListboxItem value="a" className="flex items-center justify-between px-2 py-1 rounded">Motion<ListboxItemIndicator /></ListboxItem>
+            <ListboxItem value="b" className="flex items-center justify-between px-2 py-1 rounded">Charts<ListboxItemIndicator /></ListboxItem>
+          </ListboxGroup>
+        </Listbox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:mention'] = makeLazy(() =>
+  import('../os-vendor/diceui/mention.tsx').then(({ Mention, MentionLabel, MentionInput, MentionContent, MentionItem }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.84] origin-center">
+        <Mention>
+          <MentionLabel className="text-xs text-slate-300">Comment</MentionLabel>
+          <MentionInput placeholder="Type @ to mention..." />
+          <MentionContent>
+            <MentionItem value="areeb">@areeb</MentionItem>
+            <MentionItem value="reactuis">@reactuis</MentionItem>
+          </MentionContent>
+        </Mention>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:tags-input'] = makeLazy(() =>
+  import('../os-vendor/diceui/tags-input.tsx').then(({ TagsInput, TagsInputLabel, TagsInputList, TagsInputItem, TagsInputInput }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center">
+        <TagsInput defaultValue={['React', 'Tailwind']}>
+          <TagsInputLabel className="text-xs text-slate-300">Stack</TagsInputLabel>
+          <TagsInputList>
+            <TagsInputItem value="React">React</TagsInputItem>
+            <TagsInputItem value="Tailwind">Tailwind</TagsInputItem>
+            <TagsInputInput placeholder="Add tag..." />
+          </TagsInputList>
+        </TagsInput>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:tail-view'] = makeLazy(() =>
+  import('../os-vendor/diceui/tail-view.tsx').then(({ TailView, TailViewContent, TailViewLines, TailViewLine, TailViewLineNumber, TailViewLineText }) => ({
+    default: () => {
+      const lines = ['[06:01] Build started', '[06:02] 22,402 modules transformed', '[06:03] ✓ 0 runtime errors'];
+      return (
+        <div className="w-60 scale-[0.76] origin-center rounded-lg border border-white/10 bg-slate-950 text-[11px] font-mono text-emerald-300">
+          <TailView lines={lines}>
+            <TailViewContent className="h-24">
+              <TailViewLines>{({ line, index }) => <TailViewLine key={index} index={index}><TailViewLineNumber>{index + 1}</TailViewLineNumber><TailViewLineText>{line}</TailViewLineText></TailViewLine>}</TailViewLines>
+            </TailViewContent>
+          </TailView>
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['magicui:code-comparison'] = makeLazy(() =>
+  import('../os-vendor/magicui/code-comparison.tsx').then(({ CodeComparison }) => ({
+    default: () => (
+      <div className="w-[480px] max-h-40 overflow-hidden scale-[0.46] origin-center">
+        <CodeComparison
+          beforeCode={`const x = 1;\nconsole.log(x);`}
+          afterCode={`const x = 2;\nconsole.log(x * 2);`}
+          language="typescript"
+          filename="demo.ts"
+          lightTheme="github-light"
+          darkTheme="github-dark"
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:code-block'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/code-block.tsx').then(({ CodeBlock, CodeBlockHeader, CodeBlockFiles, CodeBlockFilename, CodeBlockBody, CodeBlockItem, CodeBlockContent }) => {
+    const data = [{ language: 'tsx', filename: 'App.tsx', code: `export const App = () => <h1>React Uis</h1>;` }];
+    return {
+      default: () => (
+        <div className="w-64 max-h-36 overflow-hidden scale-[0.7] origin-center">
+          <CodeBlock data={data} defaultValue="tsx">
+            <CodeBlockHeader><CodeBlockFiles>{(item) => <CodeBlockFilename key={item.language} value={item.language}>{item.filename}</CodeBlockFilename>}</CodeBlockFiles></CodeBlockHeader>
+            <CodeBlockBody>{(item) => <CodeBlockItem key={item.language} value={item.language}><CodeBlockContent language={item.language}>{item.code}</CodeBlockContent></CodeBlockItem>}</CodeBlockBody>
+          </CodeBlock>
+        </div>
+      ),
+    };
+  })
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
