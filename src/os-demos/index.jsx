@@ -11561,8 +11561,16 @@ OS_LIVE_DEMOS['hextaui:ui-sdk-timeline'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['hextaui:ui-sdk-token-input'] = makeLazy(() =>
-  import('../os-vendor/hextaui/ui-sdk-token-input.tsx').then(({ TokenInput, TokenInputEditor }) => ({
-    default: () => <div className="w-52 scale-[0.86] origin-center"><TokenInput><TokenInputEditor placeholder="Type @tag..." /></TokenInput></div>,
+  import('../os-vendor/hextaui/ui-sdk-token-input.tsx').then(({ TokenInput, TokenInputEditor, TokenInputToken }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/15 bg-slate-900/80 px-2.5 py-2">
+        <TokenInput className="flex flex-wrap items-center gap-1.5">
+          <TokenInputToken value="react">@react</TokenInputToken>
+          <TokenInputToken value="vite">@vite</TokenInputToken>
+          <TokenInputEditor placeholder="Add tag..." className="min-w-16 text-xs text-slate-200" />
+        </TokenInput>
+      </div>
+    ),
   }))
 );
 OS_LIVE_DEMOS['hextaui:ui-sdk-tree'] = makeLazy(() =>
@@ -11603,8 +11611,16 @@ OS_LIVE_DEMOS['paceui:ui-sdk-sortable-list'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['paceui:ui-sdk-token-input'] = makeLazy(() =>
-  import('../os-vendor/paceui/token-input.tsx').then(({ TokenInput, TokenInputEditor }) => ({
-    default: () => <div className="w-52 scale-[0.86] origin-center"><TokenInput><TokenInputEditor placeholder="Add token..." /></TokenInput></div>,
+  import('../os-vendor/paceui/token-input.tsx').then(({ TokenInput, TokenInputEditor, TokenInputToken }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/15 bg-slate-900/80 px-2.5 py-2">
+        <TokenInput className="flex flex-wrap items-center gap-1.5">
+          <TokenInputToken value="motion">#motion</TokenInputToken>
+          <TokenInputToken value="shaders">#shaders</TokenInputToken>
+          <TokenInputEditor placeholder="Add token..." className="min-w-16 text-xs text-slate-200" />
+        </TokenInput>
+      </div>
+    ),
   }))
 );
 OS_LIVE_DEMOS['diceui:kbd-shortcut'] = makeLazy(() =>
@@ -11654,6 +11670,82 @@ OS_LIVE_DEMOS['kibo-ui:sandbox'] = makeLazy(() =>
       </div>
     ),
   }))
+);
+
+// Batch 85: +7 (hextaui message-scroller/questionnaire, diceui presentation*, paceui native-ai markdown, spectrumui image-preview)
+OS_LIVE_DEMOS['hextaui:message-scroller'] = makeLazy(() =>
+  import('../os-vendor/hextaui/message-scroller.tsx').then(({ MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-lg border border-white/10 bg-slate-950 p-2 text-xs text-slate-200">
+        <MessageScroller className="h-full">
+          <MessageScrollerViewport>
+            <MessageScrollerContent className="flex flex-col gap-1.5">
+              <MessageScrollerItem><div className="rounded bg-white/10 px-2 py-1">Hey, how many demos?</div></MessageScrollerItem>
+              <MessageScrollerItem><div className="rounded bg-sky-500/20 px-2 py-1 text-sky-200">3,364 live & verified!</div></MessageScrollerItem>
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+        </MessageScroller>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:questionnaire'] = makeLazy(() =>
+  import('../os-vendor/hextaui/questionnaire.tsx').then(({ Questionnaire, QuestionnaireChoices, QuestionnaireChoice }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.78] origin-center rounded-lg border border-white/10 bg-slate-950 p-2.5 text-slate-100">
+        <Questionnaire defaultValues={{ stack: 'react' }}>
+          <QuestionnaireChoices name="stack" type="radio">
+            <QuestionnaireChoice value="react">React + Vite</QuestionnaireChoice>
+            <QuestionnaireChoice value="next">Next.js</QuestionnaireChoice>
+          </QuestionnaireChoices>
+        </Questionnaire>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:presentation'] = makeLazy(() =>
+  import('../os-vendor/diceui/presentation.tsx').then(({ Presentation, PresentationViewport, PresentationContent }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-lg border border-white/10 bg-slate-950 flex items-center justify-center text-xs text-slate-300">
+        <Presentation className="w-full h-full">
+          <PresentationViewport className="flex items-center justify-center">
+            <PresentationContent className="text-[11px]">PPTX Slide Viewer Ready</PresentationContent>
+          </PresentationViewport>
+        </Presentation>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:presentation-zoom-select'] = makeLazy(() =>
+  import('../os-vendor/diceui/presentation-zoom-select.tsx').then(({ PresentationZoomSelect }) => ({
+    default: () => (
+      <div className="scale-[0.9] origin-center"><PresentationZoomSelect value={1} onValueChange={() => {}} /></div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:native-ai-chat-messages'] = makeLazy(() =>
+  import('../os-vendor/paceui/native-ai-response-renderer.tsx').then(({ ResponseRenderer }) => ({
+    default: () => (
+      <div className="w-56 max-h-36 overflow-hidden rounded-lg border border-white/10 bg-slate-950 p-2.5 text-xs text-slate-200 scale-[0.84] origin-center">
+        <ResponseRenderer content={'**React Uis**\n- 3,364 live demos\n- Zero runtime errors'} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:native-ai-quick-chat'] = makeLazy(() =>
+  import('../os-vendor/paceui/native-ai-response-renderer.tsx').then(({ ResponseRenderer }) => ({
+    default: () => (
+      <div className="w-56 max-h-36 overflow-hidden rounded-lg border border-sky-400/20 bg-slate-950 p-2.5 text-xs text-sky-100 scale-[0.84] origin-center">
+        <ResponseRenderer content={'Quick response ready with **GFM** markdown.'} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:image-preview-dependecies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/image-preview-dependecies.tsx').then((m) => {
+    const C = m.default;
+    return { default: () => <div className="w-40 h-28 overflow-hidden rounded-lg"><C src={sample3} alt="Preview" width={160} height={112} className="w-40 h-28 object-cover rounded-lg cursor-pointer" /></div> };
+  })
 );
 
 const GENERIC_DEMO_BASENAMES = new Set([
