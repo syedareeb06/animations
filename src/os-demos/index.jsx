@@ -10858,7 +10858,17 @@ OS_LIVE_DEMOS['eldoraui:orbit-rotation'] = makeLazy(() =>
 OS_LIVE_DEMOS['eldoraui:terminal'] = makeLazy(() =>
   import('../os-vendor/eldoraui/terminal.tsx').then((m) => {
     const C = m.default;
-    return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.64] origin-center"><C /></div> };
+    return {
+      default: () => (
+        <div className="w-[340px] max-h-44 overflow-hidden scale-[0.62] origin-center">
+          <C
+            command="npm run build"
+            steps={[{ text: '22,082 modules transformed', bold: true }, { text: '✓ Built in 1m 42s' }]}
+            showLocalhost={false}
+          />
+        </div>
+      ),
+    };
   })
 );
 OS_LIVE_DEMOS['kokonutui:ai-sketch'] = makeLazy(() =>

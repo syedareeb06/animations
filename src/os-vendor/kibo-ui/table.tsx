@@ -228,7 +228,7 @@ export type TableRowProps = {
 export const TableRow = ({ row, children, className }: TableRowProps) => (
   <TableRowRaw
     className={className}
-    data-state={row.getIsSelected() && "selected"}
+    data-state={(typeof row.getIsSelected === "function" && row.getIsSelected()) && "selected"}
     key={row.id}
   >
     {row.getVisibleCells().map((cell) => children({ cell }))}
