@@ -11561,13 +11561,13 @@ OS_LIVE_DEMOS['hextaui:ui-sdk-timeline'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['hextaui:ui-sdk-token-input'] = makeLazy(() =>
-  import('../os-vendor/hextaui/ui-sdk-token-input.tsx').then(({ TokenInput, TokenInputEditor, TokenInputToken }) => ({
+  import('../os-vendor/hextaui/ui-sdk-token-input.tsx').then(({ TokenInput, TokenInputEditor }) => ({
     default: () => (
-      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/15 bg-slate-900/80 px-2.5 py-2">
-        <TokenInput className="flex flex-wrap items-center gap-1.5">
-          <TokenInputToken value="react">@react</TokenInputToken>
-          <TokenInputToken value="vite">@vite</TokenInputToken>
-          <TokenInputEditor placeholder="Add tag..." className="min-w-16 text-xs text-slate-200" />
+      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/15 bg-slate-900/80 px-2.5 py-2 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-md bg-sky-500/20 px-1.5 py-0.5 text-[11px] text-sky-200">@react</span>
+        <span className="rounded-md bg-indigo-500/20 px-1.5 py-0.5 text-[11px] text-indigo-200">@vite</span>
+        <TokenInput className="flex-1 min-w-16">
+          <TokenInputEditor placeholder="Add tag..." className="text-xs text-slate-200" />
         </TokenInput>
       </div>
     ),
@@ -11611,13 +11611,13 @@ OS_LIVE_DEMOS['paceui:ui-sdk-sortable-list'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['paceui:ui-sdk-token-input'] = makeLazy(() =>
-  import('../os-vendor/paceui/token-input.tsx').then(({ TokenInput, TokenInputEditor, TokenInputToken }) => ({
+  import('../os-vendor/paceui/token-input.tsx').then(({ TokenInput, TokenInputEditor }) => ({
     default: () => (
-      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/15 bg-slate-900/80 px-2.5 py-2">
-        <TokenInput className="flex flex-wrap items-center gap-1.5">
-          <TokenInputToken value="motion">#motion</TokenInputToken>
-          <TokenInputToken value="shaders">#shaders</TokenInputToken>
-          <TokenInputEditor placeholder="Add token..." className="min-w-16 text-xs text-slate-200" />
+      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/15 bg-slate-900/80 px-2.5 py-2 flex flex-wrap items-center gap-1.5">
+        <span className="rounded-md bg-emerald-500/20 px-1.5 py-0.5 text-[11px] text-emerald-200">#motion</span>
+        <span className="rounded-md bg-amber-500/20 px-1.5 py-0.5 text-[11px] text-amber-200">#shaders</span>
+        <TokenInput className="flex-1 min-w-16">
+          <TokenInputEditor placeholder="Add token..." className="text-xs text-slate-200" />
         </TokenInput>
       </div>
     ),
@@ -11674,30 +11674,34 @@ OS_LIVE_DEMOS['kibo-ui:sandbox'] = makeLazy(() =>
 
 // Batch 85: +7 (hextaui message-scroller/questionnaire, diceui presentation*, paceui native-ai markdown, spectrumui image-preview)
 OS_LIVE_DEMOS['hextaui:message-scroller'] = makeLazy(() =>
-  import('../os-vendor/hextaui/message-scroller.tsx').then(({ MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem }) => ({
+  import('../os-vendor/hextaui/message-scroller.tsx').then(({ MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem }) => ({
     default: () => (
       <div className="w-56 h-32 overflow-hidden rounded-lg border border-white/10 bg-slate-950 p-2 text-xs text-slate-200">
-        <MessageScroller className="h-full">
-          <MessageScrollerViewport>
-            <MessageScrollerContent className="flex flex-col gap-1.5">
-              <MessageScrollerItem><div className="rounded bg-white/10 px-2 py-1">Hey, how many demos?</div></MessageScrollerItem>
-              <MessageScrollerItem><div className="rounded bg-sky-500/20 px-2 py-1 text-sky-200">3,364 live & verified!</div></MessageScrollerItem>
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-        </MessageScroller>
+        <MessageScrollerProvider>
+          <MessageScroller className="h-full">
+            <MessageScrollerViewport>
+              <MessageScrollerContent className="flex flex-col gap-1.5">
+                <MessageScrollerItem><div className="rounded bg-white/10 px-2 py-1">Hey, how many demos?</div></MessageScrollerItem>
+                <MessageScrollerItem><div className="rounded bg-sky-500/20 px-2 py-1 text-sky-200">3,364 live & verified!</div></MessageScrollerItem>
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+          </MessageScroller>
+        </MessageScrollerProvider>
       </div>
     ),
   }))
 );
 OS_LIVE_DEMOS['hextaui:questionnaire'] = makeLazy(() =>
-  import('../os-vendor/hextaui/questionnaire.tsx').then(({ Questionnaire, QuestionnaireChoices, QuestionnaireChoice }) => ({
+  import('../os-vendor/hextaui/questionnaire.tsx').then(({ Questionnaire, QuestionnaireItem, QuestionnaireChoices, QuestionnaireChoice }) => ({
     default: () => (
       <div className="w-56 scale-[0.78] origin-center rounded-lg border border-white/10 bg-slate-950 p-2.5 text-slate-100">
         <Questionnaire defaultValues={{ stack: 'react' }}>
-          <QuestionnaireChoices name="stack" type="radio">
-            <QuestionnaireChoice value="react">React + Vite</QuestionnaireChoice>
-            <QuestionnaireChoice value="next">Next.js</QuestionnaireChoice>
-          </QuestionnaireChoices>
+          <QuestionnaireItem value="stack">
+            <QuestionnaireChoices name="stack" type="radio">
+              <QuestionnaireChoice value="react">React + Vite</QuestionnaireChoice>
+              <QuestionnaireChoice value="next">Next.js</QuestionnaireChoice>
+            </QuestionnaireChoices>
+          </QuestionnaireItem>
         </Questionnaire>
       </div>
     ),
@@ -11717,9 +11721,14 @@ OS_LIVE_DEMOS['diceui:presentation'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['diceui:presentation-zoom-select'] = makeLazy(() =>
-  import('../os-vendor/diceui/presentation-zoom-select.tsx').then(({ PresentationZoomSelect }) => ({
+  Promise.all([
+    import('../os-vendor/diceui/presentation.tsx'),
+    import('../os-vendor/diceui/presentation-zoom-select.tsx'),
+  ]).then(([{ Presentation }, { PresentationZoomSelect }]) => ({
     default: () => (
-      <div className="scale-[0.9] origin-center"><PresentationZoomSelect value={1} onValueChange={() => {}} /></div>
+      <div className="scale-[0.9] origin-center">
+        <Presentation><PresentationZoomSelect /></Presentation>
+      </div>
     ),
   }))
 );
