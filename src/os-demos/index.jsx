@@ -11087,10 +11087,20 @@ OS_LIVE_DEMOS['tailark:sources'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['spectrumui:chart-kit'] = makeLazy(() =>
-  import('../os-vendor/spectrumui/chart-kit.tsx').then(({ ChartFrame, ChartLoadingBars }) => ({
+  Promise.all([import('../os-vendor/spectrumui/chart-kit.tsx'), import('recharts')]).then(([{ ChartFrame, MONTHLY_TRAFFIC, barFillUrl, BarFillDefs }, { ResponsiveContainer, BarChart, Bar, XAxis }]) => ({
     default: () => (
-      <div className="w-56 scale-[0.82] origin-center">
-        <ChartFrame title="Traffic" subtitle="Monthly"><ChartLoadingBars /></ChartFrame>
+      <div className="w-60 scale-[0.8] origin-center rounded-lg border border-white/10 bg-slate-950 p-2">
+        <ChartFrame title="Traffic" subtitle="Monthly">
+          <div className="h-24 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={MONTHLY_TRAFFIC.slice(0, 6)}>
+                <BarFillDefs id="b81-ck" color="#38bdf8" />
+                <XAxis dataKey="month" tick={{ fill: '#94a3b8', fontSize: 9 }} axisLine={false} tickLine={false} />
+                <Bar dataKey="visits" fill={barFillUrl ? barFillUrl('b81-ck') : '#38bdf8'} radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </ChartFrame>
       </div>
     ),
   }))
@@ -11099,6 +11109,87 @@ OS_LIVE_DEMOS['paceui:gsap-rolling-number'] = makeLazy(() =>
   import('../os-vendor/paceui/rolling-number.tsx').then(({ RollingNumber }) => ({
     default: () => <div className="text-2xl font-bold text-white"><RollingNumber value={3296} /></div>,
   }))
+);
+
+// Batch 81: +6 real demos crossing 3,300+ (diceui, spectrumui, eldoraui, aceternity)
+OS_LIVE_DEMOS['diceui:command-stack'] = makeLazy(() =>
+  import('../os-vendor/diceui/command-stack.tsx').then(({ CommandStack, CommandStackInput, CommandStackList, CommandStackGroup, CommandStackItem, CommandStackPage }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.8] origin-center rounded-lg border border-white/15 bg-slate-950 p-1 text-slate-100">
+        <CommandStack>
+          <CommandStackInput placeholder="Search..." />
+          <CommandStackList className="max-h-24">
+            <CommandStackPage id="root">
+              <CommandStackGroup heading="Actions">
+                <CommandStackItem value="new">New component</CommandStackItem>
+                <CommandStackItem value="copy">Copy code</CommandStackItem>
+              </CommandStackGroup>
+            </CommandStackPage>
+          </CommandStackList>
+        </CommandStack>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:faceted'] = makeLazy(() =>
+  import('../os-vendor/diceui/faceted.tsx').then(({ Faceted, FacetedTrigger, FacetedValue, FacetedContent, FacetedList, FacetedItem }) => ({
+    default: () => (
+      <Faceted>
+        <FacetedTrigger className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-100">
+          <FacetedValue placeholder="Filter status..." />
+        </FacetedTrigger>
+        <FacetedContent>
+          <FacetedList>
+            <FacetedItem value="live">Live</FacetedItem>
+            <FacetedItem value="beta">Beta</FacetedItem>
+          </FacetedList>
+        </FacetedContent>
+      </Faceted>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:expandable-action-bar'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/expandable-action-bar.tsx').then(({ ExpandableActionBar }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <ExpandableActionBar
+          defaultExpanded
+          items={[
+            { id: 'like', label: 'Like', icon: <span>♥</span> },
+            { id: 'share', label: 'Share', icon: <span>↗</span> },
+            { id: 'save', label: 'Save', icon: <span>★</span> },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:logo-timeline'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/logo-timeline.tsx').then(({ LogoTimeline }) => ({
+    default: () => (
+      <div className="w-64 h-36 overflow-hidden scale-[0.72] origin-center">
+        <LogoTimeline
+          items={[
+            { label: 'React', icon: 'react', row: 1, animationDelay: -1, animationDuration: 18 },
+            { label: 'Tailwind', icon: 'tailwind', row: 2, animationDelay: -4, animationDuration: 20 },
+            { label: 'Next.js', icon: 'nextjs', row: 3, animationDelay: -2, animationDuration: 22 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:animated-frameworks'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/animated-frameworks.tsx').then((m) => {
+    const C = m.default || m.AnimatedFrameworks;
+    return { default: () => <div className="scale-[0.62] origin-center"><C /></div> };
+  })
+);
+OS_LIVE_DEMOS['aceternity:features-section-demo-3'] = makeLazy(() =>
+  import('../os-vendor/aceternity/features-section-demo-3.tsx').then((m) => {
+    const C = m.default || m.FeaturesSectionDemo;
+    return { default: () => <div className="w-[720px] max-h-40 overflow-hidden scale-[0.3] origin-center"><C /></div> };
+  })
 );
 
 const GENERIC_DEMO_BASENAMES = new Set([

@@ -9,6 +9,7 @@ import type {
   Table,
 } from "@tanstack/react-table";
 import {
+  columnVisibilityFeature,
   createSortedRowModel,
   flexRender,
   rowSelectionFeature,
@@ -22,6 +23,7 @@ import {
 } from "@tanstack/react-table";
 
 const kiboFeatures = tableFeatures({
+  columnVisibilityFeature,
   rowSortingFeature,
   rowSelectionFeature,
 });
