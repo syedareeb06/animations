@@ -10226,22 +10226,25 @@ OS_LIVE_DEMOS['tailark:carousel'] = makeLazy(() =>
 );
 
 OS_LIVE_DEMOS['hextaui:data-table'] = makeLazy(() =>
-  import('../os-vendor/hextaui/data-table.tsx').then(({ DataTable }) => ({
-    default: () => (
-      <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center">
-        <DataTable
-          data={[
-            { id: '1', kit: 'React Uis', status: 'Live' },
-            { id: '2', kit: 'SmoothUI', status: 'Live' },
-          ]}
-          columns={[
-            { accessorKey: 'kit', header: 'Kit' },
-            { accessorKey: 'status', header: 'Status' },
-          ]}
-        />
-      </div>
-    ),
-  }))
+  import('../os-vendor/hextaui/data-table.tsx').then(({ DataTable, DataTableContent, useDataTable }) => {
+    const dtData = [
+      { id: '1', kit: 'React Uis', status: 'Live' },
+      { id: '2', kit: 'SmoothUI', status: 'Live' },
+    ];
+    const dtCols = [
+      { accessorKey: 'kit', header: 'Kit' },
+      { accessorKey: 'status', header: 'Status' },
+    ];
+    function Demo() {
+      const table = useDataTable({ data: dtData, columns: dtCols });
+      return (
+        <div className="w-64 max-h-40 overflow-hidden scale-[0.58] origin-center">
+          <DataTable table={table}><DataTableContent /></DataTable>
+        </div>
+      );
+    }
+    return { default: Demo };
+  })
 );
 
 OS_LIVE_DEMOS['spectrumui:newsletter-footer'] = makeLazy(() =>
@@ -10281,7 +10284,7 @@ for (const [key, fn, exp, extra, defVal] of B78_FORM_ITEMS) {
         const form = useForm({ defaultValues: { val: defVal } });
         return (
           <div className="w-52 scale-[0.84] origin-center">
-            <form.Field name="val">{(field) => <C field={field} {...extra} />}</form.Field>
+            <C form={form} name="val" {...extra} />
           </div>
         );
       }
@@ -10290,9 +10293,16 @@ for (const [key, fn, exp, extra, defVal] of B78_FORM_ITEMS) {
   );
 }
 OS_LIVE_DEMOS['paceui:form-error'] = makeLazy(() =>
-  import('../os-vendor/paceui/form-error.tsx').then(({ FormError }) => ({
-    default: () => <FormError errors={['This field is required']} />,
-  }))
+  Promise.all([import('../os-vendor/paceui/form-error.tsx'), import('@tanstack/react-form')]).then(([{ FormError }, { useForm }]) => {
+    function Demo() {
+      const form = useForm({
+        defaultValues: { val: '' },
+        validators: { onMount: () => ({ fields: { val: 'This field is required' } }) },
+      });
+      return <div className="w-52 text-center"><FormError form={form} name="val" /></div>;
+    }
+    return { default: Demo };
+  })
 );
 
 OS_LIVE_DEMOS['hextaui:calendar'] = makeLazy(() =>
@@ -10440,6 +10450,474 @@ for (const [k, fn] of [
     })
   );
 }
+
+// Batch 79: kibo-ui subfolders, spectrumui sliders/progress/modal, aceternity/magicui/cult-ui/eldoraui/kokonutui/tailark/coss/diceui/paceui
+OS_LIVE_DEMOS['kibo-ui:spinner'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/spinner.tsx').then(({ Spinner }) => ({
+    default: () => <div className="flex items-center gap-4 text-sky-400"><Spinner variant="default" /><Spinner variant="circle" /><Spinner variant="ring" /><Spinner variant="bars" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:marquee'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/marquee.tsx').then(({ Marquee, MarqueeContent, MarqueeItem, MarqueeFade }) => ({
+    default: () => (
+      <div className="w-60 overflow-hidden">
+        <Marquee>
+          <MarqueeFade side="left" />
+          <MarqueeFade side="right" />
+          <MarqueeContent>
+            {['React Uis', 'Kibo', 'Motion', 'Tailwind', 'Vite'].map((t) => (
+              <MarqueeItem key={t} className="mx-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-200">{t}</MarqueeItem>
+            ))}
+          </MarqueeContent>
+        </Marquee>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:dropzone'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/dropzone.tsx').then(({ Dropzone, DropzoneEmptyState, DropzoneContent }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center">
+        <Dropzone onDrop={() => {}}><DropzoneEmptyState /><DropzoneContent /></Dropzone>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:qr-code'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/qr-code.tsx').then(({ QRCode }) => ({
+    default: () => <div className="w-24 h-24 rounded-lg bg-white p-2"><QRCode data="https://syedareeb06.github.io/animations/" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:credit-card'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/credit-card.tsx').then(({ CreditCard, CreditCardFront, CreditCardChip, CreditCardName, CreditCardServiceProvider, CreditCardLogo }) => ({
+    default: () => (
+      <div className="scale-[0.58] origin-center">
+        <CreditCard>
+          <CreditCardFront className="bg-gradient-to-br from-slate-800 to-slate-950 text-white">
+            <CreditCardLogo><span className="text-xs font-semibold">React Uis</span></CreditCardLogo>
+            <CreditCardChip />
+            <CreditCardName>Areeb Affan</CreditCardName>
+            <CreditCardServiceProvider type="Visa" />
+          </CreditCardFront>
+        </CreditCard>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:color-picker'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/color-picker.tsx').then(({ ColorPicker, ColorPickerSelection, ColorPickerHue, ColorPickerAlpha, ColorPickerOutput, ColorPickerFormat }) => ({
+    default: () => (
+      <div className="w-56 h-40 scale-[0.72] origin-center">
+        <ColorPicker defaultValue="#38bdf8" className="gap-2 rounded-lg border border-white/10 bg-slate-900 p-2">
+          <ColorPickerSelection className="h-16" />
+          <ColorPickerHue />
+          <ColorPickerAlpha />
+          <div className="flex items-center gap-1"><ColorPickerOutput /><ColorPickerFormat /></div>
+        </ColorPicker>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:choicebox'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/choicebox.tsx').then(({ Choicebox, ChoiceboxItem, ChoiceboxItemHeader, ChoiceboxItemTitle, ChoiceboxItemDescription, ChoiceboxIndicator }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center">
+        <Choicebox defaultValue="pro">
+          <ChoiceboxItem value="pro">
+            <ChoiceboxItemHeader><ChoiceboxItemTitle>Pro Kit</ChoiceboxItemTitle><ChoiceboxItemDescription>All live demos</ChoiceboxItemDescription></ChoiceboxItemHeader>
+            <ChoiceboxIndicator />
+          </ChoiceboxItem>
+          <ChoiceboxItem value="free">
+            <ChoiceboxItemHeader><ChoiceboxItemTitle>Open Source</ChoiceboxItemTitle><ChoiceboxItemDescription>MIT components</ChoiceboxItemDescription></ChoiceboxItemHeader>
+            <ChoiceboxIndicator />
+          </ChoiceboxItem>
+        </Choicebox>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:glimpse'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/glimpse.tsx').then(({ Glimpse, GlimpseTrigger, GlimpseContent, GlimpseTitle, GlimpseDescription, GlimpseImage }) => ({
+    default: () => (
+      <Glimpse>
+        <GlimpseTrigger asChild><span className="cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-100 underline decoration-sky-400">Hover preview</span></GlimpseTrigger>
+        <GlimpseContent className="w-56"><GlimpseImage src={sample3} alt="preview" /><GlimpseTitle>React Uis</GlimpseTitle><GlimpseDescription>Live self-hosted preview card.</GlimpseDescription></GlimpseContent>
+      </Glimpse>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:image-zoom'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/image-zoom.tsx').then(({ ImageZoom }) => ({
+    default: () => <div className="w-28 h-20 overflow-hidden rounded-lg"><ImageZoom><img src={sample3} alt="Zoomable" className="w-28 h-20 object-cover rounded-lg" /></ImageZoom></div>,
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:image-crop'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/image-crop.tsx').then(({ ImageCrop, ImageCropContent }) => ({
+    default: () => (
+      <div className="w-40 max-h-32 overflow-hidden rounded-lg scale-[0.82] origin-center">
+        <ImageCrop aspect={1} file={new File([], 'sample.jpg')}>
+          <img src={sample3} alt="Crop" className="w-36 h-24 object-cover rounded" />
+        </ImageCrop>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:mini-calendar'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/mini-calendar.tsx').then(({ MiniCalendar, MiniCalendarNavigation, MiniCalendarDays, MiniCalendarDay }) => ({
+    default: () => (
+      <div className="scale-[0.78] origin-center">
+        <MiniCalendar>
+          <MiniCalendarNavigation direction="prev" />
+          <MiniCalendarDays>{(date) => <MiniCalendarDay date={date} key={date.toISOString()} />}</MiniCalendarDays>
+          <MiniCalendarNavigation direction="next" />
+        </MiniCalendar>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:dialog-stack'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/dialog-stack.tsx').then(({ DialogStack, DialogStackTrigger, DialogStackOverlay, DialogStackBody, DialogStackContent, DialogStackHeader, DialogStackTitle }) => ({
+    default: () => (
+      <DialogStack>
+        <DialogStackTrigger className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs text-sky-200">Open stacked dialog</DialogStackTrigger>
+        <DialogStackOverlay />
+        <DialogStackBody>
+          <DialogStackContent><DialogStackHeader><DialogStackTitle>Stacked Step 1</DialogStackTitle></DialogStackHeader></DialogStackContent>
+        </DialogStackBody>
+      </DialogStack>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:calendar'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/calendar.tsx').then(({ CalendarProvider, CalendarDate, CalendarDatePicker, CalendarMonthPicker, CalendarYearPicker, CalendarDatePagination, CalendarHeader, CalendarBody, CalendarItem }) => ({
+    default: () => (
+      <div className="w-[340px] scale-[0.58] origin-center rounded-lg border border-white/10 bg-slate-950 p-2 text-slate-100">
+        <CalendarProvider>
+          <CalendarDate>
+            <CalendarDatePicker><CalendarMonthPicker /><CalendarYearPicker start={2024} end={2027} /></CalendarDatePicker>
+            <CalendarDatePagination />
+          </CalendarDate>
+          <CalendarHeader />
+          <CalendarBody features={[{ id: '1', name: 'Launch', startAt: new Date(), endAt: new Date(), status: { id: 's1', name: 'Live', color: '#38bdf8' } }]}>
+            {({ feature }) => <CalendarItem key={feature.id} feature={feature} />}
+          </CalendarBody>
+        </CalendarProvider>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:kanban'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/kanban.tsx').then(({ KanbanProvider, KanbanBoard, KanbanHeader, KanbanCards, KanbanCard }) => ({
+    default: () => {
+      const cols = [{ id: 'todo', name: 'Queued' }, { id: 'done', name: 'Live' }];
+      const data = [{ id: '1', name: 'Batch 79', column: 'todo' }, { id: '2', name: 'Batch 78', column: 'done' }];
+      return (
+        <div className="w-64 max-h-36 overflow-hidden scale-[0.62] origin-center">
+          <KanbanProvider columns={cols} data={data} onDataChange={() => {}}>
+            {(col) => (
+              <KanbanBoard id={col.id} key={col.id}>
+                <KanbanHeader>{col.name}</KanbanHeader>
+                <KanbanCards id={col.id}>{(item) => <KanbanCard id={item.id} name={item.name} column={item.column} key={item.id}>{item.name}</KanbanCard>}</KanbanCards>
+              </KanbanBoard>
+            )}
+          </KanbanProvider>
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:list'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/list.tsx').then(({ ListProvider, ListGroup, ListHeader, ListItems, ListItem }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.78] origin-center">
+        <ListProvider onDragEnd={() => {}}>
+          <ListGroup id="live">
+            <ListHeader name="Live Demos" color="#38bdf8" />
+            <ListItems>
+              <ListItem id="1" name="Motion" index={0} parent="live" />
+              <ListItem id="2" name="Shaders" index={1} parent="live" />
+            </ListItems>
+          </ListGroup>
+        </ListProvider>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:stories'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/stories.tsx').then(({ Stories, StoriesContent, Story, StoryImage, StoryOverlay, StoryTitle }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.78] origin-center">
+        <Stories>
+          <StoriesContent>
+            {['UI', 'FX'].map((t) => (
+              <Story key={t} className="w-20 h-28">
+                <StoryImage src={sample3} alt={t} />
+                <StoryOverlay />
+                <StoryTitle>{t}</StoryTitle>
+              </Story>
+            ))}
+          </StoriesContent>
+        </Stories>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:reel'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/reel.tsx').then(({ Reel, ReelContent, ReelItem, ReelImage, ReelProgress }) => ({
+    default: () => (
+      <div className="w-28 h-36 overflow-hidden rounded-lg">
+        <Reel data={[{ id: '1', type: 'image', src: sample3, duration: 4, alt: 'Reel' }]}>
+          <ReelProgress />
+          <ReelContent>{(item) => <ReelItem key={item.id}><ReelImage src={item.src} alt={item.alt} /></ReelItem>}</ReelContent>
+        </Reel>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:table'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/table.tsx').then(({ TableProvider, TableHeader, TableHeaderGroup, TableHead, TableBody, TableRow, TableCell }) => ({
+    default: () => (
+      <div className="w-60 scale-[0.72] origin-center">
+        <TableProvider
+          columns={[{ accessorKey: 'name', header: 'Kit' }, { accessorKey: 'status', header: 'State' }]}
+          data={[{ name: 'Kibo UI', status: 'Live' }, { name: 'React Uis', status: 'Live' }]}
+        >
+          <TableHeader>{({ headerGroup }) => <TableHeaderGroup headerGroup={headerGroup} key={headerGroup.id}>{({ header }) => <TableHead header={header} key={header.id} />}</TableHeaderGroup>}</TableHeader>
+          <TableBody>{({ row }) => <TableRow row={row} key={row.id}>{({ cell }) => <TableCell cell={cell} key={cell.id} />}</TableRow>}</TableBody>
+        </TableProvider>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['kibo-ui:gantt'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/gantt.tsx').then(({ GanttProvider, GanttSidebar, GanttSidebarGroup, GanttSidebarItem, GanttTimeline, GanttHeader, GanttFeatureList, GanttFeatureListGroup, GanttFeatureItem }) => {
+    const start = new Date();
+    const end = new Date(Date.now() + 7 * 86400000);
+    const feat = { id: 'f1', name: 'Batch 79', startAt: start, endAt: end, status: { id: 's1', name: 'Live', color: '#38bdf8' } };
+    return {
+      default: () => (
+        <div className="w-[380px] h-40 overflow-hidden scale-[0.58] origin-center rounded-lg border border-white/10 bg-slate-950">
+          <GanttProvider range="monthly" zoom={80}>
+            <GanttSidebar><GanttSidebarGroup name="Releases"><GanttSidebarItem feature={feat} /></GanttSidebarGroup></GanttSidebar>
+            <GanttTimeline><GanttHeader /><GanttFeatureList><GanttFeatureListGroup><GanttFeatureItem {...feat} /></GanttFeatureListGroup></GanttFeatureList></GanttTimeline>
+          </GanttProvider>
+        </div>
+      ),
+    };
+  })
+);
+
+// SpectrumUI sliders, progress, responsive modals
+const B79_SPEC_GLOB = import.meta.glob([
+  '../os-vendor/spectrumui/dual-range-slider-single.tsx',
+  '../os-vendor/spectrumui/dual-range-slider-custom-label.tsx',
+  '../os-vendor/spectrumui/dual-range-slider-label-position.tsx',
+  '../os-vendor/spectrumui/progress-with-value-demo.tsx',
+  '../os-vendor/spectrumui/progress-with-value-label.tsx',
+  '../os-vendor/spectrumui/progress-with-value-position.tsx',
+  '../os-vendor/spectrumui/responsive-modal-demo.tsx',
+  '../os-vendor/spectrumui/responsive-modal-side.tsx',
+]);
+for (const [key, fn] of [
+  ['dual-range-slider-single', 'dual-range-slider-single.tsx'],
+  ['dual-range-slider-custom-label', 'dual-range-slider-custom-label.tsx'],
+  ['dual-range-slider-label-position', 'dual-range-slider-label-position.tsx'],
+  ['progress-with-value-demo', 'progress-with-value-demo.tsx'],
+  ['custom-label', 'progress-with-value-label.tsx'],
+  ['progress-with-value-position', 'progress-with-value-position.tsx'],
+  ['responsive-modal-demo', 'responsive-modal-demo.tsx'],
+  ['responsive-modal-side', 'responsive-modal-side.tsx'],
+]) {
+  const loader = B79_SPEC_GLOB[`../os-vendor/spectrumui/${fn}`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${key}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return { default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.76] origin-center"><C /></div> };
+    })
+  );
+}
+OS_LIVE_DEMOS['spectrumui:dual-range-slider-dependecies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/dual-range-slider-dependecies.tsx').then(({ DualRangeSlider }) => ({
+    default: () => <div className="w-48"><DualRangeSlider label={(v) => v} defaultValue={[25, 75]} min={0} max={100} step={1} /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:progress-with-value-dependencies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/progress-with-value-dependencies.tsx').then(({ ProgressWithValue }) => ({
+    default: () => <div className="w-48"><ProgressWithValue value={68} position="follow" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:responsive-modal-dependencies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/responsive-modal-dependencies.tsx').then(({ ResponsiveModal, ResponsiveModalTrigger, ResponsiveModalContent, ResponsiveModalHeader, ResponsiveModalTitle }) => ({
+    default: () => (
+      <ResponsiveModal>
+        <ResponsiveModalTrigger className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs text-sky-200">Open modal</ResponsiveModalTrigger>
+        <ResponsiveModalContent><ResponsiveModalHeader><ResponsiveModalTitle>Responsive Modal</ResponsiveModalTitle></ResponsiveModalHeader></ResponsiveModalContent>
+      </ResponsiveModal>
+    ),
+  }))
+);
+
+// Cross-registry unlocked items
+OS_LIVE_DEMOS['magicui:confetti'] = makeLazy(() =>
+  import('../os-vendor/magicui/confetti.tsx').then(({ ConfettiButton }) => ({
+    default: () => <ConfettiButton className="bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs px-4 py-2 rounded-lg">Launch Confetti</ConfettiButton>,
+  }))
+);
+OS_LIVE_DEMOS['magicui:dotted-map'] = makeLazy(() =>
+  import('../os-vendor/magicui/dotted-map.tsx').then(({ DottedMap }) => ({
+    default: () => <div className="w-60 h-32 overflow-hidden"><DottedMap dotRadius={0.35} /></div>,
+  }))
+);
+OS_LIVE_DEMOS['aceternity:file-upload'] = makeLazy(() =>
+  import('../os-vendor/aceternity/file-upload.tsx').then(({ FileUpload }) => ({
+    default: () => <div className="w-64 h-40 overflow-hidden scale-[0.58] origin-center"><FileUpload onChange={() => {}} /></div>,
+  }))
+);
+OS_LIVE_DEMOS['aceternity:code-block'] = makeLazy(() =>
+  import('../os-vendor/aceternity/code-block.tsx').then(({ CodeBlock }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.65] origin-center">
+        <CodeBlock language="tsx" filename="App.tsx" code={`export function App() {\n  return <h1>React Uis</h1>;\n}`} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['aceternity:cards-demo-3'] = makeLazy(() =>
+  import('../os-vendor/aceternity/cards-demo-3.tsx').then((m) => {
+    const C = m.default || m.CardDemo;
+    return { default: () => <div className="scale-[0.52] origin-center"><C /></div> };
+  })
+);
+OS_LIVE_DEMOS['aceternity:sparkles'] = makeLazy(() =>
+  import('../os-vendor/aceternity/sparkles.tsx').then(({ SparklesCore }) => ({
+    default: () => <div className="relative w-60 h-36 bg-slate-950 rounded-lg overflow-hidden"><SparklesCore background="transparent" minSize={0.6} maxSize={1.4} particleDensity={80} className="w-full h-full" particleColor="#38bdf8" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['aceternity:link-preview'] = makeLazy(() =>
+  import('../os-vendor/aceternity/link-preview.tsx').then(({ LinkPreview }) => ({
+    default: () => (
+      <div className="text-xs text-slate-300">
+        Explore <LinkPreview url="https://syedareeb06.github.io/animations/" isStatic imageSrc={sample3} className="font-semibold text-sky-400 underline">React Uis</LinkPreview> live.
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['aceternity:world-map'] = makeLazy(() =>
+  import('../os-vendor/aceternity/world-map.tsx').then((m) => {
+    const C = m.default || m.WorldMap;
+    return { default: () => <div className="w-64 h-36 overflow-hidden"><C dots={[{ start: { lat: 28.6, lng: 77.2 }, end: { lat: 51.5, lng: -0.1 } }]} /></div> };
+  })
+);
+OS_LIVE_DEMOS['aceternity:cover'] = makeLazy(() =>
+  import('../os-vendor/aceternity/cover.tsx').then(({ Cover }) => ({
+    default: () => <div className="text-sm font-bold text-white">Ship <Cover>warp speed</Cover></div>,
+  }))
+);
+OS_LIVE_DEMOS['aceternity:compare'] = makeLazy(() =>
+  import('../os-vendor/aceternity/compare.tsx').then(({ Compare }) => ({
+    default: () => <div className="w-48 h-28 overflow-hidden rounded-lg"><Compare firstImage={sample3} secondImage={sample3} className="h-28 w-48" slideMode="hover" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['aceternity:3d-globe'] = makeLazy(() =>
+  import('../os-vendor/aceternity/3d-globe.tsx').then((m) => {
+    const C = m.default || m.Globe3D;
+    return { default: () => <div className="w-48 h-40 overflow-hidden"><C markers={[]} /></div> };
+  })
+);
+OS_LIVE_DEMOS['cult-ui:fluted-glass'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/fluted-glass.tsx').then(({ FlutedGlass }) => ({
+    default: () => <div className="w-52 h-32 rounded-lg overflow-hidden"><FlutedGlass image={sample3} className="w-full h-full" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:prompt-composer'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/prompt-composer.tsx').then(({ PromptComposer, PromptTextarea }) => ({
+    default: () => <div className="w-60 scale-[0.78] origin-center"><PromptComposer onSubmit={() => {}}><PromptTextarea placeholder="Ask React Uis..." /></PromptComposer></div>,
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:tweet-grid'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/tweet-grid.tsx').then(({ TweetGrid }) => ({
+    default: () => (
+      <div className="w-[520px] max-h-40 overflow-hidden scale-[0.46] origin-center">
+        <TweetGrid tweets={['101', '102', '103']} columns={3} />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:toolbar-expandable'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/toolbar-expandable.tsx').then((m) => {
+    const C = m.default || m.ToolbarExpandable;
+    return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.65] origin-center"><C steps={[{ id: 1, title: 'Design', description: 'Pick components', content: '3,200+ live' }, { id: 2, title: 'Ship', description: 'Zero lock-in', content: 'MIT licensed' }]} /></div> };
+  })
+);
+OS_LIVE_DEMOS['eldoraui:orbit-rotation'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/orbit-rotation.tsx').then(({ OrbitRotation }) => ({
+    default: () => <div className="w-44 h-40 scale-[0.58] origin-center flex items-center justify-center"><OrbitRotation /></div>,
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:terminal'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/terminal.tsx').then((m) => {
+    const C = m.default;
+    return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.64] origin-center"><C /></div> };
+  })
+);
+OS_LIVE_DEMOS['kokonutui:ai-sketch'] = makeLazy(() =>
+  import('../os-vendor/kokonutui/ai-sketch.tsx').then((m) => {
+    const C = m.default || m.AISketch;
+    return { default: () => <div className="w-64 h-40 overflow-hidden scale-[0.64] origin-center"><C /></div> };
+  })
+);
+OS_LIVE_DEMOS['tailark:context-menu'] = makeLazy(() =>
+  import('../os-vendor/tailark/context-menu.tsx').then(({ ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem }) => ({
+    default: () => (
+      <ContextMenu>
+        <ContextMenuTrigger className="flex h-20 w-44 items-center justify-center rounded-lg border border-dashed border-white/20 text-xs text-slate-300">Right click here</ContextMenuTrigger>
+        <ContextMenuContent><ContextMenuItem>Copy code</ContextMenuItem><ContextMenuItem>Preview</ContextMenuItem></ContextMenuContent>
+      </ContextMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['tailark:core-particles'] = makeLazy(() =>
+  import('../os-vendor/tailark/particles.tsx').then(({ LightDarkParticles }) => ({
+    default: () => <div className="relative w-60 h-32 rounded-lg overflow-hidden bg-slate-950"><LightDarkParticles id="b79-tailark-p" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['coss:p-button-24'] = makeLazy(() =>
+  import('../os-vendor/coss/p-button-24.tsx').then((m) => { const C = m.default || m.Particle; return { default: () => <C /> }; })
+);
+OS_LIVE_DEMOS['coss:p-button-38'] = makeLazy(() =>
+  import('../os-vendor/coss/p-button-38.tsx').then((m) => { const C = m.default || m.Particle; return { default: () => <C /> }; })
+);
+OS_LIVE_DEMOS['diceui:qr-code'] = makeLazy(() =>
+  import('../os-vendor/diceui/qr-code.tsx').then(({ QRCode, QRCodeSvg }) => ({
+    default: () => <div className="w-24 h-24 rounded-lg bg-white p-2"><QRCode value="https://syedareeb06.github.io/animations/" size={80}><QRCodeSvg /></QRCode></div>,
+  }))
+);
+OS_LIVE_DEMOS['diceui:relative-time-card'] = makeLazy(() =>
+  import('../os-vendor/diceui/relative-time-card.tsx').then(({ RelativeTimeCard }) => ({
+    default: () => <RelativeTimeCard date={new Date(Date.now() - 3600000)} />,
+  }))
+);
+OS_LIVE_DEMOS['diceui:visually-hidden'] = makeLazy(() =>
+  import('../os-vendor/diceui/visually-hidden.tsx').then(({ VisuallyHidden }) => ({
+    default: () => <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200">A11y label <VisuallyHidden>(screen reader only)</VisuallyHidden></div>,
+  }))
+);
+OS_LIVE_DEMOS['diceui:visually-hidden-input'] = makeLazy(() =>
+  import('../os-vendor/diceui/visually-hidden-input.tsx').then(({ VisuallyHiddenInput }) => ({
+    default: () => <div className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200">Hidden form input <VisuallyHiddenInput name="demo" value="ok" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:gsap-reveal-text'] = makeLazy(() =>
+  import('../os-vendor/paceui/reveal-text.tsx').then(({ RevealText }) => ({
+    default: () => <RevealText className="text-lg font-bold text-white">React Uis</RevealText>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:motion-reveal-text'] = makeLazy(() =>
+  import('../os-vendor/paceui/reveal-text.tsx').then(({ RevealText }) => ({
+    default: () => <RevealText className="text-lg font-bold text-sky-300">Motion Reveal</RevealText>,
+  }))
+);
 
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
