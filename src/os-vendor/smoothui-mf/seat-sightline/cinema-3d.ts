@@ -116,13 +116,13 @@ export function mountAuditorium(
   const grain = grainTexture();
   const warm = pigment(
     reader,
-    `color-mix(in srgb,${colors.ink} 76%,${colors.amber})`,
+    `color-mix(in srgb,${colors.ink || "#e2e8f0"} 76%,${colors.amber || "#f59e0b"})`,
   );
   const neutral = (amount: number) =>
-    pigment(reader, `color-mix(in srgb,${colors.ink} ${amount}%,black)`);
+    pigment(reader, `color-mix(in srgb,${colors.ink || "#e2e8f0"} ${amount}%,black)`);
   const green = pigment(
     reader,
-    `color-mix(in srgb,${colors.ink} 69%,${colors.green})`,
+    `color-mix(in srgb,${colors.ink || "#e2e8f0"} 69%,${colors.green || "#10b981"})`,
   );
   scene.background = neutral(3);
 
@@ -166,7 +166,7 @@ export function mountAuditorium(
   const upholstery = new MeshStandardMaterial({
     bumpMap: grain,
     bumpScale: 0.021,
-    color: pigment(reader, `color-mix(in srgb,${colors.pink} 29%,black)`),
+    color: pigment(reader, `color-mix(in srgb,${colors.pink || "#ec4899"} 29%,black)`),
     roughness: 0.84,
   });
   const trim = finish(neutral(15), 0.53, 0.13);

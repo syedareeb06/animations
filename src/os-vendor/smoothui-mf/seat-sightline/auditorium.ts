@@ -19,7 +19,7 @@ const curve = (x: number) => x * x * (3 - 2 * x);
 const progress = (value: number, from: number, to: number) =>
   curve(Math.max(0, Math.min(1, (value - from) / (to - from))));
 const shade = (color: string, light: number) =>
-  `color-mix(in srgb, ${color} ${light}%, black)`;
+  `color-mix(in srgb, ${color || "#38bdf8"} ${light}%, black)`;
 
 export interface SceneColors {
   amber: string;
@@ -72,7 +72,7 @@ export function createArtwork(title: string, colors: SceneColors) {
     [710, 32, 132, colors.pink],
   ] as const) {
     const light = c.createRadialGradient(x, y, 0, x, y, radius);
-    light.addColorStop(0, pigment);
+    light.addColorStop(0, pigment || "#38bdf8");
     light.addColorStop(1, "transparent");
     c.globalAlpha = 0.39;
     c.fillStyle = light;
@@ -359,7 +359,7 @@ export function paintAuditorium(
       const [u, v] = screen(q);
       const radius = Math.min(9, (lens / q[2]) * 0.046);
       const bulb = c.createRadialGradient(u, v, 0, u, v, radius);
-      bulb.addColorStop(0, colors.ink);
+      bulb.addColorStop(0, colors.ink || "#e2e8f0");
       bulb.addColorStop(0.22, warm(86));
       bulb.addColorStop(1, "transparent");
       c.fillStyle = bulb;

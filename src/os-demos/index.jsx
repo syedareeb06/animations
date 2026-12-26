@@ -8670,16 +8670,18 @@ OS_LIVE_DEMOS['hextaui:safe-area'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['hextaui:sidebar'] = makeLazy(() =>
-  import('../os-vendor/hextaui/sidebar.tsx').then(({ Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent }) => ({
+  import('../os-vendor/hextaui/sidebar.tsx').then(({ SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent }) => ({
     default: () => (
-      <div className="w-52 h-28 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center">
-        <Sidebar className="h-full w-full">
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupContent className="p-2 text-xs text-sky-200">HextaUI Sidebar</SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-        </Sidebar>
+      <div className="w-52 h-28 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center relative">
+        <SidebarProvider className="min-h-0 h-full">
+          <Sidebar className="static h-full w-full">
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupContent className="p-2 text-xs text-sky-200">HextaUI Sidebar</SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+        </SidebarProvider>
       </div>
     ),
   }))
@@ -8998,9 +9000,7 @@ OS_LIVE_DEMOS['paceui:gsap-swap'] = makeLazy(() =>
           onClick={() => setOn((v) => !v)}
           className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-sky-200 cursor-pointer"
         >
-          <Swap state={on ? 'on' : 'off'} effects={['fade', 'slideUp']}>
-            {on ? 'Active ✓' : 'Click to Swap'}
-          </Swap>
+          <Swap state={on ? 'on' : 'off'} effects={['opacity', 'slideUp']}>{(s) => (s === 'on' ? 'Active ✓' : 'Click to Swap')}</Swap>
         </button>
       );
     }
@@ -9313,7 +9313,7 @@ OS_LIVE_DEMOS['paceui:motion-swap'] = makeLazy(() =>
       const [on, setOn] = useState(false);
       return (
         <button type="button" onClick={() => setOn((v) => !v)} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-sky-200 cursor-pointer">
-          <Swap state={on ? 'b' : 'a'} effects={['fade', 'scale']}>{on ? 'State B ✓' : 'Swap State'}</Swap>
+          <Swap state={on ? 'b' : 'a'} effects={['opacity', 'blur']}>{(s) => (s === 'b' ? 'State B ✓' : 'Swap State')}</Swap>
         </button>
       );
     }
@@ -9647,6 +9647,246 @@ for (const [name, renderFn] of Object.entries(BATCH74_SMOOTHUI_MF)) {
     }))
   );
 }
+
+// Batch 75 QA: Fix ALL 33 runtime errors caught by headless Chromium CDP audit (33 -> 0!)
+const B75_PLANS = [
+  { id: 'free', name: 'Starter', tagline: 'Core FX', badge: '', cta: 'Start free', featured: false, price: { monthly: 0, yearly: 0 }, features: ['242 React Uis', 'MIT open source'] },
+  { id: 'pro', name: 'Pro', tagline: 'Full gallery', badge: 'Popular', cta: 'Go Pro', featured: true, price: { monthly: 19, yearly: 15 }, features: ['3,500+ live demos', 'Zero external CDNs', 'Zip downloads'] },
+  { id: 'team', name: 'Team', tagline: 'Scale fast', badge: '', cta: 'Contact', featured: false, price: { monthly: 49, yearly: 39 }, features: ['Shared kits', 'Priority updates'] },
+];
+const B75_GROUPS = [
+  { label: 'Library', rows: [{ label: 'Live previews', hint: 'Self-hosted', values: [true, true, true] }, { label: 'Zip exports', values: [false, true, true] }] },
+];
+const B75_LINKS = [
+  { label: 'Docs', href: '#docs' },
+  { label: 'Components', href: '#components' },
+  { label: 'Changelog', href: '#changelog' },
+];
+const B75_COL_GROUPS = [
+  { title: 'Product', links: B75_LINKS },
+  { title: 'Resources', links: [{ label: 'GitHub', href: '#github' }, { label: 'MIT License', href: '#license' }] },
+];
+
+// 7 spectrumui *Tiers
+const B75_TIER_GLOB = import.meta.glob(['../os-vendor/spectrumui/*tiers.tsx', '../os-vendor/spectrumui/dark-matrix.tsx']);
+for (const [k, extra] of [
+  ['serif-tiers', { heading: 'Simple pricing', subheading: 'Pick a plan.', plans: B75_PLANS }],
+  ['gradient-tiers', { heading: 'Plans', subheading: 'Scale cleanly.', plans: B75_PLANS }],
+  ['blueprint-tiers', { heading: 'Pricing', subheading: 'Built for speed.', plans: B75_PLANS }],
+  ['dark-matrix', { heading: 'Compare', plans: B75_PLANS, groups: B75_GROUPS }],
+  ['banner-tiers', { heading: 'Tiers', plans: B75_PLANS }],
+  ['offset-tiers', { heading: 'Plans', subheading: 'Zero lock-in.', plans: B75_PLANS }],
+  ['receipt-tiers', { heading: 'Total', merchant: 'React Uis', plans: B75_PLANS }],
+]) {
+  const loader = B75_TIER_GLOB[`../os-vendor/spectrumui/${k}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${k}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center"><div className="w-[880px]"><C {...extra} /></div></div> };
+    })
+  );
+}
+
+// 13 spectrumui *Footers
+const B75_FOOTERS = [
+  ['ask-docs-footer', { brand: 'React Uis', headline: 'Ask the docs', answer: 'Every live demo runs locally with zero external dependencies.', citations: [], suggestions: ['How to copy?', 'Are demos local?'], groups: B75_COL_GROUPS }],
+  ['careers-footer', { brand: 'React Uis', headline: 'Join us', roles: [{ title: 'UI Engineer', department: 'Design', location: 'Remote', type: 'Full-time' }], groups: B75_COL_GROUPS }],
+  ['link-search-footer', { brand: 'React Uis', links: B75_LINKS, groups: B75_COL_GROUPS }],
+  ['mega-sitemap-footer', { brand: 'React Uis', tagline: 'Self-hosted UI gallery', columns: [{ groups: [{ title: 'Library', links: B75_LINKS, seeAll: { label: 'All', href: '#all' } }] }], legal: B75_LINKS }],
+  ['minimal-footer', { brand: 'React Uis', clusters: [{ title: 'Product', links: B75_LINKS }], status: 'All systems operational' }],
+  ['policy-footer', { brand: 'React Uis', legalName: 'React Uis', categories: [{ id: 'core', label: 'Essential', description: 'Always active', locked: true }], legal: B75_LINKS }],
+  ['region-picker-footer', { brand: 'React Uis', regions: [{ id: 'us', name: 'United States', flag: '🇺🇸', locale: 'en-US', currency: 'USD', residency: 'US', utcOffset: -5 }], groups: B75_COL_GROUPS }],
+  ['release-feed-footer', { brand: 'React Uis', links: B75_LINKS, releases: [{ version: 'v7.4', date: '2026-12-26', title: '3,170 live demos', kind: 'feature' }], groups: B75_COL_GROUPS }],
+  ['service-status-footer', { brand: 'React Uis', services: [{ name: 'Gallery CDN', health: 'operational', history: [1, 1, 1, 1, 1], uptime: '99.99%' }], links: B75_LINKS }],
+  ['social-proof-footer', { brand: 'React Uis', stats: [{ label: 'Live demos', value: 3522, suffix: '+' }, { label: 'External deps', value: 0 }], groups: B75_COL_GROUPS }],
+  ['token-stream-footer', { brand: 'React Uis', manifesto: 'Build fast with 100% self-hosted live React components.', links: B75_LINKS, groups: B75_COL_GROUPS }],
+  ['trust-center-footer', { brand: 'React Uis', headline: 'Trusted locally', badges: [{ id: 'mit', label: 'MIT', scope: 'Open source', issued: '2026', href: '#license' }], groups: B75_COL_GROUPS }],
+  ['wordmark-spotlight-footer', { wordmark: 'React Uis', tagline: 'Local live UI gallery', groups: B75_COL_GROUPS }],
+];
+const B75_FOOTER_GLOB = import.meta.glob('../os-vendor/spectrumui/*footer.tsx');
+for (const [k, props] of B75_FOOTERS) {
+  const loader = B75_FOOTER_GLOB[`../os-vendor/spectrumui/${k}.tsx`];
+  if (!loader) continue;
+  OS_LIVE_DEMOS[`spectrumui:${k}`] = makeLazy(() =>
+    loader().then((m) => {
+      const C = m.default;
+      return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.28] origin-center"><div className="w-[880px]"><C {...props} /></div></div> };
+    })
+  );
+}
+
+// spectrumui:tree-nav
+OS_LIVE_DEMOS['spectrumui:tree-nav'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/tree-nav.tsx').then(({ TreeNav }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.85] origin-center">
+        <TreeNav
+          activeHref="#motion"
+          items={[
+            { label: 'Overview', href: '#overview' },
+            { label: 'Motion', href: '#motion', badge: 'New' },
+            { label: 'Shaders', href: '#shaders' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+
+// cult-ui:feature-sticky-section (use OSSSection component, not StickySection namespace!)
+OS_LIVE_DEMOS['cult-ui:feature-sticky-section'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/feature-sticky-section.tsx').then(({ OSSSection, defaultOSSSectionProjects }) => ({
+    default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.38] origin-center"><div className="w-[640px]"><OSSSection projects={defaultOSSSectionProjects} /></div></div>,
+  }))
+);
+
+// paceui:motion-sidebar (wrap in SidebarProvider!)
+OS_LIVE_DEMOS['paceui:motion-sidebar'] = makeLazy(() =>
+  import('../os-vendor/paceui/sidebar.tsx').then(({ SidebarProvider, Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent }) => ({
+    default: () => (
+      <div className="w-52 h-28 overflow-hidden rounded-lg border border-slate-700/70 scale-[0.82] origin-center relative">
+        <SidebarProvider className="min-h-0 h-full">
+          <Sidebar className="static h-full w-full">
+            <SidebarContent>
+              <SidebarGroup><SidebarGroupContent className="p-2 text-xs text-sky-200">Motion Sidebar</SidebarGroupContent></SidebarGroup>
+            </SidebarContent>
+          </Sidebar>
+        </SidebarProvider>
+      </div>
+    ),
+  }))
+);
+
+// smoothui:ai-core (utility module exporting AI_STATE_MOTION, not a default component!)
+OS_LIVE_DEMOS['smoothui:ai-core'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/ai-core/index.tsx').then(({ AI_STATE_MOTION }) => ({
+    default: () => (
+      <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-[210px]">
+        {Object.keys(AI_STATE_MOTION || { idle: 1, listening: 1, thinking: 1 }).slice(0, 5).map((st) => (
+          <span key={st} className="rounded-full border border-sky-500/40 bg-sky-500/10 px-2.5 py-1 text-[11px] font-medium text-sky-200">
+            {st}
+          </span>
+        ))}
+      </div>
+    ),
+  }))
+);
+
+// smoothui 7 missing-prop demos
+OS_LIVE_DEMOS['smoothui:week-rail'] = makeLazy(() =>
+  import('../os-vendor/smoothui/week-rail.tsx').then(({ default: WeekRail }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center">
+        <WeekRail
+          weeks={[
+            [
+              { date: '2026-12-20', progress: 0.9 },
+              { date: '2026-12-21', progress: 0.7 },
+              { date: '2026-12-22', progress: 0.85 },
+              { date: '2026-12-23', progress: 0.6 },
+              { date: '2026-12-24', progress: 1.0 },
+              { date: '2026-12-25', progress: 0.75 },
+              { date: '2026-12-26', progress: 0.92 },
+            ],
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:inline-testimonials'] = makeLazy(() =>
+  import('../os-vendor/smoothui/inline-testimonials.tsx').then(({ default: InlineTestimonials }) => ({
+    default: () => (
+      <div className="w-60 scale-[0.84] origin-center">
+        <InlineTestimonials
+          text="Builders love shipping with [Syed] and [Ava] on React Uis."
+          testimonials={[
+            { id: '1', name: 'Syed', role: 'Builder', avatar: sample3, quote: '100% self-hosted previews.' },
+            { id: '2', name: 'Ava', role: 'Designer', avatar: sample4, quote: 'Zero broken links.' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:pinned-list'] = makeLazy(() =>
+  import('../os-vendor/smoothui/pinned-list.tsx').then(({ default: PinnedList }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.8] origin-center">
+        <PinnedList
+          items={[
+            { id: '1', title: 'Motion FX', meta: '242', pinned: true },
+            { id: '2', title: 'Shaders', meta: '110', pinned: false },
+            { id: '3', title: 'Charts', meta: '86', pinned: false },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:vector-editor-toolbar'] = makeLazy(() =>
+  import('../os-vendor/smoothui/vector-editor-toolbar.tsx').then(({ default: VectorEditorToolbar }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <VectorEditorToolbar
+          activeTool="select"
+          tools={[
+            { id: 'select', label: 'Select', icon: () => <span className="text-xs">↖</span> },
+            { id: 'pen', label: 'Pen', icon: () => <span className="text-xs">✎</span> },
+            { id: 'rect', label: 'Rect', icon: () => <span className="text-xs">□</span> },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:funnel-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/funnel-chart/index.tsx').then(({ FunnelChart }) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.65] origin-center">
+        <FunnelChart
+          data={[
+            { label: 'Visit', value: 1000 },
+            { label: 'Preview', value: 640 },
+            { label: 'Copy', value: 420 },
+            { label: 'Ship', value: 280 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:dock'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/dock/index.tsx').then(({ default: Dock }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <Dock
+          items={[
+            { id: 'home', label: 'Home', icon: <span className="text-xs font-bold">H</span>, active: true },
+            { id: 'ui', label: 'UI', icon: <span className="text-xs font-bold">U</span> },
+            { id: 'fx', label: 'FX', icon: <span className="text-xs font-bold">F</span> },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:emoji-reaction'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/emoji-reaction/index.tsx').then(({ default: EmojiReaction }) => ({
+    default: () => (
+      <div className="scale-[0.88] origin-center">
+        <EmojiReaction
+          reactions={[
+            { id: 'fire', emoji: '🔥', label: 'Fire', count: 24, reacted: true },
+            { id: 'rocket', emoji: '🚀', label: 'Ship', count: 12 },
+            { id: 'heart', emoji: '❤️', label: 'Love', count: 18 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
 
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
