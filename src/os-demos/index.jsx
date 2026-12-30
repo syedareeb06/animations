@@ -12180,6 +12180,189 @@ OS_LIVE_DEMOS['smoothui:chart-shader-reveal'] = makeLazy(() =>
   }))
 );
 
+
+// Batch 89: TipTap rich-text editors (kibo-ui 100%!, diceui 98.4%!), bundui floating-button, spectrumui final UI items
+OS_LIVE_DEMOS['kibo-ui:editor'] = makeLazy(() =>
+  import('../os-vendor/kibo-ui/editor.tsx').then(({ EditorProvider, EditorBubbleMenu, EditorFormatBold, EditorFormatItalic, EditorFormatStrike, EditorFormatCode }) => ({
+    default: () => (
+      <div className="w-60 rounded-lg border border-white/10 bg-slate-950/90 p-2 text-left text-xs text-slate-200 max-h-40 overflow-y-auto">
+        <EditorProvider
+          className="prose prose-invert max-w-none text-xs"
+          content="<p><strong>Rich editor</strong> powered by TipTap. Type <code>/</code> for commands.</p>"
+          placeholder="Start typing..."
+        >
+          <EditorBubbleMenu>
+            <EditorFormatBold hideName />
+            <EditorFormatItalic hideName />
+            <EditorFormatStrike hideName />
+            <EditorFormatCode hideName />
+          </EditorBubbleMenu>
+        </EditorProvider>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['diceui:editor'] = makeLazy(() =>
+  import('../os-vendor/diceui/editor.tsx').then(({ Editor, EditorToolbar, EditorToolbarSeparator, EditorMark, EditorUndo, EditorRedo, EditorContent }) => ({
+    default: () => (
+      <div className="w-60 scale-[0.9] origin-center text-left">
+        <Editor defaultValue="<p>Edit me with <strong>TipTap</strong> formatting.</p>" placeholder="Write something...">
+          <EditorToolbar className="flex items-center gap-0.5 p-1 border-b border-white/10">
+            <EditorUndo />
+            <EditorRedo />
+            <EditorToolbarSeparator />
+            <EditorMark mark="bold" />
+            <EditorMark mark="italic" />
+            <EditorMark mark="strike" />
+            <EditorMark mark="code" />
+          </EditorToolbar>
+          <EditorContent className="min-h-[60px] max-h-[84px] text-xs" />
+        </Editor>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:floating-button'] = makeLazy(() =>
+  import('../os-vendor/bundui/floating-button.tsx').then(({ FloatingButton, FloatingButtonItem }) => ({
+    default: () => (
+      <div className="flex h-36 items-end justify-center pb-3">
+        <FloatingButton
+          triggerContent={
+            <button type="button" className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-500 text-lg font-bold text-slate-950 shadow-lg">+</button>
+          }
+        >
+          <FloatingButtonItem>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-100 border border-white/15">A</span>
+          </FloatingButtonItem>
+          <FloatingButtonItem>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-800 text-xs text-slate-100 border border-white/15">B</span>
+          </FloatingButtonItem>
+        </FloatingButton>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:stackedcircular-footer'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/stackedfooter.tsx').then((m) => {
+    const C = m.default;
+    return {
+      default: () => (
+        <div className="w-[460px] scale-[0.52] origin-center rounded-lg overflow-hidden">
+          <C />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['spectrumui:image-preview'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/useone.tsx').then((m) => {
+    const C = m.default;
+    return {
+      default: () => (
+        <div className="w-40 h-36 overflow-hidden rounded-lg flex items-center justify-center scale-[0.42] origin-center">
+          <C />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['spectrumui:tab-navbar'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/tabnavbar.tsx').then((m) => {
+    const C = m.default;
+    return {
+      default: () => (
+        <div className="w-[520px] scale-[0.48] origin-center bg-background rounded-md border border-border">
+          <C />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['spectrumui:heading-with-anchor'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/heading-with-anchor.tsx').then(({ H2, H4, P }) => ({
+    default: () => (
+      <div className="flex flex-col gap-1.5 text-left px-3 py-2 max-w-[230px]">
+        <H2 anchor="overview" className="text-base text-slate-100">Overview</H2>
+        <H4 anchor="usage" className="text-sm text-sky-300">Quick Usage</H4>
+        <P className="text-xs text-slate-400">Semantic headings with copyable anchors.</P>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:datetime-picker-and-time-input'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/date-picker-and-time-input.tsx').then((m) => {
+    const C = m.default;
+    return {
+      default: () => (
+        <div className="w-[560px] scale-[0.46] origin-center p-2 text-left">
+          <C />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['spectrumui:animated-drawer'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/animated-drawer.tsx').then(({ AnimatedDrawer }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <AnimatedDrawer />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:loading-button-dependencies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/loading-button-dependencies.tsx').then(({ LoadingButton }) => ({
+    default: function LoadingBtnDemo() {
+      const [busy, setBusy] = useState(false);
+      return (
+        <LoadingButton
+          loading={busy}
+          onClick={() => {
+            setBusy(true);
+            setTimeout(() => setBusy(false), 1400);
+          }}
+          className="text-xs h-9 px-4"
+        >
+          {busy ? 'Saving...' : 'Click to Save'}
+        </LoadingButton>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:multiple-selector-dependencies'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/multiple-selector-dependencies.tsx').then(({ default: MultipleSelector }) => ({
+    default: () => (
+      <div className="w-56 text-left scale-[0.88] origin-center">
+        <MultipleSelector
+          defaultOptions={[
+            { label: 'React', value: 'react' },
+            { label: 'TypeScript', value: 'ts' },
+            { label: 'Tailwind', value: 'tw' },
+            { label: 'Motion', value: 'motion' },
+          ]}
+          placeholder="Select stack..."
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:icon-dependencies'] = makeLazy(() =>
+  import('../components/icon.tsx').then(({ Icons }) => ({
+    default: () => (
+      <div className="grid grid-cols-4 gap-3 p-3 text-slate-200">
+        <Icons.logo className="h-6 w-6" />
+        <Icons.react className="h-6 w-6" />
+        <Icons.tailwind className="h-6 w-6" />
+        <Icons.gitHub className="h-6 w-6" />
+        <Icons.radix className="h-6 w-6" />
+        <Icons.npm className="h-6 w-6" />
+        <Icons.google className="h-6 w-6" />
+        <Icons.apple className="h-6 w-6" />
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);

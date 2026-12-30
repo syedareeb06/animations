@@ -99,4 +99,41 @@ export const DateTimePicker = React.forwardRef<HTMLButtonElement, DateTimePicker
 );
 
 DateTimePicker.displayName = 'DateTimePicker';
+
+export interface TimePickerProps {
+  date?: Date;
+  onChange?: (date: Date | undefined) => void;
+  disabled?: boolean;
+  className?: string;
+}
+
+export function TimePicker({ date, onChange, disabled, className }: TimePickerProps) {
+  const [internal, setInternal] = React.useState<Date>(() => date ?? new Date());
+  const active = date ?? internal;
+  const hh = String(active.getHours()).padStart(2, '0');
+  const mm = String(active.getMinutes()).padStart(2, '0');
+  const value = `${hh}:${mm}`;
+
+  return (
+    <input
+      type="time"
+      disabled={disabled}
+      value={value}
+      onChange={(e) => {
+        const [h, m] = e.target.value.split(':').map(Number);
+        if (!Number.isNaN(h) && !Number.isNaN(m)) {
+          const next = new Date(active);
+          next.setHours(h, m, 0, 0);
+          setInternal(next);
+          onChange?.(next);
+        }
+      }}
+      className={cn(
+        'flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-xs shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+        className
+      )}
+    />
+  );
+}
+
 export default DateTimePicker;
