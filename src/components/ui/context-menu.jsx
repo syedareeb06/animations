@@ -69,3 +69,6 @@ export function ContextMenuSubTrigger({ className, children, ...props }) {
 export function ContextMenuSubPopup({ className, ...props }) {
   return <div className={cn('ml-2 rounded border border-border bg-popover p-1', className)} {...props} />;
 }
+export const ContextMenuContent = ContextMenuPopup;
+export const ContextMenuLabel = ContextMenuGroupLabel;
+export const ContextMenuSubContent = ContextMenuSubPopup;

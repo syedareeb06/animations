@@ -12518,6 +12518,27 @@ for (const [k, w, sc] of [
   );
 }
 
+
+// Batch 91: final 45 bundui subfolders (bundui -> 217 / 217 = 100.0%!)
+const B91_BUNDUI_FINAL = ['accordion-with-plus-icon', 'alert-dialog', 'breadcrumb-default', 'breadcrumb-with-dropdown', 'breadcrumb-with-icon', 'calendar', 'carousel-01', 'carousel-02', 'carousel-03', 'chart', 'checkout-forms-02', 'collapsible', 'contact-sections', 'context-menu', 'data-table-02', 'data-table-03', 'date-picker', 'form-layouts-01', 'hero-sections-02', 'hero-sections-03', 'hover-card', 'input-otp', 'logo-clouds-01', 'logo-clouds-02', 'menubar', 'modal-dialogs-01', 'modal-dialogs-02', 'navbars-01', 'navbars-02', 'navbars-03', 'navbars-04', 'navigation-menu', 'pagination', 'product-cards-07', 'property-cards-01', 'property-cards-02', 'property-cards-03', 'property-cards-04', 'scroll-progress-bar-01', 'scroll-progress-bar-02', 'sign-in-forms-01', 'sign-in-forms-02', 'sign-in-forms-03', 'stat-cards-06', 'stat-cards-08', 'parallax-cards', 'ripple-effect-01', 'ripple-effect-02', 'ripple-effect-03', 'snowfall-animation', 'text-morph-animation'];
+for (const k of B91_BUNDUI_FINAL) {
+  OS_LIVE_DEMOS[`bundui:${k}`] = makeLazy(() =>
+    import(`../os-vendor/bundui/${k}/page.tsx`).then((m) => {
+      const C = m.default;
+      const wide = /hero|navbar|contact|checkout|form-layout|logo-cloud|data-table|carousel|property-card|sign-in|navigation-menu/.test(k);
+      const w = wide ? 560 : 380;
+      const sc = wide ? 0.42 : 0.6;
+      return {
+        default: () => (
+          <div className="overflow-hidden rounded-lg border border-white/10 bg-background text-left" style={{ width: w, transform: `scale(${sc})`, transformOrigin: 'center' }}>
+            <C />
+          </div>
+        ),
+      };
+    })
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
