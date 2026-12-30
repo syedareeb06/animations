@@ -12363,6 +12363,161 @@ OS_LIVE_DEMOS['spectrumui:icon-dependencies'] = makeLazy(() =>
   }))
 );
 
+
+// Batch 90: coss composer (100% visual!), tailark chart, smoothui chart/polar-chart, paceui widgets/ai, all 12 remaining bundui subfolders
+OS_LIVE_DEMOS['coss:composer'] = makeLazy(() =>
+  import('../components/ui/composer.jsx').then(({ Composer, ComposerInput, ComposerActions, ComposerActionGroup, ComposerSubmit }) => ({
+    default: function CossComposerDemo() {
+      const [val, setVal] = useState([]);
+      const [sent, setSent] = useState('');
+      return (
+        <div className="w-56 text-left">
+          <Composer value={val} onValueChange={setVal} onSubmit={(d) => { setSent('Sent!'); setVal([]); }}>
+            <ComposerInput placeholder="Write a message..." className="min-h-[42px] text-xs" />
+            <ComposerActions>
+              <ComposerActionGroup align="end">
+                <ComposerSubmit className="rounded bg-sky-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950">Send</ComposerSubmit>
+              </ComposerActionGroup>
+            </ComposerActions>
+          </Composer>
+          {sent ? <p className="mt-1 text-[10px] text-emerald-400">{sent}</p> : null}
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['coss:p-composer-12'] = makeLazy(() =>
+  import('../os-vendor/coss/p-composer-12.tsx').then((m) => {
+    const C = m.default || m.Particle;
+    return { default: () => <div className="w-60 scale-[0.86] origin-center text-left"><C /></div> };
+  })
+);
+OS_LIVE_DEMOS['tailark:chart'] = makeLazy(() =>
+  Promise.all([
+    import('../os-vendor/tailark/chart.tsx'),
+    import('recharts'),
+  ]).then(([{ ChartContainer, ChartTooltip, ChartTooltipContent }, { BarChart, Bar, XAxis }]) => ({
+    default: () => {
+      const data = [
+        { m: 'Jan', v: 186 }, { m: 'Feb', v: 305 }, { m: 'Mar', v: 237 },
+        { m: 'Apr', v: 273 }, { m: 'May', v: 209 }, { m: 'Jun', v: 314 },
+      ];
+      return (
+        <div className="w-56 h-32">
+          <ChartContainer config={{ v: { label: 'Visits', color: '#38bdf8' } }} className="h-32 w-full">
+            <BarChart data={data}>
+              <XAxis dataKey="m" tick={{ fontSize: 9, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <Bar dataKey="v" fill="#38bdf8" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ChartContainer>
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['smoothui:chart'] = makeLazy(() =>
+  import('../components/smoothui/bar-chart/index.tsx').then((m) => {
+    const C = m.default;
+    return {
+      default: () => (
+        <div className="w-56 h-32 overflow-hidden flex items-center justify-center scale-[0.82] origin-center">
+          <C
+            data={[{ label: 'Q1', value: 42 }, { label: 'Q2', value: 68 }, { label: 'Q3', value: 54 }, { label: 'Q4', value: 89 }]}
+            height={140}
+          />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:polar-chart'] = makeLazy(() =>
+  import('../components/smoothui/polar-chart/index.tsx').then(({ PolarFrame, usePolarFrame, radialWedgePath }) => ({
+    default: function PolarChartDemo() {
+      const frame = usePolarFrame('polar-demo', { size: 120 });
+      const vals = [78, 52, 91, 64, 83];
+      const colors = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6'];
+      const step = 360 / vals.length;
+      return (
+        <div className="flex h-32 w-36 items-center justify-center">
+          <PolarFrame
+            aria-label="Polar chart preview"
+            frame={frame}
+            name="polar-demo"
+            status="ready"
+            interactive={false}
+            focusable={false}
+            hint=""
+            announcement=""
+          >
+            {vals.map((v, i) => (
+              <path
+                key={i}
+                d={radialWedgePath(0, (v / 100) * 52, i * step, (i + 1) * step - 5)}
+                fill={colors[i]}
+                opacity={0.88}
+              />
+            ))}
+          </PolarFrame>
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['paceui:native-ai-follow-ups'] = makeLazy(() =>
+  import('../os-vendor/paceui/native-ai-follow-ups.tsx').then(({ ChatSuggestions }) => ({
+    default: function FollowUpsDemo() {
+      const [picked, setPicked] = useState('');
+      return (
+        <div className="w-60 text-left flex flex-col gap-1.5">
+          <ChatSuggestions
+            suggestions={['Summarize', 'Explain code', 'Add tests']}
+            onSelect={(s) => setPicked(s)}
+          />
+          {picked ? <span className="text-[10px] text-sky-300">Selected: {picked}</span> : null}
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['paceui:dashboard-widget-2'] = makeLazy(() =>
+  import('../os-vendor/paceui/widget-2.tsx').then(({ Widget2 }) => ({
+    default: () => <div className="flex items-center justify-center"><Widget2 /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:layout-widget-2'] = makeLazy(() =>
+  import('../os-vendor/paceui/widget-2.tsx').then(({ Widget2 }) => ({
+    default: () => <div className="flex items-center justify-center"><Widget2 /></div>,
+  }))
+);
+for (const [k, w, sc] of [
+  ['customer-reviews', 560, 0.4],
+  ['testimonials-01', 640, 0.36],
+  ['order-summaries-01', 640, 0.36],
+  ['shopping-carts-01', 680, 0.34],
+  ['shopping-carts-02', 420, 0.56],
+  ['product-quickviews-01', 420, 0.52],
+  ['product-quickviews-02', 420, 0.52],
+  ['page-layouts-01', 640, 0.36],
+  ['page-layouts-02', 640, 0.36],
+  ['page-layouts-03', 640, 0.36],
+  ['sidebar-layouts', 640, 0.36],
+  ['store-navigations', 680, 0.34],
+]) {
+  OS_LIVE_DEMOS[`bundui:${k}`] = makeLazy(() =>
+    import(`../os-vendor/bundui/${k}/page.tsx`).then((m) => {
+      const C = m.default;
+      return {
+        default: () => (
+          <div className="overflow-hidden rounded-lg border border-white/10 bg-background text-left" style={{ width: w, transform: `scale(${sc})`, transformOrigin: 'center' }}>
+            <C />
+          </div>
+        ),
+      };
+    })
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);

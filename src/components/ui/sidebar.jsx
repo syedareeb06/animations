@@ -5,6 +5,8 @@ const SidebarContext = createContext({
   open: true,
   setOpen: () => {},
   toggleSidebar: () => {},
+  isMobile: false,
+  state: 'expanded',
 });
 
 export function useSidebar() {
@@ -22,7 +24,7 @@ export function SidebarProvider({ defaultOpen = true, open: openProp, onOpenChan
   const toggleSidebar = () => setOpen((o) => !o);
 
   return (
-    <SidebarContext.Provider value={{ open, setOpen, toggleSidebar }}>
+    <SidebarContext.Provider value={{ open, setOpen, toggleSidebar, isMobile: false, state: open ? 'expanded' : 'collapsed' }}>
       <div className={cn('flex w-full min-h-[140px]', className)} data-slot="sidebar-provider" {...props}>
         {children}
       </div>
@@ -117,5 +119,70 @@ export function SidebarTrigger({ className, onClick, children, ...props }) {
     >
       {children || '☰'}
     </button>
+  );
+}
+
+export function SidebarMenuAction({ asChild, className, children, showOnHover, ...props }) {
+  if (asChild && children && typeof children === 'object') {
+    return children;
+  }
+  return (
+    <button
+      type="button"
+      data-slot="sidebar-menu-action"
+      className={cn(
+        'absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-foreground outline-hidden transition-transform hover:bg-accent hover:text-accent-foreground',
+        showOnHover && 'opacity-70 hover:opacity-100',
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function SidebarMenuSub({ className, ...props }) {
+  return (
+    <ul
+      data-slot="sidebar-menu-sub"
+      className={cn('mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-border px-2.5 py-0.5 list-none', className)}
+      {...props}
+    />
+  );
+}
+
+export function SidebarMenuSubItem({ className, ...props }) {
+  return <li data-slot="sidebar-menu-sub-item" className={cn('relative', className)} {...props} />;
+}
+
+export function SidebarMenuSubButton({ asChild, isActive, className, children, size, ...props }) {
+  if (asChild && children && typeof children === 'object') {
+    return children;
+  }
+  return (
+    <a
+      data-slot="sidebar-menu-sub-button"
+      data-size={size}
+      data-active={isActive}
+      className={cn(
+        'flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-xs text-foreground outline-hidden hover:bg-accent hover:text-accent-foreground',
+        isActive && 'bg-accent text-accent-foreground',
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </a>
+  );
+}
+
+export function SidebarInset({ className, ...props }) {
+  return (
+    <main
+      data-slot="sidebar-inset"
+      className={cn('relative flex min-w-0 flex-1 flex-col bg-background', className)}
+      {...props}
+    />
   );
 }
