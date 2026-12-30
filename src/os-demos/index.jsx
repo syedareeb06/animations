@@ -11919,6 +11919,166 @@ OS_LIVE_DEMOS['spectrumui:github-profile-card'] = makeLazy(() =>
   }))
 );
 
+// Batch 87: +11 smoothui subfolders (phototab, rich-popover, user-account-avatar, job-listing, country-picker, apple-invites, sunburst/heatmap/gantt/choropleth charts, interface-sounds)
+OS_LIVE_DEMOS['smoothui:phototab'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/phototab/index.tsx').then(({ default: Phototab }) => ({
+    default: () => (
+      <div className="w-60 max-h-40 overflow-hidden scale-[0.72] origin-center">
+        <Phototab
+          defaultTab="Motion"
+          tabHeight={88}
+          tabs={[
+            { name: 'Motion', icon: <span>✦</span>, image: sample3 },
+            { name: 'Charts', icon: <span>◔</span>, image: sample3 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:rich-popover'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/rich-popover/index.tsx').then(({ default: RichTooltip }) => ({
+    default: () => (
+      <RichTooltip
+        trigger={<span className="cursor-pointer rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-100">Hover info</span>}
+        title="React Uis"
+        description="3,394+ self-hosted live demos."
+        meta="MIT"
+      />
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:user-account-avatar'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/user-account-avatar/index.tsx').then(({ default: UserAccountAvatar }) => ({
+    default: () => (
+      <div className="scale-[0.86] origin-center">
+        <UserAccountAvatar
+          user={{ name: 'Areeb Affan', email: 'dev@react-uis.local', avatar: sample3 }}
+          orders={[{ id: 'ORD-1', date: 'Dec 2026', progress: 94, status: 'delivered' }]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:job-listing-component'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/job-listing-component/index.tsx').then(({ default: JobListingComponent, Resend }) => ({
+    default: () => (
+      <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center">
+        <JobListingComponent
+          jobs={[{
+            company: 'Resend', title: 'UI Engineer', location: 'Remote',
+            remote: 'Remote', salary: '$160k', job_time: 'Full-time',
+            job_description: 'Build motion-first developer tools.',
+            logo: <Resend className="size-6" />,
+          }]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:country-picker'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/country-picker/index.tsx').then(({ default: CountryPicker }) => ({
+    default: () => (
+      <div className="w-52 scale-[0.84] origin-center">
+        <CountryPicker
+          open={false}
+          onOpenChange={() => {}}
+          value="IN"
+          onValueChange={() => {}}
+          countries={[
+            { code: 'IN', name: 'India', dialCode: '+91' },
+            { code: 'US', name: 'United States', dialCode: '+1' },
+            { code: 'GB', name: 'United Kingdom', dialCode: '+44' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:apple-invites'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/apple-invites/index.tsx').then(({ default: AppleInvites }) => ({
+    default: () => (
+      <div className="w-52 h-36 overflow-hidden scale-[0.64] origin-center flex items-center justify-center">
+        <AppleInvites
+          events={[{
+            id: 1, title: 'Launch Night', subtitle: 'React Uis 2.0',
+            location: 'Live', image: sample3, badge: 'New', participants: [],
+          }]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:sunburst-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/sunburst-chart/index.tsx').then(({ SunburstChart, SunburstRings }) => ({
+    default: () => (
+      <div className="w-36 h-32">
+        <SunburstChart
+          aria-label="Catalog"
+          data={{ name: 'All', children: [{ name: 'UI', value: 60 }, { name: 'FX', value: 40 }] }}
+        >
+          <SunburstRings />
+        </SunburstChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:heatmap-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/heatmap-chart/index.tsx').then(({ HeatmapChart }) => ({
+    default: () => (
+      <div className="w-60 max-h-36 overflow-hidden scale-[0.76] origin-center">
+        <HeatmapChart
+          aria-label="Activity"
+          data={[
+            { date: '2026-12-01', value: 3 },
+            { date: '2026-12-02', value: 7 },
+            { date: '2026-12-03', value: 5 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:gantt-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/gantt-chart/index.tsx').then(({ GanttChart, GanttBars }) => ({
+    default: () => (
+      <div className="w-64 h-32 overflow-hidden scale-[0.72] origin-center">
+        <GanttChart
+          aria-label="Roadmap"
+          data={[{ id: '1', label: 'Batch 87', start: '2026-12-01', end: '2026-12-10' }]}
+        >
+          <GanttBars />
+        </GanttChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:choropleth-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/choropleth-chart/index.tsx').then(({ ChoroplethChart }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden flex items-center justify-center rounded-lg border border-white/10 bg-slate-950">
+        <ChoroplethChart
+          aria-label="Map"
+          topology={{ type: 'Topology', objects: { regions: { type: 'GeometryCollection', geometries: [] } }, arcs: [] }}
+          object="regions"
+          data={[]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:interface-sounds'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/interface-sounds/index.tsx').then(({ InterfaceSoundProvider, SoundScope }) => ({
+    default: () => (
+      <InterfaceSoundProvider>
+        <SoundScope scope="demo">
+          <button type="button" className="rounded-lg border border-sky-400/40 bg-sky-500/20 px-3 py-1.5 text-xs text-sky-200">Interface Sounds Ready</button>
+        </SoundScope>
+      </InterfaceSoundProvider>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
