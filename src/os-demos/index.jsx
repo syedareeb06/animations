@@ -12777,6 +12777,32 @@ OS_LIVE_DEMOS['smoothui:shared'] = makeLazy(() =>
   }))
 );
 
+
+// Batch 94: final 3 genuine self-contained items -> 3,532 / 3,605 = 98.0%!
+OS_LIVE_DEMOS['animate-ui:buttons-github-stars'] = makeLazy(() =>
+  import('../os-vendor/animate-ui/buttons-github-stars.tsx').then(({ GitHubStarsButton }) => ({
+    default: () => <div className="flex items-center justify-center"><GitHubStarsButton /></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:free-dashboard-template'] = makeLazy(() =>
+  import('../os-vendor/paceui/free-dashboard-template-widget-1.tsx').then(({ Widget1 }) => ({
+    default: () => <div className="flex items-center justify-center gap-2 text-xs text-slate-300"><Widget1 /><span>Referral Dialog</span></div>,
+  }))
+);
+OS_LIVE_DEMOS['paceui:native-ai-resend-pricing'] = makeLazy(() =>
+  import('../os-vendor/paceui/native-ai-resend-pricing.tsx').then(({ ChatSuggestions }) => ({
+    default: function PricingSuggestionsDemo() {
+      const [picked, setPicked] = useState('');
+      return (
+        <div className="w-60 text-left flex flex-col gap-1.5">
+          <ChatSuggestions suggestions={['Free Tier', 'Pro Plan', 'Enterprise']} onSelect={setPicked} />
+          {picked ? <span className="text-[10px] text-sky-300">Selected: {picked}</span> : null}
+        </div>
+      );
+    },
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
