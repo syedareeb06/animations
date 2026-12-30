@@ -1,0 +1,2 @@
+export function AnimatedLogoColumn({ logos = [] }: { logos?: Array<{ name?: string; img?: string; id?: string | number }>; index?: number }) { return <div className="flex flex-col items-center gap-2">{logos.map((l, i) => <span key={l.id ?? i} className="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-xs font-semibold">{l.name || 'Brand'}</span>)}</div>; }
+export default AnimatedLogoColumn;

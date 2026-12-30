@@ -1,0 +1,3 @@
+export function Subheading({ className = '', children }: { className?: string; children?: React.ReactNode }) { return <h3 className={`text-sm font-semibold uppercase tracking-wide text-muted-foreground ${className}`}>{children}</h3>; }
+export function Heading({ className = '', children }: { className?: string; children?: React.ReactNode }) { return <h2 className={`text-3xl font-bold tracking-tight ${className}`}>{children}</h2>; }
+export function Lead({ className = '', children }: { className?: string; children?: React.ReactNode }) { return <p className={`text-base text-muted-foreground ${className}`}>{children}</p>; }

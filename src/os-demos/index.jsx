@@ -12684,6 +12684,99 @@ for (const k of B92_SMOOTHUI_CURSOR_STAGE) {
   );
 }
 
+
+// Batch 93: final 14 eldoraui sections (eldoraui -> 55/55 = 100.0%!) + smoothui:shared (462/466 = 99.1%!)
+const B93_ELDORA_MAP = [
+  ['cta-01', 'cta', 680, 0.32],
+  ['cta-02', 'cta-02', 640, 0.34],
+  ['cta-03', 'cta-03', 620, 0.36],
+  ['footer-01', 'footer', 680, 0.32],
+  ['header-01', 'navbar', 680, 0.32],
+  ['header-02', 'nav-menu', 560, 0.42],
+  ['logo-cloud-01', 'logo-cloud', 640, 0.34],
+  ['logo-cloud-04', 'logo-cloud-04', 520, 0.44],
+  ['pricing-01', 'pricing', 680, 0.32],
+  ['pricing-02', 'pricing-table', 680, 0.32],
+];
+for (const [key, file, w, sc] of B93_ELDORA_MAP) {
+  OS_LIVE_DEMOS[`eldoraui:${key}`] = makeLazy(() =>
+    import(`../os-vendor/eldoraui/${file}.tsx`).then((m) => {
+      const C = m.default || Object.values(m).find((v) => typeof v === 'function');
+      return {
+        default: () => (
+          <div className="overflow-hidden rounded-lg border border-white/10 bg-background text-left" style={{ width: w, transform: `scale(${sc})`, transformOrigin: 'center' }}>
+            <C />
+          </div>
+        ),
+      };
+    })
+  );
+}
+OS_LIVE_DEMOS['eldoraui:features-01'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/features.tsx').then(({ Features }) => ({
+    default: () => (
+      <div className="w-[680px] scale-[0.32] origin-center overflow-hidden rounded-lg border border-white/10 bg-background text-left">
+        <Features
+          data={[
+            { id: 1, title: 'Instant Previews', content: 'Every component runs live locally.', image: sample3 },
+            { id: 2, title: 'Zero External CDNs', content: 'All assets are bundled safely.', image: sample4 },
+            { id: 3, title: 'Accessible Motion', content: 'Built with reduced-motion support.', image: sample5 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:testimonal-02'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/testimonals.tsx').then(({ Testimonials }) => ({
+    default: () => (
+      <div className="w-[680px] scale-[0.32] origin-center overflow-hidden rounded-lg border border-white/10 bg-background text-left">
+        <Testimonials />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:logo-cloud-03'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/marquee.tsx').then(({ Marquee }) => ({
+    default: () => (
+      <div className="w-56 overflow-hidden">
+        <Marquee className="[--duration:14s]">
+          {['Acme', 'Northstar', 'Harbor', 'Kite'].map((b) => (
+            <span key={b} className="mx-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-semibold">{b}</span>
+          ))}
+        </Marquee>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['eldoraui:testimonal-01'] = makeLazy(() =>
+  import('../os-vendor/eldoraui/carousel.tsx').then(({ Carousel, CarouselContent, CarouselItem }) => ({
+    default: () => (
+      <div className="w-56 text-left">
+        <Carousel>
+          <CarouselContent>
+            {['Super smooth motion!', 'Clean Tailwind API.', 'Zero runtime overhead.'].map((q, i) => (
+              <CarouselItem key={i}>
+                <div className="rounded-lg border border-border bg-card p-3 text-xs text-foreground">"{q}"</div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:shared'] = makeLazy(() =>
+  import('../components/smoothui/shared.tsx').then(({ AnimatedGroup, AnimatedText }) => ({
+    default: () => (
+      <AnimatedGroup className="flex flex-col items-center gap-1 p-3 text-center">
+        <AnimatedText as="h3" className="text-sm font-bold text-sky-300">SmoothUI Shared</AnimatedText>
+        <AnimatedText as="p" className="text-[11px] text-slate-400">AnimatedGroup &amp; AnimatedText primitives</AnimatedText>
+      </AnimatedGroup>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
