@@ -13003,6 +13003,161 @@ OS_LIVE_DEMOS['smoothui:liquid-cluster'] = makeLazy(() =>
   }))
 );
 
+
+// Batch 96: real blank-card bug fixes (floating-paths NaN position, bento-grid empty, sortable-list, bokeh-flight, etc.)
+OS_LIVE_DEMOS['bundui:floating-paths'] = makeLazy(() =>
+  import('../os-vendor/bundui/floating-paths.tsx').then(({ FloatingPathsBackground }) => ({
+    default: () => (
+      <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-white/10 bg-slate-950">
+        <FloatingPathsBackground position={1} className="h-full w-full flex items-center justify-center">
+          <span className="relative z-10 text-sm font-bold tracking-tight text-white">Floating Paths</span>
+        </FloatingPathsBackground>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:fluid-particles'] = makeLazy(() =>
+  import('../os-vendor/bundui/fluid-particles.tsx').then(({ default: FluidParticles }) => ({
+    default: () => (
+      <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center">
+        <FluidParticles />
+        <span className="relative z-10 text-xs font-semibold text-sky-200 pointer-events-none">Fluid Particles</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:meteor-shower-animation'] = makeLazy(() =>
+  import('../os-vendor/bundui/meteor-shower.tsx').then(({ default: MeteorShower }) => ({
+    default: () => (
+      <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center">
+        <MeteorShower />
+        <span className="relative z-10 text-xs font-semibold text-slate-200 pointer-events-none">Meteor Shower</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:stars'] = makeLazy(() =>
+  import('../os-vendor/bundui/stars.tsx').then(({ StarsBackground }) => ({
+    default: () => (
+      <div className="relative h-32 w-60 overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center">
+        <StarsBackground className="absolute inset-0 h-full w-full" />
+        <span className="relative z-10 text-xs font-semibold text-slate-100 pointer-events-none">Stars Background</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:bento-grid'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/bento-grid.tsx').then(({ BentoGrid }) => ({
+    default: () => (
+      <div className="w-60 p-2 text-left">
+        <BentoGrid className="!grid-cols-2 !gap-2">
+          {['Motion', 'Shaders', 'Charts', 'Forms'].map((t) => (
+            <div key={t} className="rounded-lg border border-white/10 bg-slate-900/90 p-2.5">
+              <div className="text-[11px] font-semibold text-sky-300">{t}</div>
+              <div className="text-[9px] text-slate-400">Live preview</div>
+            </div>
+          ))}
+        </BentoGrid>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:sortable-list'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/sortable-list.tsx').then(({ default: SortableList }) => ({
+    default: function SortableListDemo() {
+      const [items, setItems] = useState([
+        { id: 1, text: 'Design tokens', description: 'Colors & spacing', checked: true },
+        { id: 2, text: 'Motion springs', description: 'Tactile feedback', checked: false },
+        { id: 3, text: 'Ship gallery', description: '3,530+ live', checked: false },
+      ]);
+      return (
+        <div className="w-56 max-h-36 overflow-hidden scale-[0.78] origin-center text-left">
+          <SortableList
+            items={items}
+            setItems={setItems}
+            onCompleteItem={(id) => setItems((prev) => prev.map((it) => (it.id === id ? { ...it, checked: !it.checked } : it)))}
+            renderItem={(item) => (
+              <div className="rounded border border-white/10 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-100">{item.text}</div>
+            )}
+          />
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['tailark:sources'] = makeLazy(() =>
+  import('../os-vendor/tailark/sources.tsx').then(({ Source, SourceTrigger, SourceContent }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5">
+        <Source href="https://syedareeb06.github.io/animations/">
+          <SourceTrigger label="react-uis.dev" showFavicon={false} />
+          <SourceContent title="React Uis" description="3,532 self-hosted live demos" />
+        </Source>
+        <span className="text-[10px] text-slate-400">Inline citation source</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:bokeh-flight'] = makeLazy(() =>
+  import('../os-vendor/smoothui/bokeh-flight.tsx').then(({ default: BokehFlight }) => ({
+    default: () => (
+      <div className="relative h-32 w-56 overflow-hidden rounded-xl border border-white/10 bg-slate-950 flex items-center justify-center">
+        <BokehFlight className="absolute inset-0 h-full w-full" images={[sample3, sample4, sample5, sample6]} />
+        <span className="relative z-10 text-xs font-bold text-white drop-shadow pointer-events-none">Bokeh Flight</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:poll-widget'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/poll-widget.tsx').then(({ PollWidgetRoot, PollWidgetContent }) => ({
+    default: () => (
+      <div className="w-56 scale-[0.82] origin-center rounded-lg border border-white/10 bg-slate-900/90 p-2 text-left">
+        <PollWidgetRoot
+          question="Best animation lib?"
+          options={[{ id: 'm', label: 'Motion' }, { id: 'g', label: 'GSAP' }]}
+          votes={{ m: 32, g: 18 }}
+          onVote={() => {}}
+        >
+          <PollWidgetContent />
+        </PollWidgetRoot>
+        <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+          <span>Motion · 64%</span><span>GSAP · 36%</span>
+        </div>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['cult-ui:terminal-animation'] = makeLazy(() =>
+  import('../os-vendor/cult-ui/terminal-animation.tsx').then(({ TerminalAnimationRoot, TerminalAnimationContainer, TerminalAnimationWindow, defaultTerminalTabs }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1">
+        <div className="w-64 max-h-32 overflow-hidden scale-[0.6] origin-center rounded-lg border border-white/10">
+          <TerminalAnimationRoot tabs={defaultTerminalTabs}>
+            <TerminalAnimationContainer>
+              <TerminalAnimationWindow />
+            </TerminalAnimationContainer>
+          </TerminalAnimationRoot>
+        </div>
+        <span className="text-[10px] text-slate-400">Terminal Animation</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-swatch-picker'] = makeLazy(() =>
+  import('../os-vendor/intentui/color-swatch-picker.tsx').then(({ ColorSwatchPicker, ColorSwatchPickerItem }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5">
+        <ColorSwatchPicker className="flex gap-2">
+          {['#38bdf8', '#a855f7', '#34d399', '#f43f5e'].map((c) => (
+            <ColorSwatchPickerItem key={c} color={c} />
+          ))}
+        </ColorSwatchPicker>
+        <span className="text-[10px] text-slate-400">Color Swatches</span>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
