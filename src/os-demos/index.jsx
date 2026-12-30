@@ -12010,14 +12010,14 @@ OS_LIVE_DEMOS['smoothui:apple-invites'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['smoothui:sunburst-chart'] = makeLazy(() =>
-  import('../os-vendor/smoothui-mf/sunburst-chart/index.tsx').then(({ SunburstChart, SunburstRings }) => ({
+  import('../os-vendor/smoothui-mf/sunburst-chart/index.tsx').then(({ SunburstChart, SunburstSegment }) => ({
     default: () => (
       <div className="w-36 h-32">
         <SunburstChart
           aria-label="Catalog"
           data={{ name: 'All', children: [{ name: 'UI', value: 60 }, { name: 'FX', value: 40 }] }}
         >
-          <SunburstRings />
+          <SunburstSegment />
         </SunburstChart>
       </div>
     ),
@@ -12030,9 +12030,8 @@ OS_LIVE_DEMOS['smoothui:heatmap-chart'] = makeLazy(() =>
         <HeatmapChart
           aria-label="Activity"
           data={[
-            { date: '2026-12-01', value: 3 },
-            { date: '2026-12-02', value: 7 },
-            { date: '2026-12-03', value: 5 },
+            { bin: 0, bins: [{ bin: 0, count: 3, date: new Date(2026, 11, 1) }, { bin: 1, count: 7, date: new Date(2026, 11, 2) }] },
+            { bin: 1, bins: [{ bin: 0, count: 5, date: new Date(2026, 11, 8) }, { bin: 1, count: 2, date: new Date(2026, 11, 9) }] },
           ]}
         />
       </div>
