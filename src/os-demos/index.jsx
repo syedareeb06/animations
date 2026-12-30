@@ -12078,6 +12078,106 @@ OS_LIVE_DEMOS['smoothui:interface-sounds'] = makeLazy(() =>
   }))
 );
 
+// Batch 88: +11 smoothui (sankey, context-menu, combobox, ai-input, image-gen, receipt-lift, pendulum-badge, parcel-stack, responsive-combobox, video-ambient, chart-shader-reveal)
+OS_LIVE_DEMOS['smoothui:sankey-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/sankey-chart/index.tsx').then(({ SankeyChart, SankeyNode, SankeyLink }) => ({
+    default: () => (
+      <div className="w-60 h-32">
+        <SankeyChart
+          aria-label="Flow"
+          nodes={[{ id: 'a', name: 'Source' }, { id: 'b', name: 'Live' }, { id: 'c', name: 'Build' }]}
+          links={[{ source: 'a', target: 'b', value: 70 }, { source: 'a', target: 'c', value: 30 }]}
+        >
+          <SankeyLink /><SankeyNode />
+        </SankeyChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:context-menu'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/context-menu/index.tsx').then(({ default: ContextMenu }) => ({
+    default: () => (
+      <ContextMenu items={[{ id: 'copy', label: 'Copy code' }, { id: 'view', label: 'Inspect' }]}>
+        <div className="flex h-20 w-44 items-center justify-center rounded-lg border border-dashed border-white/20 text-xs text-slate-300">Right click here</div>
+      </ContextMenu>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:combobox'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/combobox/index.tsx').then(({ default: Combobox }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.86] origin-center">
+        <Combobox
+          aria-label="Framework"
+          options={[{ value: 'react', label: 'React' }, { value: 'vite', label: 'Vite' }]}
+          placeholder="Pick one..."
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:ai-input'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/ai-input/index.tsx').then(({ default: MorphSurface }) => ({
+    default: () => <div className="scale-[0.82] origin-center"><MorphSurface /></div>,
+  }))
+);
+OS_LIVE_DEMOS['smoothui:image-generation-panel'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/image-generation-panel/index.tsx').then((m) => {
+    const C = m.default;
+    return { default: () => <div className="w-64 max-h-40 overflow-hidden scale-[0.64] origin-center"><C /></div> };
+  })
+);
+OS_LIVE_DEMOS['smoothui:receipt-lift'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/receipt-lift/index.tsx').then(({ default: ReceiptLift }) => ({
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.64] origin-center"><ReceiptLift /></div>,
+  }))
+);
+OS_LIVE_DEMOS['smoothui:pendulum-badge'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/pendulum-badge/index.tsx').then(({ default: PendulumBadge }) => ({
+    default: () => (
+      <div className="w-48 h-40 overflow-hidden flex items-center justify-center scale-[0.72] origin-center">
+        <PendulumBadge firstName="Areeb" lastName="Affan" serial="UI-3405" detail="React Uis" />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:parcel-stack'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/parcel-stack/index.tsx').then(({ default: ParcelStack }) => ({
+    default: () => <div className="w-48 h-36 overflow-hidden"><ParcelStack /></div>,
+  }))
+);
+OS_LIVE_DEMOS['smoothui:responsive-combobox'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/responsive-combobox/index.tsx').then(({ default: ResponsiveCombobox }) => ({
+    default: () => (
+      <div className="w-48 scale-[0.86] origin-center">
+        <ResponsiveCombobox
+          label="Stack"
+          options={[{ value: 'react', label: 'React' }, { value: 'tailwind', label: 'Tailwind' }]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:video-ambient'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/video-ambient/index.tsx').then((m) => {
+    const C = m.default;
+    return { default: () => <div className="w-52 h-28 overflow-hidden rounded-lg"><C alt="Ambient preview" poster={sample3} src="" /></div> };
+  })
+);
+OS_LIVE_DEMOS['smoothui:chart-shader-reveal'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/chart-shader-reveal/index.tsx').then(({ ChartShaderReveal }) => ({
+    default: () => (
+      <div className="w-56 h-28 rounded-lg overflow-hidden border border-white/10 bg-slate-950 flex items-center justify-center">
+        <ChartShaderReveal>
+          <div className="flex items-end gap-2 h-16 px-4">
+            {[40, 68, 52, 90, 74].map((h, i) => <div key={i} className="w-5 rounded-t bg-sky-400" style={{ height: `${h}%` }} />)}
+          </div>
+        </ChartShaderReveal>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
