@@ -12803,6 +12803,206 @@ OS_LIVE_DEMOS['paceui:native-ai-resend-pricing'] = makeLazy(() =>
   }))
 );
 
+
+// Batch 95: CDP blank-card polish — pass real children & offline-safe props to 14 blank cards
+OS_LIVE_DEMOS['smoothui:github-stars-animation'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/github-stars-animation/index.tsx').then(({ default: GitHubStarsAnimation }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <GitHubStarsAnimation
+          owner="react-uis"
+          repo="gallery"
+          starCount={12840}
+          stargazers={[
+            { login: 'maya', avatar_url: sample3, html_url: '#' },
+            { login: 'liam', avatar_url: sample4, html_url: '#' },
+            { login: 'aria', avatar_url: sample5, html_url: '#' },
+            { login: 'noah', avatar_url: sample6, html_url: '#' },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:tilt-card'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/tilt-card/index.tsx').then(({ default: TiltCard }) => ({
+    default: () => (
+      <TiltCard className="w-48 rounded-xl border border-white/15 bg-gradient-to-br from-sky-500/20 to-indigo-500/20 p-4 text-left">
+        <p className="text-xs font-bold text-white">3D Tilt Card</p>
+        <p className="mt-1 text-[11px] text-slate-300">Move cursor for glare &amp; parallax depth.</p>
+      </TiltCard>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:dynamic-island'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/dynamic-island/index.tsx').then((m) => {
+    const DynamicIsland = m.DynamicIsland || m.default;
+    return {
+      default: () => (
+        <div className="scale-[0.82] origin-center flex flex-col items-center gap-1">
+          <DynamicIsland />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:siri-orb'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/siri-orb/index.tsx').then((m) => {
+    const SiriOrb = m.SiriOrb || m.default;
+    return {
+      default: () => (
+        <div className="flex flex-col items-center justify-center gap-1.5">
+          <SiriOrb size="88px" />
+          <span className="text-[10px] font-medium text-slate-400">Listening</span>
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:accordion'] = makeLazy(() =>
+  import('../os-vendor/smoothui/accordion.tsx').then(({ AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel }) => ({
+    default: () => (
+      <div className="w-56 text-left text-xs">
+        <AccordionRoot defaultValue={['a']}>
+          <AccordionItem value="a" className="border-b border-white/10">
+            <AccordionHeader><AccordionTrigger className="flex w-full justify-between py-2 font-medium text-slate-200">SmoothUI Motion</AccordionTrigger></AccordionHeader>
+            <AccordionPanel className="pb-2 text-[11px] text-slate-400">CSS height animated panel.</AccordionPanel>
+          </AccordionItem>
+          <AccordionItem value="b">
+            <AccordionHeader><AccordionTrigger className="flex w-full justify-between py-2 font-medium text-slate-200">Reduced Motion</AccordionTrigger></AccordionHeader>
+            <AccordionPanel className="pb-2 text-[11px] text-slate-400">Respects system preference.</AccordionPanel>
+          </AccordionItem>
+        </AccordionRoot>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:collapsible'] = makeLazy(() =>
+  import('../os-vendor/smoothui/collapsible.tsx').then(({ CollapsibleRoot, CollapsibleTrigger, CollapsiblePanel }) => ({
+    default: () => (
+      <div className="w-52 text-left text-xs">
+        <CollapsibleRoot defaultOpen>
+          <CollapsibleTrigger className="w-full rounded-md border border-white/15 bg-slate-900 px-3 py-1.5 text-left font-medium text-slate-200">Details ▾</CollapsibleTrigger>
+          <CollapsiblePanel className="mt-1.5 rounded-md bg-slate-900/60 p-2 text-[11px] text-slate-400">Collapsible panel content.</CollapsiblePanel>
+        </CollapsibleRoot>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:tabs'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/tabs/index.tsx').then(({ TabsRoot, TabsList, TabsTab, TabsPanel, TabsIndicator }) => ({
+    default: () => (
+      <div className="w-56 text-left text-xs">
+        <TabsRoot defaultValue="design">
+          <TabsList className="relative flex gap-2 border-b border-white/10 pb-1">
+            <TabsTab value="design" className="px-2 py-1 text-slate-200">Design</TabsTab>
+            <TabsTab value="code" className="px-2 py-1 text-slate-400">Code</TabsTab>
+            <TabsIndicator />
+          </TabsList>
+          <TabsPanel value="design" className="pt-2 text-[11px] text-slate-300">Spring animated indicator.</TabsPanel>
+          <TabsPanel value="code" className="pt-2 text-[11px] text-slate-300">Copy-ready TSX snippet.</TabsPanel>
+        </TabsRoot>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:toggle-group'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/toggle-group/index.tsx').then(({ ToggleGroupRoot, ToggleGroupItem }) => ({
+    default: () => (
+      <ToggleGroupRoot defaultValue={['left']} className="flex gap-1 rounded-lg border border-white/10 bg-slate-900 p-1">
+        <ToggleGroupItem value="left" className="rounded px-2.5 py-1 text-xs text-slate-200">Left</ToggleGroupItem>
+        <ToggleGroupItem value="center" className="rounded px-2.5 py-1 text-xs text-slate-200">Center</ToggleGroupItem>
+        <ToggleGroupItem value="right" className="rounded px-2.5 py-1 text-xs text-slate-200">Right</ToggleGroupItem>
+      </ToggleGroupRoot>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:checkbox-group'] = makeLazy(() =>
+  import('../os-vendor/smoothui/checkbox-group.tsx').then(({ CheckboxGroup, CheckboxGroupItem }) => ({
+    default: () => (
+      <div className="w-48 text-left text-xs">
+        <CheckboxGroup defaultValue={['react']} allValues={['react', 'motion']}>
+          <div className="flex flex-col gap-1.5 text-slate-200">
+            <CheckboxGroupItem value="react" label="React 19" />
+            <CheckboxGroupItem value="motion" label="Motion" />
+          </div>
+        </CheckboxGroup>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:field'] = makeLazy(() =>
+  import('../os-vendor/smoothui/field.tsx').then(({ default: Field, FieldLabel, FieldControl, FieldDescription }) => ({
+    default: () => (
+      <div className="w-52 text-left text-xs">
+        <Field>
+          <FieldLabel className="block font-medium text-slate-200">Email</FieldLabel>
+          <FieldControl placeholder="you@react-uis.dev" className="mt-1 w-full rounded border border-white/15 bg-slate-900 px-2.5 py-1 text-xs text-slate-100" />
+          <FieldDescription className="mt-1 text-[10px] text-slate-400">We never share your email.</FieldDescription>
+        </Field>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:radio-group'] = makeLazy(() =>
+  import('../os-vendor/smoothui/radio-group.tsx').then(({ RadioGroup, Radio }) => ({
+    default: () => (
+      <div className="w-48 text-left text-xs">
+        <RadioGroup defaultValue="pro" className="flex flex-col gap-1.5 text-slate-200">
+          <Radio value="free" label="Free Plan" />
+          <Radio value="pro" label="Pro Plan" />
+        </RadioGroup>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:chart-dither-pattern'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/chart-dither-pattern/index.tsx').then(({ ChartDitherPattern }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1">
+        <svg width="160" height="72" viewBox="0 0 160 72" className="rounded-lg border border-white/10 bg-slate-950">
+          <defs>
+            <ChartDitherPattern id="cdp-b95" color="#38bdf8" size={4} />
+          </defs>
+          <rect x="8" y="18" width="40" height="46" rx="4" fill="url(#cdp-b95)" />
+          <rect x="60" y="10" width="40" height="54" rx="4" fill="url(#cdp-b95)" />
+          <rect x="112" y="28" width="40" height="36" rx="4" fill="url(#cdp-b95)" />
+        </svg>
+        <span className="text-[10px] text-slate-400">Bayer 4×4 dither</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:gooey-filter'] = makeLazy(() =>
+  import('../os-vendor/smoothui/gooey-filter.tsx').then((m) => {
+    const GooeyFilter = m.GooeyFilter || m.default;
+    return {
+      default: () => (
+        <div className="flex flex-col items-center gap-1">
+          <GooeyFilter>
+            <div className="flex items-center -space-x-2">
+              <span className="h-9 w-9 rounded-full bg-sky-400" />
+              <span className="h-9 w-9 rounded-full bg-indigo-400" />
+              <span className="h-9 w-9 rounded-full bg-cyan-300" />
+            </div>
+          </GooeyFilter>
+          <span className="text-[10px] text-slate-400">Gooey SVG filter</span>
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:liquid-cluster'] = makeLazy(() =>
+  import('../os-vendor/smoothui/liquid-cluster.tsx').then(({ default: LiquidCluster }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 scale-90 origin-center">
+        <LiquidCluster expanded />
+        <span className="text-[10px] text-slate-400">Liquid Cluster</span>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
