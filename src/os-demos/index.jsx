@@ -12539,6 +12539,151 @@ for (const k of B91_BUNDUI_FINAL) {
   );
 }
 
+
+// Batch 92: +29 smoothui items via 6 clean local helper modules (smoothui -> ~461/466 = 98.9%!)
+OS_LIVE_DEMOS['smoothui:fluid-hover-highlight'] = makeLazy(() =>
+  Promise.all([
+    import('../os-vendor/smoothui-mf/fluid-hover-highlight/index.tsx'),
+    import('../components/smoothui/lib/use-fluid-hover.ts'),
+  ]).then(([{ FluidHoverHighlight }, { useFluidHover }]) => ({
+    default: function FluidHoverDemo() {
+      const ref = useRef(null);
+      const hover = useFluidHover(ref);
+      const items = ['Overview', 'Analytics', 'Billing'];
+      return (
+        <div ref={ref} {...hover.handlers} className="relative flex flex-col gap-1 w-44 p-1.5 rounded-lg border border-white/10 bg-slate-900/80">
+          <FluidHoverHighlight hover={hover} className="rounded-md bg-sky-500/20" />
+          {items.map((lbl, i) => (
+            <div key={lbl} ref={(el) => hover.registerItem(i, el)} className="relative z-10 px-3 py-1.5 text-xs text-slate-200 cursor-pointer rounded-md">{lbl}</div>
+          ))}
+        </div>
+      );
+    },
+  }))
+);
+OS_LIVE_DEMOS['smoothui:command'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/command/index.tsx').then(({ default: Command, CommandInput, CommandList, CommandGroup, CommandItem }) => ({
+    default: () => (
+      <div className="w-56 text-left rounded-lg border border-white/10 overflow-hidden bg-slate-950/90">
+        <Command>
+          <CommandInput placeholder="Search..." className="h-8 text-xs" />
+          <CommandList className="max-h-28">
+            <CommandGroup heading="Quick">
+              <CommandItem className="text-xs">New File</CommandItem>
+              <CommandItem className="text-xs">Settings</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:sidebar'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/sidebar/index.tsx').then((m) => {
+    const Root = m.default || m.Sidebar;
+    const Item = m.SidebarItem;
+    return {
+      default: () => (
+        <div className="w-48 h-36 overflow-hidden rounded-lg border border-white/10 bg-slate-950/80 text-left">
+          {Root && Item ? (
+            <Root className="p-2">
+              <Item active label="Dashboard" />
+              <Item label="Projects" />
+              <Item label="Team" />
+            </Root>
+          ) : (
+            <div className="p-3 text-xs text-slate-300">Sidebar</div>
+          )}
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:fold-tunnel'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/fold-tunnel/index.tsx').then(({ default: FoldTunnel }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-lg">
+        <FoldTunnel
+          className="h-32"
+          items={[
+            { label: 'One', src: sample3 },
+            { label: 'Two', src: sample4 },
+            { label: 'Three', src: sample5 },
+            { label: 'Four', src: sample6 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:prism-mosaic'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/prism-mosaic/index.tsx').then(({ default: PrismMosaic }) => ({
+    default: () => (
+      <div className="w-56 h-32 overflow-hidden rounded-lg">
+        <PrismMosaic
+          className="h-32 w-56"
+          tiles={[
+            { id: '1', src: sample3, alt: 'Tile 1', aspectRatio: 1, width: 42, x: 4, y: 6 },
+            { id: '2', src: sample4, alt: 'Tile 2', aspectRatio: 1, width: 38, x: 46, y: 12 },
+            { id: '3', src: sample5, alt: 'Tile 3', aspectRatio: 1, width: 34, x: 24, y: 46 },
+          ]}
+        />
+      </div>
+    ),
+  }))
+);
+const B92_SMOOTHUI_SECTIONS = [
+  ['team-1', 640, 0.34], ['team-2', 640, 0.34],
+  ['testimonials-1', 640, 0.34], ['testimonials-2', 640, 0.34], ['testimonials-3', 640, 0.34],
+  ['cta-2', 620, 0.36], ['header-2', 680, 0.32], ['header-3', 680, 0.32],
+  ['features-3', 640, 0.34],
+];
+for (const [k, w, sc] of B92_SMOOTHUI_SECTIONS) {
+  OS_LIVE_DEMOS[`smoothui:${k}`] = makeLazy(() =>
+    import(`../os-vendor/smoothui-mf/${k}/index.tsx`).then((m) => {
+      const C = m.default;
+      return {
+        default: () => (
+          <div className="overflow-hidden rounded-lg border border-white/10 bg-background text-left" style={{ width: w, transform: `scale(${sc})`, transformOrigin: 'center' }}>
+            <C />
+          </div>
+        ),
+      };
+    })
+  );
+}
+OS_LIVE_DEMOS['smoothui:figma-comment'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/figma-comment/index.tsx').then(({ default: FigmaComment }) => ({
+    default: () => (
+      <div className="scale-[0.82] origin-center">
+        <FigmaComment authorName="Maya Solis" authorAvatar={sample3} comment="Love this transition!" />
+      </div>
+    ),
+  }))
+);
+const B92_SMOOTHUI_CURSOR_STAGE = [
+  'ink-invert-cursor', 'loupe-caption', 'orbit-type-cursor', 'pixel-loupe',
+  'proof-cursor', 'survey-cursor', 'echo-rings',
+  'echo-basin', 'crystal-loupe', 'facet-drift', 'prism-sweep-transition',
+  'rime-pane', 'thermal-print', 'type-scanner',
+];
+for (const k of B92_SMOOTHUI_CURSOR_STAGE) {
+  OS_LIVE_DEMOS[`smoothui:${k}`] = makeLazy(() =>
+    import(`../os-vendor/smoothui-mf/${k}/index.tsx`).then((m) => {
+      const C = m.default || Object.values(m).find((v) => typeof v === 'function');
+      return {
+        default: () => (
+          <div className="w-56 h-28 overflow-hidden rounded-lg border border-white/10 bg-slate-950/80 flex items-center justify-center relative">
+            <C>
+              <div className="px-3 py-2 text-xs font-semibold text-sky-300">Hover Preview</div>
+            </C>
+          </div>
+        ),
+      };
+    })
+  );
+}
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
