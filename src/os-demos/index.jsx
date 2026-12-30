@@ -12085,8 +12085,10 @@ OS_LIVE_DEMOS['smoothui:sankey-chart'] = makeLazy(() =>
       <div className="w-60 h-32">
         <SankeyChart
           aria-label="Flow"
-          nodes={[{ id: 'a', name: 'Source' }, { id: 'b', name: 'Live' }, { id: 'c', name: 'Build' }]}
-          links={[{ source: 'a', target: 'b', value: 70 }, { source: 'a', target: 'c', value: 30 }]}
+          data={{
+            nodes: [{ id: 'a', name: 'Source' }, { id: 'b', name: 'Live' }, { id: 'c', name: 'Build' }],
+            links: [{ source: 'a', target: 'b', value: 70 }, { source: 'a', target: 'c', value: 30 }],
+          }}
         >
           <SankeyLink /><SankeyNode />
         </SankeyChart>
@@ -12129,7 +12131,7 @@ OS_LIVE_DEMOS['smoothui:image-generation-panel'] = makeLazy(() =>
 );
 OS_LIVE_DEMOS['smoothui:receipt-lift'] = makeLazy(() =>
   import('../os-vendor/smoothui-mf/receipt-lift/index.tsx').then(({ default: ReceiptLift }) => ({
-    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.64] origin-center"><ReceiptLift /></div>,
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.64] origin-center"><ReceiptLift receipt={{ vendor: 'React Uis', date: 'Dec 2026', total: '$0.00', lines: [{ label: '3,405 live demos', value: 'MIT' }] }} /></div>,
   }))
 );
 OS_LIVE_DEMOS['smoothui:pendulum-badge'] = makeLazy(() =>
