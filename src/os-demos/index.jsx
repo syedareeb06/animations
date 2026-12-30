@@ -11757,6 +11757,162 @@ OS_LIVE_DEMOS['spectrumui:image-preview-dependecies'] = makeLazy(() =>
   })
 );
 
+// Batch 86: +14 (13 smoothui zero-install subfolders + spectrumui:github-profile-card)
+OS_LIVE_DEMOS['smoothui:calendar'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/calendar/index.tsx').then((m) => {
+    const C = m.default || m.Calendar;
+    return { default: () => <div className="scale-[0.66] origin-center"><C mode="single" /></div> };
+  })
+);
+OS_LIVE_DEMOS['smoothui:otp-slots'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/otp-slots/index.tsx').then((m) => {
+    const C = m.default || m.OtpSlots;
+    return { default: () => <div className="scale-[0.84] origin-center"><C maxLength={4} /></div> };
+  })
+);
+OS_LIVE_DEMOS['smoothui:parallax-layers'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/parallax-layers/index.tsx').then((m) => {
+    const C = m.default || m.ParallaxLayers;
+    return {
+      default: () => (
+        <div className="w-52 h-28 overflow-hidden rounded-lg border border-white/10 bg-slate-950 flex items-center justify-center">
+          <C className="text-xs font-semibold text-sky-300">Parallax Layer</C>
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:cite-deck'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/cite-deck/index.tsx').then((m) => {
+    const C = m.default || m.CiteDeck;
+    return {
+      default: () => (
+        <div className="w-64 max-h-40 overflow-hidden scale-[0.72] origin-center">
+          <C sections={[{ id: 's1', title: 'Summary', paragraphs: ['3,378+ live demos self-hosted cleanly.'] }]} />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:expandable-navbar'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/expandable-navbar/index.tsx').then((m) => {
+    const C = m.default || m.ExpandableNavbar;
+    return {
+      default: () => (
+        <div className="scale-[0.8] origin-center">
+          <C items={[{ id: 'docs', label: 'Docs', links: [{ label: 'Quickstart', href: '#' }] }, { id: 'kits', label: 'Kits', links: [{ label: 'Motion', href: '#' }] }]} />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:image-metadata-preview'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/image-metadata-preview/index.tsx').then((m) => {
+    const C = m.default || m.ImageMetadataPreview;
+    return {
+      default: () => (
+        <div className="w-48 max-h-36 overflow-hidden scale-[0.76] origin-center rounded-lg">
+          <C
+            imageSrc={sample3}
+            filename="sample.jpg"
+            alt="Preview"
+            metadata={{ dimensions: '1200×800', size: '1.2 MB', camera: 'Local Asset' }}
+          />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:swap-panel'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/swap-panel/index.tsx').then((m) => {
+    const C = m.default || m.SwapPanel;
+    return {
+      default: () => (
+        <div className="w-64 max-h-40 overflow-hidden scale-[0.68] origin-center">
+          <C
+            amount="1.0"
+            from={{ symbol: 'ETH', name: 'Ethereum', balance: '2.4' }}
+            to={{ symbol: 'USDC', name: 'USD Coin', balance: '4800' }}
+            onAmountChange={() => {}}
+            onFlip={() => {}}
+            onSwap={() => {}}
+            quote="≈ 3,240 USDC"
+          />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:testimonials-4'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/testimonials-4/index.tsx').then((m) => {
+    const C = m.default || m.Testimonials4;
+    return {
+      default: () => (
+        <div className="w-[460px] max-h-40 overflow-hidden scale-[0.52] origin-center">
+          <C
+            title="Built for speed"
+            pages={[{ data: { name: 'Areeb', role: 'Builder', quote: '3,378+ live demos, 0 errors.' }, image: sample3 }]}
+          />
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:gauge'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/gauge/index.tsx').then(({ Gauge }) => ({
+    default: () => <div className="w-40 h-28 flex items-center justify-center"><Gauge value={78} min={0} max={100} aria-label="Coverage" /></div>,
+  }))
+);
+OS_LIVE_DEMOS['smoothui:pie-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/pie-chart/index.tsx').then(({ PieChart, PieSlice }) => ({
+    default: () => (
+      <div className="w-36 h-32">
+        <PieChart data={[{ name: 'Live', value: 94 }, { name: 'Pending', value: 6 }]} aria-label="Coverage">
+          <PieSlice />
+        </PieChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:radar-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/radar-chart/index.tsx').then(({ RadarChart, RadarGrid, RadarArea }) => ({
+    default: () => (
+      <div className="w-40 h-32">
+        <RadarChart axes={['UI', 'FX', 'Data', 'Nav', 'Forms']} data={[{ label: 'Live', values: [95, 92, 94, 96, 91] }]} aria-label="Metrics">
+          <RadarGrid /><RadarArea />
+        </RadarChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:ring-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/ring-chart/index.tsx').then(({ RingChart, Ring }) => ({
+    default: () => (
+      <div className="w-36 h-32">
+        <RingChart data={[{ label: 'Live', value: 94, max: 100 }]} aria-label="Ring">
+          <Ring />
+        </RingChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['smoothui:radial-chart'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/radial-chart/index.tsx').then(({ RadialChart, RadialArea }) => ({
+    default: () => (
+      <div className="w-36 h-32">
+        <RadialChart data={[{ slot: 'Mon', value: 40 }, { slot: 'Tue', value: 70 }, { slot: 'Wed', value: 55 }]} aria-label="Radial">
+          <RadialArea />
+        </RadialChart>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:github-profile-card'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/github-profile-card.tsx').then(({ GitHubProfileCard }) => ({
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center"><GitHubProfileCard username="syedareeb06" /></div>,
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);

@@ -42,6 +42,7 @@ export default defineConfig({
   build: {
     outDir: '../dist',
     emptyOutDir: true,
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
