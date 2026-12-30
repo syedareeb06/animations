@@ -11775,8 +11775,14 @@ OS_LIVE_DEMOS['smoothui:parallax-layers'] = makeLazy(() =>
     const C = m.default || m.ParallaxLayers;
     return {
       default: () => (
-        <div className="w-52 h-28 overflow-hidden rounded-lg border border-white/10 bg-slate-950 flex items-center justify-center">
-          <C className="text-xs font-semibold text-sky-300">Parallax Layer</C>
+        <div className="relative w-52 h-28 overflow-hidden rounded-lg border border-white/10 bg-slate-950">
+          <C
+            pointerParallax
+            layers={[
+              { id: 'bg', depth: 0.2, content: <div className="absolute inset-0 bg-gradient-to-br from-sky-500/30 to-indigo-600/30" /> },
+              { id: 'fg', depth: 0.8, content: <div className="flex h-28 items-center justify-center text-xs font-semibold text-sky-200">Parallax Layers</div> },
+            ]}
+          />
         </div>
       ),
     };
@@ -11851,7 +11857,7 @@ OS_LIVE_DEMOS['smoothui:testimonials-4'] = makeLazy(() =>
         <div className="w-[460px] max-h-40 overflow-hidden scale-[0.52] origin-center">
           <C
             title="Built for speed"
-            pages={[{ data: { name: 'Areeb', role: 'Builder', quote: '3,378+ live demos, 0 errors.' }, image: sample3 }]}
+            pages={[{ data: { id: 't1', handle: '@areeb', name: 'Areeb', quote: '3,383+ live demos, 0 errors.', tweetUrl: '#' }, image: sample3 }]}
           />
         </div>
       ),
@@ -11908,8 +11914,8 @@ OS_LIVE_DEMOS['smoothui:radial-chart'] = makeLazy(() =>
   }))
 );
 OS_LIVE_DEMOS['spectrumui:github-profile-card'] = makeLazy(() =>
-  import('../os-vendor/spectrumui/github-profile-card.tsx').then(({ GitHubProfileCard }) => ({
-    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center"><GitHubProfileCard username="syedareeb06" /></div>,
+  import('../os-vendor/spectrumui/github-profile-card.tsx').then(({ default: GitHubProfileCard }) => ({
+    default: () => <div className="w-60 max-h-40 overflow-hidden scale-[0.68] origin-center"><GitHubProfileCard /></div>,
   }))
 );
 

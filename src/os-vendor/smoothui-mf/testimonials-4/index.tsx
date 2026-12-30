@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useHydrationSafeReducedMotion } from "@/components/smoothui/lib/hydration-motion";
+import sample3 from "../../../assets/sample-3.jpeg";
 
 export interface Testimonial {
   handle: string;
@@ -16,8 +17,7 @@ export interface Testimonial {
 
 const HANDLE_PREFIX = /^@/;
 const username = (handle: string) => handle.replace(HANDLE_PREFIX, "");
-const avatarUrl = (handle: string) =>
-  `https://unavatar.io/x/${username(handle)}`;
+const avatarUrl = (_handle: string) => sample3;
 
 const Avatar = ({ data, size }: { data: Testimonial; size: number }) => (
   <img
