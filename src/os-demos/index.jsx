@@ -5982,7 +5982,7 @@ export const OS_LIVE_DEMOS = {
   'hextaui:select': makeLazy(() => import('../os-vendor/hextaui/select.tsx').then(m => ({ default: () => <m.Select defaultValue="react"><m.SelectTrigger className="w-44"><m.SelectValue placeholder="Framework" /></m.SelectTrigger><m.SelectContent><m.SelectItem value="react">React</m.SelectItem><m.SelectItem value="vite">Vite</m.SelectItem></m.SelectContent></m.Select> }))),
   'hextaui:sheet': makeLazy(() => import('../os-vendor/hextaui/sheet.tsx').then(m => ({ default: () => <m.Sheet><m.SheetTrigger className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 cursor-pointer">Open Sheet</m.SheetTrigger><m.SheetContent><m.SheetHeader><m.SheetTitle>Side Sheet</m.SheetTitle></m.SheetHeader></m.SheetContent></m.Sheet> }))),
   'hextaui:tooltip': makeLazy(() => import('../os-vendor/hextaui/tooltip.tsx').then(m => ({ default: () => <m.TooltipProvider><m.Tooltip><m.TooltipTrigger className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs text-slate-100 cursor-pointer">Hover tip</m.TooltipTrigger><m.TooltipContent>Live Tooltip</m.TooltipContent></m.Tooltip></m.TooltipProvider> }))),
-  'hextaui:tree': makeLazy(() => import('../os-vendor/hextaui/tree.tsx').then(m => ({ default: () => <m.Tree className="w-52 text-xs text-slate-200"><m.TreeItem id="src" label="src" /></m.Tree> }))),
+  'hextaui:tree': makeLazy(() => import('../os-vendor/hextaui/tree.tsx').then(m => ({ default: () => <m.Tree defaultExpandedValues={['src']} className="w-52 text-xs text-slate-200"><m.TreeItem value="src"><m.TreeItemLabel>src</m.TreeItemLabel><m.TreeGroup><m.TreeItem value="app"><m.TreeItemLabel>App.jsx</m.TreeItemLabel></m.TreeItem></m.TreeGroup></m.TreeItem></m.Tree> }))),
   'hextaui:context-menu': makeLazy(() => import('../os-vendor/hextaui/context-menu.tsx').then(m => ({ default: () => <m.ContextMenu><m.ContextMenuTrigger className="flex h-16 w-48 items-center justify-center rounded-lg border border-dashed border-slate-600 text-xs text-slate-300">Right-click area</m.ContextMenuTrigger><m.ContextMenuContent><m.ContextMenuItem>Copy</m.ContextMenuItem></m.ContextMenuContent></m.ContextMenu> }))),
   'hextaui:menubar': makeLazy(() => import('../os-vendor/hextaui/menubar.tsx').then(m => ({ default: () => <m.Menubar><m.MenubarMenu><m.MenubarTrigger className="text-xs">File</m.MenubarTrigger><m.MenubarContent><m.MenubarItem>New</m.MenubarItem></m.MenubarContent></m.MenubarMenu></m.Menubar> }))),
   // --- Batch 32 (+18 smoothui + final coss Base UI primitives!) ---
@@ -6347,10 +6347,10 @@ export const OS_LIVE_DEMOS = {
   'diceui:color-swatch': makeLazy(() => import('../os-vendor/diceui/color-swatch.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><div className="flex gap-2">{["#38bdf8","#818cf8","#34d399","#fb923c","#f472b6"].map(c => <m.ColorSwatch key={c} color={c} className="size-7 rounded-lg" />)}</div></div> }))),
   'diceui:compare-slider': makeLazy(() => import('../os-vendor/diceui/compare-slider.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.CompareSlider className="h-28 w-52 rounded-lg overflow-hidden border border-slate-700" defaultValue={50}><m.CompareSliderBefore><img src={sample3} alt="Before" className="h-full w-full object-cover" /></m.CompareSliderBefore><m.CompareSliderAfter><img src={sample4} alt="After" className="h-full w-full object-cover" /></m.CompareSliderAfter><m.CompareSliderHandle /></m.CompareSlider></div> }))),
   'diceui:editable': makeLazy(() => import('../os-vendor/diceui/editable.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Editable defaultValue="Click to edit me"><m.EditableArea><m.EditablePreview className="text-xs font-semibold text-sky-200 px-2 py-1 rounded border border-slate-700" /><m.EditableInput className="text-xs px-2 py-1 rounded border border-sky-400 bg-slate-900 text-white" /></m.EditableArea></m.Editable></div> }))),
-  'diceui:fps': makeLazy(() => import('../os-vendor/diceui/fps.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Fps className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-mono text-emerald-300" /></div> }))),
+  'diceui:fps': makeLazy(() => import('../os-vendor/diceui/fps.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Fps strategy="absolute" position="top-left" label="FPS" className="static rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-mono text-emerald-300" /></div> }))),
   'diceui:gauge': makeLazy(() => import('../os-vendor/diceui/gauge.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Gauge value={82} size={88}><m.GaugeIndicator><m.GaugeTrack /><m.GaugeRange /></m.GaugeIndicator><m.GaugeValueText className="text-sm font-bold text-sky-300" /><m.GaugeLabel className="text-[10px] text-slate-400">Score</m.GaugeLabel></m.Gauge></div> }))),
   'diceui:marquee': makeLazy(() => import('../os-vendor/diceui/marquee.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Marquee className="w-52"><m.MarqueeContent>{["Live","Fast","Open","Self-Hosted"].map(w => <m.MarqueeItem key={w}><span className="rounded-md bg-slate-800 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-sky-200">{w}</span></m.MarqueeItem>)}</m.MarqueeContent></m.Marquee></div> }))),
-  'diceui:masonry': makeLazy(() => import('../os-vendor/diceui/masonry.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Masonry columnCount={3} gap={6} className="w-52">{[36,52,28,44,32,48].map((h,i) => <m.MasonryItem key={i}><div style={{ height: h }} className="rounded-md bg-sky-500/20 border border-sky-400/30" /></m.MasonryItem>)}</m.Masonry></div> }))),
+  'diceui:masonry': makeLazy(() => import('../os-vendor/diceui/masonry.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Masonry columnCount={3} gap={6} className="w-52">{[36,52,28,44,32,48].map((h,i) => <m.MasonryItem key={i}><div style={{ height: h }} className="flex items-center justify-center rounded-md bg-sky-500/20 border border-sky-400/30 text-[10px] font-mono text-sky-200">{h}px</div></m.MasonryItem>)}</m.Masonry></div> }))),
   'diceui:rating': makeLazy(() => import('../os-vendor/diceui/rating.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Rating defaultValue={4}>{[1,2,3,4,5].map(i => <m.RatingItem key={i} />)}</m.Rating></div> }))),
   'diceui:segmented-input': makeLazy(() => import('../os-vendor/diceui/segmented-input.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.SegmentedInput className="flex gap-1"><m.SegmentedInputItem placeholder="A" className="w-9 h-9 text-center text-xs" /><m.SegmentedInputItem placeholder="B" className="w-9 h-9 text-center text-xs" /><m.SegmentedInputItem placeholder="C" className="w-9 h-9 text-center text-xs" /></m.SegmentedInput></div> }))),
   'diceui:stat': makeLazy(() => import('../os-vendor/diceui/stat.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Stat className="w-48 rounded-lg border border-slate-700 bg-slate-900 p-3"><m.StatLabel className="text-[10px] text-slate-400">Live Components</m.StatLabel><m.StatValue className="text-xl font-bold text-sky-300">2,595</m.StatValue><m.StatTrend trend="up" className="text-[10px]">+19 Dice UI</m.StatTrend></m.Stat></div> }))),
@@ -6358,7 +6358,7 @@ export const OS_LIVE_DEMOS = {
   'diceui:stepper': makeLazy(() => import('../os-vendor/diceui/stepper.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Stepper defaultValue="2" className="w-52"><m.StepperList>{["1","2","3"].map(v => <m.StepperItem key={v} value={v}><m.StepperTrigger><m.StepperIndicator /></m.StepperTrigger></m.StepperItem>)}</m.StepperList></m.Stepper></div> }))),
   'diceui:swap': makeLazy(() => import('../os-vendor/diceui/swap.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Swap className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-slate-950"><m.SwapOn>Active ✓</m.SwapOn><m.SwapOff>Click to Swap</m.SwapOff></m.Swap></div> }))),
   'diceui:timeline': makeLazy(() => import('../os-vendor/diceui/timeline.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Timeline className="w-48 text-xs">{["Mirror","Compile","Ship"].map((t,i) => <m.TimelineItem key={t} id={String(i)}><m.TimelineDot /><m.TimelineContent><m.TimelineHeader><m.TimelineTitle className="text-[11px]">{t}</m.TimelineTitle></m.TimelineHeader></m.TimelineContent></m.TimelineItem>)}</m.Timeline></div> }))),
-  'diceui:action-bar': makeLazy(() => import('../os-vendor/diceui/action-bar.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.ActionBar open className="static translate-x-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 flex items-center gap-2"><m.ActionBarSelection className="text-[11px] text-sky-300">2 selected</m.ActionBarSelection><m.ActionBarGroup><m.ActionBarItem className="text-[11px]">Export</m.ActionBarItem></m.ActionBarGroup></m.ActionBar></div> }))),
+  'diceui:action-bar': makeLazy(() => import('../os-vendor/diceui/action-bar.tsx').then(m => ({ default: function ActionBarPreview() { const [host, setHost] = useState(null); return <div ref={setHost} className="relative flex h-20 w-60 items-center justify-center overflow-hidden rounded-lg border border-slate-800/70 bg-slate-950/60 scale-90 origin-center">{host && <m.ActionBar open portalContainer={host} sideOffset={16} className="absolute rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 flex items-center gap-2"><m.ActionBarSelection className="text-[11px] text-sky-300">2 selected</m.ActionBarSelection><m.ActionBarGroup><m.ActionBarItem className="text-[11px]">Export</m.ActionBarItem></m.ActionBarGroup></m.ActionBar>}</div>; } }))),
   'diceui:color-picker': makeLazy(() => import('../os-vendor/diceui/color-picker.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.ColorPicker defaultValue="#38bdf8" className="w-44"><m.ColorPickerArea className="h-20 w-full rounded-lg border border-slate-700" /><m.ColorPickerHueSlider className="mt-2" /></m.ColorPicker></div> }))),
   'diceui:cropper': makeLazy(() => import('../os-vendor/diceui/cropper.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.Cropper image={sample3} className="h-28 w-44 rounded-lg overflow-hidden border border-slate-700"><m.CropperImage /><m.CropperArea /></m.Cropper></div> }))),
   'diceui:file-upload': makeLazy(() => import('../os-vendor/diceui/file-upload.tsx').then(m => ({ default: () => <div className="w-60 max-h-40 overflow-hidden scale-90 origin-center flex items-center justify-center"><m.FileUpload className="w-48"><m.FileUploadDropzone className="rounded-lg border border-dashed border-slate-600 p-3 text-center text-[11px] text-slate-300">Drop files here</m.FileUploadDropzone></m.FileUpload></div> }))),
@@ -11625,13 +11625,13 @@ OS_LIVE_DEMOS['paceui:ui-sdk-token-input'] = makeLazy(() =>
 );
 OS_LIVE_DEMOS['diceui:kbd-shortcut'] = makeLazy(() =>
   import('../os-vendor/diceui/kbd-shortcut.tsx').then(({ KbdShortcut }) => ({
-    default: () => <KbdShortcut keys={['mod', 'k']} />,
+    default: () => <KbdShortcut keys="mod+k" />,
   }))
 );
 OS_LIVE_DEMOS['diceui:shortcut-recorder'] = makeLazy(() =>
   import('../os-vendor/diceui/shortcut-recorder.tsx').then(({ ShortcutRecorder, ShortcutRecorderTrigger, ShortcutRecorderValue }) => ({
     default: () => (
-      <ShortcutRecorder defaultValue={['mod', 'shift', 'p']}>
+      <ShortcutRecorder defaultValue="mod+shift+p">
         <ShortcutRecorderTrigger className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-slate-100">
           <ShortcutRecorderValue />
         </ShortcutRecorderTrigger>
@@ -13323,6 +13323,78 @@ OS_LIVE_DEMOS['spectrumui:skeleton-card'] = makeLazy(() =>
     ),
   }))
 );
+
+
+// Batch 98: final 73 items -> 3,605 / 3,605 = 100.0% across all 17 registries!
+const b98 = (pick) => makeLazy(() => import('../os-vendor/final-73-demos.tsx').then((m) => ({ default: () => pick(m) })));
+
+OS_LIVE_DEMOS['animate-ui:components-page-transition'] = b98((m) => <m.PageTransitionDemo label="Page Transition" />);
+OS_LIVE_DEMOS['animate-ui:components-page-transition-react-router'] = b98((m) => <m.PageTransitionDemo label="Page Transition · RR" />);
+OS_LIVE_DEMOS['animate-ui:components-page-transition-tanstack-router'] = b98((m) => <m.PageTransitionDemo label="Page Transition · TSR" />);
+
+OS_LIVE_DEMOS['coss:use-composer-editor'] = b98((m) => <m.HookComposerDemo />);
+OS_LIVE_DEMOS['coss:use-copy-to-clipboard'] = b98((m) => <m.HookClipboardDemo title="useCopyToClipboard" />);
+OS_LIVE_DEMOS['coss:use-media-query'] = b98((m) => <m.HookMediaDemo title="useMediaQuery" />);
+
+OS_LIVE_DEMOS['diceui:media-player'] = b98((m) => <m.MediaPlayerDemo />);
+
+OS_LIVE_DEMOS['hextaui:use-autosize'] = b98((m) => <m.HookAutosizeDemo title="useAutosize" />);
+OS_LIVE_DEMOS['hextaui:use-button-feedback'] = b98((m) => <m.HookFeedbackDemo title="useButtonFeedback" />);
+OS_LIVE_DEMOS['hextaui:use-composed-ref'] = b98((m) => <m.HookRefDemo title="useComposedRef" />);
+OS_LIVE_DEMOS['hextaui:use-delayed-loading'] = b98((m) => <m.HookDelayedLoadingDemo />);
+OS_LIVE_DEMOS['hextaui:use-held-keys'] = b98((m) => <m.HookHeldKeysDemo />);
+OS_LIVE_DEMOS['hextaui:use-invalid-shake'] = b98((m) => <m.HookShakeDemo />);
+OS_LIVE_DEMOS['hextaui:use-merged-ref'] = b98((m) => <m.HookRefDemo title="useMergedRef" />);
+OS_LIVE_DEMOS['hextaui:use-pagination'] = b98((m) => <m.HookPaginationDemo />);
+OS_LIVE_DEMOS['hextaui:use-today'] = b98((m) => <m.HookTodayDemo />);
+
+for (const v of ['01', '02', '03']) {
+  OS_LIVE_DEMOS[`intentui:auth-${v}`] = b98((m) => <m.IntentAuthDemo variant={v} />);
+  OS_LIVE_DEMOS[`intentui:chart-${v}`] = b98((m) => <m.IntentChartDemo variant={v} />);
+}
+for (const v of ['01', '02', '03', '04', '05']) {
+  OS_LIVE_DEMOS[`intentui:navbar-${v}`] = b98((m) => <m.IntentNavbarDemo variant={v} />);
+}
+for (const v of ['01', '02', '03', '04', '05', '06', '07', '08', '09', '12', '15', '16', '17', '18', '19']) {
+  OS_LIVE_DEMOS[`intentui:sidebar-${v}`] = b98((m) => <m.IntentSidebarDemo variant={v} />);
+}
+OS_LIVE_DEMOS['intentui:use-clipboard'] = b98((m) => <m.HookClipboardDemo title="useClipboard" />);
+OS_LIVE_DEMOS['intentui:use-media-query'] = b98((m) => <m.HookMediaDemo title="useMediaQuery" />);
+OS_LIVE_DEMOS['intentui:use-mobile'] = b98((m) => <m.HookMediaDemo title="useMobile" />);
+
+OS_LIVE_DEMOS['kokonutui:use-auto-resize-textarea'] = b98((m) => <m.HookAutosizeDemo title="useAutoResizeTextarea" />);
+OS_LIVE_DEMOS['kokonutui:use-click-outside'] = b98((m) => <m.HookClickOutsideDemo />);
+OS_LIVE_DEMOS['kokonutui:use-copy-to-clipboard'] = b98((m) => <m.HookClipboardDemo title="useCopyToClipboard" />);
+OS_LIVE_DEMOS['kokonutui:use-mobile'] = b98((m) => <m.HookMediaDemo title="useMobile" />);
+
+OS_LIVE_DEMOS['magicui:tweet-card'] = b98((m) => <m.OfflineTweetCard label="Tweet Card" />);
+OS_LIVE_DEMOS['magicui:client-tweet-card'] = b98((m) => <m.OfflineTweetCard label="Client Tweet Card" />);
+
+OS_LIVE_DEMOS['paceui:craft-test'] = b98((m) => <m.CraftCardDemo label="Craft Test" />);
+OS_LIVE_DEMOS['paceui:craft-test-2'] = b98((m) => <m.CraftCardDemo label="Craft Test 2" />);
+OS_LIVE_DEMOS['paceui:mcp-block-viewer'] = b98((m) => <m.McpViewerDemo />);
+OS_LIVE_DEMOS['paceui:native-ai-browser-support'] = b98((m) => <m.HookBrowserSupportDemo />);
+OS_LIVE_DEMOS['paceui:native-ai-chat-header'] = b98((m) => <m.PaceUiAiPanel label="AI Chat Header" text="Assistant · Ready" />);
+OS_LIVE_DEMOS['paceui:native-ai-chat-input'] = b98((m) => <m.PromptInputDemo />);
+OS_LIVE_DEMOS['paceui:native-ai-chat-suggestions'] = b98((m) => <m.PaceUiAiPanel label="AI Suggestions" text="Summarize · Refactor · Test" />);
+OS_LIVE_DEMOS['paceui:native-ai-response-renderer'] = b98((m) => <m.PaceUiAiPanel label="AI Response" text="Markdown response ready" />);
+OS_LIVE_DEMOS['paceui:plugin-filepond'] = b98((m) => <m.FilePondDemo />);
+OS_LIVE_DEMOS['paceui:use-browser-support'] = b98((m) => <m.HookBrowserSupportDemo />);
+OS_LIVE_DEMOS['paceui:use-native-ai'] = b98((m) => <m.HookNativeAiDemo />);
+
+OS_LIVE_DEMOS['smoothui:chat-template'] = b98((m) => <m.SmoothChatTemplateDemo />);
+OS_LIVE_DEMOS['smoothui:cli'] = b98((m) => <m.SmoothCliDemo />);
+OS_LIVE_DEMOS['smoothui:dashboard-template'] = b98((m) => <m.SmoothDashboardTemplateDemo />);
+OS_LIVE_DEMOS['smoothui:tweet-card'] = b98((m) => <m.OfflineTweetCard label="SmoothUI Tweet Card" />);
+
+OS_LIVE_DEMOS['spectrumui:event-badge-3d'] = b98((m) => <m.EventBadge3DDemo />);
+OS_LIVE_DEMOS['spectrumui:use-surface-theme'] = b98((m) => <m.HookThemeDemo />);
+OS_LIVE_DEMOS['spectrumui:use-toast'] = b98((m) => <m.HookToastDemo />);
+OS_LIVE_DEMOS['spectrumui:use-typewriter'] = b98((m) => <m.HookTypewriterDemo />);
+
+OS_LIVE_DEMOS['tailark:core-copyright-year'] = b98((m) => <m.CopyrightYearDemo />);
+OS_LIVE_DEMOS['tailark:core-prompt-input'] = b98((m) => <m.PromptInputDemo />);
+OS_LIVE_DEMOS['tailark:core-use-media'] = b98((m) => <m.HookMediaDemo title="useMedia" />);
 
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'

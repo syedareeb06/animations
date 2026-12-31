@@ -23,6 +23,11 @@ export function useComposerFilter() {
       const lbl = typeof item === 'string' ? item : (item?.label || item?.id || '');
       return String(lbl).toLowerCase().includes(String(query).toLowerCase());
     },
+    startsWith: (item, query) => {
+      if (!query) return true;
+      const lbl = typeof item === 'string' ? item : (item?.label || item?.id || '');
+      return String(lbl).toLowerCase().startsWith(String(query).toLowerCase());
+    },
   };
 }
 

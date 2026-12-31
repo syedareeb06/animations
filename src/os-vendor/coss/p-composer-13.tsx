@@ -1,5 +1,7 @@
 "use client";
 
+import sample3 from "@/assets/sample-3.jpeg";
+import sample4 from "@/assets/sample-4.jpeg";
 import { ArrowUpIcon } from "lucide-react";
 import {
   type KeyboardEvent,
@@ -43,8 +45,7 @@ const slug = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 const peopleCount = (count: number) =>
   `${count} ${count === 1 ? "person" : "people"}`;
 
-const photo = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?w=96&h=96&dpr=2&q=80`;
+const photo = (id: string) => (id.charCodeAt(0) % 2 === 0 ? sample3 : sample4);
 
 const memberData = [
   ["Alex Morgan", "Design", "1543610892-0b1f7e6d8ac1"],
