@@ -13158,6 +13158,172 @@ OS_LIVE_DEMOS['intentui:color-swatch-picker'] = makeLazy(() =>
   }))
 );
 
+
+// Batch 97: final polish for remaining 16 minimal cards (drive uniqueBlanks -> 0!)
+OS_LIVE_DEMOS['smoothui:spinner'] = makeLazy(() =>
+  import('../os-vendor/smoothui/spinner.tsx').then((m) => { const Spinner = m.Spinner || m.default; return ({
+    default: () => (
+      <div className="flex flex-col items-center justify-center gap-1.5">
+        <Spinner />
+        <span className="text-[10px] text-slate-400">Loading...</span>
+      </div>
+    ),
+  }); })
+);
+OS_LIVE_DEMOS['smoothui:grid-loader'] = makeLazy(() =>
+  import('../os-vendor/smoothui/grid-loader.tsx').then((m) => {
+    const C = m.default;
+    return {
+      default: () => (
+        <div className="flex flex-col items-center justify-center gap-1.5 scale-90 origin-center">
+          <C />
+          <span className="text-[10px] text-slate-400">Grid Loader</span>
+        </div>
+      ),
+    };
+  })
+);
+OS_LIVE_DEMOS['smoothui:chart-shader-reveal'] = makeLazy(() =>
+  import('../os-vendor/smoothui-mf/chart-shader-reveal/index.tsx').then(({ ChartShaderReveal }) => ({
+    default: () => (
+      <div className="w-56 h-28 rounded-lg overflow-hidden border border-white/10 bg-slate-950 flex flex-col items-center justify-center gap-1">
+        <ChartShaderReveal>
+          <div className="flex items-end gap-2 h-14 px-4">
+            {[40, 68, 52, 90, 74].map((h, i) => <div key={i} className="w-5 rounded-t bg-sky-400" style={{ height: `${h}%` }} />)}
+          </div>
+        </ChartShaderReveal>
+        <span className="text-[10px] text-slate-400">Shader Reveal</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['spectrumui:dynamic-island'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/dynamic-island.tsx').then(({ DynamicIsland }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 scale-[0.82] origin-center">
+        <DynamicIsland />
+        <span className="text-[10px] text-slate-400">Dynamic Island</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:color-picker'] = makeLazy(() =>
+  import('../os-vendor/intentui/color-picker.tsx').then(({ ColorPicker }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 scale-90 origin-center">
+        <ColorPicker label="Accent" defaultValue="#38bdf8" />
+        <span className="text-[10px] text-slate-400">Color Picker</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:stagger-on-scroll'] = makeLazy(() =>
+  import('../os-vendor/paceui/stagger-on-scroll.tsx').then(({ StaggerOnScroll }) => ({
+    default: () => (
+      <StaggerOnScroll effect="scale" className="grid grid-cols-3 gap-2">
+        {['01', '02', '03'].map((n) => (
+          <div key={n} className="flex h-12 w-12 items-center justify-center rounded-lg border border-white/15 bg-sky-500/15 text-xs font-bold text-sky-300">{n}</div>
+        ))}
+      </StaggerOnScroll>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:notification-1'] = makeLazy(() =>
+  import('../os-vendor/paceui/notification-1.tsx').then(({ Notification1 }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1">
+        <div className="w-56 max-h-36 overflow-hidden scale-[0.82] origin-center flex items-center justify-center">
+          <Notification1 />
+        </div>
+        <span className="text-[10px] text-slate-400">Notifications</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['paceui:dot-loader'] = makeLazy(() =>
+  import('../os-vendor/paceui/dot-loader.tsx').then(({ DotLoader }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5">
+        <DotLoader frames={[[0,1,9,10],[2,3,11,12],[4,5,13,14]]} />
+        <span className="text-[10px] text-slate-400">LED Matrix Loader</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:progress'] = makeLazy(() =>
+  import('../os-vendor/bundui/progress.tsx').then((m) => { const ProgressDemo = m.ProgressDemo || m.default; return ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 w-52">
+        <ProgressDemo />
+        <span className="text-[10px] text-slate-400">66% Complete</span>
+      </div>
+    ),
+  }); })
+);
+OS_LIVE_DEMOS['coss:p-progress-1'] = makeLazy(() =>
+  import('../os-vendor/coss/p-progress-1.tsx').then(({ default: C }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 w-52">
+        <C />
+        <span className="text-[10px] text-slate-400">Progress</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['hextaui:skeleton'] = makeLazy(() =>
+  import('../os-vendor/hextaui/skeleton.tsx').then(({ Skeleton }) => ({
+    default: () => (
+      <div className="flex flex-col gap-1.5 w-48">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-3 w-full" />
+        <span className="text-[10px] text-slate-400">Loading placeholder</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['intentui:skeleton'] = makeLazy(() =>
+  import('../os-vendor/intentui/skeleton.tsx').then(({ Skeleton }) => ({
+    default: () => (
+      <div className="flex flex-col gap-1.5 w-48">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-3 w-full" />
+        <span className="text-[10px] text-slate-400">Skeleton</span>
+      </div>
+    ),
+  }))
+);
+OS_LIVE_DEMOS['bundui:skeleton'] = makeLazy(() =>
+  import('../os-vendor/bundui/skeleton.tsx').then((m) => { const SkeletonDemo = m.SkeletonDemo || m.default; return ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 scale-90 origin-center">
+        <SkeletonDemo />
+        <span className="text-[10px] text-slate-400">Skeleton</span>
+      </div>
+    ),
+  }); })
+);
+OS_LIVE_DEMOS['smoothui:skeleton'] = makeLazy(() =>
+  import('../os-vendor/smoothui/skeleton.tsx').then((m) => { const Skeleton = m.Skeleton || m.default; return ({
+    default: () => (
+      <div className="flex flex-col gap-1.5 w-48">
+        <Skeleton className="h-4 w-32" />
+        <Skeleton className="h-3 w-full" />
+        <span className="text-[10px] text-slate-400">Shimmer placeholder</span>
+      </div>
+    ),
+  }); })
+);
+OS_LIVE_DEMOS['spectrumui:skeleton-card'] = makeLazy(() =>
+  import('../os-vendor/spectrumui/skeleton-card.tsx').then(({ SkeletonCard }) => ({
+    default: () => (
+      <div className="flex flex-col items-center gap-1.5 scale-[0.86] origin-center">
+        <SkeletonCard />
+        <span className="text-[10px] text-slate-400">Skeleton Card</span>
+      </div>
+    ),
+  }))
+);
+
 const GENERIC_DEMO_BASENAMES = new Set([
   'shared', 'utils', 'index', 'section', 'icons', 'theme-toggler', 'border-beam', 'swap', 'animated-text'
 ]);
